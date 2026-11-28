@@ -34,6 +34,11 @@
       "slug": "scam-autopsy",
       "status": "draft",
       "path": "boards/scam-autopsy"
+    },
+    {
+      "slug": "kaset-pendaki",
+      "status": "awaiting_review",
+      "path": "boards/kaset-pendaki"
     }
   ],
   "productions": [
@@ -404,6 +409,14 @@
       "stage": "publishing",
       "status": "complete",
       "path": "productions/paylater-dilarang-total"
+    },
+    {
+      "slug": "pasar-di-sabana-kosong",
+      "topic": "Fictional Indonesian mountain-hiking horror rooted in Mount Lawu's Pasar Dieng / Pasar Setan local belief: hearing bustling market voices in an empty foggy clearing near Pos 5 and the symbolic coin-and-leaf etiquette",
+      "board": "kaset-pendaki",
+      "stage": "script",
+      "status": "awaiting_review",
+      "path": "productions/pasar-di-sabana-kosong"
     }
   ]
 }

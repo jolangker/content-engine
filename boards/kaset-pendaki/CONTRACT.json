@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "board": "kaset-pendaki",
+  "revision": "editorial v1 / visual v1",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "duration_seconds": {"min": 60, "max": 95},
+  "scene_count": {"min": 10, "max": 18},
+  "narration": {"words": {"min": 135, "max": 230}, "max_words_per_scene": null},
+  "hook": {"first_sentence_max_seconds": 4.8, "first_motion_max_seconds": 0.6},
+  "motion": {"max_static_seconds": 2.5},
+  "storyboard": {"max_same_shot_run": 2},
+  "captions": {"region": [64, 1460, 952, 230]},
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {"min": -15.5, "max": -12.5},
+    "true_peak_max_dbtp": -0.5
+  },
+  "judged": [
+    {
+      "id": "fictional-respectful-folklore",
+      "rule": "The story is original fiction grounded in real, respectfully portrayed Indonesian mountain folklore or pamali, without fabricating real missing-person tragedies or mocking local beliefs.",
+      "source": "EDITORIAL.md#epistemic--cultural-sourcing-rules"
+    },
+    {
+      "id": "nightshot-hook-drop",
+      "rule": "The opening 4.8 seconds drop directly into an active NightShot illustrated frame with visible character motion and one eerie concrete detail, with zero generic vlog or channel introduction.",
+      "source": "EDITORIAL.md#story-shape-5-beat-spine"
+    },
+    {
+      "id": "basecamp-amber-contrast",
+      "rule": "At least one pre-hike or contextual scene uses warm basecamp amber lighting featuring a local resident or juru kunci who anchors the mountain's taboo before the NightShot horror escalates.",
+      "source": "frame.md#medium-and-mark-making"
+    },
+    {
+      "id": "character-led-shot-variety",
+      "rule": "Illustrated 2D hiker and local characters carry the story across varied shot scales (close-up flash reaction, over-the-shoulder trail POV, wide camp/ridge silhouette) with recognizable Indonesian hiking gear.",
+      "source": "frame.md#shot-grammar"
+    },
+    {
+      "id": "forensic-pause-pamali-card",
+      "rule": "At the climax, the tape glitches into II PAUSED with red corner brackets zooming onto the uncanny detail and a grounded PAMALI LERENG field-note card linking the visual clue to the local belief.",
+      "source": "frame.md#composition-and-diegetic-chrome"
+    },
+    {
+      "id": "uncanny-restraint",
+      "rule": "Supernatural presences remain subtle, motionless, and partially obscured at the edge of the flash beam or shadow; no gore, cartoonish monsters, or loud screaming jumpscares appear.",
+      "source": "EDITORIAL.md#intended-audience--emotional-experience"
+    },
+    {
+      "id": "diegetic-nightshot-palette",
+      "rule": "On-trail footage adheres to the G1 NightShot phosphor-green palette (#050906 to #DCF0DA) with crisp dark ink contours, subtle scanlines, and legible >=28px IBM Plex Mono camcorder HUD.",
+      "source": "frame.md#medium-and-mark-making"
+    },
+    {
+      "id": "lingering-closing-echo",
+      "rule": "The ending resolves with a brief cold aftermath and a quiet closing line echoing respect for the mountain's belief, with zero spoken follow, like, or subscribe prompts.",
+      "source": "EDITORIAL.md#story-shape-5-beat-spine"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#composition-and-diegetic-chrome",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace",
+    "scene_count": "EDITORIAL.md#duration-and-pace",
+    "narration.words": "EDITORIAL.md#story-shape-5-beat-spine",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#story-shape-5-beat-spine",
+    "hook.first_motion_max_seconds": "frame.md#motion-language",
+    "motion.max_static_seconds": "frame.md#motion-language",
+    "storyboard.max_same_shot_run": "frame.md#shot-grammar",
+    "captions.region": "frame.md#typography-and-captions",
+    "audio": "frame.md#audio-direction"
+  }
+}

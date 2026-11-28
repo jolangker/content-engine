@@ -1,0 +1,101 @@
+<!doctype html>
+<html
+  lang="id"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"NightShot Ground","default":"#0B140D"},
+    {"id":"color-ink","type":"color","label":"Flash Pale Ink","default":"#DCF0DA"},
+    {"id":"color-accent","type":"color","label":"Alert Red","default":"#D93B30"},
+    {"id":"color-amber","type":"color","label":"Pamali Amber","default":"#E2AA59"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Oswald"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "Plus Jakarta Sans";
+        src: url("assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+        font-weight: 400 800;
+        font-display: block;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground, #0B140D);
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      #root, #stage {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }
+      .hf-font-display { font-family: "Oswald", sans-serif; font-weight: 700; }
+      .hf-font-mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
+      canvas#c {
+        display: block;
+        width: 1080px;
+        height: 1920px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-no-timeline
+      data-start="0"
+      data-duration="19"
+      data-width="1080"
+      data-height="1920"
+    >
+      <canvas
+        id="c"
+        class="clip"
+        width="1080"
+        height="1920"
+        data-start="0"
+        data-duration="19"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-layout-allow-overflow
+      ></canvas>
+      <audio
+        id="pilot-mix"
+        src="assets/audio/pilot-mix.wav"
+        data-start="0"
+        data-duration="19"
+        data-track-index="1"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script type="module">
+      import { renderPilot } from "./assets/pilot.js";
+
+      const canvas = document.getElementById("c");
+      const ctx = canvas.getContext("2d");
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.scene = (async () => {
+        await Promise.all([
+          document.fonts.load('700 76px "Oswald"'),
+          document.fonts.load('600 30px "IBM Plex Mono"'),
+          document.fonts.load('600 48px "Plus Jakarta Sans"'),
+          document.fonts.load('700 48px "Plus Jakarta Sans"'),
+        ]);
+        await document.fonts.ready;
+        renderPilot(ctx, 0);
+      })();
+
+      window.addEventListener("hf-seek", (e) => renderPilot(ctx, e.detail.time));
+      window.__renderAt = (t) => renderPilot(ctx, t);
+    </script>
+  </body>
+</html>
