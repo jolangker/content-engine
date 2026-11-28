@@ -34,6 +34,11 @@
       "slug": "scam-autopsy",
       "status": "draft",
       "path": "boards/scam-autopsy"
+    },
+    {
+      "slug": "lab-koby",
+      "status": "approved",
+      "path": "boards/lab-koby"
     }
   ],
   "productions": [

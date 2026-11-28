@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Koby — Style Board v1</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="assets/type.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #F4EBDC;
+      color: #191624;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+    }
+    main {
+      width: 1440px;
+      padding: 64px 72px 84px;
+    }
+    .top-kicker {
+      display: inline-block;
+      background: #191624;
+      color: #FFB82E;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      margin: 0;
+      line-height: 0.98;
+    }
+    h1 span {
+      display: inline-block;
+      background: #FFB82E;
+      border: 6px solid #191624;
+      border-radius: 20px;
+      padding: 2px 22px 6px;
+      box-shadow: 8px 9px 0 #191624;
+      transform: rotate(-1.4deg);
+    }
+    .lede {
+      font-size: 24px;
+      max-width: 1060px;
+      line-height: 1.42;
+      margin: 26px 0 48px;
+      color: #2D283E;
+    }
+    h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 52px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    h2::before {
+      content: "";
+      width: 10px;
+      height: 28px;
+      border-radius: 5px;
+      background: #FF4D38;
+      display: inline-block;
+    }
+    .row {
+      display: flex;
+      gap: 24px;
+    }
+    figure {
+      margin: 0;
+      flex: 1;
+    }
+    figure img, figure canvas {
+      width: 100%;
+      display: block;
+      border: 5px solid #191624;
+      border-radius: 22px;
+      box-shadow: 7px 8px 0 rgba(25, 22, 36, 0.9);
+      background: #161229;
+    }
+    figcaption {
+      font-size: 16.5px;
+      line-height: 1.38;
+      margin-top: 14px;
+      color: #2D283E;
+    }
+    figcaption b {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #191624;
+    }
+    .sw-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .sw {
+      height: 108px;
+      border: 5px solid #191624;
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 5px 6px 0 #191624;
+    }
+    .sw span {
+      font-size: 13px;
+      opacity: 0.86;
+    }
+    .type-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+    }
+    .spec-box {
+      background: #FFFDF7;
+      border: 5px solid #191624;
+      border-radius: 22px;
+      padding: 24px 28px;
+      box-shadow: 7px 8px 0 #191624;
+    }
+    .spec-box small {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #FF4D38;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .v-item {
+      background: #FFFDF7;
+      border: 4px solid #191624;
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 4px 5px 0 #191624;
+    }
+    .v-item b {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 17px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .v-item em {
+      font-style: normal;
+      font-size: 12px;
+      font-weight: 800;
+      background: #FFB82E;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 2px solid #191624;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+    .v-item p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.35;
+      color: #334155;
+    }
+    .note {
+      font-size: 15px;
+      margin-top: 44px;
+      color: #475569;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="top-kicker">APPROVED · EDITORIAL V1 &amp; VISUAL V1 · 1080×1920 @ 30FPS</div>
+  <h1>Lab <span>Koby</span></h1>
+  <p class="lede">
+    Indonesian mascot-led motion explainers unpacking everyday body reflexes and household micro-science.
+    Koby experiences the symptom first on an asymmetric textured stage, then guides the viewer through rich 85% cellular and molecular cutaways via 12 smooth spatial transitions.
+  </p>
+
+  <h2>Independent sample compositions — four illustrative topics across both pillars</h2>
+  <div class="row">
+    <figure>
+      <img src="studies/hook.png" alt="Hook study" />
+      <figcaption><b>1 · Symptom Hook (Kitchen).</b> Asymmetric left Koby &amp; right halved onion on warm textured card.</figcaption>
+    </figure>
+    <figure>
+      <img src="studies/cutaway.png" alt="Anatomical cutaway study" />
+      <figcaption><b>2 · Anatomical Cutaway (Brain Freeze).</b> Flipped right header, cranial artery cutaway &amp; C1 slab.</figcaption>
+    </figure>
+    <figure>
+      <img src="studies/molecular.png" alt="Molecular study" />
+      <figcaption><b>3 · Molecular Action (Soap Micelle).</b> 14-surfactant micelle cross-section &amp; C2 stepped ticket.</figcaption>
+    </figure>
+    <figure>
+      <img src="studies/habit.png" alt="Everyday brain habit study" />
+      <figcaption><b>4 · Brain Habit (Afternoon Coffee).</b> Study desk sunbeams, wired Koby &amp; C4 skewed ribbon.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Mascot turnaround &amp; expression rig — Koby (curved spine + 2-bone IK + 2.5D face)</h2>
+  <div class="row">
+    <figure>
+      <canvas id="rigSheet" width="2592" height="580"></canvas>
+      <figcaption>Pure deterministic 30fps rig: volume-conserving pear torso, IK arms, 2.5D head-turn foreshortening, and spring-delayed neural antennae.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Asymmetric cartoon callout archetypes (C1–C4 · zero neon UI boxes or monospace)</h2>
+  <div class="row">
+    <figure>
+      <canvas id="calloutSheet" width="2592" height="520"></canvas>
+      <figcaption>Thick #191624 cartoon ink contours, warm paper grain + halftone shading, and expressive Bricolage Grotesque + Plus Jakarta Sans hierarchy.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Canonical palette &amp; typography (local SIL OFL)</h2>
+  <div class="sw-grid">
+    <div class="sw" style="background:#FAF3E6;color:#191624">Warm Card<span>#FAF3E6 · Real-world stage</span></div>
+    <div class="sw" style="background:#161229;color:#FAF3E6">Dark Flip<span>#161229 · Cutaway stage</span></div>
+    <div class="sw" style="background:#191624;color:#FAF3E6">Cartoon Ink<span>#191624 · Contours &amp; type</span></div>
+    <div class="sw" style="background:#FFB82E;color:#191624">Koby Amber<span>#FFB82E · Mascot &amp; active word</span></div>
+    <div class="sw" style="background:#FF4D38;color:#FFFDF7">Coral Pulse<span>#FF4D38 · Pain / heat / boots</span></div>
+    <div class="sw" style="background:#2CE0C2;color:#191624">Nerve Cyan<span>#2CE0C2 · Signals &amp; eureka</span></div>
+    <div class="sw" style="background:#38BDF8;color:#191624">Sky Cryo<span>#38BDF8 · Water / tears / cold</span></div>
+    <div class="sw" style="background:#C8F53B;color:#191624">Acid Lime<span>#C8F53B · Volatile gas / emphasis</span></div>
+    <div class="sw" style="background:#A855F7;color:#FFFDF7">Violet Cell<span>#A855F7 · Tissue &amp; vacuoles</span></div>
+    <div class="sw" style="background:#FFFDF7;color:#191624">Paper White<span>#FFFDF7 · Tactile callout slabs</span></div>
+  </div>
+
+  <div class="type-row" style="margin-top:24px;">
+    <div class="spec-box">
+      <small>Display &amp; Card Headings · Bricolage Grotesque Bold (800)</small>
+      <div style="font-family:'Bricolage Grotesque';font-size:52px;font-weight:800;line-height:1.05;letter-spacing:-0.03em;">
+        Kenapa Bawang Bikin<br /><span style="color:#FF4D38;">Mata Langsung Banjir?</span>
+      </div>
+    </div>
+    <div class="spec-box">
+      <small>Body &amp; Centered Kinetic Captions · Plus Jakarta Sans (700–800)</small>
+      <p style="font-size:22px;margin:6px 0 18px;line-height:1.38;">
+        Centered CC pill around <code>x = 540</code> with active-word spring pop, paired with anime starbursts, speed-lines &amp; camera shake.
+      </p>
+      <div style="text-align:center;">
+        <div style="display:inline-block;background:#191624;color:#FAF3E6;padding:14px 26px;border-radius:18px;font-size:26px;font-weight:800;border:4px solid #191624;">
+          Begitu pisau <span style="display:inline-block;background:#FFB82E;color:#191624;padding:3px 11px;border-radius:10px;transform:scale(1.08);">membelah</span> sel bawang,
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>12-Transition master vocabulary (anti-bias rules: no back-to-back repeats, &ge;3 families/episode)</h2>
+  <div class="vocab-grid" id="vocabGrid"></div>
+
+  <p class="note">
+    All sample copy and numbers are illustrative demonstrations of the Lab Koby creative system; productions verify every scientific claim independently.
+    Bricolage Grotesque (Atelier Anchor, SIL OFL 1.1) and Plus Jakarta Sans (Tokotype, SIL OFL 1.1) are bundled locally under <code>assets/fonts/</code>.
+  </p>
+</main>
+
+<script type="module">
+  import {
+    COLORS,
+    INK,
+    drawKoby,
+    drawCalloutC1,
+    drawCalloutC2,
+    drawCalloutC3,
+    drawCalloutC4,
+    finishTexturedCardFrame,
+    TRANSITION_VOCAB,
+  } from "./assets/kit.js";
+
+  await document.fonts.load('800 64px "Bricolage Grotesque"');
+  await document.fonts.load('800 36px "Plus Jakarta Sans"');
+  await document.fonts.ready;
+
+  // 1. Render 7-Pose Koby Expression & Action Sheet
+  const rc = document.getElementById("rigSheet").getContext("2d");
+  rc.fillStyle = COLORS.warmCard;
+  rc.fillRect(0, 0, 2592, 580);
+  rc.fillStyle = COLORS.warmCounter;
+  rc.fillRect(0, 445, 2592, 135);
+  rc.strokeStyle = INK;
+  rc.lineWidth = 7;
+  rc.beginPath();
+  rc.moveTo(0, 445);
+  rc.lineTo(2592, 445);
+  rc.stroke();
+
+  const poses = [
+    { label: "1 · Curious Idle", cfg: { lookX: 0.25, mouth: "smile", handL: [-68, 22], handR: [68, 22] } },
+    { label: "2 · Watery Sting", cfg: { apron: true, tears: 1, mouth: "quiver", bulb: COLORS.skyCryo, handL: [-54, 36], handR: [76, 12], t: 1.2 } },
+    { label: "3 · Brain Freeze!", cfg: { stretchY: 1.14, bend: -0.22, eyes: "freeze", mouth: "chatter", bulb: COLORS.skyCryo, handL: [-48, -46], handR: [48, -46] } },
+    { label: "4 · Dizzy Vertigo", cfg: { bend: 0.32, eyes: "dizzy", mouth: "jawdrop", antLagY: 16, handL: [-82, -12], handR: [82, 10], t: 1.0 } },
+    { label: "5 · Heavy Strain", cfg: { stretchY: 0.82, bend: 0.36, eyes: "wince", mouth: "chatter", bulb: COLORS.coralPulse, handL: [-42, -56], handR: [54, -52] } },
+    { label: "6 · 2.5D Point", cfg: { lookX: 0.65, eyes: "skeptic", mouth: "smile", bulb: COLORS.nerveCyan, handL: [-62, 22], handR: [104, -32], handTypeR: "point" } },
+    { label: "7 · Eureka Goggles", cfg: { goggles: true, mouth: "open", bulb: COLORS.nerveCyan, handL: [-76, -24], handR: [80, -44], handTypeR: "point" } },
+  ];
+  poses.forEach((p, idx) => {
+    const cx = 200 + idx * 364;
+    drawKoby(rc, cx, 305, 1.72, p.cfg);
+    rc.fillStyle = INK;
+    rc.font = '800 24px "Bricolage Grotesque"';
+    rc.textAlign = "center";
+    rc.fillText(p.label, cx, 522);
+  });
+  finishTexturedCardFrame(rc, false, 2592, 580);
+
+  // 2. Render C1-C4 Callout Archetypes Sheet
+  const cc = document.getElementById("calloutSheet").getContext("2d");
+  cc.fillStyle = COLORS.darkCard;
+  cc.fillRect(0, 0, 2592, 520);
+  cc.fillStyle = COLORS.warmCard;
+  cc.fillRect(1296, 0, 648, 520);
+
+  drawCalloutC1(cc, 72, 130, "Vakuola & Enzim Pecah!", "Cairan sel bercampur lepas", "uap belerang ringan ↗", { pop: 1.08 });
+  drawCalloutC2(cc, 700, 140, "01", "ASAM!", "Asam Tipis di Kornea", "Kelenjar lakrimal otomatis", "banjiri mata buat bilas!", { pop: 1.04 });
+  drawCalloutC3(cc, 1368, 140, "Suhu Dingin Rem Enzim", "Rendam di air es 10 menit", "sebelum bawang diiris!", { pop: 1.06 });
+  drawCalloutC4(cc, 1990, 165, "ENERGI TETAP 12%!", "Kafein cuma nutup rem kantuk", { pop: 1.04 });
+
+  const cLabels = [
+    ["C1 · Chamfered Paper Slab", 330, true],
+    ["C2 · Stepped Two-Block Ticket", 970, true],
+    ["C3 · Tilted Trapezoid Zine Note", 1620, false],
+    ["C4 · Borderless Skewed Ribbon", 2255, true],
+  ];
+  cLabels.forEach(([txt, lx, dark]) => {
+    cc.fillStyle = dark ? COLORS.warmCard : INK;
+    cc.font = '800 24px "Bricolage Grotesque"';
+    cc.textAlign = "center";
+    cc.fillText(txt, lx, 456);
+  });
+  finishTexturedCardFrame(cc, true, 2592, 520);
+
+  // 3. Populate 12-Transition Grid
+  const vg = document.getElementById("vocabGrid");
+  TRANSITION_VOCAB.forEach((tr) => {
+    const d = document.createElement("div");
+    d.className = "v-item";
+    d.innerHTML = `<em>${tr.id} · ${tr.family}</em><b>${tr.name}</b><p>${tr.desc}</p>`;
+    vg.appendChild(d);
+  });
+
+  window.__boardReady = true;
+</script>
+</body>
+</html>
