@@ -404,6 +404,14 @@
       "stage": "publishing",
       "status": "complete",
       "path": "productions/paylater-dilarang-total"
+    },
+    {
+      "slug": "menara-cabai-poros-kompos",
+      "topic": "Backyard vertical bird's eye chili (Capsicum frutescens) barrel compost tower: pocketed drum build, central perforated PVC worm-compost core, fly-tight cap, brick stand and leachate catch basin, coconut-coir pocket mulch, curved clear rain canopy, yellow sticky whitefly trap, circular bamboo branch support hoop and weighed multi-pick harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/menara-cabai-poros-kompos"
     }
   ]
 }
