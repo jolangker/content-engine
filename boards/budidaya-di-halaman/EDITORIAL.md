@@ -1,6 +1,6 @@
 # Editorial framework
 
-Editorial revision 9.
+Editorial revision 10.
 
 ## Audience and scope
 
@@ -153,6 +153,22 @@ Write one package and use it unchanged for every account in [ACCOUNTS.json](ACCO
 - **Hashtags.** Five at most, at the end of the caption, always including `#bikindihalaman`.
 - **Keywords.** One comma-separated list for search and for any platform with a tag field.
 - **Thumbnail.** One PNG built to the [thumbnail spec](frame.md#thumbnail-and-end-card). Its headline is 3 to 7 words, makes the same promise as the title and uses yellow for the promise. The same image closes the film as its end card.
+
+## Optional Shopee affiliate references
+
+Affiliate mode is **opt-in per production** (default `off`). Episodes without an explicit affiliate request stay purely editorial with no affiliate links or disclosures.
+
+- **Targets stay unchanged.** Publishing still targets only the configured accounts in [ACCOUNTS.json](ACCOUNTS.json) (Instagram, YouTube, Facebook). Shopee Video is not a publishing destination.
+- **Topic-first and product-first both apply.**
+  - *Topic-first (`--affiliate` / `--affiliate=auto`):* design the build naturally first, then match 1 to 3 key items that genuinely appear in the build against active entries in [AFFILIATE.json](AFFILIATE.json).
+  - *Product-first (`--affiliate=<id>` or user-supplied product details + valid Shopee link):* anchor the episode around 1 hero product used in a real backyard build (plus up to 2 complementary catalog items that genuinely appear in the build, keeping the episode total to 1–3 items).
+- **Strict valid links, zero scraping.** Only include products with a verified HTTPS Shopee URL (`s.shopee.co.id`, `shopee.co.id`, `shp.ee`) from [AFFILIATE.json](AFFILIATE.json) or supplied directly by the user. Never scrape `shopee.co.id` or invent specifications from a bare URL: collect product details from user-pasted specs or screenshots. Never emit placeholder URLs; if affiliate mode is requested and zero valid-link products match, stop and report a concrete blocker.
+- **Editorial purity inside the video.** Refer to the item naturally by its functional type and working characteristics (no store names, promotional brand hype, or spoken affiliate/link CTAs). Reflect the product's physical shape and key features in storyboard and animation visuals (`visual_notes`), and keep the [income scene](#income-figures) strictly a gross harvest estimate without mixing in product purchase prices.
+- **Package format & disclosure.** Keep the single shared caption unchanged across Instagram, YouTube, and Facebook (still under 2,200 characters and within the 5-hashtag limit without adding `#ad` or `#affiliate` tags):
+  - Add a compact `Perlengkapan yang dipakai:` block listing the 1–3 item names and their valid `s.shopee.co.id` URLs **without rupiah prices**.
+  - Append a plain affiliate disclosure sentence to the `Catatan:` paragraph (e.g. `Tautan perlengkapan di atas merupakan tautan afiliasi Shopee.`).
+  - Include a ready-to-copy **Pinned Comment** block in `CONTENT_PACKAGE.md` repeating the 1–3 product names, valid Shopee links, and brief affiliate note.
+- **Package-only retrofit.** Because the video carries no spoken affiliate CTA, an already-exported episode can also add affiliate references through a package-only revision (listing only items actually depicted in the delivered video) without re-rendering.
 
 ## Visual studies
 
