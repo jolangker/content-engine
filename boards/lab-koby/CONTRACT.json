@@ -50,13 +50,23 @@
     },
     {
       "id": "actionable-closing-answer",
-      "rule": "The ending returns to the physical stage to demonstrate one concrete test or counter-move and answers the opening hook question without a generic follow/like call-to-action.",
-      "source": "EDITORIAL.md#story-shape"
+      "rule": "The ending returns to the physical stage to demonstrate one concrete test or counter-move, answers the opening hook question, and closes with a smooth 1-line CTA rotating among the three approved patterns weaving consecutive 'Lab Koby' (no generic like/follow/subscribe prompts), holding #FFB82E highlight on 'Lab Koby' and softly fading in the configured ACCOUNTS.json handle beneath the caption.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
+    },
+    {
+      "id": "koby-natural-mentions",
+      "rule": "Spoken Indonesian narration mentions 'Koby' naturally 2-3 times across the episode (at least once in S01/S02 without a channel greeting, optionally once during the S11-S13 physical test, and in the closing 'Lab Koby' CTA) while keeping viewer pronouns consistent.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
     },
     {
       "id": "consistent-pronouns-and-sourcing",
       "rule": "Indonesian narration keeps one consistent listener pronoun system throughout the episode, limits jargon to 1-2 immediately explained terms, and backs every scientific claim with verified sources.",
       "source": "EDITORIAL.md#voice-and-language"
+    },
+    {
+      "id": "episode-thumbnail-and-drive-archive",
+      "rule": "Every episode authors a fresh, standalone 1080x1920 Variant B Big-Face Reaction thumbnail (video/thumbnail.html exported to exports/thumbnail.png — never a raw video frame grab) with dark comic starburst backdrop, giant expressive Koby close-up, episode props + stamp, and 2-line headline inside the central 1080x1080 crop without subtitles, and syncs it to Google Drive under lab-koby/<slug>/thumbnail.png.",
+      "source": "frame.md#7-episode-thumbnail--google-drive-deliverable-variant-b--big-face-reaction"
     }
   ],
   "sources": {

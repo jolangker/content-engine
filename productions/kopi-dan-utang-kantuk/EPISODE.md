@@ -160,19 +160,19 @@
 - **Delivered files:**
   - Final MP4: [exports/kopi-dan-utang-kantuk.mp4](exports/kopi-dan-utang-kantuk.mp4) (`76.300 s`, `1080×1920 @ 30.0 fps`, `83,755,178 bytes` / `79.9 MB`, `CRF 16`, SHA-256 `db0a505d57b2ed155ca603ad7d613a13bc8f32d8eaafbf2ccb60386e16004528`, `-13.81 LUFS`, `-1.08 dBTP`, `first_motion: 0.2 s`, `longest_static: 0.0 s`)
   - Sidecar subtitles: [exports/kopi-dan-utang-kantuk.srt](exports/kopi-dan-utang-kantuk.srt) (`49` blocks, `181` words)
-  - Cover PNG: [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, in-video frame offset `0.30 s`)
+  - Cover PNG: [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, fresh Variant B authored in [video/thumbnail.html](video/thumbnail.html) via `boards/lab-koby/export-thumbnail.py`)
   - Content package: [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) (platform-neutral Indonesian copy; `boards/lab-koby/ACCOUNTS.json` has `[]` configured targets)
 - **Export quality gate:** `episode_qa.py --stage export --film productions/kopi-dan-utang-kantuk/exports/kopi-dan-utang-kantuk.mp4` **PASSED** ([video/verification/quality-gate-export.json](video/verification/quality-gate-export.json), `disclose: [listening: unavailable]`), plus `audio_boundaries.py --export` (`13/13` passed) and `sound_design.py --export` (`40/40` passed).
-- **Google Drive archive (`gdrive.py sync kopi-dan-utang-kantuk --graceful`):**
-  - `drive_archive: ok` (`env_source: doppler`, `synced_at: 2026-11-29T12:35:38Z`)
+- **Google Drive archive (`gdrive.py sync-all --board lab-koby`):**
+  - `drive_archive: ok` (`env_source: doppler`, `synced_at: 2026-11-29T16:46:56Z`)
   - `remote_path:` `lab-koby/kopi-dan-utang-kantuk`
   - `folder_id:` `1xWYS2KEVmPAJFpafyvHOud83QAbFgv-G`
   - `folder_url:` https://drive.google.com/drive/folders/1xWYS2KEVmPAJFpafyvHOud83QAbFgv-G
-  - Synced files (`4 uploaded, 0 updated, 0 skipped`):
-    - `kopi-dan-utang-kantuk.mp4` (MD5 `e5f8017a72675d757fdb647401ee7415`, `uploaded`)
-    - `kopi-dan-utang-kantuk.srt` (MD5 `4f2d014f51b6a0f72a15b58f659e695f`, `uploaded`)
-    - `thumbnail.png` (MD5 `f1364dd3b8b8ff395fb1ec538045d245`, `uploaded`)
-    - `CONTENT_PACKAGE.md` (MD5 `90ced1f0ec56686e4bf9fadd7fc3915f`, `uploaded`)
+  - Synced files (`0 uploaded, 2 updated, 2 skipped` on fresh Variant B refresh):
+    - `kopi-dan-utang-kantuk.mp4` (MD5 `e5f8017a72675d757fdb647401ee7415`, `skipped`)
+    - `kopi-dan-utang-kantuk.srt` (MD5 `4f2d014f51b6a0f72a15b58f659e695f`, `skipped`)
+    - `thumbnail.png` (MD5 `230cbea14daa40e80e3023fabf07cab1`, `updated`, `3,016,784 bytes`)
+    - `CONTENT_PACKAGE.md` (MD5 `3471b796f38d163bf8aea01c6b234800`, `updated`, `4,996 bytes`)
 - **Preview server lifecycle:** No background HyperFrames preview server was started or left running.
 
 ## Status

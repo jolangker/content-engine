@@ -46,9 +46,9 @@ kenapa popcorn meletus, kenapa ada biji jagung yang tidak meletus, cara kerja po
 ```
 
 ### Cover text & frame
-- **Cover text (matches the delivered opening headline):** `SI BANDEL NGGAK MELETUS?`
-- **In-video cover frame:** `2.90 s` of [exports/popcorn-biji-bandel.mp4](exports/popcorn-biji-bandel.mp4), exported as [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`). It shows Koby in goggles lifting the lid off a pan of popcorn, the lone stubborn kernel glowing and the top-right headline. The burned-in caption "mau meletus?" is visible in that frame.
-- **Standalone cover artwork:** none. The board revision (`editorial v1 / visual v1`) defines no separate thumbnail.
+- **Cover text (Variant B — Big-Face Reaction):** `POPCORN BANDEL? / KENAPA NGGAK MELETUS!`
+- **Standalone fresh cover artwork:** [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, freshly authored in [video/thumbnail.html](video/thumbnail.html) and exported via `boards/lab-koby/export-thumbnail.py` — showing goggled Koby in shock, popcorn puffs, flying pan lid, cracked unpopped kernel, and `✕ ZONK!` stamp with zero burned-in subtitles).
+- **Fallback in-video frame offset (platforms without custom thumbnail upload):** `2.90 s` of [exports/popcorn-biji-bandel.mp4](exports/popcorn-biji-bandel.mp4).
 
 ---
 

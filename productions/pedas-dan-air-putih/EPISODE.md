@@ -170,7 +170,7 @@
   - `audio_boundaries.py --export exports/pedas-dan-air-putih.mp4`: **`passed`** (`13/13` quiet boundaries `<-45 dBFS`).
   - `sound_design.py --export exports/pedas-dan-air-putih.mp4`: **`passed`** (`27/27` cues matched at `0.0 s` offset, `vocal_masking: passed`, `median_vocal_band_snr_db: 35.79 dB`).
   - `episode_qa.py --production productions/pedas-dan-air-putih --stage export --film productions/pedas-dan-air-putih/exports/pedas-dan-air-putih.mp4`: **`passed`** (`exit 0`, `disclose: []`, `integrated_lufs: -13.79`, `true_peak_dbtp: -1.15`, `first_motion: 0.2 s`, `longest_static: 0.0 s`, `empty_frames: 0`, `end_hold: 0.0 s`) — receipt saved at [video/verification/quality-gate-export.json](video/verification/quality-gate-export.json).
-- **Content package:** [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) — Indonesian platform-neutral package (`publishing_targets: []` inherited from `boards/lab-koby/ACCOUNTS.json`), burned-in centered captions (`x = 540`), recommended cover frame at `0.30 s`, claim boundaries aligned with [SCRIPT.md](SCRIPT.md) and [SOURCES.md](SOURCES.md), optional upload fields left explicitly `unset`.
+- **Content package:** [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) — Indonesian platform-neutral package (`publishing_targets: []` inherited from `boards/lab-koby/ACCOUNTS.json`), burned-in centered captions (`x = 540`), fresh Variant B (*Big-Face Reaction*) thumbnail [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, authored in [video/thumbnail.html](video/thumbnail.html) and exported via `boards/lab-koby/export-thumbnail.py`), claim boundaries aligned with [SCRIPT.md](SCRIPT.md) and [SOURCES.md](SOURCES.md), optional upload fields left explicitly `unset`.
 
 ## Google Drive archive
 
@@ -178,10 +178,11 @@
 - **Remote path:** `lab-koby/pedas-dan-air-putih`
 - **Folder ID:** `12BVRy4fXVErf0egjv53AkuZFtRByeI9z`
 - **Folder URL:** https://drive.google.com/drive/folders/12BVRy4fXVErf0egjv53AkuZFtRByeI9z
-- **Synced at:** `2026-11-29T08:26:39Z`
+- **Synced at:** `2026-11-29T16:46:49Z`
 - **Synced files:**
-  - `pedas-dan-air-putih.mp4` (`uploaded`, `109,512,739 bytes`, MD5 `a83740360bdde4bdca61d9bdbb91937b`)
-  - `CONTENT_PACKAGE.md` (`uploaded`, `5,930 bytes`, MD5 `bd83da82d171962ed771cf396d7883a6`)
+  - `pedas-dan-air-putih.mp4` (`skipped` on re-sync; `109,512,739 bytes`, MD5 `a83740360bdde4bdca61d9bdbb91937b`)
+  - `thumbnail.png` (`updated`, fresh Variant B, `2,993,002 bytes`, MD5 `fb3ce154458d2d6ece4e1278bd08795d`)
+  - `CONTENT_PACKAGE.md` (`updated`, `6,091 bytes`, MD5 `0c565d1a178f716a5cb0e9aadf480529`)
 
 ## Stage status & next action
 

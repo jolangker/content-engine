@@ -34,8 +34,9 @@ Ingat: kopi cuma menunda kantuk, bukan melunasinya.
 
 ### Teks Cover / Thumbnail
 
-- **Teks cover pada frame (`0.30 s`):** `MITOS NGOPI · MELEK TAPI MAKIN LEMAS?` (berpasangan dengan baterai `15%`, Koby mata melek, dan gelas es `KOPI`).
-- **File cover:** [exports/thumbnail.png](exports/thumbnail.png) (diekstrak langsung dari `exports/kopi-dan-utang-kantuk.mp4` pada offset `0.30 s`).
+- **Teks cover (Variant B — Big-Face Reaction):** `NGOPI BIKIN MELEK? / CUMA NGUTANG KANTUK!` (berpasangan dengan Koby melek wired, baterai `15%`, `Zzz`, es `KOPI`, dan stempel `0% ENERGI!`).
+- **File cover fresh:** [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, digambar khusus dari [video/thumbnail.html](video/thumbnail.html) via `boards/lab-koby/export-thumbnail.py`, bukan ekstraksi frame video).
+- **Fallback offset in-video (platform tanpa upload thumbnail custom):** `0.30 s` (`exports/kopi-dan-utang-kantuk.mp4`).
 
 ---
 
@@ -49,7 +50,7 @@ Ingat: kopi cuma menunda kantuk, bukan melunasinya.
 - **Deliverable files:**
   - Video MP4: [exports/kopi-dan-utang-kantuk.mp4](exports/kopi-dan-utang-kantuk.mp4) (`83,755,178 bytes` / `79.9 MB`, SHA-256 `db0a505d57b2ed155ca603ad7d613a13bc8f32d8eaafbf2ccb60386e16004528`)
   - Sidecar subtitles (SRT): [exports/kopi-dan-utang-kantuk.srt](exports/kopi-dan-utang-kantuk.srt) (`49` blocks, `181` spoken words, aligned to `video/timing.json`)
-  - Cover PNG: [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, in-video frame offset `0.30 s`)
+  - Cover PNG: [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920`, fresh Variant B from [video/thumbnail.html](video/thumbnail.html))
 - **Technical & QA measurements (`quality-gate-export.json`):**
   - Duration: `76.300 s` (`2289 frames @ 30.0 fps`)
   - Dimensions / aspect ratio: `1080×1920` (`9:16` portrait)
