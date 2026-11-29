@@ -311,6 +311,14 @@
       "stage": "publishing",
       "status": "complete",
       "path": "productions/kolam-lobster-air-tawar"
+    },
+    {
+      "slug": "bak-pemijahan-lele",
+      "topic": "Backyard catfish (Clarias gariepinus) spawning and hatching tub: bare-yard lined tub, palm-fiber kakaban egg mat, broodstock removal, gentle aeration and paranet shade, fry size-grading basket and first counted batch of 5-7 cm fingerlings",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/bak-pemijahan-lele"
     }
   ]
 }
