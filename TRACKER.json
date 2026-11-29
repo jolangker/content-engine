@@ -459,6 +459,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/pedas-dan-air-putih"
+    },
+    {
+      "slug": "kopi-dan-utang-kantuk",
+      "topic": "Why coffee wakes you up without adding cellular energy (caffeine blocking brain adenosine receptors while sleep pressure piles up), why rebound fatigue and late-day sleep disruption happen, and how sleep/timing actually clears adenosine",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kopi-dan-utang-kantuk"
     }
   ]
 }
