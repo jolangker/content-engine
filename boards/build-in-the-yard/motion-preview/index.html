@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="icon" href="data:," />
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        src: url("assets/fonts/DM-Sans.ttf") format("truetype");
+        font-weight: 100 1000;
+      }
+      :root {
+        --paper: #F2F5F0; --ink: #18262B; --sky: #CFE4EE; --sky-top: #6C9DB8;
+        --hill: #739A8B; --grass: #6CA64D; --soil: #6B4733; --deep-soil: #3E291E;
+        --cedar: #B87A4B; --water: #4EA8B8; --liner: #285B6E; --storm: #425268;
+        --siding: #E8ECE6; --shingle: #48545F; --amber: #FFB830; --white: #FCFBF7;
+        --caption-outline: #1C1A18; --subtle: #44585F;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #CFE4EE; }
+      #root { position: relative; width: 1080px; height: 1920px; font-family: "DM Sans", sans-serif; }
+      #frame { position: absolute; inset: 0; }
+      canvas { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      p, h2 { margin: 0; }
+      #cover { position: absolute; top: 240px; left: 88px; right: 88px; text-align: center; color: var(--white);
+        font-size: 76px; font-weight: 900; letter-spacing: -.045em; line-height: .99; text-shadow: 0 17px 30px #14202659; }
+      #cover strong, #caption .on, #caption .sig, .end-panel strong { color: var(--amber); font-weight: inherit; }
+      #caption { position: absolute; top: 1392px; left: 88px; right: 88px; text-align: center; color: var(--white);
+        font-size: 46px; font-weight: 800; line-height: 1.12; -webkit-text-stroke: 4px var(--caption-outline); paint-order: stroke fill; }
+      #caption .later { visibility: hidden; }
+      #handle { position: absolute; top: 1520px; left: 88px; right: 88px; text-align: center; color: var(--white);
+        font-size: 28px; font-weight: 700; -webkit-text-stroke: 3px var(--caption-outline); paint-order: stroke fill; opacity: 0; }
+      /* World-anchored price tag: projected through active camera so it stays pixel-locked to its cedar nail */
+      #tag { position: absolute; left: 0; top: 0; width: 400px; transform-origin: 200px 0; opacity: 0; will-change: transform; }
+      #tag .string { position: absolute; left: 198px; top: 0; width: 3px; height: 60px; background: #2B3A42; }
+      #tag .body { position: relative; margin-top: 36px; padding: 32px 18px 16px; text-align: center; background: var(--white);
+        color: var(--ink); border: 4px solid var(--caption-outline); border-radius: 18px; box-shadow: 0 8px 0 #1C1A1840; }
+      #tag .hole { position: absolute; top: 10px; left: 192px; width: 16px; height: 16px; border-radius: 50%; background: #CFE4EE;
+        border: 3px solid var(--caption-outline); }
+      #tag .sum { font-size: 38px; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+      #tag .sum span, #tag .total { display: inline-block; }
+      #tag .total { margin-top: 8px; padding: 3px 14px 5px; background: var(--amber); border-radius: 11px;
+        font-size: 54px; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; }
+      #tag .note { font-size: 28px; font-weight: 700; color: var(--subtle); margin-top: 8px; line-height: 1.15; }
+      .end-panel { position: absolute; left: 80px; right: 80px; top: 449px; padding: 50px 43px 54px; background: #1C1A18E6;
+        border-radius: 32px; text-align: center; color: var(--white); visibility: hidden; }
+      .end-panel h2 { font-size: 100px; font-weight: 900; letter-spacing: -.045em; line-height: .98; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="24.875" data-width="1080" data-height="1920">
+      <div id="frame" class="clip" data-start="0" data-duration="24.875" data-track-index="0">
+        <canvas id="c" width="1080" height="1920"></canvas>
+        <h2 id="cover">Build a cedar bed<br><strong>in your own yard</strong></h2>
+        <div id="tag">
+          <span class="string"></span>
+          <div class="body">
+            <span class="hole"></span>
+            <p class="sum"><span id="qty">18 lbs</span><span id="price">&nbsp;× $3.50/lb</span></p>
+            <p class="total" id="total">≈ $63</p>
+            <p class="note">est. US grocery value<br>Nov 2026</p>
+          </div>
+        </div>
+        <p id="caption"></p>
+        <p id="handle">@buildintheyard</p>
+        <div class="end-panel" id="end"><h2>18 lbs of potatoes<br>from <strong>bare lawn</strong></h2></div>
+      </div>
+
+      <!-- Native US English Narration (Chris - Charming, Down-to-Earth, eleven_v4, 1x timing) -->
+      <audio id="narration" class="clip" src="assets/audio/narration.mp3" data-start="0" data-duration="24.0" data-track-index="1" data-volume="1"></audio>
+
+      <!-- Subtle diegetic yard air beds (strictly subordinate under speech; bgm remains none) -->
+      <audio id="amb-morning" src="assets/audio/yard-ambience.mp3" data-start="0.0" data-duration="6.0" data-volume="0.07" data-track-index="2" data-audio-group="sfx"></audio>
+      <audio id="amb-dusk" src="assets/audio/yard-ambience.mp3" data-start="19.05" data-duration="5.2" data-volume="0.06" data-track-index="2" data-audio-group="sfx"></audio>
+
+      <!-- Scene 1: Hook build — framing cedar boards, filling compost loam, dropping seed potatoes, midday dry bake -->
+      <audio id="sfx-cam-frame" src="assets/audio/cam-whoosh.mp3" data-start="0.22" data-duration="0.45" data-volume="0.16" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-wood-1" src="assets/audio/wood-stake.mp3" data-start="0.38" data-duration="0.55" data-volume="0.40" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-wood-2" src="assets/audio/wood-stake.mp3" data-start="1.05" data-duration="0.55" data-volume="0.36" data-track-index="5" data-audio-group="sfx"></audio>
+      <audio id="sfx-screw-snap" src="assets/audio/pvc-snap.mp3" data-start="1.75" data-duration="0.48" data-volume="0.26" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-dig-1" src="assets/audio/dig-soil.mp3" data-start="3.45" data-duration="0.71" data-volume="0.40" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-dig-2" src="assets/audio/dig-soil.mp3" data-start="4.18" data-duration="0.71" data-volume="0.38" data-track-index="5" data-audio-group="sfx"></audio>
+      <audio id="sfx-seed-drop" src="assets/audio/pellet-scatter.mp3" data-start="4.88" data-duration="0.85" data-volume="0.24" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-cam-wide1" src="assets/audio/cam-whoosh.mp3" data-start="5.82" data-duration="0.45" data-volume="0.14" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-cam-dry" src="assets/audio/cam-whoosh.mp3" data-start="7.84" data-duration="0.45" data-volume="0.18" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-dry-crack" src="assets/audio/wood-stake.mp3" data-start="9.25" data-duration="0.42" data-volume="0.24" data-track-index="5" data-audio-group="sfx"></audio>
+
+      <!-- Scene 2: Grocery value weighing — scale chain, potato drops, camera punch-in & USD tag pops -->
+      <audio id="sfx-cam-value" src="assets/audio/cam-whoosh.mp3" data-start="10.85" data-duration="0.45" data-volume="0.16" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-chain" src="assets/audio/scale-chain.mp3" data-start="11.20" data-duration="0.85" data-volume="0.28" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-drop-1" src="assets/audio/pellet-scatter.mp3" data-start="11.55" data-duration="0.45" data-volume="0.26" data-track-index="5" data-audio-group="sfx"></audio>
+      <audio id="sfx-drop-2" src="assets/audio/pellet-scatter.mp3" data-start="12.15" data-duration="0.45" data-volume="0.26" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-drop-3" src="assets/audio/pellet-scatter.mp3" data-start="12.75" data-duration="0.45" data-volume="0.28" data-track-index="5" data-audio-group="sfx"></audio>
+      <audio id="sfx-cam-tag" src="assets/audio/cam-whoosh.mp3" data-start="13.25" data-duration="0.45" data-volume="0.15" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-tag-drop" src="assets/audio/tag-click.mp3" data-start="13.52" data-duration="0.36" data-volume="0.30" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-tag-price" src="assets/audio/pvc-snap.mp3" data-start="15.28" data-duration="0.48" data-volume="0.22" data-track-index="4" data-audio-group="sfx"></audio>
+      <audio id="sfx-tag-total" src="assets/audio/tag-pop.mp3" data-start="17.28" data-duration="0.72" data-volume="0.30" data-track-index="4" data-audio-group="sfx"></audio>
+
+      <!-- Scene 3: Closing golden-dusk wide pull-out — camera swish & soft drip trickle -->
+      <audio id="sfx-cam-close" src="assets/audio/cam-whoosh.mp3" data-start="19.00" data-duration="0.45" data-volume="0.16" data-track-index="3" data-audio-group="sfx"></audio>
+      <audio id="sfx-drip-1" src="assets/audio/water-pour.mp3" data-start="19.50" data-duration="1.10" data-volume="0.12" data-track-index="4" data-audio-group="sfx"></audio>
+    </div>
+
+    <script src="assets/world-v5.js"></script>
+    <script src="assets/draw.js"></script>
+    <script>
+      // Build in the Yard — Motion Preview v1 (1x master @ 30fps, delivered at 1.15x).
+      // 4-plane 2.5D US suburban world, event-driven camera with micro-impacts,
+      // world-anchored USD grocery value tag, and organic SFX.
+      const DURATION = 24.875;
+      const CUT_VALUE = 10.85, CUT_CLOSE = 19.00, END_CARD = 24.30;
+      const BATCH_DROPS = [11.20, 11.80, 12.40];
+
+      const WORDS = [
+        ["If", 0.08], ["you", 0.16], ["screw", 0.32], ["four", 0.72], ["cedar", 1.04], ["boards", 1.44], ["together", 1.64],
+        ["on", 2.00], ["bare", 2.28], ["lawn,", 2.48],
+        ["then", 3.20], ["pack", 3.56], ["them", 3.72], ["with", 3.84], ["compost", 4.00], ["and", 4.56], ["seed", 4.72], ["potatoes,", 4.96],
+        ["you've", 5.84], ["got", 6.08], ["yourself", 6.24], ["a", 6.64], ["raised", 6.85], ["bed.", 7.04],
+        ["But", 7.88], ["a", 8.00], ["week", 8.08], ["in,", 8.32], ["the", 8.83], ["topsoil", 9.04], ["bakes", 9.56], ["dry.", 9.92],
+        ["Three", 10.94], ["months", 11.04], ["later,", 11.28], ["you", 11.84], ["weigh", 12.00], ["the", 12.24], ["first", 12.40], ["harvest.", 12.72],
+        ["Eighteen", 13.52], ["pounds.", 14.08],
+        ["At", 15.12], ["three", 15.28], ["fifty", 15.44], ["a", 15.72], ["pound", 15.84], ["at", 16.04], ["the", 16.16], ["store,", 16.32],
+        ["that's", 16.84], ["about", 17.08], ["sixty-three", 17.28], ["dollars", 17.84], ["saved.", 18.36],
+        ["Nice", 19.04], ["work,", 19.36], ["you've", 19.92], ["got", 20.08], ["your", 20.24], ["own", 20.36], ["potato", 20.48], ["bed.", 20.96],
+        ["Next", 21.80], ["up,", 22.00], ["what", 22.48], ["else", 22.64], ["should", 22.80], ["we", 22.96],
+        ["build", 23.16], ["in", 23.32], ["the", 23.40], ["yard?", 23.52],
+      ];
+      const GROUPS = [
+        [0, 5, 5], [10, 4, 4], [18, 3, 3], [24, 4, 4],
+        [32, 3, 5], [40, 2, 0], [42, 4, 4], [50, 3, 2],
+        [55, 4, 4], [63, 6, 4],
+      ];
+      // Highlight "build in the yard?" continuously in marigold-amber
+      const SIGNATURE = [69, 70, 71, 72];
+
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const span = (t, a, b) => clamp01((t - a) / (b - a));
+      const smooth = (p) => { p = clamp01(p); return p * p * (3 - 2 * p); };
+      const outExpo = (p) => p >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp01(p));
+      const outCubic = (p) => 1 - Math.pow(1 - clamp01(p), 3);
+      const outBack = (p) => { p = clamp01(p); const c = 1.7; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+      const spring = (t, at) => t < at ? 0 : 1 - Math.exp(-5 * (t - at)) * Math.cos(12 * (t - at));
+
+      const el = Object.fromEntries(["c", "cover", "tag", "qty", "price", "total", "caption", "handle", "end"].map((id) => [id, document.getElementById(id)]));
+      const ctx = el.c.getContext("2d");
+
+      function loamClods(t, impactAt, ox, oy) {
+        const dt = t - impactAt;
+        if (dt < 0 || dt > 0.55) return;
+        const p = dt / 0.55;
+        for (const [vx, vy, r, col] of [
+          [48, -82, 4.0, "#4B3021"], [76, -104, 3.2, "#6B4733"],
+          [32, -62, 2.8, "#3E291E"], [92, -70, 3.4, "#5A3B2A"],
+        ]) {
+          const x = ox + vx * p;
+          const y = oy + vy * p + 125 * p * p;
+          oval(ctx, x, y, r * (1 - 0.3 * p), r * 0.72 * (1 - 0.3 * p), col);
+        }
+      }
+
+      // Event-driven camera for Scene 1 (Hook Build -> Midday Dry Crack)
+      function hookCamera(t) {
+        let zoom = 1.00, x = 270, y = 478;
+        const pFrame = outCubic(span(t, 0.22, 0.90));
+        zoom = v5Lerp(1.00, 1.18, pFrame);
+        x = v5Lerp(270, 260, pFrame);
+        y = v5Lerp(478, 466, pFrame);
+
+        const pFill = smooth(span(t, 3.25, 4.30));
+        zoom = v5Lerp(zoom, 1.22, pFill);
+        x = v5Lerp(x, 286, pFill);
+        y = v5Lerp(y, 474, pFill);
+
+        const pWide = outCubic(span(t, 5.80, 6.85));
+        zoom = v5Lerp(zoom, 1.03, pWide);
+        x = v5Lerp(x, 270, pWide);
+        y = v5Lerp(y, 474, pWide);
+
+        // Punch into cracked baking topsoil on "But a week in..."
+        const pDry = outExpo(span(t, 7.82, 8.70));
+        zoom = v5Lerp(zoom, 1.24, pDry);
+        x = v5Lerp(x, 290, pDry);
+        y = v5Lerp(y, 444, pDry);
+
+        const shakeY =
+          v5Impulse(t, 0.38, 4.0) +
+          v5Impulse(t, 1.05, 3.6) +
+          v5Impulse(t, 1.75, 2.8) +
+          v5Impulse(t, 3.45, 3.8) +
+          v5Impulse(t, 4.18, 3.4) +
+          v5Impulse(t, 9.25, 3.0);
+        const shakeX = v5Impulse(t, 0.38, 1.5) + v5Impulse(t, 1.05, -1.4);
+        return { x, y, zoom, shakeX, shakeY };
+      }
+
+      function hookScene(t) {
+        const cam = hookCamera(t);
+        const seam = 404;
+        const heat = smooth(span(t, 7.80, 9.30));
+        v5DrawSkyPlane(ctx, t, seam, cam, {
+          top: v5MixHex("#6C9DB8", "#C8B173", heat * 0.78),
+          horizon: v5MixHex("#CFE4EE", "#F0E0B2", heat * 0.85),
+          sun: [441 - heat * 110, 224 - heat * 110, 38 + heat * 6],
+          heat: heat * 0.9,
+        });
+        v5DrawHorizonPlane(ctx, t, seam, cam, { birds: heat < 0.5 });
+        v5DrawMidgroundPlane(ctx, t, seam, cam, {
+          houseAt: [354, seam - 8, 0.80],
+          treeAt: [74, seam - 10, 1.04],
+          pineAt: [256, seam - 12, 0.70],
+          wind: v5Lerp(1.0, 0.4, heat),
+          butterfly: heat < 0.4,
+          gardenGrowth: 0.05,
+        });
+
+        ctx.save();
+        v5ApplyPlane(ctx, cam, V5_PARALLAX.hero);
+        v5DrawEarthHeroBase(ctx, t, seam, { seed: 13, wind: v5Lerp(1.0, 0.4, heat) });
+
+        // Cedar frame installs from 0.25s..2.2s
+        const bx = 112, bw = 356, bh = 162, topY = seam - 26, botY = topY + bh;
+        const pBoardL = outExpo(span(t, 0.28, 0.68));
+        const pBoardR = outExpo(span(t, 0.92, 1.32));
+        const pBackRim = outExpo(span(t, 1.48, 1.95));
+
+        if (pBackRim > 0) {
+          ctx.save();
+          ctx.globalAlpha = clamp01(pBackRim * 1.4);
+          ctx.translate(0, -32 * (1 - pBackRim));
+          polygon(ctx, [[bx + 14, topY - 18], [bx + bw - 14, topY - 18], [bx + bw, topY], [bx, topY]], "#9A623A", "#5C371E", 2.8);
+          ctx.restore();
+        }
+        // Compost loam fills inside box from 3.35s..4.85s
+        const fill = smooth(span(t, 3.35, 4.85));
+        if (fill > 0) {
+          const loamH = (bh - 10) * fill;
+          const loamTop = botY - 8 - loamH;
+          const loamCol = v5MixHex("#4B3021", "#7C5A40", heat * 0.72);
+          box(ctx, bx + 8, loamTop, bw - 16, loamH, loamCol);
+          // Sun-baked cracked crust on top when heat > 0.2
+          if (heat > 0.15) {
+            box(ctx, bx + 8, topY + 2, bw - 16, 18, v5MixHex("#6B4733", "#A4815E", heat));
+            ctx.save();
+            ctx.globalAlpha = clamp01((heat - 0.15) / 0.6);
+            line(ctx, [[bx + 54, topY + 4], [bx + 68, topY + 18], [bx + 62, topY + 34]], "#2A1B12", 2.6);
+            line(ctx, [[bx + 162, topY + 3], [bx + 152, topY + 22], [bx + 168, topY + 38]], "#2A1B12", 2.8);
+            line(ctx, [[bx + 258, topY + 4], [bx + 272, topY + 20], [bx + 264, topY + 36]], "#2A1B12", 2.6);
+            line(ctx, [[bx + 318, topY + 4], [bx + 306, topY + 24]], "#2A1B12", 2.4);
+            ctx.restore();
+          }
+        }
+        // Seed potatoes drop in 4.80s..5.55s
+        const seeds = outBack(span(t, 4.80, 5.45));
+        if (t >= 4.78) {
+          for (const [sx, sy, rot] of [[bx + 82, topY + 66, -0.2], [bx + 178, topY + 72, 0.15], [bx + 276, topY + 64, -0.1]]) {
+            const dy = -48 * (1 - clamp01(seeds));
+            potatoTuber(ctx, sx, sy + dy, 12, 8.2, rot);
+          }
+        }
+        // Small shoots emerge briefly before wilting slightly in midday heat
+        const sprout = smooth(span(t, 5.85, 7.15));
+        if (sprout > 0) {
+          const wilt = 1 - 0.28 * heat;
+          for (const cx of [bx + 82, bx + 178, bx + 276]) {
+            potatoPlant(ctx, cx, topY + 4, 0.52 * sprout * wilt, t);
+          }
+        }
+
+        // Left & right cedar wall cross-sections drop cleanly into place
+        if (pBoardL > 0) {
+          ctx.save();
+          ctx.translate(0, -68 * (1 - pBoardL));
+          box(ctx, bx, topY, 14, bh, "#B87A4B");
+          for (let py = topY + 38; py < botY - 8; py += 38) line(ctx, [[bx, py], [bx + 14, py]], "#6E4426", 2.2);
+          ctx.strokeStyle = "#5C371E"; ctx.lineWidth = 2.6; ctx.strokeRect(bx, topY, 14, bh);
+          ctx.restore();
+        }
+        if (pBoardR > 0) {
+          ctx.save();
+          ctx.translate(0, -68 * (1 - pBoardR));
+          const rx = bx + bw - 14;
+          box(ctx, rx, topY, 14, bh, "#B87A4B");
+          for (let py = topY + 38; py < botY - 8; py += 38) line(ctx, [[rx, py], [rx + 14, py]], "#6E4426", 2.2);
+          ctx.strokeStyle = "#5C371E"; ctx.lineWidth = 2.6; ctx.strokeRect(rx, topY, 14, bh);
+          ctx.restore();
+        }
+
+        // Builder actively working beside the bed
+        person(ctx, 64, seam + 2, t < 3.2);
+        if (t >= 3.25 && t < 5.0) {
+          const digCycle = Math.sin(span(t, 3.25, 4.95) * Math.PI * 5);
+          const hand = [98, 364];
+          const a = -0.55 + 0.50 * digCycle;
+          const tip = [hand[0] + 54 * Math.cos(a + 1.0), hand[1] + 54 * Math.sin(a + 1.0)];
+          line(ctx, [hand, tip], "#885431", 4);
+          polygon(ctx, [[tip[0] - 6, tip[1]], [tip[0] + 6, tip[1]], [tip[0] + 4, tip[1] + 13], [tip[0] - 4, tip[1] + 13]], "#7F8E96");
+        }
+        loamClods(t, 3.45, 198, topY + 20);
+        loamClods(t, 4.18, 256, topY + 26);
+        ctx.restore();
+
+        v5DrawForegroundEdgeGrass(ctx, t, seam, cam, v5Lerp(1.0, 0.4, heat));
+
+        // Cover scrim fades out cleanly after opening boards land
+        const scrimAlpha = 1 - span(t, 2.35, 2.75);
+        if (scrimAlpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = scrimAlpha;
+          const scrim = ctx.createLinearGradient(0, 0, 0, 384);
+          scrim.addColorStop(0, "#18262BA8");
+          scrim.addColorStop(1, "#18262B00");
+          box(ctx, 0, 0, 540, 384, scrim);
+          ctx.restore();
+        }
+        return cam;
+      }
+
+      // Event-driven camera for Scene 2 (Grocery Value Weighing)
+      function valueCamera(t) {
+        const pArrive = outExpo(span(t, CUT_VALUE, CUT_VALUE + 0.65));
+        let zoom = v5Lerp(1.12, 1.03, pArrive);
+        let x = v5Lerp(246, 266, pArrive);
+        let y = v5Lerp(472, 478, pArrive);
+
+        const pToss = smooth(span(t, 11.15, 12.90));
+        x = v5Lerp(x, 248, pToss);
+        zoom = v5Lerp(zoom, 1.06, pToss);
+
+        // Punch-in onto hanging scale + world-anchored USD price tag
+        const pTag = outCubic(span(t, 13.25, 13.95));
+        zoom = v5Lerp(zoom, 1.12, pTag);
+        x = v5Lerp(x, 264, pTag);
+        y = v5Lerp(y, 474, pTag);
+
+        const pTotal = smooth(span(t, 17.20, 18.95));
+        zoom = v5Lerp(zoom, 1.09, pTotal);
+        x = v5Lerp(x, 268, pTotal);
+        y = v5Lerp(y, 476, pTotal);
+
+        const shakeY =
+          v5Impulse(t, 11.55, 2.8) +
+          v5Impulse(t, 12.15, 2.8) +
+          v5Impulse(t, 12.75, 3.2) +
+          v5Impulse(t, 13.52, 2.5) +
+          v5Impulse(t, 17.28, 2.4);
+        return { x, y, zoom, shakeX: 0, shakeY };
+      }
+
+      function valueScene(t) {
+        const cam = valueCamera(t);
+        const seam = 512;
+        v5DrawSkyPlane(ctx, t, seam, cam, { top: "#7CA9C0", horizon: "#D7EBF4", sun: [452, 120, 31] });
+        v5DrawHorizonPlane(ctx, t, seam, cam, { birds: true });
+        v5DrawMidgroundPlane(ctx, t, seam, cam, {
+          houseAt: [464, 502, 0.44],
+          treeAt: [34, 502, 0.88],
+          pineAt: [380, 500, 0.52],
+          wind: 0.95,
+          butterfly: true,
+          gardenGrowth: 0.85,
+        });
+
+        ctx.save();
+        v5ApplyPlane(ctx, cam, V5_PARALLAX.hero);
+        v5DrawEarthHeroBase(ctx, t, seam, { seed: 61, wind: 0.95 });
+
+        const landed = BATCH_DROPS.filter((at) => t >= at + 0.35).length;
+        const settle = BATCH_DROPS.reduce((sum, at) => sum + spring(t, at + 0.35), 0) / 3;
+        const grouped = (x, s, draw) => { ctx.save(); ctx.translate(x, 500); ctx.scale(s, s); draw(); ctx.restore(); };
+        grouped(150, 1.6, () => scale(ctx, 0, -128, 0, { batches: landed, dip: 7.5 * settle, needle: settle }));
+        grouped(326, 1.16, () => harvestCrate(ctx, 0, 8, 3 - BATCH_DROPS.filter((at) => t >= at).length));
+        for (const at of BATCH_DROPS) {
+          const p = span(t, at, at + 0.35);
+          if (p <= 0 || p >= 1) continue;
+          const x = 326 + (150 - 326) * p;
+          const y = 456 + (444 - 456) * p - 74 * Math.sin(Math.PI * p);
+          potatoTuber(ctx, x - 8, y, 12, 8.2, -0.5 + 1.2 * p);
+          potatoTuber(ctx, x + 9, y + 5, 11, 7.6, 0.4 - 0.9 * p);
+        }
+        grouped(438, 1.42, () => person(ctx, 0, 1, false));
+        tagNail(ctx);
+
+        // Completed mulched & drip-lined cedar bed landmark below (kept cleanly above y=1392 caption band)
+        drawCedarBedCutaway(ctx, 554, { x: 74, w: 392, h: 112, vines: 0.85, t });
+        ctx.restore();
+        return cam;
+      }
+
+      // Event-driven camera for Scene 3 (Closing Dusk Wide Pull-Out)
+      function closingCamera(t) {
+        const p = outCubic(span(t, CUT_CLOSE, END_CARD));
+        return {
+          x: v5Lerp(292, 270, p),
+          y: v5Lerp(526, 480, p),
+          zoom: v5Lerp(1.16, 1.00, p),
+          shakeX: 0,
+          shakeY: 0,
+        };
+      }
+
+      function closingScene(t) {
+        const cam = closingCamera(t);
+        const p = smooth(span(t, CUT_CLOSE, END_CARD));
+        const seam = 524; // Matches thumbnail vertical framing (+120 shift)
+        v5DrawSkyPlane(ctx, t, seam, cam, {
+          top: v5MixHex("#3B5B70", "#263646", p),
+          horizon: v5MixHex("#B8D2DE", "#8FA9B8", p),
+          sun: [441, 338, 36],
+          dusk: v5Lerp(0.38, 0.85, p),
+        });
+        v5DrawHorizonPlane(ctx, t, seam, cam, { birds: true, dusk: v5Lerp(0.28, 0.65, p) });
+        v5DrawMidgroundPlane(ctx, t, seam, cam, {
+          houseAt: [354, seam - 8, 0.80],
+          treeAt: [74, seam - 10, 1.04],
+          pineAt: [256, seam - 12, 0.70],
+          wind: 1.12,
+          windowGlow: v5Lerp(0.50, 1.0, p),
+          butterfly: false,
+          fireflies: v5Lerp(0.35, 0.95, p),
+          gardenGrowth: 1.0,
+        });
+
+        ctx.save();
+        v5ApplyPlane(ctx, cam, V5_PARALLAX.hero);
+        v5DrawEarthHeroBase(ctx, t, seam, { seed: 13, wind: 1.12, wetness: 0.22 });
+        person(ctx, 64, seam + 2, true);
+        drawCedarBedCutaway(ctx, seam, { x: 112, w: 356, h: 162, t });
+        ctx.restore();
+
+        v5DrawForegroundEdgeGrass(ctx, t, seam, cam, 1.12);
+        return cam;
+      }
+
+      function caption(t) {
+        let g = -1;
+        for (let i = 0; i < GROUPS.length; i++) if (t >= WORDS[GROUPS[i][0]][1]) g = i;
+        if (g < 0 || t >= END_CARD) return "";
+        const [first, l1, l2] = GROUPS[g];
+        const parts = [];
+        for (let i = first; i < first + l1 + l2; i++) {
+          const [text, at] = WORDS[i];
+          const next = i + 1 < WORDS.length ? WORDS[i + 1][1] : Infinity;
+          const cls = t < at ? "later" : SIGNATURE.includes(i) ? "sig" : t < next ? "on" : "";
+          parts.push((i === first + l1 && l2 ? "<br>" : i > first ? " " : "") + `<span class="${cls}">${text}</span>`);
+        }
+        return parts.join("");
+      }
+
+      let shown = null;
+      function renderAt(t) {
+        t = Math.min(DURATION, Math.max(0, t));
+        ctx.setTransform(2, 0, 0, 2, 0, 0);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        let cam = { x: 270, y: 480, zoom: 1, shakeX: 0, shakeY: 0 };
+        if (t >= END_CARD) thumbnail(ctx);
+        else if (t >= CUT_CLOSE) cam = closingScene(t);
+        else if (t >= CUT_VALUE) cam = valueScene(t);
+        else cam = hookScene(t);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+        el.cover.style.opacity = String(1 - span(t, 2.35, 2.70));
+        el.cover.style.visibility = t < 2.70 ? "visible" : "hidden";
+
+        const inValue = t >= CUT_VALUE && t < CUT_CLOSE;
+        const TAG_IN = 13.52, PRICE_IN = 15.28, TOTAL_IN = 17.28;
+        const since = t - TAG_IN;
+        el.tag.style.opacity = inValue && since >= 0 ? String(clamp01(since / 0.06)) : "0";
+        const nailScreen = v5WorldToScreen(300, 297, cam);
+        const dropY = -34 * (1 - outExpo(span(t, TAG_IN, TAG_IN + 0.2)));
+        const swing = since >= 0 ? 13 * Math.exp(-7 * since) * Math.cos(15 * since) : 13;
+        el.tag.style.transform = `translate(${(nailScreen.x - 200).toFixed(2)}px, ${(nailScreen.y + dropY).toFixed(2)}px) scale(${nailScreen.scale.toFixed(4)}) rotate(${swing.toFixed(2)}deg)`;
+
+        const pop = (node, at) => {
+          node.style.display = t >= at ? "" : "none";
+          node.style.transform = `scale(${(1.3 - 0.3 * outBack(span(t, at, at + 0.15))).toFixed(4)})`;
+        };
+        pop(el.qty, TAG_IN);
+        pop(el.price, PRICE_IN);
+        pop(el.total, TOTAL_IN);
+
+        const html = caption(t);
+        if (html !== shown) { el.caption.innerHTML = html; shown = html; }
+        el.handle.style.opacity = t < END_CARD ? String(0.92 * smooth(span(t, 23.16, 23.65))) : "0";
+        el.end.style.visibility = t >= END_CARD ? "visible" : "hidden";
+      }
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady.scene = (async () => {
+        await document.fonts.load('900 100px "DM Sans"');
+        await document.fonts.load('800 46px "DM Sans"');
+        renderAt(0);
+      })();
+      window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+      window.__renderAt = renderAt;
+    </script>
+  </body>
+</html>
