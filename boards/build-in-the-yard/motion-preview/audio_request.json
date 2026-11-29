@@ -1,0 +1,19 @@
+{
+  "provider": "elevenlabs",
+  "board": "build-in-the-yard",
+  "lang": "en",
+  "voice": "iP95p4xoKVk53GoZ742B",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "build-in-the-yard",
+    "path": "boards/build-in-the-yard/AUDIO.json",
+    "key": "voice_id"
+  },
+  "tts_model": "eleven_v4",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[warm, inviting, casual] If you screw four cedar boards together on bare lawn, then pack them with compost and seed potatoes, you've got yourself a raised bed. But a week in, the topsoil bakes dry.\n\n[pleased, practical] Three months later, you weigh the first harvest. Eighteen pounds. At three fifty a pound at the store, that's about sixty-three dollars saved.\n\n[warm, smiling] Nice work, you've got your own potato bed. Next up, what else should we build in the yard?"
+    }
+  ]
+}

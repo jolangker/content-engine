@@ -1,0 +1,467 @@
+{
+  "tts_provider": "elevenlabs",
+  "voice_id": "iP95p4xoKVk53GoZ742B",
+  "tts_model": "eleven_v4",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "build-in-the-yard",
+    "path": "boards/build-in-the-yard/AUDIO.json",
+    "key": "voice_id"
+  },
+  "request_sha256": "1999caceaad023a24ceaaf4cc5daeb9f617d3c28b976cf8e1af19a429a3f4210",
+  "voices": [
+    {
+      "id": "narration",
+      "path": ".media/audio/voice/narration-1999caceaad023a24cea.mp3",
+      "duration_s": 24.0,
+      "words": [
+        {
+          "text": "If",
+          "start": 0.08,
+          "end": 0.12,
+          "id": "w0000"
+        },
+        {
+          "text": "you",
+          "start": 0.16,
+          "end": 0.24,
+          "id": "w0001"
+        },
+        {
+          "text": "screw",
+          "start": 0.32,
+          "end": 0.64,
+          "id": "w0002"
+        },
+        {
+          "text": "four",
+          "start": 0.72,
+          "end": 0.88,
+          "id": "w0003"
+        },
+        {
+          "text": "cedar",
+          "start": 1.04,
+          "end": 1.28,
+          "id": "w0004"
+        },
+        {
+          "text": "boards",
+          "start": 1.44,
+          "end": 1.6,
+          "id": "w0005"
+        },
+        {
+          "text": "together",
+          "start": 1.64,
+          "end": 1.92,
+          "id": "w0006"
+        },
+        {
+          "text": "on",
+          "start": 2.0,
+          "end": 2.16,
+          "id": "w0007"
+        },
+        {
+          "text": "bare",
+          "start": 2.28,
+          "end": 2.4,
+          "id": "w0008"
+        },
+        {
+          "text": "lawn,",
+          "start": 2.48,
+          "end": 3.12,
+          "id": "w0009"
+        },
+        {
+          "text": "then",
+          "start": 3.2,
+          "end": 3.44,
+          "id": "w0010"
+        },
+        {
+          "text": "pack",
+          "start": 3.56,
+          "end": 3.68,
+          "id": "w0011"
+        },
+        {
+          "text": "them",
+          "start": 3.72,
+          "end": 3.76,
+          "id": "w0012"
+        },
+        {
+          "text": "with",
+          "start": 3.84,
+          "end": 3.92,
+          "id": "w0013"
+        },
+        {
+          "text": "compost",
+          "start": 4.0,
+          "end": 4.48,
+          "id": "w0014"
+        },
+        {
+          "text": "and",
+          "start": 4.56,
+          "end": 4.64,
+          "id": "w0015"
+        },
+        {
+          "text": "seed",
+          "start": 4.72,
+          "end": 4.88,
+          "id": "w0016"
+        },
+        {
+          "text": "potatoes,",
+          "start": 4.96,
+          "end": 5.76,
+          "id": "w0017"
+        },
+        {
+          "text": "you've",
+          "start": 5.84,
+          "end": 6.0,
+          "id": "w0018"
+        },
+        {
+          "text": "got",
+          "start": 6.08,
+          "end": 6.16,
+          "id": "w0019"
+        },
+        {
+          "text": "yourself",
+          "start": 6.24,
+          "end": 6.48,
+          "id": "w0020"
+        },
+        {
+          "text": "a",
+          "start": 6.64,
+          "end": 6.747,
+          "id": "w0021"
+        },
+        {
+          "text": "raised",
+          "start": 6.853,
+          "end": 6.96,
+          "id": "w0022"
+        },
+        {
+          "text": "bed.",
+          "start": 7.04,
+          "end": 7.84,
+          "id": "w0023"
+        },
+        {
+          "text": "But",
+          "start": 7.88,
+          "end": 7.92,
+          "id": "w0024"
+        },
+        {
+          "text": "a",
+          "start": 8.0,
+          "end": 8.04,
+          "id": "w0025"
+        },
+        {
+          "text": "week",
+          "start": 8.08,
+          "end": 8.24,
+          "id": "w0026"
+        },
+        {
+          "text": "in,",
+          "start": 8.32,
+          "end": 8.773,
+          "id": "w0027"
+        },
+        {
+          "text": "the",
+          "start": 8.827,
+          "end": 8.88,
+          "id": "w0028"
+        },
+        {
+          "text": "topsoil",
+          "start": 9.04,
+          "end": 9.52,
+          "id": "w0029"
+        },
+        {
+          "text": "bakes",
+          "start": 9.56,
+          "end": 9.84,
+          "id": "w0030"
+        },
+        {
+          "text": "dry.",
+          "start": 9.92,
+          "end": 10.72,
+          "id": "w0031"
+        },
+        {
+          "text": "Three",
+          "start": 10.944,
+          "end": 10.96,
+          "id": "w0032"
+        },
+        {
+          "text": "months",
+          "start": 11.04,
+          "end": 11.2,
+          "id": "w0033"
+        },
+        {
+          "text": "later,",
+          "start": 11.28,
+          "end": 11.8,
+          "id": "w0034"
+        },
+        {
+          "text": "you",
+          "start": 11.84,
+          "end": 11.92,
+          "id": "w0035"
+        },
+        {
+          "text": "weigh",
+          "start": 12.0,
+          "end": 12.16,
+          "id": "w0036"
+        },
+        {
+          "text": "the",
+          "start": 12.24,
+          "end": 12.32,
+          "id": "w0037"
+        },
+        {
+          "text": "first",
+          "start": 12.4,
+          "end": 12.64,
+          "id": "w0038"
+        },
+        {
+          "text": "harvest.",
+          "start": 12.72,
+          "end": 13.44,
+          "id": "w0039"
+        },
+        {
+          "text": "Eighteen",
+          "start": 13.52,
+          "end": 13.92,
+          "id": "w0040"
+        },
+        {
+          "text": "pounds.",
+          "start": 14.08,
+          "end": 15.04,
+          "id": "w0041"
+        },
+        {
+          "text": "At",
+          "start": 15.12,
+          "end": 15.2,
+          "id": "w0042"
+        },
+        {
+          "text": "three",
+          "start": 15.28,
+          "end": 15.36,
+          "id": "w0043"
+        },
+        {
+          "text": "fifty",
+          "start": 15.44,
+          "end": 15.68,
+          "id": "w0044"
+        },
+        {
+          "text": "a",
+          "start": 15.72,
+          "end": 15.76,
+          "id": "w0045"
+        },
+        {
+          "text": "pound",
+          "start": 15.84,
+          "end": 16.0,
+          "id": "w0046"
+        },
+        {
+          "text": "at",
+          "start": 16.04,
+          "end": 16.08,
+          "id": "w0047"
+        },
+        {
+          "text": "the",
+          "start": 16.16,
+          "end": 16.24,
+          "id": "w0048"
+        },
+        {
+          "text": "store,",
+          "start": 16.32,
+          "end": 16.8,
+          "id": "w0049"
+        },
+        {
+          "text": "that's",
+          "start": 16.84,
+          "end": 16.96,
+          "id": "w0050"
+        },
+        {
+          "text": "about",
+          "start": 17.08,
+          "end": 17.2,
+          "id": "w0051"
+        },
+        {
+          "text": "sixty-three",
+          "start": 17.28,
+          "end": 17.76,
+          "id": "w0052"
+        },
+        {
+          "text": "dollars",
+          "start": 17.84,
+          "end": 18.16,
+          "id": "w0053"
+        },
+        {
+          "text": "saved.",
+          "start": 18.36,
+          "end": 18.96,
+          "id": "w0054"
+        },
+        {
+          "text": "Nice",
+          "start": 19.04,
+          "end": 19.28,
+          "id": "w0055"
+        },
+        {
+          "text": "work,",
+          "start": 19.36,
+          "end": 19.84,
+          "id": "w0056"
+        },
+        {
+          "text": "you've",
+          "start": 19.92,
+          "end": 20.0,
+          "id": "w0057"
+        },
+        {
+          "text": "got",
+          "start": 20.08,
+          "end": 20.16,
+          "id": "w0058"
+        },
+        {
+          "text": "your",
+          "start": 20.24,
+          "end": 20.32,
+          "id": "w0059"
+        },
+        {
+          "text": "own",
+          "start": 20.36,
+          "end": 20.4,
+          "id": "w0060"
+        },
+        {
+          "text": "potato",
+          "start": 20.48,
+          "end": 20.88,
+          "id": "w0061"
+        },
+        {
+          "text": "bed.",
+          "start": 20.96,
+          "end": 21.68,
+          "id": "w0062"
+        },
+        {
+          "text": "Next",
+          "start": 21.8,
+          "end": 21.92,
+          "id": "w0063"
+        },
+        {
+          "text": "up,",
+          "start": 22.0,
+          "end": 22.4,
+          "id": "w0064"
+        },
+        {
+          "text": "what",
+          "start": 22.48,
+          "end": 22.56,
+          "id": "w0065"
+        },
+        {
+          "text": "else",
+          "start": 22.64,
+          "end": 22.72,
+          "id": "w0066"
+        },
+        {
+          "text": "should",
+          "start": 22.8,
+          "end": 22.88,
+          "id": "w0067"
+        },
+        {
+          "text": "we",
+          "start": 22.96,
+          "end": 23.04,
+          "id": "w0068"
+        },
+        {
+          "text": "build",
+          "start": 23.16,
+          "end": 23.28,
+          "id": "w0069"
+        },
+        {
+          "text": "in",
+          "start": 23.32,
+          "end": 23.36,
+          "id": "w0070"
+        },
+        {
+          "text": "the",
+          "start": 23.4,
+          "end": 23.44,
+          "id": "w0071"
+        },
+        {
+          "text": "yard?",
+          "start": 23.52,
+          "end": 24.0,
+          "id": "w0072"
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 24.0,
+  "tts_transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  }
+}
