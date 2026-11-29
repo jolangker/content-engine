@@ -1,6 +1,6 @@
 # Budidaya di Halaman
 
-Revision 10. Editorial v9 approved on 2026-11-24; see [Revision 9](#revision-9). Visual v5 approved on 2026-11-25, including the living-world motion preview and organic SFX library; see [Revision 10](#revision-10-visual-v5).
+Revision 11. Editorial v10 approved on 2026-11-29 (adds opt-in Shopee affiliate references and reusable board catalog); see [Revision 11](#revision-11). Visual v5 approved on 2026-11-25, including the living-world motion preview and organic SFX library; see [Revision 10](#revision-10-visual-v5).
 
 ## Approved direction
 
@@ -16,14 +16,28 @@ The studies use original locations, layouts, illustrations and sample wording. D
 
 ## Package
 
-- [Editorial framework v9](EDITORIAL.md) and [visual specification v5](frame.md).
+- [Editorial framework v10](EDITORIAL.md) and [visual specification v5](frame.md).
+- [Shopee affiliate catalog](AFFILIATE.json) (schema v1, opt-in per production; starts empty and accepts verified user-supplied product details and `s.shopee.co.id` links via `affiliate.py`).
 - [Editable style board](style-board.html), [PNG preview](style-board.png), [Visual v5 study section](visual-v5-section.png), and [phone view](style-board-phone.png), rendered by [capture.py](capture.py). Three independent studies cover a pond and its outlet, aeration in a hatchery, and a live-feed harvest. A separate strip shows three static positions of a flow reveal. The revision 6 row adds the [income scene](income-study.png), the [thumbnail](thumbnail-study.png) with its crop check, the timeline position of both new beats and the shared-package rules ([assets/studies-r6.js](assets/studies-r6.js)). The Visual v5 row adds the 4-plane 2.5D depth parallax diagram, reactive weather/time-of-day study, event-driven camera grammar strip, and 16-asset organic SFX kit ([assets/world-v5.js](assets/world-v5.js), [assets/studies-v5.js](assets/studies-v5.js)).
 - [Reusable organic SFX library](assets/sfx/manifest.json) and [credits](assets/sfx/CREDITS.md) — 16 loudness-normalized CC0/Pixabay effects (hybrid sourcing: CC0/Pixabay first, ElevenLabs Sound Effects reserved for authorized gaps).
 - [Motion preview](motion-preview.mp4) and its [editable project](motion-preview/index.html); `motion-preview/build_draw.py` regenerates its copy of the study helpers, `world-v5.js`, and organic SFX assets.
 - [Voice configuration](AUDIO.json) sets ElevenLabs **Pribs – Friendly Casual Narration** (`5g0yKK2JwTRka0IG61Hh`) as the board default, as selected by the user. [Publishing accounts](ACCOUNTS.json) configures Instagram `@bikindihalaman.id` in Trypost (`Admin's Workspace`), selected and confirmed by the user on 2026-11-22. The YouTube channel **Bikin Di Halaman** (`@bikindihalaman_id`, same workspace) was added on 2026-11-22 at the user's request ("koneksian dahulu youtube Bikin Di Halaman"), matched by display name against the live Trypost account list. The Facebook page **Bangun Di Halaman** was added on 2026-11-22 at the user's request; Trypost returns no username for it, so `handle` records the page display name. The Instagram account stays first in the list; the closing-caption handle cue uses that first account.
-- [Production contract](CONTRACT.json) restates the editorial v9 / visual v5 rules a finished episode can be checked against: 90–112.5 s at 1x with `delivery.speed` 1.25, first action within the first second, `motion.max_static_seconds` 3.0 s, the hook's first sentence within 10 s and its “tapi” by 12 s, caption region, narration with event-locked organic effects and no music, and twelve judged rules (including event-level `reframing`, 4-plane `living-world`, and `event-sfx`). A contract was first added on 2026-11-22, when the user approved gating productions against a board contract; each entry cites its source section.
+- [Production contract](CONTRACT.json) restates the editorial v10 / visual v5 rules a finished episode can be checked against: 90–112.5 s at 1x with `delivery.speed` 1.25, first action within the first second, `motion.max_static_seconds` 3.0 s, the hook's first sentence within 10 s and its “tapi” by 12 s, caption region, narration with event-locked organic effects and no music, and twelve judged rules (including event-level `reframing`, 4-plane `living-world`, and `event-sfx`). A contract was first added on 2026-11-22, when the user approved gating productions against a board contract; each entry cites its source section.
 - Motion evidence: the Visual v5 [motion preview](motion-preview.mp4), approved on 2026-11-25 (reusing the Pribs narration take).
-- Revision 9 (editorial v9, visual v4, its contract and style board) is preserved in [revisions/9](revisions/9/). Editorial v8 and its contract are preserved in [revisions/8](revisions/8/). Editorial v7 and its contract are preserved in [revisions/7](revisions/7/). Editorial v6 and its contract are preserved in [revisions/6](revisions/6/). Revision 5 (editorial v5, visual v2, its contract and style board) is preserved in [revisions/5](revisions/5/).
+- Revision 10 (editorial v9, visual v5, its contract) is preserved in [revisions/10](revisions/10/). Revision 9 (editorial v9, visual v4, its contract and style board) is preserved in [revisions/9](revisions/9/). Editorial v8 and its contract are preserved in [revisions/8](revisions/8/). Editorial v7 and its contract are preserved in [revisions/7](revisions/7/). Editorial v6 and its contract are preserved in [revisions/6](revisions/6/). Revision 5 (editorial v5, visual v2, its contract and style board) is preserved in [revisions/5](revisions/5/).
+
+## Revision 11
+
+Requested and approved by the user on 2026-11-29 after a full design-tree review: add an **opt-in per-production Shopee affiliate product reference mode** to `budidaya-di-halaman` and integrate it cleanly into `shortform-production`. Revision 10 (`EDITORIAL.md` v9 and `CONTRACT.json`) is archived in [revisions/10](revisions/10/). Visual v5 (`frame.md`, style board, organic SFX kit, and [motion preview](motion-preview.mp4)) is unchanged because videos carry no spoken affiliate CTA.
+
+- **Board catalog:** Created [AFFILIATE.json](AFFILIATE.json) (schema v1, `provider: "shopee"`, empty initial `products` array) managed and validated via `.agents/skills/shortform-production/scripts/affiliate.py`. Product details are captured from user-pasted specs or product screenshots alongside valid `s.shopee.co.id` / `shopee.co.id` / `shp.ee` links (no scraping of `shopee.co.id`).
+- **Editorial v10 ([EDITORIAL.md](EDITORIAL.md#optional-shopee-affiliate-references)):**
+  - Opt-in per production (`--affiliate` / `--affiliate=auto`, `--affiliate=<id>`, or ad-hoc product input in the prompt).
+  - Supports both topic-first (match 1–3 depicted items from `AFFILIATE.json`) and product-first (build around 1 hero product + up to 2 complementary catalog items, max 3 total).
+  - Strict valid links only: zero placeholders; if affiliate mode is active and zero valid-link items match, stop and report a blocker.
+  - Inside the video: natural functional mentions only (no store/brand promo or spoken link CTA), visuals follow the product's physical cues (`visual_notes`), and the income scene remains strictly gross harvest value.
+  - In `CONTENT_PACKAGE.md`: keep the single shared caption for Instagram, YouTube, and Facebook (≤ 2,200 chars, ≤ 5 hashtags without `#ad`/`#affiliate`), adding a concise no-price `Perlengkapan yang dipakai:` link list, a Shopee affiliate disclosure inside `Catatan:`, and a ready-to-copy **Pinned Comment** block. Also supports package-only retrofits on previously exported episodes without re-rendering.
+- **Contract update:** [CONTRACT.json](CONTRACT.json) updates `revision` to `editorial v10 / visual v5` while keeping all measured and judged video rules fully backward-compatible.
 
 ## Revision 6
 

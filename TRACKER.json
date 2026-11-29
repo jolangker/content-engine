@@ -453,6 +453,30 @@
       "path": "productions/pasar-di-sabana-kosong"
     },
     {
+      "slug": "pedas-dan-air-putih",
+      "topic": "Why spicy food (capsaicin) makes the tongue feel burned, triggers sweating and a runny nose (TRPV1 & gustatory rhinitis), why plain water fails to relieve it, and why milk works better",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/pedas-dan-air-putih"
+    },
+    {
+      "slug": "kopi-dan-utang-kantuk",
+      "topic": "Why coffee wakes you up without adding cellular energy (caffeine blocking brain adenosine receptors while sleep pressure piles up), why rebound fatigue and late-day sleep disruption happen, and how sleep/timing actually clears adenosine",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kopi-dan-utang-kantuk"
+    },
+    {
+      "slug": "popcorn-biji-bandel",
+      "topic": "Why a hard corn kernel pops into popcorn (sealed pericarp as a pressure vessel, superheated kernel moisture flashing to steam, gelatinized starch foam setting) and why some kernels stay unpopped (leaky/damaged hull or too little moisture)",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/popcorn-biji-bandel"
+    },
+    {
       "slug": "stup-lebah-klanceng-halaman",
       "topic": "Backyard stingless bee box hive (stup lebah klanceng, Heterotrigona itama): post-and-box setup, oil-cup ant barrier, sloped shade roof, entrance rain canopy, zinc anti-gecko guard and entrance funnel, coral-vine forage planting, clear mica inner cover, honey-pot topping box with vacuum harvest and first 500 g two-bottle harvest",
       "board": "budidaya-di-halaman",
