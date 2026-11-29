@@ -467,6 +467,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/kopi-dan-utang-kantuk"
+    },
+    {
+      "slug": "popcorn-biji-bandel",
+      "topic": "Why a hard corn kernel pops into popcorn (sealed pericarp as a pressure vessel, superheated kernel moisture flashing to steam, gelatinized starch foam setting) and why some kernels stay unpopped (leaky/damaged hull or too little moisture)",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/popcorn-biji-bandel"
     }
   ]
 }
