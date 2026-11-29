@@ -39,6 +39,11 @@
       "slug": "build-in-the-yard",
       "status": "approved",
       "path": "boards/build-in-the-yard"
+    },
+    {
+      "slug": "lab-koby",
+      "status": "approved",
+      "path": "boards/lab-koby"
     }
   ],
   "productions": [

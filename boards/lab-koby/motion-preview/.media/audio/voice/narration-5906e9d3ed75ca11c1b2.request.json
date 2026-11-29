@@ -1,0 +1,28 @@
+{
+  "provider": "elevenlabs",
+  "voice": "6jwMWfN6lKRW2Q3BIOsz",
+  "model": "eleven_v4",
+  "request_sha256": "5906e9d3ed75ca11c1b23478a3caaf86bd86812405dd659946dfdcaf642c8b7e",
+  "path": ".media/audio/voice/narration-5906e9d3ed75ca11c1b2.mp3",
+  "cache_hit": false,
+  "transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  },
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lab-koby",
+    "path": "boards/lab-koby/AUDIO.json",
+    "key": "voice_id"
+  },
+  "payload": {
+    "provider": "elevenlabs",
+    "voice_id": "6jwMWfN6lKRW2Q3BIOsz",
+    "model_id": "eleven_v4",
+    "text": "[excited] Baru ngiris bawang dikit aja, kok mata lu bisa langsung banjir air mata?! [energetic] Begitu pisau membelah sel bawang, cairan dan enzimnya langsung pecah jadi uap belerang ringan! [intense] Pas nyentuh mata, uap ini berubah jadi asam tipis yang perih banget! [upbeat] Makanya rendam bawang di air es dulu ya, biar uapnya tenang!",
+    "language_code": "id",
+    "output_format": "mp3_44100_128"
+  },
+  "audio_sha256": "ef235ff3327f223c541f194966e4fcc32c882cafabc5b942ef2b085e60b3990e",
+  "alignment_sha256": "6c21f88cba1d0e69e9b6c7f06ace1fcec00beeb7fb670e8f19d5b5c05ba1b845"
+}
