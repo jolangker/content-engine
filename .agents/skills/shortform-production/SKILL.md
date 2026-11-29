@@ -75,6 +75,8 @@ Full production requests continue through `content_package` by default, with the
 
 An explicit external-delivery endpoint continues from the package through `publishing`; load that reference only for this branch. A publishing-only request reuses the existing verified export, package, and still-valid approval or delegated authorization.
 
+For any active `--automation` run without `--until`, once the full endpoint (`content_package` or `publishing`) reaches `status: complete` with all quality gates and independent review passing, finish with [Git commit and PR handoff](references/invocation.md#git-commit-and-pr-handoff).
+
 For research, factual claim revision, or script development, read [research and script](references/research.md) and apply its relevant branch. For narration synthesis, sound effects, BGM, or word alignment, read [audio generation](references/audio.md). Before verification, export, or a final-preview presentation, read [quality gate](references/quality-gate.md). Follow workspace preferences for research tools; use Context7 for library/SDK/CLI documentation where required.
 
 Before storyboard work, read [visual storyboard](references/storyboard.md). This pipeline requires its artifacts even when automation delegates layout review to the agent.
