@@ -11,7 +11,7 @@ Follow [presentation and durable records](references/invocation.md#presentation-
 
 ## Invocation
 
-Read [invocation options](references/invocation.md) before intake when the prompt contains options such as `--board=<name>`, `--topic=auto`, `--automation` (bare or `=after-topic|after-hook|after-script|after-storyboard`), `--until=<stage>`, or `--delivery=<endpoint>`, delegates topic selection, requests immediate/delayed automation or a partial endpoint, or resumes a production with a recorded automation policy or stage cap. It owns option validation, board precedence, topic delegation, stage endpoints, execution policy, and delivery authorization. These are skill-prompt options, not shell commands. Default delivery is a content package; external delivery is explicit.
+Read [invocation options](references/invocation.md) before intake when the prompt contains options such as `--board=<name>`, `--topic=auto`, `--affiliate` (bare, `=auto`, or `=<product-id>`), `--automation` (bare or `=after-topic|after-hook|after-script|after-storyboard`), `--until=<stage>`, or `--delivery=<endpoint>`, delegates topic selection, requests affiliate references, requests immediate/delayed automation or a partial endpoint, or resumes a production with a recorded automation policy or stage cap. It owns option validation, board precedence, topic delegation, affiliate mode activation, stage endpoints, execution policy, and delivery authorization. These are skill-prompt options, not shell commands. Default delivery is a content package; external delivery is explicit.
 
 ## Start with context and scope
 
@@ -32,7 +32,7 @@ After identifying the target and reading its current state, take the matching br
 | Current request | Work and references |
 | --- | --- |
 | Static board or board-account work | Use `shortform-board`; its static references do not start a video production. |
-| Package or post-copy revision | Use [content packaging](references/content-package.md), the relevant script/source boundaries, and verified export metadata. Load publishing/Trypost only for an authorized remote change. A changed factual claim also needs research. |
+| Package or post-copy revision | Use [content packaging](references/content-package.md), the relevant script/source boundaries, and verified export metadata (plus [affiliate](references/affiliate.md) when adding or updating Shopee affiliate product references). Load publishing/Trypost only for an authorized remote change. A changed factual claim also needs research. |
 | Publishing only | Use [publishing](references/publishing.md) and Trypost with the verified export, package, saved targets, and valid authorization. Prepare a missing package within scope. A missing/invalid video input is a concrete dependency to resolve; it does not authorize rebuilding the film. |
 | Insights or performance of published episodes | Use [performance review](references/performance.md) with the board's accounts and publishing receipts. It writes a dated snapshot and analysis under the board and starts no production. |
 | Existing composition edit | Use HyperFrames with the saved production spec and only the affected task references. Load audio for narration/SFX sourcing changes, or media-use mixing for placed-track changes. Verify the affected result and invalidated dependencies. |

@@ -33,6 +33,7 @@ boards/<slug>/
   EDITORIAL.md       Board-specific content and storytelling framework
   CONTRACT.json      Checkable production rules snapshotted by new productions
   ACCOUNTS.json      Publishing-account list inherited by new productions
+  AFFILIATE.json     Optional reusable affiliate product catalog (e.g. Shopee)
   AUDIO.json         Optional narration voice ID; null inherits the root default
   style-board.html   Editable static board source; another suitable source format is acceptable
   style-board.png    Inspected review image

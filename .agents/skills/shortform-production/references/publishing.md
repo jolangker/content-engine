@@ -39,7 +39,7 @@ Prepare destination-appropriate copy, content type, required metadata, and media
 
 ## Preflight and handoff
 
-1. Read `EPISODE.md`, `CONTENT_PACKAGE.md`, export verification, and any `PUBLISHING.json`. Confirm the actual file and SHA-256 match the delivered version. Reuse valid outputs; a publishing-only request does not rerender or regenerate narration.
+1. Read `EPISODE.md`, `CONTENT_PACKAGE.md`, export verification, and any `PUBLISHING.json`. Confirm the actual file and SHA-256 match the delivered version. If affiliate mode is active in `EPISODE.md`, run `python .agents/skills/shortform-production/scripts/affiliate.py check-package productions/<slug>/CONTENT_PACKAGE.md --expected-url <url>` (one `--expected-url` per snapshotted item) and stop as blocked on any error (never upload or post placeholder or unverified affiliate links). Reuse valid outputs; a publishing-only request does not rerender or regenerate narration.
 2. Resolve the full target set under target inheritance, requested delivery, each target's Trypost workspace, timezone, and required service settings. Use available provider tools for account and content-type preflight before uploading anything. Historical delivery records follow the preservation rule below.
 3. Use direct local upload when supported, or reuse verified workspace media or an existing verified public URL. Save each media receipt before a post write; confirm attachment and capture returned media IDs afterward.
 4. Use the supported provider operation to create, promote, edit, or reconcile one post per target for the requested action. Persist each successful result immediately. In automation, proceed through these steps without introducing an extra draft-review gate.
