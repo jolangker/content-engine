@@ -6,7 +6,7 @@ These are arguments in a skill prompt, not an installed shell command or HyperFr
 | --- | --- |
 | `--board=<name>` | Select a board registered in `TRACKER.json`; prefer its exact slug. An exact, unique display name from the registered board's documents also resolves to that slug. |
 | `--topic=auto` | Prepare a lightweight editorial shortlist of 10 topics using [topic discovery and selection](topic-selection.md), record the shortlist and delegated pick, summarize the selected topic, then research that topic and continue through the requested endpoint. |
-| `--automation` | Delegate routine choices and run through the requested endpoint without human review checkpoints, including the pre-render gate. Retain technical and factual verification and the [quality gate](quality-gate.md) with its independent review. |
+| `--automation` | Delegate routine choices and run through the requested endpoint without human review checkpoints, including the pre-render gate. Retain technical and factual verification and the [quality gate](quality-gate.md) with its independent review. Without `--until`, also runs [Git commit and PR handoff](#git-commit-and-pr-handoff) once the full endpoint passes all gates. |
 | `--automation=after-topic` | Keep human topic selection, then activate automation after the topic is accepted. |
 | `--automation=after-hook` | Keep the normal topic and hook choices, then activate automation after the user selects the hook. |
 | `--automation=after-script` | Keep normal checkpoints through human script approval, then activate automation. |
@@ -102,7 +102,7 @@ Separate artifact creation, verification, and chat presentation. Delegated decis
 - Summarize the selected topic and its reason. Other routine decisions can be grouped into a brief progress update. Keep intermediate scripts, storyboard links/images, preview proof sheets, package copy, and technical logs in the production unless human input is required, they are the requested endpoint, or the user asks to inspect them.
 - Send brief updates during long work, focused on meaningful progress, a changed direction, or the next substantial step. Consolidate related decisions and checks; routine commands and successful repairs belong in the records. Surface unresolved blockers, material scope changes, and limitations that affect the delivered result.
 - At a retained human checkpoint, present the actual choices or complete review artifact and wait. A final preview leads with the gate's [disclosure](quality-gate.md#disclose-at-checkpoints). Delayed automation preserves these checkpoints through activation. A request to see more detail changes presentation only; a request to review/approve together restores the applicable human checkpoints.
-- At the requested endpoint, deliver the artifact and concise verified outcome, with links needed to use it. A storyboard endpoint includes both HTML and PNG; a preview endpoint includes its live location and proof frames. Export/package endpoints include the verified video and requested companion files/package. External delivery reports actual per-target status, account/workspace identity, schedule or publication link when applicable, and the receipt; preserve partial or pending outcomes accurately.
+- At the requested endpoint, deliver the artifact and concise verified outcome, with links needed to use it. A storyboard endpoint includes both HTML and PNG; a preview endpoint includes its live location and proof frames. Export/package endpoints include the verified video and requested companion files/package. External delivery reports actual per-target status, account/workspace identity, schedule or publication link when applicable, and the receipt; preserve partial or pending outcomes accurately. When [Git commit and PR handoff](#git-commit-and-pr-handoff) runs, include the branch name, commit SHA, and PR URL (or any push/PR failure with its retry command).
 
 This production policy governs intermediate presentation by HyperFrames, packaging, and external-delivery handoffs. Pass the resolved choices, endpoint, review authorization, and presentation policy as run context; apply these project-specific instructions in place of generic human-presentation defaults without modifying the installed HyperFrames skills. During active automation, a generic storyboard or final-look pause becomes agent verification with recorded evidence, and alternative-storyline/review summaries remain in the production records. Retain technical preview inspection and lifecycle cleanup; a preview used internally during automation through export or later needs no separate chat presentation. Include relevant editing information in the final handoff when useful. Reuse valid saved decisions and evidence on continuation, with the same compact presentation default. An explicit request for detailed output takes precedence without adding a new option or changing delivery authorization.
 
@@ -113,6 +113,29 @@ Automation options change interaction, not the endpoint. `--delivery=draft|queue
 For external delivery, resolve the entire target set under [target inheritance](publishing.md#target-inheritance): explicit production selection, then saved production choices, then every account in the selected board's `ACCOUNTS.json`. Configuration alone does not select a delivery action. A sole connected channel is not a default identity for every board. Preserve known declarations; infer only routine editorial settings. Follow [publishing](publishing.md) for preflight, receipts, and completion.
 
 The Stage endpoint contract resolves narrower endpoints and delivery conflicts. Skill-authoring requests and examples in this guide do not execute any of these deliveries.
+
+## Git commit and PR handoff
+
+When an active `--automation` run (bare `--automation`, or delayed `--automation=after-topic|after-hook|after-script|after-storyboard` after activation) has **no `--until` cap** (and no narrower natural-language stage cap or narrow revision-only scope), finish the run by committing this production's archive records and opening a pull request to `main` once the full endpoint (`content_package` by default, or `publishing` when `--delivery=draft|queue|publish` is requested) is approved and complete.
+
+### Preconditions
+
+Run the Git/PR handoff only when all of the following hold:
+
+1. The full requested endpoint is recorded in `TRACKER.json` with `status: complete` (`stage: content_package` for package delivery, or `stage: publishing` for external delivery). Keep `TRACKER.json` `status` as `complete`.
+2. Every applicable quality gate (`storyboard`, `verification`, `export`) and the independent film review passed, with no unresolved blocker, no open P0, and no `needs_human_review`.
+3. `EPISODE.md` already records the final gate results, Google Drive archive outcome (when synced), and external-delivery summary (when requested), and `TRACKER.json` parses as valid JSON.
+
+Skip commit and PR whenever the run stops early (`--until` or a narrow revision), pauses at `awaiting_review` / `needs_human_review`, fails a gate, stops `blocked`, or ends `in_progress` (such as a pending asynchronous publication).
+
+### Procedure
+
+1. **Resolve branch:** Stay on the current branch when it is not `main` (for example, an Orca worktree or feature branch). When on `main` or a detached HEAD, create and switch to `feat/<slug>` first.
+2. **Stage narrowly:** Stage only `TRACKER.json` and this production's tracked files under `productions/<slug>/` defined in [Git archive](storage.md#git-archive). Leave unrelated workspace changes, ignored heavy exports/media/caches, `PUBLISHING.json`, and secrets unstaged.
+3. **Commit:** Create a conventional commit such as `feat(<board>): deliver <slug> episode` (or `feat(production): deliver <slug> episode` when `board: null`). Skip creating an empty commit if the staged paths have no diff.
+4. **Push and open/update PR to `main`:** Push the branch (`git push -u origin <branch>`), then open a PR targeting `main` via `gh pr create --base main`. If an open PR from the current branch to `main` already exists, push the commit to update it and reuse that PR URL. Summarize the episode, board/contract revision, quality gate and independent review verdicts, Google Drive archive link (when synced), and Trypost delivery status (when requested) in the PR body.
+
+If `git push` or `gh pr create` fails (missing remote auth, offline network, unavailable `gh`, or conflict), preserve the completed production, `TRACKER.json` `status: complete`, and local commit (when created); report the exact error and retry command in chat without fabricating a PR URL.
 
 ## Examples
 
@@ -128,7 +151,7 @@ $shortform-production --board=di-balik-benda --automation=after-topic
 Carikan topik.
 ```
 
-Wait for topic selection, then automate research, hook selection, and production through the content package.
+Wait for topic selection, then automate research, hook selection, and production through the content package, committing the archive records and opening a PR to `main` once all gates pass.
 
 ```text
 $shortform-production topik: confirmation bias --board=berkas-polemik --automation=after-script
@@ -176,13 +199,13 @@ Reuse valid artifacts and verify the composition preview without review pauses. 
 $shortform-production --board=ruang-di-antara --topic=auto --automation --delivery=publish --channel=instagram:eliansatya
 ```
 
-Select one non-duplicate topic from the board, research and produce it, then upload the verified export through Trypost and publish to the verified account without review pauses. If a verified board/account mapping already supplies the target, `--channel` can be omitted. This example does not establish a permanent mapping.
+Select one non-duplicate topic from the board, research and produce it, then upload the verified export through Trypost and publish to the verified account without review pauses. Once `publishing: complete` and all gates pass, commit the archive records and open a PR to `main`. If a verified board/account mapping already supplies the target, `--channel` can be omitted. This example does not establish a permanent mapping.
 
 ```text
 $shortform-production topik: limerence --board=ruang-di-antara --automation
 ```
 
-New production through the content package, with no review pauses. Create and agent-verify the complete visual storyboard, including `storyboard.png`, before audio and animation. Inspect existing topics for overlap before creating a new production.
+New production through the content package, with no review pauses. Create and agent-verify the complete visual storyboard, including `storyboard.png`, before audio and animation. Inspect existing topics for overlap before creating a new production. Because there is no `--until` cap, finish by committing the production's Git archive plus `TRACKER.json` and opening a PR to `main` once all gates pass.
 
 ```text
 $shortform-production lanjut limerence --automation --delivery=draft --channel=instagram:eliansatya
