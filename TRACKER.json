@@ -451,6 +451,14 @@
       "stage": "script",
       "status": "awaiting_review",
       "path": "productions/pasar-di-sabana-kosong"
+    },
+    {
+      "slug": "stup-lebah-klanceng-halaman",
+      "topic": "Backyard stingless bee box hive (stup lebah klanceng, Heterotrigona itama): post-and-box setup, oil-cup ant barrier, sloped shade roof, entrance rain canopy, zinc anti-gecko guard and entrance funnel, coral-vine forage planting, clear mica inner cover, honey-pot topping box with vacuum harvest and first 500 g two-bottle harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/stup-lebah-klanceng-halaman"
     }
   ]
 }
