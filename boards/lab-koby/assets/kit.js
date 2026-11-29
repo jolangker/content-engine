@@ -560,7 +560,7 @@ export function drawAsymHeader(ctx, align, x, y, kicker, line1, line2, accentCol
   ctx.restore();
 }
 
-export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop = 1) {
+export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop = 1, pinnedIndices = null) {
   if (!words || !words.length) return;
   ctx.save();
   ctx.font = '800 38px "Plus Jakarta Sans"';
@@ -577,12 +577,14 @@ export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop
   ctx.textBaseline = "middle";
   let cx = Math.round((W - tot) / 2);
   words.forEach((w, i) => {
-    if (i === activeIdx) {
+    const isActive = i === activeIdx;
+    const isPinned = pinnedIndices && pinnedIndices.has(i);
+    if (isActive || isPinned) {
       ctx.save();
       const midX = cx + ws[i] / 2;
       const midY = y + 46;
       ctx.translate(midX, midY);
-      ctx.scale(wordPop, wordPop);
+      ctx.scale(isActive ? wordPop : 1, isActive ? wordPop : 1);
       rr(ctx, -ws[i] / 2 - 11, -30, ws[i] + 22, 60, 14, COLORS.kobyAmber, INK, 4.5);
       ctx.fillStyle = INK;
       ctx.textAlign = "center";
@@ -595,6 +597,19 @@ export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop
     }
     cx += ws[i] + gap;
   });
+  ctx.restore();
+}
+
+export function drawClosingHandle(ctx, handle, isDark, alpha = 1, y = 1726) {
+  if (!handle || alpha <= 0.01) return;
+  const label = handle.startsWith("@") ? handle : `@${handle}`;
+  ctx.save();
+  ctx.globalAlpha = clamp01(alpha) * 0.88;
+  ctx.font = '800 24px "Plus Jakarta Sans"';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = isDark ? COLORS.warmCard : INK;
+  ctx.fillText(label, W / 2, y);
   ctx.restore();
 }
 
@@ -616,13 +631,35 @@ export function buildCaptionGroups(wordList, maxWords = 5, maxChars = 28) {
   return groups;
 }
 
-export function drawTimedCaptionAt(ctx, groups, t, isDark, y = 1610) {
-  const g = groups.findLast((grp) => grp[0].start <= t + 0.06);
+export function drawTimedCaptionAt(ctx, groups, t, isDark, y = 1610, opts = null) {
+  const gIdx = groups.findLastIndex((grp) => grp[0].start <= t + 0.06);
+  if (gIdx < 0) return;
+  const g = groups[gIdx];
   if (!g || t > g[g.length - 1].end + 0.35) return;
   const active = Math.max(0, g.findLastIndex((w) => w.start <= t + 0.06));
   const dt = Math.max(0, t - g[active].start);
   const pop = 1 + 0.16 * Math.exp(-dt * 18) * Math.cos(dt * 28);
-  drawAsymCaption(ctx, g.map((x) => x.word), active, isDark, y, pop);
+
+  // On the closing group, keep consecutive "Lab Koby" pinned in #FFB82E once spoken
+  let pinned = null;
+  let handleAlpha = 0;
+  const pinBrand = !opts || opts.pinBrandPhrase !== false;
+  if (pinBrand && gIdx === groups.length - 1) {
+    const clean = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (let i = 0; i < g.length - 1; i++) {
+      if (clean(g[i].word) === "lab" && clean(g[i + 1].word) === "koby" && g[i].start <= t + 0.06) {
+        pinned = new Set([i]);
+        if (g[i + 1].start <= t + 0.06) pinned.add(i + 1);
+        handleAlpha = clamp01((t - g[i].start) / 0.35);
+        break;
+      }
+    }
+  }
+
+  drawAsymCaption(ctx, g.map((x) => x.word), active, isDark, y, pop, pinned);
+  if (opts && opts.closingHandle && handleAlpha > 0.01) {
+    drawClosingHandle(ctx, opts.closingHandle, isDark, handleAlpha, y + 116);
+  }
 }
 
 // ============================================================================

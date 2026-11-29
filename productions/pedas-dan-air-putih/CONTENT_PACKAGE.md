@@ -54,9 +54,9 @@ kenapa air putih tidak menghilangkan pedas, kenapa minum air pas pedas malah mak
 ---
 
 ### Cover Text & Frame Recommendation
-- **Recommended cover text (matches delivered opening frame):** `AIR PUTIH NGGAK MEMPAN?`
-- **Recommended in-video cover frame offset:** **`0.30 s`** (`exports/pedas-dan-air-putih.mp4`, Frame 9) — shows flushed, tearful Koby splashing plain water beside a steaming sambal-noodle bowl with the active comic starburst and crisp top-right headline `Air Putih / Nggak Mempan?`.
-- **Standalone cover artwork:** None commissioned in this board revision (`boards/lab-koby` `editorial v1 / visual v1` defines no separate thumbnail PNG).
+- **Recommended cover text:** `KEPEDASAN? / AIR NGGAK MEMPAN!`
+- **Standalone fresh cover artwork (Variant B — Big-Face Reaction):** [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920` fresh PNG authored in [video/thumbnail.html](video/thumbnail.html) and exported via `boards/lab-koby/export-thumbnail.py`, synced to Google Drive under `lab-koby/pedas-dan-air-putih/thumbnail.png`).
+- **Fallback in-video frame offset (platforms without custom thumbnail upload):** **`0.52 s`** (`exports/pedas-dan-air-putih.mp4`, Frame 16).
 
 ---
 
@@ -69,6 +69,7 @@ kenapa air putih tidak menghilangkan pedas, kenapa minum air pas pedas malah mak
 - **Delivered version:** `v1` (`composition_sha256: 84837fbfe6c98aa032d50fd3261334ff59735315ad6adf640408b80625cc1b1c`)
 - **Delivered files (relative paths):**
   - Master video: [exports/pedas-dan-air-putih.mp4](exports/pedas-dan-air-putih.mp4) (`SHA-256: e48b0e3b6daf04ecd081b60645e18ca4861172519207201eb5c3f436681ceb87`, `109,512,739 bytes` / `104.44 MB`)
+  - Episode thumbnail: [exports/thumbnail.png](exports/thumbnail.png) (`1080×1920` fresh Variant B PNG from [video/thumbnail.html](video/thumbnail.html))
   - Final script: [SCRIPT.md](SCRIPT.md)
   - Verified scientific sources: [SOURCES.md](SOURCES.md)
   - Review record: [video/REVIEW.md](video/REVIEW.md)

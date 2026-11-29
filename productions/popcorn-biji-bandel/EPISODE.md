@@ -138,7 +138,7 @@ No `lab-koby` performance analysis exists yet, so no mechanism has audience evid
 - **Delivery render:** authorized by the user's approval together with `--automation`. `npx hyperframes@0.9.104 render --quality looks` (CRF 16) → [exports/popcorn-biji-bandel.mp4](exports/popcorn-biji-bandel.mp4): `77.50 s`, `1080×1920 @ 30 fps`, H.264 yuv420p + AAC 48 kHz stereo, `144,304,214 bytes`, SHA-256 `9fa5ac59164906e7fd40acdb33fc4b4da60d0000af0c95334e3f025a8ccf27a3`.
 - **Export checks:** `audio_boundaries --export` 13/13 quiet cuts; `sound_design --export` 74/74 cues, vocal masking passed (median SNR 33.88 dB); fingerprint first motion 0.2 s, longest static 0.0 s, −14.36 LUFS, −1.08 dBTP.
 - **Export gate:** `episode_qa.py --stage export --film exports/popcorn-biji-bandel.mp4` → **`passed`** ([video/verification/quality-gate-export.json](video/verification/quality-gate-export.json); disclose `listening: unavailable`).
-- **Cover:** in-video frame at 2.90 s → [exports/thumbnail.png](exports/thumbnail.png).
+- **Cover:** fresh Variant B (*Big-Face Reaction*) authored in [video/thumbnail.html](video/thumbnail.html) and exported via `boards/lab-koby/export-thumbnail.py` → [exports/thumbnail.png](exports/thumbnail.png).
 - **Content package:** [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) — platform-neutral, Indonesian; recommended title *"Kenapa Selalu Ada Biji Jagung yang Nggak Mau Meletus?"*; optional upload settings left `unset`.
 - **Preview release:** `preview --stop` → `not-running`; PID 29268 gone and port 3002 free (verified 2026-11-29).
 
@@ -148,8 +148,8 @@ No `lab-koby` performance analysis exists yet, so no mechanism has audience evid
 - **Remote path:** `lab-koby/popcorn-biji-bandel`
 - **Folder ID:** `13jFSel25dbuJuCS0Qwx4FKZFDkuEL54C`
 - **Folder URL:** https://drive.google.com/drive/folders/13jFSel25dbuJuCS0Qwx4FKZFDkuEL54C
-- **Synced at:** `2026-11-29T12:47:33Z`
-- **Files:** `popcorn-biji-bandel.mp4` (uploaded, 144,304,214 bytes, MD5 `5e7453b55716e00e2dc8b181805c3810`), `thumbnail.png` (uploaded, MD5 `7b7d70220805d86e96a72031b3b133f4`), `CONTENT_PACKAGE.md` (uploaded, MD5 `b733db95be3da5d65094eaec709eb980`)
+- **Synced at:** `2026-11-29T16:47:03Z`
+- **Files:** `popcorn-biji-bandel.mp4` (`skipped`, 144,304,214 bytes, MD5 `5e7453b55716e00e2dc8b181805c3810`), `thumbnail.png` (`updated`, fresh Variant B, 2,989,797 bytes, MD5 `4c2f1d8866fad71837022859b29da2ba`), `CONTENT_PACKAGE.md` (`updated`, 5,497 bytes, MD5 `1ca9416468f5c60f5b1472202f47d64c`)
 
 ## Status
 

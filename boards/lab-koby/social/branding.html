@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Koby — Social Media Branding Kit</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../assets/type.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #161229;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <script type="module">
+    import {
+      COLORS,
+      INK,
+      getTextures,
+      rrPath,
+      rr,
+      polyPath,
+      drawKoby,
+      drawActionSpeedLines,
+    } from "../assets/kit.js";
+
+    const params = new URLSearchParams(location.search);
+    const asset = params.get("asset") || "avatar";
+    const showGuides = params.get("guides") === "1";
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d");
+
+    // Explicitly trigger & await bundled SIL OFL fonts before any Canvas draw
+    await Promise.all([
+      document.fonts.load('800 120px "Bricolage Grotesque"'),
+      document.fonts.load('800 36px "Plus Jakarta Sans"'),
+      document.fonts.load('700 24px "Plus Jakarta Sans"'),
+    ]);
+    await document.fonts.ready;
+
+    // ------------------------------------------------------------------------
+    // SHARED LAB KOBY MOTIFS (Wordmark, Emblem Halo, Molecules, Cells, Props)
+    // ------------------------------------------------------------------------
+    function drawHexCell(ctx, cx, cy, r, fill, stroke, lw = 5) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+        const px = cx + Math.cos(a) * r;
+        const py = cy + Math.sin(a) * r;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.lineJoin = "round";
+        ctx.stroke();
+      }
+    }
+
+    function drawEmblemBurst(ctx, cx, cy, outerR, innerR, diskR, burstCol, diskCol, spikes = 16, lw = 10) {
+      const tex = getTextures(ctx);
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Jagged comic starburst backing
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const a = (i / (spikes * 2)) * Math.PI * 2 - 0.10;
+        const r = i % 2 === 0 ? (i % 4 === 0 ? outerR : outerR * 0.90) : innerR;
+        i === 0 ? ctx.moveTo(Math.cos(a) * r, Math.sin(a) * r) : ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = burstCol;
+      ctx.fill();
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = INK;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      // Clean circular emblem disk for high silhouette readability
+      if (diskR > 0) {
+        ctx.fillStyle = diskCol;
+        ctx.beginPath();
+        ctx.arc(0, 0, diskR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = Math.max(6, lw * 0.78);
+        ctx.strokeStyle = INK;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, diskR - 4, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.fillStyle = diskCol === COLORS.warmCard ? tex.amberDots : tex.cyanDots;
+        ctx.fillRect(-diskR, diskR * 0.12, diskR * 2, diskR);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function drawMoleculeCluster(ctx, x, y, scale = 1, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+
+      const nodes = [
+        { x: 0, y: 0, r: 22, c: COLORS.nerveCyan },
+        { x: -52, y: -34, r: 15, c: COLORS.acidLime },
+        { x: 56, y: -24, r: 16, c: COLORS.violetCell },
+        { x: 18, y: 58, r: 14, c: COLORS.skyCryo },
+        { x: -46, y: 42, r: 11, c: COLORS.kobyAmber },
+      ];
+      const edges = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 4]];
+
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 11;
+      ctx.lineCap = "round";
+      edges.forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(nodes[a].x, nodes[a].y);
+        ctx.lineTo(nodes[b].x, nodes[b].y);
+        ctx.stroke();
+      });
+      ctx.strokeStyle = "rgba(250, 243, 230, 0.78)";
+      ctx.lineWidth = 4.5;
+      edges.forEach(([a, b]) => {
+        ctx.beginPath();
+        ctx.moveTo(nodes[a].x, nodes[a].y);
+        ctx.lineTo(nodes[b].x, nodes[b].y);
+        ctx.stroke();
+      });
+
+      nodes.forEach((n) => {
+        ctx.fillStyle = n.c;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255,255,255,0.65)";
+        ctx.beginPath();
+        ctx.arc(n.x - n.r * 0.3, n.y - n.r * 0.32, n.r * 0.28, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.restore();
+    }
+
+    function drawMicelleProp(ctx, x, y, r = 64, alpha = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(0, 0, r * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const a = (i / count) * Math.PI * 2;
+        const x0 = Math.cos(a) * (r * 0.52);
+        const y0 = Math.sin(a) * (r * 0.52);
+        const x1 = Math.cos(a) * r;
+        const y1 = Math.sin(a) * r;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+        ctx.strokeStyle = COLORS.kobyBelly;
+        ctx.lineWidth = 2.8;
+        ctx.stroke();
+
+        ctx.fillStyle = COLORS.skyCryo;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.arc(x1, y1, r * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBubblingFlask(ctx, x, y, scale = 1, rot = -0.14) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+
+      [
+        [-8, -76, 8, COLORS.acidLime],
+        [10, -96, 11, COLORS.nerveCyan],
+        [-14, -112, 6, COLORS.paperWhite],
+      ].forEach(([bx, by, br, col]) => {
+        ctx.fillStyle = col;
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      const body = [
+        [-16, -54],
+        [16, -54],
+        [16, -24],
+        [48, 34],
+        [42, 48],
+        [-42, 48],
+        [-48, 34],
+        [-16, -24],
+      ];
+      polyPath(ctx, body);
+      ctx.fillStyle = "rgba(224, 242, 254, 0.94)";
+      ctx.fill();
+
+      ctx.save();
+      polyPath(ctx, body);
+      ctx.clip();
+      ctx.fillStyle = COLORS.nerveCyan;
+      ctx.beginPath();
+      ctx.moveTo(-56, 4);
+      ctx.quadraticCurveTo(-18, -8, 12, 6);
+      ctx.quadraticCurveTo(36, 16, 56, 2);
+      ctx.lineTo(56, 56);
+      ctx.lineTo(-56, 56);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = COLORS.acidLime;
+      ctx.beginPath();
+      ctx.ellipse(-10, 26, 9, 9, 0, 0, Math.PI * 2);
+      ctx.ellipse(14, 18, 6, 6, 0, 0, Math.PI * 2);
+      ctx.ellipse(6, 36, 5, 5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      polyPath(ctx, body);
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 6.5;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      rr(ctx, -23, -62, 46, 12, 6, COLORS.paperWhite, INK, 5.5);
+
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-26, 22);
+      ctx.lineTo(-14, -4);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawLabMagnifier(ctx, x, y, scale = 1, rot = -0.35) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.scale(scale, scale);
+
+      rr(ctx, -11, 46, 22, 74, 10, COLORS.coralPulse, INK, 6);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.28)";
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(0, 0, 48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = COLORS.paperWhite;
+      ctx.lineWidth = 6;
+      ctx.stroke();
+
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(0, 0, 32, -Math.PI * 0.78, -Math.PI * 0.42);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawCoffeeMugProp(ctx, x, y, scale = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.strokeStyle = "rgba(25,22,36,0.22)";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      [-14, 12].forEach((sx) => {
+        ctx.beginPath();
+        ctx.moveTo(sx, -48);
+        ctx.quadraticCurveTo(sx - 10, -68, sx + 4, -84);
+        ctx.stroke();
+      });
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.arc(36, 4, 20, -Math.PI * 0.5, Math.PI * 0.5);
+      ctx.stroke();
+      ctx.strokeStyle = COLORS.coralPulse;
+      ctx.lineWidth = 5.5;
+      ctx.stroke();
+      rr(ctx, -38, -36, 76, 82, 16, COLORS.coralPulse, INK, 6.5);
+      ctx.fillStyle = "#5B321A";
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.ellipse(0, -34, 34, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = COLORS.kobyAmber;
+      polyPath(ctx, [[-4, -10], [10, -10], [2, 4], [12, 4], [-8, 28], [-2, 10], [-12, 10]]);
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLabKobyWordmark(ctx, x, y, fontSize = 116) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "left";
+      ctx.font = `800 ${fontSize}px "Bricolage Grotesque"`;
+
+      const labW = ctx.measureText("Lab").width;
+      const kobyW = ctx.measureText("Koby").width;
+      const gap = fontSize * 0.20;
+      const padX = fontSize * 0.24;
+      const padY = fontSize * 0.14;
+      const badgeW = kobyW + padX * 2;
+      const badgeH = fontSize * 1.06 + padY;
+      const strokeW = Math.max(5, Math.round(fontSize * 0.068));
+
+      ctx.fillStyle = INK;
+      ctx.fillText("Lab", 0, 0);
+
+      ctx.save();
+      ctx.translate(labW + gap + badgeW / 2, -fontSize * 0.02);
+      ctx.rotate(-0.024);
+      const bx = -badgeW / 2;
+      const by = -badgeH / 2;
+      const rad = Math.round(fontSize * 0.22);
+
+      rr(ctx, bx + strokeW * 1.25, by + strokeW * 1.35, badgeW, badgeH, rad, INK, null);
+      rr(ctx, bx, by, badgeW, badgeH, rad, COLORS.kobyAmber, INK, strokeW);
+
+      ctx.save();
+      rrPath(ctx, bx + strokeW * 0.6, by + strokeW * 0.6, badgeW - strokeW * 1.2, badgeH - strokeW * 1.2, Math.max(4, rad - 4));
+      ctx.clip();
+      ctx.fillStyle = "rgba(255, 251, 235, 0.38)";
+      ctx.fillRect(bx, by, badgeW, badgeH * 0.22);
+      ctx.restore();
+
+      ctx.fillStyle = INK;
+      ctx.textAlign = "center";
+      ctx.fillText("Koby", 0, fontSize * 0.03);
+      ctx.restore();
+
+      ctx.restore();
+      return labW + gap + badgeW;
+    }
+
+    function drawSparkle(ctx, x, y, r, col) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = col;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = Math.max(3, r * 0.2);
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const rad = i % 2 === 0 ? r : r * 0.34;
+        i === 0 ? ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // ------------------------------------------------------------------------
+    // 1. PROFILE AVATAR (1080 x 1080 — Circle-Safe Iconic Koby Bust)
+    // ------------------------------------------------------------------------
+    function renderAvatar() {
+      const W = 1080;
+      const H = 1080;
+      canvas.width = W;
+      canvas.height = H;
+      const tex = getTextures(ctx);
+
+      // Deep Dark Flip radial stage
+      const bg = ctx.createRadialGradient(540, 500, 90, 540, 540, 680);
+      bg.addColorStop(0, "#2C2352");
+      bg.addColorStop(0.62, COLORS.darkCard);
+      bg.addColorStop(1, "#0E0B1C");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle cellular hex backdrop around edges
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      [
+        [150, 210], [285, 130], [920, 195], [810, 120],
+        [130, 860], [240, 945], [935, 845], [835, 955],
+      ].forEach(([hx, hy]) => drawHexCell(ctx, hx, hy, 76, null, COLORS.violetCell, 5));
+      ctx.restore();
+
+      drawActionSpeedLines(ctx, 540, 540, 0.14, COLORS.paperWhite, 0.2);
+
+      // Dashed scanner ring safely inside circular crop
+      ctx.save();
+      ctx.strokeStyle = "rgba(44, 224, 194, 0.26)";
+      ctx.lineWidth = 8;
+      ctx.setLineDash([28, 18]);
+      ctx.beginPath();
+      ctx.arc(540, 540, 466, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+
+      // Generous warm circular emblem + energetic cyan comic starburst behind Koby
+      drawEmblemBurst(ctx, 540, 548, 444, 344, 352, COLORS.nerveCyan, COLORS.warmCard, 16, 13);
+
+      // Hero Koby — large, joyful, clean silhouette inside circle crop
+      drawKoby(ctx, 526, 672, 4.15, {
+        stretchY: 1.03,
+        bend: -0.04,
+        lookX: 0.14,
+        lookY: -0.05,
+        handL: [-62, 16],
+        handR: [76, -34],
+        handTypeL: "fist",
+        handTypeR: "point",
+        bulb: COLORS.nerveCyan,
+        goggles: true,
+        apron: true,
+        mouth: "open",
+        hideLegs: true,
+        t: 0.4,
+      });
+
+      // Bubbling flask held cleanly right at Koby's left fist (x ≈ 526 - 62*4.15 = 269, y ≈ 672 + 16*4.15 = 738)
+      drawBubblingFlask(ctx, 266, 738, 1.48, -0.18);
+
+      // Re-draw a tiny amber knuckle overlay gripping the flask neck so it reads as genuinely held!
+      ctx.save();
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.arc(276, 686, 36, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Comic eureka sparkles inside circular crop
+      drawSparkle(ctx, 848, 412, 34, COLORS.acidLime);
+      drawSparkle(ctx, 790, 312, 20, COLORS.coralPulse);
+      drawSparkle(ctx, 232, 376, 22, COLORS.kobyAmber);
+
+      // Subtle paper grain & vignette
+      ctx.fillStyle = tex.darkGrain;
+      ctx.fillRect(0, 0, W, H);
+
+      const vg = ctx.createRadialGradient(540, 540, 380, 540, 540, 720);
+      vg.addColorStop(0, "rgba(0,0,0,0)");
+      vg.addColorStop(1, "rgba(6,4,16,0.34)");
+      ctx.fillStyle = vg;
+      ctx.fillRect(0, 0, W, H);
+
+      if (showGuides) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 77, 56, 0.9)";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([16, 12]);
+        ctx.beginPath();
+        ctx.arc(540, 540, 536, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 2. YOUTUBE BANNER (2560 x 1440 — Safe Area 1546 x 423 @ x=507..2053, y=508..931)
+    // ------------------------------------------------------------------------
+    function renderYouTubeBanner() {
+      const W = 2560;
+      const H = 1440;
+      canvas.width = W;
+      canvas.height = H;
+      const tex = getTextures(ctx);
+
+      // Warm Card base
+      ctx.fillStyle = COLORS.warmCard;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(25, 22, 36, 0.055)";
+      ctx.lineWidth = 2;
+      for (let gx = 0; gx < 1760; gx += 64) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 64) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(1760, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = tex.amberDots;
+      ctx.fillRect(0, 880, 1680, 560);
+
+      // Diagonal Dark Flip Cutaway Stage (right side)
+      const cutTopX = 1605;
+      const cutBotX = 1365;
+      const darkPoly = [
+        [cutTopX, 0],
+        [W, 0],
+        [W, H],
+        [cutBotX, H],
+      ];
+      polyPath(ctx, darkPoly);
+      const dg = ctx.createRadialGradient(1920, 720, 80, 1920, 720, 960);
+      dg.addColorStop(0, "#261E48");
+      dg.addColorStop(0.65, COLORS.darkCard);
+      dg.addColorStop(1, "#0E0B1C");
+      ctx.fillStyle = dg;
+      ctx.fill();
+
+      ctx.save();
+      polyPath(ctx, darkPoly);
+      ctx.clip();
+
+      ctx.save();
+      ctx.globalAlpha = 0.24;
+      [
+        [1590, 210, 82], [1735, 292, 82], [1880, 210, 82], [2025, 292, 82], [2170, 210, 82], [2315, 292, 82],
+        [2180, 620, 78], [2320, 700, 78], [2460, 620, 78], [2180, 780, 78], [2320, 860, 78],
+        [1590, 1180, 84], [1738, 1265, 84], [1886, 1180, 84], [2034, 1265, 84], [2182, 1180, 84], [2330, 1265, 84],
+      ].forEach(([cx, cy, cr]) => drawHexCell(ctx, cx, cy, cr, null, COLORS.violetCell, 5));
+      ctx.restore();
+
+      drawActionSpeedLines(ctx, 1765, 722, 0.12, COLORS.paperWhite, 0.15);
+
+      // Desktop right wing props (visible on Desktop & TV)
+      drawMicelleProp(ctx, 2245, 718, 108, 0.94);
+      drawMoleculeCluster(ctx, 2420, 565, 0.90, 0.85);
+      drawMoleculeCluster(ctx, 2150, 922, 0.78, 0.78);
+      // TV bleed molecules
+      drawMoleculeCluster(ctx, 1980, 315, 1.05, 0.65);
+      drawMoleculeCluster(ctx, 2280, 1160, 1.15, 0.62);
+      ctx.restore();
+
+      // Diagonal bold ink Coral + Cyan seam
+      const drawDiagStripe = (offset, width, color) => {
+        ctx.beginPath();
+        ctx.moveTo(cutTopX + offset, 0);
+        ctx.lineTo(cutTopX + offset + width, 0);
+        ctx.lineTo(cutBotX + offset + width, H);
+        ctx.lineTo(cutBotX + offset, H);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 7;
+        ctx.stroke();
+      };
+      drawDiagStripe(-16, 22, COLORS.coralPulse);
+      drawDiagStripe(6, 16, COLORS.nerveCyan);
+
+      // Left desktop wing warm props (x: 0..470)
+      rr(ctx, -40, 842, 485, 124, 22, COLORS.warmCounter, INK, 7);
+      drawCoffeeMugProp(ctx, 188, 794, 1.24);
+      drawLabMagnifier(ctx, 345, 646, 1.10, -0.32);
+      drawSparkle(ctx, 108, 608, 22, COLORS.kobyAmber);
+      drawSparkle(ctx, 412, 558, 16, COLORS.coralPulse);
+
+      // TV Top & Bottom subtle warm motifs
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      drawLabMagnifier(ctx, 840, 265, 1.32, 0.28);
+      drawCoffeeMugProp(ctx, 1250, 290, 1.12);
+      drawSparkle(ctx, 610, 290, 24, COLORS.coralPulse);
+      drawSparkle(ctx, 1140, 1175, 26, COLORS.nerveCyan);
+      drawSparkle(ctx, 720, 1190, 22, COLORS.kobyAmber);
+      ctx.restore();
+
+      // ----------------------------------------------------------------------
+      // SAFE AREA HERO COMPOSITION (x: 507..2053, y: 508..931 — ALL DEVICES!)
+      // ----------------------------------------------------------------------
+      const tx = 588;
+
+      // Vertical Coral Pulse accent bar
+      rr(ctx, tx - 30, 548, 14, 342, 7, COLORS.coralPulse, INK, 4.5);
+
+      // Kicker pill
+      rr(ctx, tx + 6, 548, 346, 46, 999, INK, null);
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.font = '800 20px "Plus Jakarta Sans"';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SAINS TUBUH & HARIAN", tx + 28, 572);
+
+      // Bold Bricolage Grotesque Wordmark "Lab [Koby]"
+      drawLabKobyWordmark(ctx, tx + 2, 682, 132);
+
+      // Crisp Plus Jakarta Sans Tagline
+      ctx.fillStyle = "#2A243B";
+      ctx.font = '800 34px "Plus Jakarta Sans"';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Eksperimen seru di balik hal sehari-hari.", tx + 4, 790);
+
+      // Two bold evergreen topic pills (Pillar A & Pillar B)
+      const drawTagPill = (px, py, label, bgCol) => {
+        ctx.font = '800 22px "Plus Jakarta Sans"';
+        const tw = ctx.measureText(label).width;
+        const pw = Math.ceil(tw + 48);
+        rr(ctx, px + 6, py + 6, pw, 48, 15, INK, null);
+        rr(ctx, px, py, pw, 48, 15, bgCol, INK, 5);
+        ctx.fillStyle = INK;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, px + 24, py + 25);
+        return pw;
+      };
+      const p1w = drawTagPill(tx + 4, 836, "Tubuh & Otak", COLORS.nerveCyan);
+      drawTagPill(tx + 24 + p1w, 836, "Dapur & Sains", COLORS.acidLime);
+
+      // Right-Center Hero Koby inside clean emblem burst (x: 1555..2010, y: 520..922)
+      drawEmblemBurst(ctx, 1765, 722, 198, 154, 146, COLORS.nerveCyan, "#251E46", 14, 7);
+
+      drawKoby(ctx, 1762, 744, 1.94, {
+        stretchY: 1.04,
+        bend: -0.09,
+        lookX: -0.22,
+        lookY: -0.04,
+        handL: [-76, -24],
+        handR: [72, 18],
+        handTypeL: "point",
+        handTypeR: "fist",
+        legLiftL: 10,
+        bulb: COLORS.nerveCyan,
+        goggles: true,
+        apron: true,
+        mouth: "open",
+        t: 0.5,
+      });
+
+      // Bubbling flask held cleanly in Koby's right hand (inside x <= 2020 safe zone)
+      drawBubblingFlask(ctx, 1916, 766, 0.95, 0.16);
+      ctx.save();
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.arc(1902, 738, 18, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      drawSparkle(ctx, 1598, 588, 22, COLORS.acidLime);
+      drawSparkle(ctx, 1966, 584, 18, COLORS.kobyAmber);
+      drawSparkle(ctx, 1602, 868, 16, COLORS.coralPulse);
+
+      ctx.fillStyle = tex.lightGrain;
+      ctx.fillRect(0, 0, W, H);
+
+      if (showGuides) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.85)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(0, 508, 2560, 423);
+        ctx.strokeStyle = "rgba(255, 77, 56, 0.95)";
+        ctx.lineWidth = 5;
+        ctx.setLineDash([18, 10]);
+        ctx.strokeRect(507, 508, 1546, 423);
+        ctx.restore();
+      }
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. FACEBOOK COVER (1640 x 624 — 2x 820x312; bottom-left avatar clear & mobile-safe center)
+    // ------------------------------------------------------------------------
+    function renderFacebookCover() {
+      const W = 1640;
+      const H = 624;
+      canvas.width = W;
+      canvas.height = H;
+      const tex = getTextures(ctx);
+
+      ctx.fillStyle = COLORS.warmCard;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(25, 22, 36, 0.055)";
+      ctx.lineWidth = 2;
+      for (let gx = 0; gx < 1180; gx += 52) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < H; gy += 52) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(1180, gy);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.fillStyle = tex.amberDots;
+      ctx.fillRect(0, 440, 1140, 190);
+
+      const cutTopX = 1090;
+      const cutBotX = 950;
+      const darkPoly = [
+        [cutTopX, 0],
+        [W, 0],
+        [W, H],
+        [cutBotX, H],
+      ];
+      polyPath(ctx, darkPoly);
+      const dg = ctx.createRadialGradient(1285, 312, 60, 1285, 312, 540);
+      dg.addColorStop(0, "#261E48");
+      dg.addColorStop(0.65, COLORS.darkCard);
+      dg.addColorStop(1, "#0E0B1C");
+      ctx.fillStyle = dg;
+      ctx.fill();
+
+      ctx.save();
+      polyPath(ctx, darkPoly);
+      ctx.clip();
+      ctx.save();
+      ctx.globalAlpha = 0.24;
+      [
+        [1140, 90, 62], [1252, 152, 62], [1364, 90, 62], [1476, 152, 62], [1588, 90, 62],
+        [1476, 465, 62], [1588, 525, 62], [1364, 530, 62],
+      ].forEach(([cx, cy, cr]) => drawHexCell(ctx, cx, cy, cr, null, COLORS.violetCell, 4.5));
+      ctx.restore();
+      drawActionSpeedLines(ctx, 1215, 324, 0.12, COLORS.paperWhite, 0.25);
+      drawMicelleProp(ctx, 1515, 290, 76, 0.9);
+      drawMoleculeCluster(ctx, 1545, 505, 0.68, 0.78);
+      ctx.restore();
+
+      const drawDiagStripe = (offset, width, color) => {
+        ctx.beginPath();
+        ctx.moveTo(cutTopX + offset, 0);
+        ctx.lineTo(cutTopX + offset + width, 0);
+        ctx.lineTo(cutBotX + offset + width, H);
+        ctx.lineTo(cutBotX + offset, H);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 6;
+        ctx.stroke();
+      };
+      drawDiagStripe(-14, 18, COLORS.coralPulse);
+      drawDiagStripe(4, 14, COLORS.nerveCyan);
+
+      // Upper-left decorative prop (bottom-left stays empty for FB avatar!)
+      drawLabMagnifier(ctx, 148, 175, 0.92, -0.32);
+      drawSparkle(ctx, 250, 118, 18, COLORS.kobyAmber);
+      drawSparkle(ctx, 84, 305, 14, COLORS.coralPulse);
+
+      // Center-Left Hero Typography (x: 342..960 — mobile safe & clear of FB avatar)
+      const tx = 352;
+      rr(ctx, tx - 28, 126, 12, 354, 6, COLORS.coralPulse, INK, 4);
+
+      rr(ctx, tx + 4, 126, 316, 44, 999, INK, null);
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.font = '800 18.5px "Plus Jakarta Sans"';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("SAINS TUBUH & HARIAN", tx + 24, 149);
+
+      drawLabKobyWordmark(ctx, tx, 252, 112);
+
+      ctx.fillStyle = "#2A243B";
+      ctx.font = '800 29px "Plus Jakarta Sans"';
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("Eksperimen seru di balik hal sehari-hari.", tx + 2, 354);
+
+      const drawTagPill = (px, py, label, bgCol) => {
+        ctx.font = '800 20px "Plus Jakarta Sans"';
+        const tw = ctx.measureText(label).width;
+        const pw = Math.ceil(tw + 42);
+        rr(ctx, px + 5, py + 5, pw, 44, 13, INK, null);
+        rr(ctx, px, py, pw, 44, 13, bgCol, INK, 4.5);
+        ctx.fillStyle = INK;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, px + 21, py + 23);
+        return pw;
+      };
+      const p1w = drawTagPill(tx + 2, 404, "Tubuh & Otak", COLORS.nerveCyan);
+      drawTagPill(tx + 20 + p1w, 404, "Dapur & Sains", COLORS.acidLime);
+
+      // Right Hero Koby inside clean emblem burst (x ≈ 1212, inside mobile 16:9 crop)
+      drawEmblemBurst(ctx, 1212, 326, 186, 146, 138, COLORS.nerveCyan, "#251E46", 14, 6.5);
+
+      drawKoby(ctx, 1210, 346, 1.88, {
+        stretchY: 1.04,
+        bend: -0.09,
+        lookX: -0.22,
+        lookY: -0.04,
+        handL: [-76, -24],
+        handR: [72, 18],
+        handTypeL: "point",
+        handTypeR: "fist",
+        legLiftL: 10,
+        bulb: COLORS.nerveCyan,
+        goggles: true,
+        apron: true,
+        mouth: "open",
+        t: 0.5,
+      });
+
+      drawBubblingFlask(ctx, 1358, 366, 0.90, 0.16);
+      ctx.save();
+      ctx.fillStyle = COLORS.kobyAmber;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(1344, 340, 17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      drawSparkle(ctx, 1066, 168, 20, COLORS.acidLime);
+      drawSparkle(ctx, 1384, 176, 16, COLORS.kobyAmber);
+      drawSparkle(ctx, 1072, 472, 14, COLORS.coralPulse);
+
+      ctx.fillStyle = tex.lightGrain;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "rgba(25, 22, 36, 0.10)";
+      ctx.lineWidth = 4;
+      rrPath(ctx, 18, 18, W - 36, H - 36, 26);
+      ctx.stroke();
+
+      if (showGuides) {
+        ctx.save();
+        ctx.strokeStyle = "rgba(255, 77, 56, 0.9)";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([14, 10]);
+        ctx.strokeRect(265, 0, 1110, 624);
+        ctx.strokeStyle = "rgba(44, 224, 194, 0.9)";
+        ctx.strokeRect(24, 340, 310, 284);
+        ctx.restore();
+      }
+    }
+
+    if (asset === "avatar") renderAvatar();
+    else if (asset === "youtube") renderYouTubeBanner();
+    else if (asset === "facebook") renderFacebookCover();
+    else renderAvatar();
+
+    window.__ready = true;
+  </script>
+</body>
+</html>
