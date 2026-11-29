@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Koby — Studies</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../assets/type.css" />
+  <style>
+    html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #161229; }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <script type="module">
+    import {
+      renderStudyHook,
+      renderStudyBrainFreeze,
+      renderStudySoapMicelle,
+      renderStudyCoffeeHabit,
+      renderPilot,
+    } from "../assets/scenes.js";
+
+    await document.fonts.load('800 64px "Bricolage Grotesque"');
+    await document.fonts.load('800 40px "Plus Jakarta Sans"');
+    await document.fonts.ready;
+
+    const ctx = document.getElementById("c").getContext("2d");
+    const params = new URLSearchParams(location.search);
+    const study = params.get("study");
+    const tParam = params.get("t");
+
+    if (tParam !== null) {
+      renderPilot(ctx, parseFloat(tParam));
+    } else if (study === "cutaway") {
+      renderStudyBrainFreeze(ctx);
+    } else if (study === "molecular") {
+      renderStudySoapMicelle(ctx);
+    } else if (study === "habit") {
+      renderStudyCoffeeHabit(ctx);
+    } else {
+      renderStudyHook(ctx);
+    }
+    window.__ready = true;
+  </script>
+</body>
+</html>

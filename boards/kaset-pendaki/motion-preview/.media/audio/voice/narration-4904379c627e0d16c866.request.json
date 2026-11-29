@@ -1,0 +1,26 @@
+{
+  "provider": "elevenlabs",
+  "voice": "CwhRBWXzGAHq8TQ4Fs17",
+  "model": "eleven_v4",
+  "request_sha256": "4904379c627e0d16c866cb7f2207dfd9d47ccff26955f26daf8e874042925710",
+  "path": ".media/audio/voice/narration-4904379c627e0d16c866.mp3",
+  "cache_hit": false,
+  "transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  },
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "ELEVENLABS_VOICE_ID"
+  },
+  "payload": {
+    "provider": "elevenlabs",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "text": "[low, hushed, deliberate] Rombongan mereka cuma berlima. Tapi di detik keempat belas kaset ini, ada satu orang lagi di belakangnya. [reflective, calm] Sebelum naik, Mbah penjaga pos sudah berpesan: jangan hitung ulang rombongan lewat tengah malam. [tense, quiet] Begitu rekaman dijeda, bayangan di luar tenda itu tak pernah bergerak.",
+    "language_code": "id",
+    "output_format": "mp3_44100_128"
+  },
+  "audio_sha256": "c6ce091a8a7903cc84beded4d54619ab2c5fa0b99ca8cf781f0cca41af5b59f5",
+  "alignment_sha256": "3780b15d98a725f461f66a4e166b93b7b8eb1b972ce45abdb91c0043872e21a5"
+}

@@ -1,0 +1,17 @@
+{
+  "provider": "elevenlabs",
+  "board": "kaset-pendaki",
+  "lang": "id",
+  "voice": "CwhRBWXzGAHq8TQ4Fs17",
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "ELEVENLABS_VOICE_ID"
+  },
+  "tts_model": "eleven_v4",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[low, hushed, deliberate] Rombongan mereka cuma berlima. Tapi di detik keempat belas kaset ini, ada satu orang lagi di belakangnya. [reflective, calm] Sebelum naik, Mbah penjaga pos sudah berpesan: jangan hitung ulang rombongan lewat tengah malam. [tense, quiet] Begitu rekaman dijeda, bayangan di luar tenda itu tak pernah bergerak."
+    }
+  ]
+}

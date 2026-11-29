@@ -33,6 +33,7 @@ boards/<slug>/
   EDITORIAL.md       Board-specific content and storytelling framework
   CONTRACT.json      Checkable production rules snapshotted by new productions
   ACCOUNTS.json      Publishing-account list inherited by new productions
+  AFFILIATE.json     Optional reusable affiliate product catalog (e.g. Shopee)
   AUDIO.json         Optional narration voice ID; null inherits the root default
   style-board.html   Editable static board source; another suitable source format is acceptable
   style-board.png    Inspected review image
@@ -108,7 +109,7 @@ Link the file from `DIRECTION.md` and record the user's voice selection there. T
 
 `ACCOUNTS.json` is the board's source of truth for default publishing targets. Keep it as UTF-8 JSON with two-space indentation, root `schema_version: 1`, and an `accounts` array. An empty array (or an older board without this file) means no configured targets. A board may have any number of accounts, across platforms or on the same platform; every listed account is a default target, not an alternative to choose among.
 
-Each account contains `provider: trypost`, `workspace_id`, `workspace_name`, `social_account_id`, `service` (the MCP platform value), and `handle` (the returned username). Resolve these against the connected workspace and paginated account list using available provider tools under the production's [publishing contract](../../shortform-production/references/publishing.md). Use exact provider-returned IDs. Account identity needs the user's selection or unambiguous board/account evidence; a connection's sole account is not a default for unrelated boards. Record selection provenance in `DIRECTION.md`. Keep credentials, tokens, live connection state, capabilities, and posting schedules out of this identity file; refresh those through MCP when delivering.
+Each account contains `provider: trypost`, `workspace_id`, `workspace_name`, `social_account_id`, `service` (the Trypost platform value), and `handle` (the returned username). Resolve these against the connected workspace and paginated account list using the active Trypost transport (REST API via `trypost.py` first, MCP fallback) under the production's [publishing contract](../../shortform-production/references/publishing.md#choose-the-trypost-transport). Use exact provider-returned IDs. Account identity needs the user's selection or unambiguous board/account evidence; a connection's sole account is not a default for unrelated boards. Record selection provenance in `DIRECTION.md`. Keep credentials, tokens, live connection state, capabilities, and posting schedules out of this identity file; refresh those through the active Trypost transport when delivering.
 
 Require nonempty identity fields and unique `(provider, workspace_id, social_account_id)` tuples. Validate JSON and identities before saving; preserve unrelated accounts on an addition or removal. Record unresolved requested accounts in `DIRECTION.md` rather than inventing IDs or inserting partial entries. An unavailable or malformed configuration must not silently shrink a requested target list.
 

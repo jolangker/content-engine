@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build in the Yard — Style Board</title>
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/DM-Sans.ttf") format("truetype");
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #F2F5F0;
+      --ink: #18262B;
+      --sky: #CFE4EE;
+      --sky-top: #6C9DB8;
+      --hill: #739A8B;
+      --grass: #6CA64D;
+      --soil: #6B4733;
+      --deep-soil: #3E291E;
+      --cedar: #B87A4B;
+      --water: #4EA8B8;
+      --liner: #285B6E;
+      --storm: #425268;
+      --siding: #E8ECE6;
+      --shingle: #48545F;
+      --amber: #FFB830;
+      --white: #FCFBF7;
+      --caption-outline: #1C1A18;
+      --rule: #C2CEC8;
+      --subtle: #44585F;
+      color: var(--ink);
+      background: var(--paper);
+      font: 500 16px/1.45 "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; padding: 46px 52px 45px; margin: auto; }
+    h1, h2, p, figure { margin: 0; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      align-items: end;
+      gap: 30px;
+      padding-bottom: 26px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h1 {
+      font-size: clamp(48px, 6.7vw, 93px);
+      font-weight: 900;
+      letter-spacing: -.045em;
+      line-height: .92;
+    }
+    .intro p { max-width: 40ch; color: var(--subtle); padding-bottom: 3px; }
+    .studies {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      padding-top: 27px;
+    }
+    .studies-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+      padding-top: 20px;
+    }
+    .portrait {
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--sky);
+      container-type: inline-size;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .cover-words, .caption {
+      position: absolute;
+      inset-inline: 8.148148%;
+      text-align: center;
+      color: var(--white);
+    }
+    .cover-words { top: 12.5%; }
+    .cover-words h2 {
+      font-weight: 900;
+      font-size: 7.037037cqw;
+      letter-spacing: -.045em;
+      line-height: .99;
+      text-shadow: 0 .22em .4em #14202659;
+    }
+    .cover-words strong, .caption strong { color: var(--amber); font-weight: inherit; }
+    .cover-words p {
+      display: inline-block;
+      margin-top: .85em;
+      padding: .32em .8em .38em;
+      background: var(--amber);
+      color: var(--ink);
+      border-radius: .32em;
+      font-size: 3.15cqw;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .caption {
+      top: 72.5%;
+      margin: 0;
+      font-size: 4.259259cqw;
+      font-weight: 800;
+      line-height: 1.12;
+      -webkit-text-stroke: .37037cqw var(--caption-outline);
+      paint-order: stroke fill;
+    }
+    figcaption { padding: 12px 0 0; font-weight: 800; font-size: 18px; line-height: 1.2; }
+    figcaption .study-name { font: inherit; }
+    figcaption .study-role {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, .92fr) minmax(0, 1.12fr);
+      gap: 44px;
+      border-top: 1px solid var(--rule);
+      margin-top: 29px;
+      padding-top: 23px;
+    }
+    .details h2 { font-size: 23px; letter-spacing: -.035em; font-weight: 900; line-height: 1.2; }
+    .details p { color: var(--subtle); font-size: 14px; margin-top: 7px; }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      margin: 15px 0 13px;
+    }
+    .swatch { display: block; min-width: 0; font-size: 12px; font-weight: 800; }
+    .swatch i { display: block; height: 35px; background: var(--swatch); margin-bottom: 5px; }
+    .swatch code { display: block; font: inherit; font-weight: 500; color: var(--subtle); }
+    .poses { margin-top: 13px; }
+    .pose-labels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 5px;
+      color: var(--subtle);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .rev {
+      border-top: 2px solid var(--ink);
+      margin-top: 34px;
+      padding-top: 22px;
+    }
+    .rev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+    .rev-head h2 { font-size: 34px; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
+    .rev-head p { color: var(--subtle); font-size: 14px; max-width: 54ch; }
+    .rev .studies { padding-top: 20px; }
+    .price-tag {
+      position: absolute;
+      left: 37.037037%;
+      top: 30.9375%;
+      width: 37.037037%;
+      transform: rotate(-3deg);
+      transform-origin: 50% 0;
+    }
+    .price-tag .string { position: absolute; left: calc(50% - .14cqw); top: 0; width: .28cqw; height: 5.55cqw; background: #2B3A42; }
+    .price-tag .body {
+      position: relative;
+      margin-top: 3.3cqw;
+      padding: 2.95cqw 1.6cqw 1.45cqw;
+      background: var(--white);
+      color: var(--ink);
+      border: .37cqw solid var(--caption-outline);
+      border-radius: 1.67cqw;
+      box-shadow: 0 .74cqw 0 #1C1A1840;
+      text-align: center;
+    }
+    .price-tag .hole { position: absolute; top: .93cqw; left: calc(50% - .74cqw); width: 1.48cqw; height: 1.48cqw; border-radius: 50%; background: #CFE4EE; border: .28cqw solid var(--caption-outline); }
+    .price-tag .sum { font-size: 3.52cqw; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+    .price-tag .total { display: inline-block; margin-top: .74cqw; padding: .3cqw 1.3cqw .5cqw; background: var(--amber); border-radius: 1cqw; font-size: 5cqw; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; }
+    .price-tag .note { font-size: 2.55cqw; font-weight: 700; color: var(--subtle); margin-top: .74cqw; line-height: 1.15; }
+    .thumb-panel {
+      position: absolute;
+      inset-inline: 7.4%;
+      top: 23.4%;
+      padding: 4.6cqw 4cqw 5cqw;
+      background: #1C1A18E6;
+      border-radius: 3cqw;
+      text-align: center;
+      color: var(--white);
+    }
+    .thumb-panel h2 { font-size: 9.2cqw; font-weight: 900; letter-spacing: -.045em; line-height: .98; }
+    .thumb-panel strong { color: var(--amber); font-weight: inherit; }
+    .crop-label {
+      position: absolute;
+      left: 3%;
+      font-size: 3.1cqw;
+      font-weight: 800;
+      color: var(--amber);
+      text-shadow: 0 0 .6cqw #000;
+    }
+    .rev-details {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 44px;
+      border-top: 1px solid var(--rule);
+      margin-top: 29px;
+      padding-top: 23px;
+    }
+    .rev-details h2 { font-size: 23px; letter-spacing: -.035em; font-weight: 900; line-height: 1.2; }
+    .rev-details p, .rev-details li { color: var(--subtle); font-size: 14px; }
+    .rev-details p { margin-top: 7px; }
+    .sfx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .sfx-chips span {
+      display: inline-block;
+      padding: 4px 9px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    @media (max-width: 1000px) {
+      main { padding-inline: 30px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 260px; }
+      .studies { gap: 15px; }
+      .details { gap: 25px; }
+    }
+    @media (max-width: 700px) {
+      main { padding: 27px 15px; max-width: 444px; }
+      .intro, .studies, .studies-two, .details, .rev-details { grid-template-columns: minmax(0, 1fr); }
+      .rev-head { display: block; }
+      .rev-head p { margin-top: 8px; }
+      .intro { gap: 13px; padding-bottom: 19px; }
+      h1 { font-size: clamp(43px, 11vw, 58px); }
+      .studies { gap: 23px; padding-top: 18px; }
+      .details { margin-top: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>Build in the Yard</h1>
+      <p>US suburban backyard homesteading — coops, raised beds, aquaponics, and soil/water loops. Crisp Morning Suburban palette, 4-plane 2.5D parallax, 1.15× delivery, and organic foley.</p>
+    </header>
+
+    <section class="studies" aria-label="Independent portrait studies across homesteading pillars">
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="raised-bed" role="img" aria-label="Cedar raised potato bed cutaway in a US suburban yard with cedar privacy fence and clapboard house"></canvas>
+          <div class="cover-words">
+            <h2>Build a cedar bed<br><strong>in your own yard</strong></h2>
+            <p>See how the loam holds moisture</p>
+          </div>
+        </div>
+        <figcaption><span class="study-name">Cedar potato bed</span><span class="study-role">Cover &amp; site overview (Garden beds)</span></figcaption>
+      </figure>
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="aquaponics" role="img" aria-label="IBC tote aquaponics cutaway with bell siphon draining gravel bed into tilapia tank"></canvas>
+          <p class="caption">Water rises, then<br><strong>drains clean.</strong></p>
+        </div>
+        <figcaption><span class="study-name">IBC aquaponics</span><span class="study-role">Mechanism close-up (Ponds &amp; aquaponics)</span></figcaption>
+      </figure>
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="coop" role="img" aria-label="Backyard cedar chicken coop cutaway showing dry litter, nesting eggs, and buried hardware-cloth apron blocking a tunnel"></canvas>
+          <p class="caption">Buried mesh<br><strong>stops the dig.</strong></p>
+        </div>
+        <figcaption><span class="study-name">Predator-proof coop</span><span class="study-role">Cutaway causality (Backyard livestock)</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="details" aria-label="Palette, typography, and motion poses">
+      <div>
+        <h2>Crisp Morning Suburban palette</h2>
+        <div class="palette" aria-label="Six primary scene roles">
+          <span class="swatch" style="--swatch: var(--sky)"><i></i>Morning sky<code>#CFE4EE</code></span>
+          <span class="swatch" style="--swatch: var(--grass)"><i></i>Lawn<code>#6CA64D</code></span>
+          <span class="swatch" style="--swatch: var(--soil)"><i></i>Garden loam<code>#6B4733</code></span>
+          <span class="swatch" style="--swatch: var(--cedar)"><i></i>Cedar<code>#B87A4B</code></span>
+          <span class="swatch" style="--swatch: var(--water)"><i></i>Water<code>#4EA8B8</code></span>
+          <span class="swatch" style="--swatch: var(--amber)"><i></i>Marigold<code>#FFB830</code></span>
+        </div>
+        <p>DM Sans 900 for covers/thumbnails and 800 for captions over calm dark loam (<code>#3E291E</code>). All sample copy and figures are illustrative.</p>
+      </div>
+      <div>
+        <h2>Follow the flow</h2>
+        <p>Hold the source (rain barrel), trace the drip route into the bed, then let root moisture register.</p>
+        <canvas class="poses" id="flow" width="1296" height="240" role="img" aria-label="Three static poses showing rain barrel water moving along a drip line into a cedar raised bed"></canvas>
+        <div class="pose-labels"><span>Show the source</span><span>Follow the route</span><span>Hold the result</span></div>
+      </div>
+    </section>
+
+    <section class="rev" aria-label="Value tag, thumbnail, and crop safety">
+      <div class="rev-head">
+        <h2>Grocery value tag, thumbnail &amp; 1.15× delivery</h2>
+        <p>USD figures are illustrative; productions verify yields and dated US retail/USDA prices in SOURCES.md.</p>
+      </div>
+      <div class="studies">
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="market" role="img" aria-label="Freshly dug potatoes weighed on a hanging scale beside the finished cedar raised bed"></canvas>
+            <div class="price-tag">
+              <span class="string"></span>
+              <div class="body">
+                <span class="hole"></span>
+                <p class="sum">18 lbs × $3.50/lb</p>
+                <p class="total">≈ $63</p>
+                <p class="note">est. US grocery value<br>Nov 2026</p>
+              </div>
+            </div>
+            <p class="caption">First harvest<br><strong>pays you back.</strong></p>
+          </div>
+          <figcaption><span class="study-name">Grocery value payoff</span><span class="study-role">World-anchored paper tag on cedar beam</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="thumbnail" role="img" aria-label="Thumbnail: finished cedar raised potato bed under dark headline panel"></canvas>
+            <div class="thumb-panel">
+              <h2>18 lbs of potatoes<br>from <strong>bare lawn</strong></h2>
+            </div>
+          </div>
+          <figcaption><span class="study-name">Thumbnail &amp; end card</span><span class="study-role">Shared PNG &amp; 0.5 s delivered end card</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="crop" role="img" aria-label="Thumbnail with 3:4 and 1:1 grid crop guides"></canvas>
+            <div class="thumb-panel">
+              <h2>18 lbs of potatoes<br>from <strong>bare lawn</strong></h2>
+            </div>
+            <span class="crop-label" style="top: 12.9%">3:4 grid crop</span>
+            <span class="crop-label" style="top: 22.3%">1:1 crop</span>
+          </div>
+          <figcaption><span class="study-name">Crop check</span><span class="study-role">Headline &amp; cedar bed stay inside 1:1 square</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rev" aria-label="Living 2.5D US world, 4-season weather, event camera and SFX">
+      <div class="rev-head">
+        <h2>Living 2.5D US yard, four-season weather &amp; organic SFX</h2>
+        <p>4-plane depth parallax with suburban US landmarks, reactive seasons including late frost, event-level camera grammar, and 16 inherited CC0/Pixabay organic SFX (BGM none).</p>
+      </div>
+      <div class="studies-two">
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="depth-layers" role="img" aria-label="Four-plane 2.5D depth parallax diagram over the US suburban backyard"></canvas>
+            <p class="caption">Living yard,<br>captions stay <strong>sharp.</strong></p>
+          </div>
+          <figcaption><span class="study-name">4-plane 2.5D depth parallax</span><span class="study-role">Sky (0.18×), pine horizon (0.45×), cedar fence/siding house/maple (0.80×), hero &amp; dark loam (1.00×)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="weather-time" role="img" aria-label="Three seasonal weather and time states across the same US suburban backyard"></canvas>
+          </div>
+          <figcaption><span class="study-name">Reactive four-season weather</span><span class="study-role">Crisp morning breeze, late-spring frost with hoop cloth, dusk storm with lit windows &amp; fireflies</span></figcaption>
+        </figure>
+      </div>
+      <div class="rev-details">
+        <div>
+          <h2>Event-driven camera grammar</h2>
+          <p>Camera reacts per interaction (no freezes &gt;3 s): snappy punch-ins (+10–25%), drip/harvest tracking, and 2–5 px micro-impact settles locked to foley transients.</p>
+          <canvas class="poses" id="event-camera" width="1296" height="240" role="img" aria-label="Three camera poses: living drift, punch-in with impact settle, and route tracking"></canvas>
+          <div class="pose-labels"><span>Living drift</span><span>Punch-in + settle</span><span>Follow route</span></div>
+        </div>
+        <div>
+          <h2>Inherited organic SFX kit (16 assets)</h2>
+          <p>Ported from <code>budidaya-di-halaman</code> Visual v5 (CC0/Pixabay first, loudnormed); expand hybrid for US-specific cues. Target 25–45 frame-locked cues per 1x episode, zero BGM.</p>
+          <div class="sfx-chips">
+            <span>dig-soil</span><span>wood-stake</span><span>tarp-rustle</span><span>fabric-net</span>
+            <span>pvc-snap</span><span>water-pour</span><span>water-splash</span><span>water-drain</span>
+            <span>water-bubbles</span><span>rain-shower</span><span>pellet-scatter</span><span>scale-chain</span>
+            <span>yard-ambience</span><span>cam-whoosh</span><span>tag-click</span><span>tag-pop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/world-v5.js"></script>
+  <script src="assets/studies.js"></script>
+  <script src="assets/studies-r6.js"></script>
+  <script src="assets/studies-v5.js"></script>
+</body>
+</html>
