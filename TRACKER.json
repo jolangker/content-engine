@@ -36,6 +36,11 @@
       "path": "boards/scam-autopsy"
     },
     {
+      "slug": "build-in-the-yard",
+      "status": "approved",
+      "path": "boards/build-in-the-yard"
+    },
+    {
       "slug": "lab-koby",
       "status": "approved",
       "path": "boards/lab-koby"
@@ -409,6 +414,30 @@
       "stage": "publishing",
       "status": "complete",
       "path": "productions/paylater-dilarang-total"
+    },
+    {
+      "slug": "rumah-walet-mini-halaman",
+      "topic": "Backyard mini swiftlet house (Aerodramus fuciphagus / RBW mini): bare-yard brick tower build, dark light-baffle partition, downward elbow PVC vents, shallow floor water basin, grooved wood nesting planks, calm indoor nesting audio, smooth zinc anti-gecko frame, fledgling-safe midday harvest and first weighed 100 g harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/rumah-walet-mini-halaman"
+    },
+    {
+      "slug": "kumbung-jamur-tiram-di-halaman",
+      "topic": "Backyard mini oyster mushroom house (kumbung jamur tiram, Pleurotus ostreatus, 100 baglogs): bare-yard bamboo rack build, sloping shade roof and paranet walls, damp sand floor and misting, extended rain eaves, meshed cross-ventilation, yellow sticky traps, green mold isolation and spacing, clean root harvest and weighed first flush",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kumbung-jamur-tiram-di-halaman"
+    },
+    {
+      "slug": "menara-cabai-poros-kompos",
+      "topic": "Backyard vertical bird's eye chili (Capsicum frutescens) barrel compost tower: pocketed drum build, central perforated PVC worm-compost core, fly-tight cap, brick stand and leachate catch basin, coconut-coir pocket mulch, curved clear rain canopy, yellow sticky whitefly trap, circular bamboo branch support hoop and weighed multi-pick harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/menara-cabai-poros-kompos"
     }
   ]
 }
