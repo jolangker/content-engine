@@ -1,11 +1,15 @@
-// Lab Koby — Four Independent 1080x1920 Static Studies + 17.2s High-Impact Narrated Motion Pilot (Afri Voice).
-// Pure deterministic functions of time `t`.
+// Lab Koby v2 — Four Independent 1080x1920 Static Studies + 17.2s High-Impact Narrated Motion Pilot (Afri Voice).
+// Powered by MarkKit + MotionKit: caption-safe Camera2D, impulseTrain wall flex, OKLCH shifts,
+// laggedFollowThrough antennae, drawSmearArc, drawDappledLight, drawContactShadow, drawSpecularSweep,
+// darkMode Koby sticker rim, 3-layer cutaways, and zero-scale(0) oversize callout entrances.
 
 import {
   W,
   H,
   COLORS,
   INK,
+  MarkKit,
+  MotionKit,
   clamp,
   clamp01,
   lerp,
@@ -15,9 +19,13 @@ import {
   easeInOutQuart,
   logZoom,
   springAt,
+  createLabCamera,
   getTextures,
   rr,
   polyPath,
+  drawAnchoredHatch,
+  drawTaperedSplineArrow,
+  drawDarkGridStage,
   finishTexturedCardFrame,
   drawKoby,
   drawAsymHeader,
@@ -28,13 +36,13 @@ import {
   drawCalloutC2,
   drawCalloutC3,
   drawCalloutC4,
-  getCameraImpact,
   drawImpactStarburst,
   drawActionSpeedLines,
   drawElectricStingSpikes,
+  renderTransition,
 } from "./kit.js";
 
-// Exact measured word timestamps from ElevenLabs eleven_v4 Afri take (request 5906e9d3ed75ca11c1b2, 16.64s, 50 words)
+// Exact measured word timestamps from approved ElevenLabs eleven_v4 Afri take (request 5906e9d3ed75ca11c1b2, 16.64s, 50 words)
 export const PILOT_WORDS = [
   { word: "Baru", start: 0.08, end: 0.28 },
   { word: "ngiris", start: 0.32, end: 0.56 },
@@ -90,85 +98,183 @@ export const PILOT_WORDS = [
 
 const PILOT_GROUPS = buildCaptionGroups(PILOT_WORDS, 5, 28);
 
-// Camera Trauma Shake & Snap-Zoom Impact Schedule (locked to Afri's punch words!)
-const PILOT_CAMERA_HITS = [
-  { t: 0.50, amp: 18, zoom: 0.045 }, // Chop 1 on "ngiris"
-  { t: 1.75, amp: 14, zoom: 0.032 }, // Chop 2
-  { t: 2.86, amp: 20, zoom: 0.052 }, // Tear flood shock on "banjir!"
-  { t: 7.46, amp: 26, zoom: 0.068 }, // Massive cell explosion on "pecah!"
-  { t: 12.10, amp: 24, zoom: 0.062 }, // Corneal acid sting on "perih banget!"
-  { t: 13.06, amp: 18, zoom: 0.045 }, // Ice-water splash match-cut
-];
+// Caption-Safe MotionKit Camera2D with damped trauma shakes & subtle snap-zoom kicks
+const PILOT_CAMERA = createLabCamera({
+  keyframes: [
+    { t: 0.0, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 0.48, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 0.56, x: 560, y: 965, zoom: 1.045, ease: "expo.out", focusBottomY: 1480 },
+    { t: 1.15, x: 540, y: 960, zoom: 1.0, ease: "power2.inOut", focusBottomY: 1480 },
+    { t: 2.84, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 2.96, x: 515, y: 950, zoom: 1.055, ease: "expo.out", focusBottomY: 1480 },
+    { t: 3.85, x: 540, y: 960, zoom: 1.01, ease: "power2.inOut", focusBottomY: 1480 },
+    { t: 4.86, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 7.46, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 7.56, x: 565, y: 970, zoom: 1.065, ease: "expo.out", focusBottomY: 1480 },
+    { t: 8.35, x: 540, y: 960, zoom: 1.0, ease: "power2.inOut", focusBottomY: 1480 },
+    { t: 12.1, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+    { t: 12.22, x: 520, y: 945, zoom: 1.06, ease: "expo.out", focusBottomY: 1480 },
+    { t: 12.95, x: 540, y: 960, zoom: 1.0, ease: "power2.inOut", focusBottomY: 1480 },
+    { t: 17.2, x: 540, y: 960, zoom: 1.0, focusBottomY: 1480 },
+  ],
+  shakes: [
+    { t: 0.5, amp: 16, rotAmp: 0.008, decay: 16, freq: 44, seed: 101 },
+    { t: 1.75, amp: 13, rotAmp: 0.006, decay: 16, freq: 42, seed: 102 },
+    { t: 2.86, amp: 19, rotAmp: 0.01, decay: 15, freq: 46, seed: 103 },
+    { t: 7.46, amp: 24, rotAmp: 0.012, decay: 14, freq: 48, seed: 104 },
+    { t: 12.1, amp: 22, rotAmp: 0.011, decay: 14, freq: 48, seed: 105 },
+    { t: 13.06, amp: 16, rotAmp: 0.008, decay: 15, freq: 42, seed: 106 },
+  ],
+});
+
+// Pure deterministic knife height function (anticipate pullback -> swift chop!)
+function knifeOffsetAt(t) {
+  const c1 =
+    t >= 0.24 && t <= 0.72
+      ? MotionKit.anticipateThenMove(t, { t0: 0.24, duration: 0.28, from: 0, to: 62, anticipateFrac: 0.28, pullBack: 0.28, ease: "expo.out" }) *
+        (1 - prog(t, 0.56, 0.72))
+      : 0;
+  const c2 =
+    t >= 1.5 && t <= 1.98
+      ? MotionKit.anticipateThenMove(t, { t0: 1.5, duration: 0.28, from: 0, to: 58, anticipateFrac: 0.28, pullBack: 0.28, ease: "expo.out" }) *
+        (1 - prog(t, 1.82, 1.98))
+      : 0;
+  return Math.max(c1, c2);
+}
+
+// Pure deterministic Koby jump/recoil height for laggedFollowThrough antennae!
+function kobyRecoilY(t) {
+  if (t >= 2.84 && t < 3.45) {
+    return -36 * Math.sin(prog(t, 2.84, 3.35) * Math.PI);
+  }
+  return 0;
+}
 
 // ============================================================================
-// PILOT SCENE STAGES (1080 x 1920) WITH ANIME/CARTOON IMPACT EFFECTS
+// PILOT SCENE 1: INHABITED 5-LAYER KITCHEN HOOK (DAPPLED LIGHT + SMEAR + GLINT)
 // ============================================================================
-function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
+function drawKitchenStage(ctx, t, headerAlpha = 1) {
   const tex = getTextures(ctx);
   ctx.save();
-  if (portalZoom > 1.001) {
-    const px = 736;
-    const py = 1068;
-    ctx.translate(px, py);
-    ctx.scale(portalZoom, portalZoom);
-    ctx.translate(-px, -py);
-  }
 
   ctx.fillStyle = COLORS.warmCard;
   ctx.fillRect(-400, -400, W + 800, H + 800);
 
-  ctx.fillStyle = "rgba(255, 192, 72, 0.16)";
-  polyPath(ctx, [
-    [460, 0],
-    [1080, 260],
-    [1080, 940],
-    [260, 580],
-  ]);
-  ctx.fill();
-
+  // Layer 1: Architectural backsplash tiles + dappled warm sunlight + spice shelf + copper skillet
   ctx.strokeStyle = "rgba(25,22,36,0.065)";
   ctx.lineWidth = 3;
-  for (let y = 460; y < 1120; y += 78) {
+  for (let y = 420; y < 1120; y += 78) {
     ctx.beginPath();
-    ctx.moveTo(360, y);
-    ctx.lineTo(W, y);
+    ctx.moveTo(40, y);
+    ctx.lineTo(W - 40, y);
     ctx.stroke();
   }
+  for (let x = 140; x < W; x += 156) {
+    for (let row = 0; row < 8; row++) {
+      const y0 = 420 + row * 78;
+      const ox = (row % 2) * 78;
+      ctx.beginPath();
+      ctx.moveTo(x + ox, y0);
+      ctx.lineTo(x + ox, y0 + 78);
+      ctx.stroke();
+    }
+  }
 
-  // Hanging Copper Skillet
+  // Deterministic Dappled Morning Sunbeams (MotionKit)
+  MotionKit.drawDappledLight(ctx, { x: 220, y: 0, width: 860, height: 1120 }, {
+    count: 5,
+    angleDeg: -24,
+    alpha: 0.16,
+    time: t,
+    drift: 8,
+    color: "#FFE08A",
+    seed: "kitchen-sun",
+  });
+
+  // Wall Spice Shelf + Ceramic Jars (Inhabited Kitchen Backdrop)
+  rr(ctx, 560, 468, 430, 24, 9, "#B4723C", INK, 6);
+  // Salt & Pepper Jars with grounded shelf shadows
+  MotionKit.drawContactShadow(ctx, 634, 468, 36, 8, { alpha: 0.22 });
+  rr(ctx, 602, 392, 64, 76, 14, COLORS.paperWhite, INK, 5.5);
+  rr(ctx, 608, 378, 52, 18, 6, COLORS.warmTeal, INK, 5);
+  rr(ctx, 616, 420, 36, 22, 6, "#E2E8F0", null);
+
+  MotionKit.drawContactShadow(ctx, 720, 468, 32, 8, { alpha: 0.22 });
+  rr(ctx, 692, 404, 56, 64, 14, "#FDE68A", INK, 5.5);
+  rr(ctx, 698, 390, 44, 17, 6, COLORS.coralPulse, INK, 5);
+
+  // Hanging Copper Skillet + Wooden Spatula Rail
   ctx.strokeStyle = INK;
   ctx.lineWidth = 7.5;
+  ctx.lineCap = "round";
   ctx.beginPath();
-  ctx.moveTo(710, 340);
-  ctx.lineTo(995, 340);
-  ctx.moveTo(880, 340);
-  ctx.lineTo(880, 430);
+  ctx.moveTo(780, 342);
+  ctx.lineTo(995, 342);
+  ctx.moveTo(908, 342);
+  ctx.lineTo(908, 438);
+  ctx.moveTo(818, 342);
+  ctx.lineTo(818, 420);
   ctx.stroke();
+
+  // Spatula
+  rr(ctx, 804, 412, 28, 62, 8, "#D99B66", INK, 5);
+
+  // Copper skillet
   ctx.fillStyle = "#EA580C";
   ctx.beginPath();
-  ctx.arc(880, 494, 64, 0, Math.PI * 2);
+  ctx.arc(908, 502, 64, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = "#FDBA74";
   ctx.beginPath();
-  ctx.arc(880, 494, 38, 0, Math.PI * 2);
+  ctx.arc(908, 502, 38, 0, Math.PI * 2);
   ctx.fill();
+  // Specular highlight arc on skillet
+  ctx.strokeStyle = "rgba(255,255,255,0.65)";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.arc(908, 502, 50, -Math.PI * 0.78, -Math.PI * 0.38);
+  ctx.stroke();
 
-  // Sharp Chop Strikes at t=0.50s and t=1.75s!
-  const chop1 = Math.sin(clamp((t - 0.32) / 0.32, 0, 1) * Math.PI);
-  const chop2 = Math.sin(clamp((t - 1.58) / 0.32, 0, 1) * Math.PI);
-  const chop = Math.max(chop1, chop2) * 56;
-
-  // Tear Shock Recoil on "banjir air mata?!" (t >= 2.84s)
-  const tearShock = t >= 2.84 ? springAt(t - 2.84, 18, 0.52) : 0;
-  const kStretch = t >= 2.84 && t < 3.12 ? 1.22 : 1.0 - chop * 0.002;
+  // Layer 2: Impact Starburst BACK layer (behind Koby & onion so focal subjects stay 100% crisp!)
+  drawImpactStarburst(ctx, 736, 1005, t - 0.5, {
+    dur: 0.4,
+    radius: 175,
+    color: COLORS.coralPulse,
+    innerColor: COLORS.kobyAmber,
+    ringColor: COLORS.acidLime,
+    layer: "back",
+  });
+  drawImpactStarburst(ctx, 736, 1005, t - 1.75, {
+    dur: 0.36,
+    radius: 150,
+    color: COLORS.kobyAmber,
+    innerColor: "#FFFFFF",
+    ringColor: COLORS.acidLime,
+    layer: "back",
+  });
+  drawImpactStarburst(ctx, 290, 860, t - 2.86, {
+    dur: 0.42,
+    radius: 170,
+    color: COLORS.skyCryo,
+    innerColor: "#FFFFFF",
+    ringColor: COLORS.skyCryo,
+    layer: "back",
+  });
 
   // Electric Pain/Tear Spikes behind Koby's head when tears burst!
   if (t >= 2.84 && t < 3.92) {
     drawElectricStingSpikes(ctx, 278, 800, 150, 1 - prog(t, 3.55, 3.92), COLORS.skyCryo, t);
   }
 
-  drawKoby(ctx, 278, 978 - (t >= 2.84 && t < 3.08 ? 28 : 0), 2.82, {
+  // Koby with laggedFollowThrough neural antennae!
+  const chop = knifeOffsetAt(t);
+  const tearShock = t >= 2.84 ? springAt(t - 2.84, 18, 0.58) : 0;
+  const kyOff = kobyRecoilY(t);
+  const antFollowY = MotionKit.laggedFollowThrough(kobyRecoilY, t, { lag: 0.11, samples: 5 }) - kyOff;
+  const kStretch = t >= 2.84 && t < 3.16 ? 1.2 : 1.0 - chop * 0.0022;
+
+  drawKoby(ctx, 278, 978 + kyOff, 2.82, {
     stretchY: kStretch,
     bend: t >= 2.84 ? -0.16 * tearShock : 0.14,
     apron: true,
@@ -176,7 +282,8 @@ function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
     lookX: 0.44,
     lookY: t >= 2.84 ? -0.1 : 0.14,
     handL: t >= 2.84 ? [-68, -28] : [-54, 42],
-    handR: [80, 8 + chop * 0.32],
+    handR: [80, 6 + chop * 0.36],
+    antLagY: antFollowY * 0.45,
     eyes: t >= 2.84 ? "freeze" : "normal",
     tears: t >= 2.05 ? 1 : 0,
     bulb: t >= 2.84 ? COLORS.coralPulse : t >= 2.05 ? COLORS.skyCryo : COLORS.kobyAmber,
@@ -208,10 +315,25 @@ function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
   rr(ctx, 456, 1255, 552, 290, 22, "#64748B", INK, 7);
   rr(ctx, 682, 1310, 98, 22, 11, COLORS.kobyAmber, INK, 5.5);
 
-  // Butcher Block + Whole Onion + Halved Onion
+  // Grounded Contact Shadow under Butcher Block
+  MotionKit.drawContactShadow(ctx, 730, 1178, 290, 22, { alpha: 0.28 });
+
+  // Butcher Block + Part-Anchored Wood Hatching
   rr(ctx, 452, 1106, 556, 66, 16, "#B4723C", INK, 7.5);
+  drawAnchoredHatch(
+    ctx,
+    [
+      [464, 1114],
+      [996, 1114],
+      [996, 1164],
+      [464, 1164],
+    ],
+    { spacing: 18, angleDeg: -14, color: "rgba(69, 34, 14, 0.22)", lineWidth: 2.2, seed: 51 }
+  );
   rr(ctx, 452, 1048, 556, 68, 16, "#DF9E63", INK, 7.5);
 
+  // Whole Red Onion + Contact Shadow
+  MotionKit.drawContactShadow(ctx, 908, 1076, 68, 14, { alpha: 0.28 });
   ctx.fillStyle = "#9D174D";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 7;
@@ -227,8 +349,10 @@ function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
   ctx.fill();
   ctx.stroke();
 
+  // Halved Red Onion (3-layer cross-section clearly visible in front of starburst!)
   const ox = 736;
   const oy = 1074;
+  MotionKit.drawContactShadow(ctx, ox, oy + 6, 112, 14, { alpha: 0.3 });
   ctx.beginPath();
   ctx.arc(ox, oy, 104, Math.PI, 0);
   ctx.closePath();
@@ -253,77 +377,108 @@ function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
   ctx.fillStyle = COLORS.darkCard;
   ctx.fill();
 
-  // Chef Knife Slicing Down
-  ctx.save();
-  ctx.translate(596, 886 + chop);
-  ctx.rotate(0.15 - chop * 0.003);
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  ctx.lineTo(238, 22);
-  ctx.quadraticCurveTo(202, 88, 0, 70);
-  ctx.closePath();
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fill();
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = INK;
-  ctx.stroke();
-  ctx.fillStyle = "#FFFFFF";
-  polyPath(ctx, [
-    [48, 10],
-    [88, 14],
-    [58, 64],
-    [24, 60],
-  ]);
-  ctx.fill();
-  rr(ctx, -104, -10, 110, 36, 12, "#272438", INK, 6.5);
-  ctx.restore();
+  // Chef Knife with Deterministic Motion Smear Arc + Specular Glint Sweep!
+  const drawKnifeAt = (c, sampleT) => {
+    const ch = knifeOffsetAt(sampleT);
+    c.save();
+    c.translate(596, 876 + ch);
+    c.rotate(0.15 - ch * 0.003);
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(238, 22);
+    c.quadraticCurveTo(202, 88, 0, 70);
+    c.closePath();
+    c.fillStyle = "#E2E8F0";
+    c.fill();
+    c.lineWidth = 7;
+    c.strokeStyle = INK;
+    c.stroke();
 
-  // IMPACT STARBURST #1 & #1b ON KNIFE CHOP!
-  drawImpactStarburst(ctx, 736, 1020, t - 0.50, {
-    dur: 0.38,
-    radius: 175,
+    // Specular metallic sheen sweep across blade
+    const sheenP = (sampleT * 0.85 + 0.35) % 1;
+    MotionKit.drawSpecularSweep(
+      c,
+      [
+        [4, 4],
+        [230, 24],
+        [192, 82],
+        [4, 66],
+      ],
+      sheenP,
+      { bandWidth: 28, alpha: 0.72, angleDeg: -26 }
+    );
+    rr(c, -104, -10, 110, 36, 12, "#272438", INK, 6.5);
+    c.restore();
+  };
+  MotionKit.drawSmearArc(ctx, drawKnifeAt, t, { steps: 3, spanSec: 0.055, maxAlpha: 0.24 });
+
+  // Front Shockwave Rings & Contact Sparks (crisp without hiding the onion!)
+  drawImpactStarburst(ctx, 736, 1005, t - 0.5, {
+    dur: 0.4,
+    radius: 165,
     color: COLORS.coralPulse,
     innerColor: COLORS.kobyAmber,
     ringColor: COLORS.acidLime,
+    layer: "front",
   });
-  drawImpactStarburst(ctx, 736, 1020, t - 1.75, {
-    dur: 0.34,
+  drawImpactStarburst(ctx, 736, 1005, t - 1.75, {
+    dur: 0.36,
     radius: 145,
     color: COLORS.kobyAmber,
     innerColor: "#FFFFFF",
     ringColor: COLORS.acidLime,
+    layer: "front",
   });
-  // IMPACT STARBURST #2 ON TEAR FLOOD!
   drawImpactStarburst(ctx, 290, 860, t - 2.86, {
-    dur: 0.40,
-    radius: 165,
+    dur: 0.42,
+    radius: 160,
     color: COLORS.skyCryo,
     innerColor: "#FFFFFF",
     ringColor: COLORS.skyCryo,
+    layer: "front",
   });
 
-  // Rising Sulfur Bubbles
-  if (t > 0.52) {
+  // Self-Drawing Tapered Sulfur Vapor Trails + Molecules (MarkKit + MotionKit Spline!)
+  if (t > 0.48) {
+    const trailP = clamp01((t - 0.48) / 0.65);
+    const sp1 = MotionKit.createSpline([
+      [718, 975],
+      [620, 860],
+      [485, 815],
+      [382, 745],
+    ]);
+    const pts1 = sp1.slice(0, trailP, 8);
+    if (pts1.length >= 2) {
+      MarkKit.drawTaperedStroke(ctx, pts1, {
+        width: 11,
+        color: "rgba(200, 245, 59, 0.75)",
+        taperStart: 0.28,
+        taperEnd: 0.35,
+        wobble: 1.4,
+        seed: 71,
+      });
+    }
     for (let g = 0; g < 4; g++) {
       const u = (t * 0.78 + g * 0.25) % 1;
-      const gx = lerp(736, 375, u) + Math.sin(u * 8 + g) * 28;
-      const gy = lerp(995, 730, u);
+      const pt = sp1.pointAt(u);
+      const gx = pt[0] + Math.sin(u * 8 + g) * 20;
+      const gy = pt[1] + Math.cos(u * 6 + g) * 14;
       ctx.save();
-      ctx.globalAlpha = Math.sin(u * Math.PI) * 0.88 * headerAlpha;
+      ctx.globalAlpha = Math.sin(u * Math.PI) * 0.92 * headerAlpha;
       ctx.fillStyle = COLORS.acidLime;
       ctx.strokeStyle = INK;
-      ctx.lineWidth = 4;
+      ctx.lineWidth = 4.5;
       ctx.beginPath();
-      ctx.arc(gx, gy, 14 + u * 10, 0, Math.PI * 2);
+      ctx.arc(gx, gy, 14 + u * 8, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
       ctx.restore();
     }
   }
 
-  // Anime Perimeter Speed-Lines on "banjir air mata?!" shock!
+  // Anime Perimeter Speed-Lines layered UNDER header
   if (t >= 2.84 && t < 3.65 && headerAlpha > 0.8) {
-    drawActionSpeedLines(ctx, 290, 860, (1 - prog(t, 3.15, 3.65)) * 0.55, INK, t);
+    drawActionSpeedLines(ctx, 290, 860, (1 - prog(t, 3.15, 3.65)) * 0.5, INK, t);
   }
 
   drawAsymHeader(
@@ -341,95 +496,115 @@ function drawKitchenStage(ctx, t, portalZoom = 1, headerAlpha = 1) {
   ctx.restore();
 }
 
+// ============================================================================
+// PILOT SCENES 2 & 3: DARK-FLIP 3-LAYER CELL & CORNEA CUTAWAYS (OKLCH + IMPULSE)
+// ============================================================================
 const SCENE3_CAM_Y = -2080;
 function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   const panP = clamp(-camY / -SCENE3_CAM_Y, 0, 1);
   ctx.save();
-  ctx.fillStyle = COLORS.darkCard;
-  ctx.fillRect(0, 0, W, H);
 
-  ctx.save();
-  ctx.translate(0, -camY * 0.45);
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
-  ctx.lineWidth = 2.2;
-  for (let x = 90; x < W; x += 120) {
-    for (let y = -2400; y < 2100; y += 120) {
-      ctx.beginPath();
-      ctx.moveTo(x - 9, y);
-      ctx.lineTo(x + 9, y);
-      ctx.moveTo(x, y - 9);
-      ctx.lineTo(x, y + 9);
-      ctx.stroke();
-    }
+  // Reusable #161229 Dark Grid + Bokeh Stage
+  drawDarkGridStage(ctx, camY, {
+    glowX: lerp(710, 370, panP),
+    glowY: lerp(1160, 700, panP),
+    glowRgba: panP < 0.5 ? "rgba(168, 85, 247, 0.26)" : "rgba(56, 189, 248, 0.24)",
+    t,
+    seed: 202,
+  });
+
+  // Screen-Space Anime Speed-Lines layered UNDER top callouts & headers!
+  if (t >= 7.46 && t < 8.05) {
+    drawActionSpeedLines(ctx, 660, 1090, (1 - prog(t, 7.65, 8.05)) * 0.55, COLORS.acidLime, t);
   }
-  ctx.restore();
+  if (panP > 0.08 && panP < 0.92) {
+    drawActionSpeedLines(ctx, W / 2, 180, Math.sin(panP * Math.PI) * 0.42, COLORS.skyCryo, t);
+  }
+  if (t >= 12.1 && t < 12.68) {
+    drawActionSpeedLines(ctx, 585, 730, (1 - prog(t, 12.3, 12.68)) * 0.55, COLORS.coralPulse, t);
+  }
 
   ctx.save();
   ctx.translate(W / 2, H / 2);
   ctx.scale(enterScale, enterScale);
   ctx.translate(-W / 2, -H / 2 - camY);
 
-  // ---- LOWER ZONE (Scene 2: Onion Cells + Explosive Rupture on "pecah!" at t=7.46s) ----
-  const g2 = ctx.createRadialGradient(710, 1160, 40, 710, 1160, 560);
-  g2.addColorStop(0, "rgba(168, 85, 247, 0.26)");
-  g2.addColorStop(1, "rgba(168, 85, 247, 0)");
-  ctx.fillStyle = g2;
-  ctx.beginPath();
-  ctx.arc(710, 1160, 560, 0, Math.PI * 2);
-  ctx.fill();
+  // ---- LOWER ZONE (Scene 2: 3-Layer Onion Cells + ImpulseTrain Wall Flex + OKLCH Burst Tint) ----
+  const wallFlex = MotionKit.impulseTrain(t, [{ t: 7.46, amp: 42, omega: 24, zeta: 0.46 }]);
+  const burstMix = clamp01((t - 7.36) / 0.45);
+  const rupturedFill = MotionKit.lerpOklch("#A855F7", "#FF4D38", burstMix);
+  const rupturedWall = MotionKit.lerpOklch("#4C1D95", "#881337", burstMix);
 
-  const burstPush = t >= 7.46 ? Math.exp(-(t - 7.46) * 8) * 38 : 0;
-  for (let row = 0; row < 3; row++) {
-    for (let col = 0; col < 4; col++) {
-      const baseCx = 395 + col * 186 + (row % 2) * 48;
-      const pushDir = baseCx < 660 ? -1 : 1;
-      const cx = baseCx + pushDir * burstPush * (Math.abs(baseCx - 660) < 160 ? 1 : 0.4);
-      const cy = 1045 + row * 130;
-      const hit = Math.abs(baseCx - 660) < 102;
-      rr(ctx, cx - 84, cy - 56, 168, 112, 24, hit ? "#701A75" : "#4C1D95", INK, 7);
-      rr(ctx, cx - 66, cy - 38, 132, 76, 16, hit ? "#F43F5E" : COLORS.violetCell, "#3B0764", 4);
-      ctx.fillStyle = "#FDE047";
-      ctx.beginPath();
-      ctx.arc(cx + 36, cy + 12, 9, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.beginPath();
-      ctx.ellipse(cx - 24, cy - 18, 24, 8, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // Knife Wedge Slamming Deeper at t=7.46s ("pecah!")
-  const slam = t >= 7.46 ? springAt(t - 7.46, 20, 0.55) * 65 : Math.sin(t * 5) * 14;
-  polyPath(ctx, [
-    [602, 825 + slam],
-    [718, 825 + slam],
-    [660, 1195 + slam],
-  ]);
-  ctx.fillStyle = "#E2E8F0";
-  ctx.fill();
-  ctx.lineWidth = 7.5;
-  ctx.strokeStyle = INK;
-  ctx.stroke();
-
-  // MASSIVE CELL RUPTURE IMPACT STARBURST AT t = 7.46s ("pecah!")
+  // Back Burst behind ruptured cells
   drawImpactStarburst(ctx, 660, 1090, t - 7.46, {
     dur: 0.48,
     radius: 265,
     color: COLORS.acidLime,
     innerColor: "#FFFFFF",
     ringColor: COLORS.coralPulse,
+    layer: "back",
   });
 
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      const baseCx = 395 + col * 186 + (row % 2) * 48;
+      const pushDir = baseCx < 660 ? -1 : 1;
+      const hit = Math.abs(baseCx - 660) < 102;
+      const cx = baseCx + pushDir * wallFlex * (hit ? 1.0 : 0.35);
+      const cy = 1045 + row * 130;
+      // Layer 1: Housing-back outer cell wall
+      rr(ctx, cx - 84, cy - 56, 168, 112, 24, hit ? rupturedWall : "#4C1D95", INK, 7);
+      // Layer 2: Active vacuole fluid + enzyme nuclei (OKLCH tinted on rupture!)
+      rr(ctx, cx - 66, cy - 38, 132, 76, 16, hit ? rupturedFill : COLORS.violetCell, "#3B0764", 4);
+      ctx.fillStyle = "#FDE047";
+      ctx.beginPath();
+      ctx.arc(cx + 36, cy + 12, 9, 0, Math.PI * 2);
+      ctx.fill();
+      // Layer 3: Front translucent rim highlight
+      ctx.fillStyle = "rgba(255,255,255,0.34)";
+      ctx.beginPath();
+      ctx.ellipse(cx - 24, cy - 18, 24, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Knife Wedge Slamming Deeper at t=7.46s ("pecah!") with Specular Sweep
+  const slam = t >= 7.46 ? springAt(t - 7.46, 20, 0.58) * 65 : Math.sin(t * 5) * 14;
+  const wedgePoly = [
+    [602, 825 + slam],
+    [718, 825 + slam],
+    [660, 1195 + slam],
+  ];
+  polyPath(ctx, wedgePoly);
+  ctx.fillStyle = "#E2E8F0";
+  ctx.fill();
+  MotionKit.drawSpecularSweep(ctx, wedgePoly, (t * 0.9) % 1, { bandWidth: 26, alpha: 0.7 });
+  polyPath(ctx, wedgePoly);
+  ctx.lineWidth = 7.5;
+  ctx.strokeStyle = INK;
+  ctx.stroke();
+
+  // Front Shockwave & Splatter Sparks
+  drawImpactStarburst(ctx, 660, 1090, t - 7.46, {
+    dur: 0.48,
+    radius: 265,
+    color: COLORS.acidLime,
+    innerColor: "#FFFFFF",
+    ringColor: COLORS.coralPulse,
+    layer: "front",
+  });
+
+  // C1 Callout with oversize-and-edge-slide entrance (ZERO scale(0)!)
   if (panP < 0.45) {
-    const c1Pop = springAt(t - 5.98, 14, 0.68) * (1 - prog(panP, 0.08, 0.42));
-    drawCalloutC1(ctx, 76, 590, "Vakuola & Enzim Pecah!", "Cairan sel bercampur lepas", "uap belerang ringan ↗", {
-      pop: c1Pop,
+    const c1Enter = prog(t, 5.9, 6.32) * (1 - prog(panP, 0.08, 0.42));
+    drawCalloutC1(ctx, 76, 560, "Vakuola & Enzim Pecah!", "Cairan sel bercampur lepas", "uap belerang ringan ↗", {
+      enterP: c1Enter,
+      slideDir: -1,
       pointerSide: "right",
     });
   }
 
-  // ---- CARRIED SULFUR MOLECULES ----
+  // ---- CARRIED SULFUR MOLECULES ALONG TAPERED VAPOR TRAIL ----
   const heroMolY = lerp(810, SCENE3_CAM_Y + 840, panP);
   const heroMolX = lerp(640, 495, panP);
   [
@@ -440,16 +615,21 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   ].forEach(([ox, oy, ms], idx) => {
     const bobX = Math.sin(t * 7 + idx * 1.7) * 24;
     const bobY = Math.cos(t * 6 + idx) * 18;
+    const px = heroMolX + ox + bobX;
+    const py = heroMolY + oy + bobY;
     ctx.save();
-    ctx.translate(heroMolX + ox + bobX, heroMolY + oy + bobY);
+    ctx.translate(px, py);
     ctx.scale(ms, ms);
     if (panP > 0.05 && panP < 0.95) {
-      ctx.strokeStyle = "rgba(200, 245, 59, 0.48)";
-      ctx.lineWidth = 11;
-      ctx.beginPath();
-      ctx.moveTo(0, 22);
-      ctx.lineTo(12, 165);
-      ctx.stroke();
+      MarkKit.drawTaperedStroke(
+        ctx,
+        [
+          [0, 18],
+          [6, 95],
+          [12, 165],
+        ],
+        { width: 14, color: "rgba(200, 245, 59, 0.6)", taperStart: 0.1, taperEnd: 0.85, wobble: 0.8, seed: 80 + idx }
+      );
     }
     ctx.strokeStyle = INK;
     ctx.lineWidth = 5.5;
@@ -467,25 +647,20 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
     ctx.restore();
   });
 
-  // ---- UPPER ZONE (Scene 3: Eye + Acid Sting Impact on "perih banget!" at t=12.10s) ----
+  // ---- UPPER ZONE (Scene 3: 3-Layer Cornea & Tear Film + OKLCH Irritation Shift + darkMode Koby) ----
   const base3 = SCENE3_CAM_Y;
-  const g3 = ctx.createRadialGradient(370, base3 + 700, 40, 370, base3 + 700, 580);
-  g3.addColorStop(0, "rgba(56, 189, 248, 0.22)");
-  g3.addColorStop(1, "rgba(56, 189, 248, 0)");
-  ctx.fillStyle = g3;
-  ctx.beginPath();
-  ctx.arc(370, base3 + 700, 580, 0, Math.PI * 2);
-  ctx.fill();
-
   const ex = 368;
   const ey = base3 + 695;
-  const eyeWince = t >= 12.10 && t < 12.55 ? Math.sin(((t - 12.10) / 0.45) * Math.PI) * 0.16 : 0;
+  const stingFlex = MotionKit.impulseTrain(t, [{ t: 12.1, amp: 0.16, omega: 24, zeta: 0.5 }]);
+  const stingMix = clamp01((t - 11.4) / 0.85);
+  const tearFilmCol = MotionKit.lerpOklch(COLORS.skyCryo, "#FF7A59", stingMix * 0.65);
 
   ctx.save();
   ctx.translate(ex, ey);
-  ctx.scale(1 + eyeWince * 0.5, 1 - eyeWince);
+  ctx.scale(1 + stingFlex * 0.5, 1 - Math.abs(stingFlex));
   ctx.translate(-ex, -ey);
 
+  // Layer 1: Outer eyelid housing-back
   ctx.fillStyle = "#FDBA74";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 7.5;
@@ -493,18 +668,21 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   ctx.ellipse(ex - 15, ey, 248, 195, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
+  // Layer 2: Sclera + dilated irritation vessels + iris
   ctx.fillStyle = "#FFFFFF";
   ctx.beginPath();
   ctx.ellipse(ex, ey, 210, 162, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  ctx.strokeStyle = "#F43F5E";
-  ctx.lineWidth = t >= 12.10 ? 7.5 : 5;
-  ctx.beginPath();
-  ctx.moveTo(ex - 132, ey - 48);
-  ctx.lineTo(ex - 64, ey - 20);
-  ctx.lineTo(ex - 94, ey + 16);
-  ctx.stroke();
+  MarkKit.drawTaperedStroke(
+    ctx,
+    [
+      [ex - 132, ey - 48],
+      [ex - 64, ey - 20],
+      [ex - 94, ey + 16],
+    ],
+    { width: t >= 12.1 ? 9 : 6, color: "#F43F5E", taperStart: 0.2, taperEnd: 0.35, wobble: 0.9, seed: 91 }
+  );
 
   ctx.fillStyle = "#0284C7";
   ctx.strokeStyle = INK;
@@ -522,7 +700,8 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   ctx.arc(ex + 92, ey + 3, 14, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = COLORS.skyCryo;
+  // Layer 3: Front tear-film arc (OKLCH warm-sting shift!)
+  ctx.strokeStyle = tearFilmCol;
   ctx.lineWidth = 20;
   ctx.lineCap = "round";
   ctx.beginPath();
@@ -563,37 +742,42 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   });
   ctx.restore();
 
-  // CORNEAL ACID STING IMPACT STARBURST + ELECTRIC PAIN SPIKES AT t = 12.10s ("perih banget!")!
-  drawImpactStarburst(ctx, ex + 215, ey + 36, t - 12.10, {
+  // Corneal Acid Sting Starburst + Electric Pain Spikes behind darkMode Koby
+  drawImpactStarburst(ctx, ex + 215, ey + 36, t - 12.1, {
     dur: 0.44,
-    radius: 215,
+    radius: 205,
     color: COLORS.coralPulse,
     innerColor: COLORS.kobyAmber,
     ringColor: COLORS.coralPulse,
+    layer: "both",
   });
-  if (t >= 12.10 && t < 12.95) {
+  if (t >= 12.1 && t < 12.95) {
     drawElectricStingSpikes(ctx, 836, base3 + 1165, 125, 1 - prog(t, 12.6, 12.95), COLORS.coralPulse, t);
   }
 
+  // C2 Stepped Ticket (FIXED "ASAM!" pill text + oversize settle, zero scale(0)!)
   if (panP > 0.7) {
-    const c2Pop = springAt(t - 10.62, 14, 0.68);
+    const c2Enter = prog(t, 10.48, 10.88);
     drawCalloutC2(ctx, 76, base3 + 965, "02", "ASAM!", "Asam Tipis di Kornea", "Kelenjar lakrimal otomatis", "banjiri mata buat bilas!", {
-      pop: c2Pop,
+      enterP: c2Enter,
+      slideDir: -1,
       stubCol: COLORS.skyCryo,
     });
   }
 
+  // Dark-Mode Koby with crisp white sticker halo & visible antenna stalks/legs!
   drawKoby(ctx, 836, base3 + 1310, 2.08, {
-    stretchY: t >= 12.10 && t < 12.45 ? 1.18 : 1.0,
+    darkMode: true,
+    stretchY: t >= 12.1 && t < 12.45 ? 1.18 : 1.0,
     lookX: -0.45,
     lookY: -0.25,
     handL: [-76, -24],
     handR: [58, 24],
-    eyes: t >= 12.10 ? "wince" : "freeze",
+    eyes: t >= 12.1 ? "wince" : "freeze",
     tears: 1,
-    bulb: t >= 12.10 ? COLORS.coralPulse : COLORS.skyCryo,
-    mouth: t >= 12.10 ? "jawdrop" : "quiver",
-    shiver: t >= 12.10 && t < 12.75 ? 6 : 0,
+    bulb: t >= 12.1 ? COLORS.coralPulse : COLORS.skyCryo,
+    mouth: t >= 12.1 ? "jawdrop" : "quiver",
+    shiver: t >= 12.1 && t < 12.75 ? 6 : 0,
     t,
   });
 
@@ -618,17 +802,7 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
 
   ctx.restore();
 
-  // Screen-Space Anime Action Speed-Lines on Cell Burst (7.46s), Whip-Track (9.08s), and Acid Sting (12.10s)!
-  if (t >= 7.46 && t < 8.05) {
-    drawActionSpeedLines(ctx, 660, 1090, (1 - prog(t, 7.65, 8.05)) * 0.65, COLORS.acidLime, t);
-  }
-  if (panP > 0.08 && panP < 0.92) {
-    drawActionSpeedLines(ctx, W / 2, 180, Math.sin(panP * Math.PI) * 0.45, COLORS.skyCryo, t);
-  }
-  if (t >= 12.10 && t < 12.68) {
-    drawActionSpeedLines(ctx, 585, 730, (1 - prog(t, 12.3, 12.68)) * 0.65, COLORS.coralPulse, t);
-  }
-
+  // Top Headers rendered cleanly ABOVE speed-lines!
   if (panP < 0.35) {
     drawAsymHeader(
       ctx,
@@ -661,22 +835,46 @@ function drawContinuousMicroStage(ctx, t, camY, enterScale = 1) {
   ctx.restore();
 }
 
+// ============================================================================
+// PILOT SCENE 4: COLD ONION COUNTER-MOVE (3-LAYER GLASS BOWL + WARM TEAL)
+// ============================================================================
 function drawSolutionStage(ctx, t) {
   const tex = getTextures(ctx);
   ctx.save();
   ctx.fillStyle = COLORS.warmCard;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "rgba(44, 224, 194, 0.14)";
-  polyPath(ctx, [
-    [0, 260],
-    [660, 630],
-    [660, 1140],
-    [0, 810],
-  ]);
-  ctx.fill();
+  // Subtle tile backdrop + dappled cool daylight
+  ctx.strokeStyle = "rgba(25,22,36,0.05)";
+  ctx.lineWidth = 3;
+  for (let y = 440; y < 1100; y += 78) {
+    ctx.beginPath();
+    ctx.moveTo(40, y);
+    ctx.lineTo(W - 40, y);
+    ctx.stroke();
+  }
+  MotionKit.drawDappledLight(ctx, { x: 0, y: 120, width: 760, height: 1020 }, {
+    count: 4,
+    angleDeg: 22,
+    alpha: 0.14,
+    time: t,
+    drift: 6,
+    color: "#99F6E4",
+    seed: "cool-sun",
+  });
 
-  drawAsymHeader(ctx, "right", W - 96, 108, "SOLUSI FISIK", "Rendam Air Es", "Biar Uap Tenang!", "#0284C7", false, 1);
+  // High-Contrast warmTeal (#0D9480) headline on warm #FAF3E6 card!
+  drawAsymHeader(ctx, "right", W - 96, 108, "SOLUSI FISIK", "Rendam Air Es", "Biar Uap Tenang!", COLORS.warmTeal, false, 1);
+
+  // Behind-Koby Eureka Mint Starburst!
+  drawImpactStarburst(ctx, 792, 790, t - 14.92, {
+    dur: 0.4,
+    radius: 175,
+    color: COLORS.nerveCyan,
+    innerColor: COLORS.kobyAmber,
+    ringColor: COLORS.kobyAmber,
+    layer: "back",
+  });
 
   const bounce = Math.abs(Math.sin(t * 4.6)) * 20;
   drawKoby(ctx, 792, 976 - bounce, 2.76, {
@@ -688,6 +886,7 @@ function drawSolutionStage(ctx, t) {
     handL: [-86, -24],
     handR: [62, 26],
     handTypeL: "point",
+    antLagY: Math.cos(t * 4.6) * 5,
     bulb: COLORS.nerveCyan,
     mouth: "open",
     t,
@@ -714,14 +913,13 @@ function drawSolutionStage(ctx, t) {
   rr(ctx, 296, 1310, 98, 22, 11, COLORS.kobyAmber, INK, 5.5);
   rr(ctx, 662, 1255, 342, 290, 22, "#64748B", INK, 7);
 
+  // 3-Layer Glass Ice Bowl (housing-back -> submerged onion + ice -> front rim + specular sweep)
   const bx = 360;
   const by = 1076;
-  ctx.fillStyle = "rgba(25,22,36,0.18)";
-  ctx.beginPath();
-  ctx.ellipse(bx, by + 84, 222, 32, 0, 0, Math.PI * 2);
-  ctx.fill();
+  MotionKit.drawContactShadow(ctx, bx, by + 168, 210, 28, { alpha: 0.28 });
 
-  ctx.fillStyle = "#BAE6FD";
+  // Layer 1: Bowl interior cavity back
+  ctx.fillStyle = "#7DD3FC";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 7.5;
   ctx.beginPath();
@@ -730,77 +928,83 @@ function drawSolutionStage(ctx, t) {
   ctx.fill();
   ctx.stroke();
 
-  ctx.fillStyle = COLORS.skyCryo;
-  ctx.beginPath();
-  ctx.ellipse(bx, by - 26, 206, 38, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-
+  // Layer 2: Active contents (submerged onion + bobbing ice cubes)
   ctx.fillStyle = "#BE185D";
   ctx.beginPath();
   ctx.arc(bx + 18, by + 48, 70, Math.PI, 0);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
-  rr(ctx, bx - 126, by - 48, 66, 50, 12, "#F0F9FF", INK, 5.5);
-  rr(ctx, bx + 56, by - 54, 62, 48, 12, "#F0F9FF", INK, 5.5);
+  const iceBob = Math.sin(t * 3.8) * 5;
+  rr(ctx, bx - 126, by - 48 + iceBob, 66, 50, 12, "#F0F9FF", INK, 5.5);
+  rr(ctx, bx + 56, by - 54 - iceBob, 62, 48, 12, "#F0F9FF", INK, 5.5);
 
-  // Splash Impact Starburst on Ice Bowl Landing!
+  // Layer 3: Front translucent water surface + glass lip + specular gleam!
+  ctx.fillStyle = "rgba(56, 189, 248, 0.72)";
+  ctx.beginPath();
+  ctx.ellipse(bx, by - 26, 206, 38, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  MotionKit.drawSpecularSweep(
+    ctx,
+    { x: bx - 190, y: by - 26, width: 380, height: 190 },
+    (t * 0.55) % 1,
+    { bandWidth: 32, alpha: 0.45, angleDeg: -22 }
+  );
+
+  // Front Splash Shockwave & Eureka Sparks
   drawImpactStarburst(ctx, bx, by - 10, t - 13.12, {
     dur: 0.44,
-    radius: 220,
+    radius: 215,
     color: COLORS.skyCryo,
     innerColor: "#FFFFFF",
     ringColor: COLORS.nerveCyan,
+    layer: "front",
   });
-
-  // Eureka Mint Starburst when C3 Solution Note Snaps In!
-  drawImpactStarburst(ctx, 792, 780, t - 14.92, {
-    dur: 0.38,
-    radius: 155,
+  drawImpactStarburst(ctx, 792, 790, t - 14.92, {
+    dur: 0.4,
+    radius: 165,
     color: COLORS.nerveCyan,
     innerColor: COLORS.kobyAmber,
     ringColor: COLORS.kobyAmber,
+    layer: "front",
   });
 
-  const c3Pop = springAt(t - 14.9, 15, 0.65);
-  drawCalloutC3(ctx, 80, 620, "Suhu Dingin Rem Enzim", "Uap belerang melambat", "sebelum sempat terbang!", {
-    pop: c3Pop,
+  // C3 Tilted Zine Note entering via oversize-and-edge-slide (zero scale(0)!)
+  const c3Enter = prog(t, 14.8, 15.22);
+  drawCalloutC3(ctx, 74, 590, "Suhu Dingin Rem Enzim", "Uap belerang melambat", "sebelum sempat terbang!", {
+    enterP: c3Enter,
+    slideDir: -1,
   });
 
   ctx.restore();
 }
 
 // ============================================================================
-// MASTER 17.2-SECOND HIGH-IMPACT PILOT RENDERER
+// MASTER 17.2-SECOND HIGH-IMPACT PILOT RENDERER (CAMERA2D + TRANSITION ENGINE)
 // ============================================================================
 export function renderPilot(ctx, t) {
   ctx.clearRect(0, 0, W, H);
   let isDark = false;
 
-  // Apply Damped Camera Shake & Snap-Zoom Punch on Impact Frames!
-  const camHit = getCameraImpact(t, PILOT_CAMERA_HITS);
   ctx.save();
-  ctx.translate(W / 2 + camHit.dx, H / 2 + camHit.dy);
-  ctx.scale(camHit.zoom, camHit.zoom);
-  ctx.translate(-W / 2, -H / 2);
+  PILOT_CAMERA.apply(ctx, t, 1.0);
 
   if (t < 3.94) {
-    drawKitchenStage(ctx, t, 1.0, 1.0);
+    drawKitchenStage(ctx, t, 1.0);
     isDark = false;
   } else if (t < 4.86) {
-    // T01: Logarithmic Portal Zoom-In + High-Speed Anime Radial Lines!
-    const p = easeInOutQuart(prog(t, 3.94, 4.86));
-    const z = logZoom(1.0, 28.0, p);
-    drawKitchenStage(ctx, t, z, 1 - prog(p, 0, 0.35));
-    if (p > 0.38) {
-      const sub = prog(p, 0.38, 1.0);
-      ctx.save();
-      ctx.globalAlpha = easeOutExpo(sub);
-      drawContinuousMicroStage(ctx, t, 0, lerp(0.42, 1.0, easeOutExpo(sub)));
-      ctx.restore();
-    }
-    drawActionSpeedLines(ctx, 736, 1068, Math.sin(p * Math.PI) * 0.72, COLORS.paperWhite, t);
+    // T01: Opaque Logarithmic Circular Portal Zoom-In (ZERO card-in-card edges!)
+    const p = prog(t, 3.94, 4.86);
+    renderTransition(
+      ctx,
+      "T01",
+      (c) => drawKitchenStage(c, t, 1 - prog(p, 0, 0.35)),
+      (c) => drawContinuousMicroStage(c, t, 0, 1.0),
+      p,
+      { focusX: 736, focusY: 1068, accent: COLORS.acidLime, maxZoom: 16 }
+    );
+    drawActionSpeedLines(ctx, 736, 1068, Math.sin(p * Math.PI) * 0.52, COLORS.paperWhite, t);
     isDark = p > 0.5;
   } else if (t < 9.06) {
     drawContinuousMicroStage(ctx, t, 0, 1.0);
@@ -814,23 +1018,16 @@ export function renderPilot(ctx, t) {
     drawContinuousMicroStage(ctx, t, SCENE3_CAM_Y, 1.0);
     isDark = true;
   } else if (t < 13.86) {
-    // T07 + T09: Falling Tear Droplet Match-Cut + Splash Radial Iris at (360, 1080)
-    drawContinuousMicroStage(ctx, t, SCENE3_CAM_Y, 1.0);
-    const p = easeInOutCubic(prog(t, 13.04, 13.86));
-    const rad = lerp(92, 1780, p);
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(360, 1080, rad, 0, Math.PI * 2);
-    ctx.clip();
-    drawSolutionStage(ctx, t);
-    ctx.restore();
-    if (p < 0.96) {
-      ctx.strokeStyle = COLORS.skyCryo;
-      ctx.lineWidth = 14;
-      ctx.beginPath();
-      ctx.arc(360, 1080, rad, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    // T07 + T09: Falling Tear Droplet Match-Cut + Splash Radial Iris via renderTransition!
+    const p = prog(t, 13.04, 13.86);
+    renderTransition(
+      ctx,
+      "T09",
+      (c) => drawContinuousMicroStage(c, t, SCENE3_CAM_Y, 1.0),
+      (c) => drawSolutionStage(c, t),
+      p,
+      { focusX: 360, focusY: 1080, startR: 92, accent: COLORS.skyCryo }
+    );
     isDark = p < 0.5;
   } else {
     drawSolutionStage(ctx, t);
@@ -839,38 +1036,36 @@ export function renderPilot(ctx, t) {
 
   ctx.restore();
 
-  // Centered Kinetic Subtitle / CC (unaffected by camera shake so reading stays rock-steady!)
+  // Centered Kinetic Subtitle / CC (rock-steady outside Camera2D shake, wide word clearance!)
   drawTimedCaptionAt(ctx, PILOT_GROUPS, t, isDark, 1610);
   finishTexturedCardFrame(ctx, isDark);
 }
 
 // ============================================================================
-// FOUR INDEPENDENT 1080x1920 STATIC STUDIES (WITH IMPACT EFFECTS & CENTERED CC)
+// FOUR INDEPENDENT 1080x1920 STATIC STUDIES (V2 CRAFT SHOWCASE)
 // ============================================================================
 
 export function renderStudyHook(ctx) {
-  drawKitchenStage(ctx, 0.58, 1.0, 1.0);
+  drawKitchenStage(ctx, 0.58, 1.0);
   drawAsymCaption(ctx, ["Baru", "ngiris", "bawang", "dikit", "aja,"], 1, false, 1610, 1.12);
   finishTexturedCardFrame(ctx, false);
 }
 
 export function renderStudyBrainFreeze(ctx) {
-  ctx.fillStyle = COLORS.darkCard;
-  ctx.fillRect(0, 0, W, H);
+  drawDarkGridStage(ctx, 0, {
+    glowX: 390,
+    glowY: 920,
+    glowR: 480,
+    glowRgba: "rgba(56, 189, 248, 0.25)",
+    t: 1.2,
+    seed: 311,
+  });
 
-  drawActionSpeedLines(ctx, 395, 920, 0.34, COLORS.skyCryo, 1.2);
+  // Speed-lines layered UNDER header & callout!
+  drawActionSpeedLines(ctx, 395, 920, 0.28, COLORS.skyCryo, 1.2);
   drawAsymHeader(ctx, "right", W - 96, 108, "ANATOMI SARAF × REFLEKS", "Minum Es Cepat,", "Kepala Kok Nyut?", COLORS.skyCryo, true, 1);
 
-  const lx = 390;
-  const ly = 965;
-  const g = ctx.createRadialGradient(lx, ly - 40, 30, lx, ly - 40, 440);
-  g.addColorStop(0, "rgba(56, 189, 248, 0.24)");
-  g.addColorStop(1, "rgba(56, 189, 248, 0)");
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(lx, ly - 40, 440, 0, Math.PI * 2);
-  ctx.fill();
-
+  // Layer 1: Cranial housing-back cavity
   ctx.fillStyle = "#231E3D";
   ctx.strokeStyle = "#64748B";
   ctx.lineWidth = 7;
@@ -882,6 +1077,17 @@ export function renderStudyBrainFreeze(ctx) {
   ctx.fill();
   ctx.stroke();
 
+  // Back starburst behind pain center (keeps cortex & artery crisp!)
+  drawImpactStarburst(ctx, 355, 835, 0.08, {
+    dur: 0.42,
+    radius: 135,
+    color: COLORS.coralPulse,
+    innerColor: COLORS.kobyAmber,
+    ringColor: COLORS.skyCryo,
+    layer: "back",
+  });
+
+  // Layer 2: Multi-layer folded cortex + part-anchored hatching + palate + artery
   ctx.fillStyle = "#F472B6";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 6.5;
@@ -889,19 +1095,36 @@ export function renderStudyBrainFreeze(ctx) {
   ctx.ellipse(382, 815, 224, 138, -0.06, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  ctx.strokeStyle = "#BE185D";
-  ctx.lineWidth = 5;
+
+  // Tapered ink cortical sulci folds (MarkKit!)
   [
-    [240, 800, 310, 775, 360, 815],
-    [350, 745, 430, 760, 495, 730],
-    [290, 865, 385, 840, 475, 870],
-  ].forEach(([x0, y0, cx, cy, x1, y1]) => {
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.quadraticCurveTo(cx, cy, x1, y1);
-    ctx.stroke();
+    [
+      [230, 800],
+      [305, 768],
+      [370, 812],
+    ],
+    [
+      [345, 742],
+      [428, 758],
+      [505, 730],
+    ],
+    [
+      [285, 868],
+      [385, 838],
+      [482, 872],
+    ],
+  ].forEach((pts, idx) => {
+    MarkKit.drawTaperedStroke(ctx, pts, {
+      width: 6.5,
+      color: "#BE185D",
+      taperStart: 0.25,
+      taperEnd: 0.25,
+      wobble: 0.8,
+      seed: 410 + idx,
+    });
   });
 
+  // Oral cavity & palate freeze
   ctx.fillStyle = "#3B0764";
   ctx.strokeStyle = INK;
   ctx.lineWidth = 6;
@@ -932,6 +1155,7 @@ export function renderStudyBrainFreeze(ctx) {
     ctx.fill();
   });
 
+  // Iced straw + cold stream
   ctx.strokeStyle = "#F8FAFC";
   ctx.lineWidth = 18;
   ctx.beginPath();
@@ -947,40 +1171,46 @@ export function renderStudyBrainFreeze(ctx) {
   ctx.stroke();
   ctx.setLineDash([]);
 
+  // Dilated anterior cerebral artery
   ctx.strokeStyle = COLORS.coralPulse;
   ctx.lineWidth = 26;
   ctx.beginPath();
   ctx.moveTo(195, 965);
   ctx.bezierCurveTo(310, 925, 455, 980, 585, 920);
   ctx.stroke();
-
-  ctx.strokeStyle = COLORS.nerveCyan;
-  ctx.lineWidth = 8;
+  ctx.strokeStyle = "rgba(255,255,255,0.45)";
+  ctx.lineWidth = 6;
   ctx.beginPath();
-  ctx.moveTo(395, 952);
-  ctx.lineTo(355, 835);
-  ctx.lineTo(245, 735);
-  ctx.moveTo(355, 835);
-  ctx.lineTo(395, 715);
+  ctx.moveTo(220, 956);
+  ctx.bezierCurveTo(320, 922, 450, 970, 565, 916);
   ctx.stroke();
 
-  // Impact Starburst right at Forehead Pain Trigger + Sting Spikes on Koby!
-  drawImpactStarburst(ctx, 355, 835, 0.08, {
+  // Tapered trigeminal nerve signal firing to forehead
+  drawTaperedSplineArrow(
+    ctx,
+    [
+      [395, 952],
+      [368, 878],
+      [322, 804],
+      [255, 742],
+    ],
+    { width: 9, color: COLORS.nerveCyan, outlineColor: INK, outlineExtra: 5, arrowSize: 22, seed: 420 }
+  );
+
+  // Front contact ring & sparks (never obscures brain folds!)
+  drawImpactStarburst(ctx, 355, 835, 0.14, {
     dur: 0.42,
-    radius: 135,
+    radius: 118,
     color: COLORS.coralPulse,
     innerColor: COLORS.kobyAmber,
     ringColor: COLORS.skyCryo,
+    layer: "front",
   });
+
+  // Electric cryo sting spikes + darkMode Koby with crisp white sticker rim & visible legs/antennae!
   drawElectricStingSpikes(ctx, 846, 1150, 128, 0.9, COLORS.skyCryo, 1.2);
-
-  drawCalloutC1(ctx, 80, 355, "Pembuluh Melebar!", "Langit mulut beku picu", "alarm saraf ke dahi ↗", {
-    shadowCol: COLORS.skyCryo,
-    accentTextCol: "#0284C7",
-    pointerSide: "none",
-  });
-
   drawKoby(ctx, 846, 1295, 2.28, {
+    darkMode: true,
     stretchY: 1.08,
     bend: -0.2,
     lookX: -0.35,
@@ -992,35 +1222,54 @@ export function renderStudyBrainFreeze(ctx) {
     t: 1.2,
   });
 
+  // C1 Callout (27px phone-legible body!)
+  drawCalloutC1(ctx, 76, 355, "Pembuluh Melebar!", "Langit mulut beku picu", "alarm saraf ke dahi ↗", {
+    shadowCol: COLORS.skyCryo,
+    accentTextCol: "#0369A1",
+    pointerSide: "none",
+    enterP: 1.0,
+  });
+
   drawAsymCaption(ctx, ["Pembuluh", "darah", "otak", "melebar", "mendadak!"], 3, true, 1610, 1.12);
   finishTexturedCardFrame(ctx, true);
 }
 
 export function renderStudySoapMicelle(ctx) {
-  ctx.fillStyle = "#111829";
-  ctx.fillRect(0, 0, W, H);
+  // Unified #161229 Dark Grid + Bokeh Stage (replacing flat #111829!)
+  drawDarkGridStage(ctx, 0, {
+    glowX: 685,
+    glowY: 860,
+    glowR: 520,
+    glowRgba: "rgba(44, 224, 194, 0.22)",
+    t: 2.0,
+    seed: 515,
+  });
 
   drawAsymHeader(ctx, "left", 96, 108, "KIMIA HARIAN · MOLEKUL", "Ekor Tusuk Lemak,", "Kepala Ditarik Air!", COLORS.nerveCyan, true, 1);
 
+  // 3-Layer Plate Surface + Grounded Contact Shadow
+  MotionKit.drawContactShadow(ctx, 540, 1528, 460, 20, { alpha: 0.45, rgb: "4, 2, 12" });
   rr(ctx, 64, 1410, 952, 118, 24, "#334155", "#94A3B8", 6.5);
   rr(ctx, 64, 1410, 952, 38, 12, "#E2E8F0", INK, 5.5);
+  MotionKit.drawSpecularSweep(ctx, { x: 70, y: 1412, width: 940, height: 34 }, 0.35, { bandWidth: 80, alpha: 0.6 });
 
-  const drawSurfactant = (cx, cy, ang, sc = 1) => {
+  const drawSurfactant = (cx, cy, ang, sc = 1, seedIdx = 1) => {
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(ang);
     ctx.scale(sc, sc);
-    ctx.strokeStyle = COLORS.kobyAmber;
-    ctx.lineWidth = 8.5;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-    ctx.beginPath();
-    ctx.moveTo(14, 0);
-    ctx.lineTo(30, -10);
-    ctx.lineTo(46, 10);
-    ctx.lineTo(64, -8);
-    ctx.lineTo(80, 5);
-    ctx.stroke();
+    // Tapered lipophilic yellow tail via MarkKit!
+    MarkKit.drawTaperedStroke(
+      ctx,
+      [
+        [14, 0],
+        [30, -10],
+        [46, 10],
+        [64, -8],
+        [82, 4],
+      ],
+      { width: 9.5, color: COLORS.kobyAmber, taperStart: 0.1, taperEnd: 0.35, wobble: 0.4, seed: 600 + seedIdx }
+    );
     ctx.fillStyle = COLORS.skyCryo;
     ctx.strokeStyle = INK;
     ctx.lineWidth = 5.5;
@@ -1035,12 +1284,13 @@ export function renderStudySoapMicelle(ctx) {
     ctx.restore();
   };
 
+  // Layer 1-3: Micelle Hydration Shell + Oil Core + 14 Surfactants
   const mx = 685;
-  const my = 860;
-  ctx.strokeStyle = "rgba(56, 189, 248, 0.26)";
-  ctx.lineWidth = 18;
+  const my = 875;
+  ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+  ctx.lineWidth = 20;
   ctx.beginPath();
-  ctx.arc(mx, my, 224, 0, Math.PI * 2);
+  ctx.arc(mx, my, 232, 0, Math.PI * 2);
   ctx.stroke();
 
   ctx.fillStyle = "#D97706";
@@ -1057,14 +1307,29 @@ export function renderStudySoapMicelle(ctx) {
 
   for (let k = 0; k < 14; k++) {
     const ang = (k / 14) * Math.PI * 2 + 0.2;
-    drawSurfactant(mx + Math.cos(ang) * 194, my + Math.sin(ang) * 194, ang + Math.PI, 1.0);
+    drawSurfactant(mx + Math.cos(ang) * 198, my + Math.sin(ang) * 198, ang + Math.PI, 1.0, k);
   }
 
-  drawCalloutC2(ctx, 68, 415, "01", "MISEL", "Bola Pengurung Minyak", "Ekor kuning tusuk lemak,", "kepala biru ditarik air!", {
+  // Tapered spline leader connecting C2 ticket to micelle!
+  drawTaperedSplineArrow(
+    ctx,
+    [
+      [415, 625],
+      [435, 700],
+      [475, 755],
+    ],
+    { width: 8, color: COLORS.nerveCyan, outlineColor: INK, outlineExtra: 5, arrowSize: 20, seed: 530 }
+  );
+
+  // C2 Stepped Ticket (FIXED "MISEL" pill text clearly readable!)
+  drawCalloutC2(ctx, 68, 405, "01", "MISEL", "Bola Pengurung Minyak", "Ekor kuning tusuk lemak,", "kepala biru ditarik air!", {
     stubCol: COLORS.nerveCyan,
+    enterP: 1.0,
   });
 
+  // Dark-Mode Koby with crisp white sticker rim & visible legs/antennae!
   drawKoby(ctx, 246, 1215, 2.05, {
+    darkMode: true,
     lookX: 0.55,
     lookY: -0.25,
     handL: [-64, 14],
@@ -1085,17 +1350,34 @@ export function renderStudyCoffeeHabit(ctx) {
   ctx.fillStyle = COLORS.warmCard;
   ctx.fillRect(0, 0, W, H);
 
-  ctx.fillStyle = "rgba(255, 184, 46, 0.16)";
-  for (let b = 0; b < 4; b++) {
-    const y0 = 370 + b * 96;
-    polyPath(ctx, [
-      [64, y0],
-      [480, y0 + 48],
-      [480, y0 + 88],
-      [64, y0 + 40],
-    ]);
-    ctx.fill();
-  }
+  // Dappled afternoon window-blind sunbeams (full-height from y=0 so zero hard top clip!)
+  MotionKit.drawDappledLight(ctx, { x: 0, y: 0, width: 720, height: 1096 }, {
+    count: 6,
+    angleDeg: -16,
+    alpha: 0.18,
+    time: 1.5,
+    drift: 0,
+    color: "#FFB82E",
+    seed: "study-blinds",
+  });
+
+  // Warm Desk Lamp Silhouette in Background (clear of Koby's electric sting spikes)
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 8;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(962, 1096);
+  ctx.lineTo(988, 725);
+  ctx.lineTo(892, 610);
+  ctx.stroke();
+  ctx.fillStyle = COLORS.warmTeal;
+  ctx.beginPath();
+  ctx.moveTo(836, 646);
+  ctx.lineTo(930, 578);
+  ctx.lineTo(962, 660);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
 
   drawAsymHeader(ctx, "right", W - 96, 108, "OTAK × KEBIASAAN", "Kopi Bikin Melek,", "Nol Energi Baru?", COLORS.coralPulse, false, 1);
 
@@ -1113,6 +1395,7 @@ export function renderStudyCoffeeHabit(ctx) {
     t: 1.5,
   });
 
+  // Study Desk + Drawers
   ctx.fillStyle = "#DFC3A3";
   ctx.fillRect(0, 1096, W, 220);
   ctx.strokeStyle = INK;
@@ -1129,7 +1412,10 @@ export function renderStudyCoffeeHabit(ctx) {
   rr(ctx, 68, 1356, 410, 180, 18, "#967250", INK, 7);
   rr(ctx, 218, 1408, 110, 22, 11, INK, null);
   rr(ctx, 560, 1356, 452, 180, 18, "#967250", INK, 7);
+  rr(ctx, 732, 1408, 110, 22, 11, INK, null);
 
+  // Laptop + Contact Shadow + Specular Screen Sheen
+  MotionKit.drawContactShadow(ctx, 256, 1174, 175, 18, { alpha: 0.28 });
   polyPath(ctx, [
     [76, 910],
     [332, 910],
@@ -1144,19 +1430,38 @@ export function renderStudyCoffeeHabit(ctx) {
   rr(ctx, 108, 938, 206, 182, 10, "#E0F2FE", INK, 5);
   rr(ctx, 136, 1038, 32, 58, 6, COLORS.skyCryo, null);
   rr(ctx, 182, 998, 32, 98, 6, COLORS.coralPulse, null);
-  rr(ctx, 228, 1018, 32, 78, 6, COLORS.nerveCyan, null);
+  rr(ctx, 228, 1018, 32, 78, 6, COLORS.warmTeal, null);
+  MotionKit.drawSpecularSweep(ctx, { x: 108, y: 938, width: 206, height: 182 }, 0.42, { bandWidth: 34, alpha: 0.65 });
   rr(ctx, 98, 1146, 316, 26, 10, "#CBD5E1", INK, 6.5);
 
+  // Coffee Mug + Contact Shadow + Tapered Ink Steam Curls!
+  MotionKit.drawContactShadow(ctx, 514, 1172, 82, 15, { alpha: 0.3 });
   rr(ctx, 446, 1018, 136, 152, 24, "#DC2626", INK, 7.5);
   ctx.fillStyle = "#451A03";
   ctx.beginPath();
   ctx.ellipse(514, 1022, 62, 15, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
+  // Tapered steam curls rising from hot coffee
+  [486, 534].forEach((sx, idx) => {
+    MarkKit.drawTaperedStroke(
+      ctx,
+      [
+        [sx, 995],
+        [sx - 12, 950],
+        [sx + 10, 905],
+        [sx - 6, 865],
+      ],
+      { width: 9, color: "rgba(120, 89, 60, 0.45)", taperStart: 0.3, taperEnd: 0.4, wobble: 1.0, seed: 700 + idx }
+    );
+  });
 
-  drawCalloutC4(ctx, 76, 440, "ENERGI TETAP 12%!", "Kafein cuma nutup kursi kantuk", {
+  // C4 Skewed Ribbon with Self-Drawing Tapered Curved Arrow!
+  drawCalloutC4(ctx, 72, 435, "ENERGI TETAP 12%!", "Kafein cuma nutup kursi kantuk", {
     slabCol: COLORS.acidLime,
     arrowDir: 1,
+    arrowProgress: 1.0,
+    enterP: 1.0,
   });
 
   drawAsymCaption(ctx, ["Kopi", "cuma", "bajak", "kursi", "molekul", "kantuk"], 2, false, 1610, 1.12);

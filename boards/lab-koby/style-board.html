@@ -2,9 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Lab Koby — Style Board v1</title>
+  <title>Lab Koby — Style Board v2</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="assets/type.css" />
+  <script src="assets/procedural-kit/mark-making.js"></script>
+  <script src="assets/procedural-kit/motion-kit.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -47,10 +49,10 @@
       transform: rotate(-1.4deg);
     }
     .lede {
-      font-size: 24px;
-      max-width: 1060px;
+      font-size: 23px;
+      max-width: 1120px;
       line-height: 1.42;
-      margin: 26px 0 48px;
+      margin: 26px 0 44px;
       color: #2D283E;
     }
     h2 {
@@ -58,7 +60,7 @@
       font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.01em;
-      margin: 52px 0 18px;
+      margin: 48px 0 18px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -88,7 +90,7 @@
       background: #161229;
     }
     figcaption {
-      font-size: 16.5px;
+      font-size: 16px;
       line-height: 1.38;
       margin-top: 14px;
       color: #2D283E;
@@ -99,26 +101,62 @@
       font-weight: 800;
       color: #191624;
     }
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .craft-card {
+      background: #FFFDF7;
+      border: 4px solid #191624;
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 5px 6px 0 #191624;
+    }
+    .craft-card small {
+      display: inline-block;
+      background: #0D9480;
+      color: #FFFDF7;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .craft-card b {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .craft-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.38;
+      color: #334155;
+    }
     .sw-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
     }
     .sw {
       height: 108px;
       border: 5px solid #191624;
       border-radius: 18px;
-      padding: 12px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 800;
       box-shadow: 5px 6px 0 #191624;
     }
     .sw span {
-      font-size: 13px;
-      opacity: 0.86;
+      font-size: 12px;
+      opacity: 0.88;
     }
     .type-row {
       display: grid;
@@ -178,7 +216,7 @@
     }
     .note {
       font-size: 15px;
-      margin-top: 44px;
+      margin-top: 40px;
       color: #475569;
       line-height: 1.45;
     }
@@ -186,61 +224,88 @@
 </head>
 <body>
 <main>
-  <div class="top-kicker">APPROVED · EDITORIAL V1 &amp; VISUAL V1 · 1080×1920 @ 30FPS</div>
+  <div class="top-kicker">APPROVED · EDITORIAL V2 &amp; VISUAL V2 · MARKKIT + MOTIONKIT · 1080×1920 @ 30FPS</div>
   <h1>Lab <span>Koby</span></h1>
   <p class="lede">
-    Indonesian mascot-led motion explainers unpacking everyday body reflexes and household micro-science.
-    Koby experiences the symptom first on an asymmetric textured stage, then guides the viewer through rich 85% cellular and molecular cutaways via 12 smooth spatial transitions.
+    Refined v2 creative system for Indonesian mascot-led motion explainers: physical TV-toon ink + risograph halftone craft,
+    dark-mode Koby sticker rim, 3-layer split cutaways, caption-safe <code>Camera2D</code>, zero-<code>scale(0)</code> oversize callout settles,
+    OKLCH state shifts, and strict 7-dimension jury + DOM anti-slop gating.
   </p>
 
-  <h2>Independent sample compositions — four illustrative topics across both pillars</h2>
+  <h2>Independent sample compositions — four upgraded v2 studies across both pillars</h2>
   <div class="row">
     <figure>
-      <img src="studies/hook.png" alt="Hook study" />
-      <figcaption><b>1 · Symptom Hook (Kitchen).</b> Asymmetric left Koby &amp; right halved onion on warm textured card.</figcaption>
+      <img src="studies/hook.png" alt="Hook study v2" />
+      <figcaption><b>1 · Symptom Hook (Kitchen).</b> Dappled sunlight, spice shelf, knife smear + specular glint, behind-onion starburst &amp; tapered vapor trail.</figcaption>
     </figure>
     <figure>
-      <img src="studies/cutaway.png" alt="Anatomical cutaway study" />
-      <figcaption><b>2 · Anatomical Cutaway (Brain Freeze).</b> Flipped right header, cranial artery cutaway &amp; C1 slab.</figcaption>
+      <img src="studies/cutaway.png" alt="Anatomical cutaway study v2" />
+      <figcaption><b>2 · Anatomical Cutaway (Brain Freeze).</b> 3-layer cranial cavity, tapered sulci + nerve spline, darkMode Koby sticker rim &amp; wide-gap CC.</figcaption>
     </figure>
     <figure>
-      <img src="studies/molecular.png" alt="Molecular study" />
-      <figcaption><b>3 · Molecular Action (Soap Micelle).</b> 14-surfactant micelle cross-section &amp; C2 stepped ticket.</figcaption>
+      <img src="studies/molecular.png" alt="Molecular study v2" />
+      <figcaption><b>3 · Molecular Action (Soap Micelle).</b> Unified #161229 grid+bokeh stage, fixed C2 <code>MISEL</code> tag pill, tapered tails &amp; darkMode Koby.</figcaption>
     </figure>
     <figure>
-      <img src="studies/habit.png" alt="Everyday brain habit study" />
-      <figcaption><b>4 · Brain Habit (Afternoon Coffee).</b> Study desk sunbeams, wired Koby &amp; C4 skewed ribbon.</figcaption>
+      <img src="studies/habit.png" alt="Everyday brain habit study v2" />
+      <figcaption><b>4 · Brain Habit (Afternoon Coffee).</b> Window blinds, desk lamp, AO shadows, coffee steam curls, laptop sheen &amp; tapered C4 spline arrow.</figcaption>
     </figure>
   </div>
 
-  <h2>Mascot turnaround &amp; expression rig — Koby (curved spine + 2-bone IK + 2.5D face)</h2>
+  <h2>V2 Physical Mark-Making, Motion Personality &amp; Quality Gate Upgrades</h2>
+  <div class="craft-grid">
+    <div class="craft-card">
+      <small>MarkKit Hand</small>
+      <b>Tapered Ink + Anchored Hatch</b>
+      <p>Variable-width tapered strokes for steam, nerves, and leaders; part-anchored hatching &amp; 3-layer split cutaways with zero viewport boiling.</p>
+    </div>
+    <div class="craft-card">
+      <small>MotionKit Physics</small>
+      <b>Caption-Safe Camera2D + Impulse</b>
+      <p>Auto-clamped <code>focusBottomY</code> above y=1585, <code>impulseTrain</code> wall flex, <code>laggedFollowThrough</code> antennae, <code>lerpOklch</code> &amp; smear arcs.</p>
+    </div>
+    <div class="craft-card">
+      <small>Measured Curves</small>
+      <b>Zero scale(0) · Oversize Settle</b>
+      <p>C1–C4 cards arrive from <code>1.12x → 1.0x</code> + edge slide on <code>expo.out</code> (10–14f); cross-composited T01–T12 with arched T11 eyelids.</p>
+    </div>
+    <div class="craft-card">
+      <small>Contract Gate</small>
+      <b>DOM Lint + 7-Dim Jury ≥ 7.0</b>
+      <p><code>CONTRACT.json</code> enables <code>dom_lint: true</code>, <code>rubric_min_score: 7.0</code>, <code>require_wow_fix: true</code>, and strict <code>storyboard_lint</code>.</p>
+    </div>
+  </div>
+
+  <h2>Mascot turnaround &amp; expression rig — Warm Stage + Dark-Mode Sticker Rim (v2)</h2>
   <div class="row">
     <figure>
       <canvas id="rigSheet" width="2592" height="580"></canvas>
-      <figcaption>Pure deterministic 30fps rig: volume-conserving pear torso, IK arms, 2.5D head-turn foreshortening, and spring-delayed neural antennae.</figcaption>
+      <figcaption>Pure deterministic 30fps rig with part-anchored cel hatching, grounded AO shadows, and mandatory <code>darkMode: true</code> white sticker rim + amber stalks on #161229 scenes (poses 5–7).</figcaption>
     </figure>
   </div>
 
-  <h2>Asymmetric cartoon callout archetypes (C1–C4 · zero neon UI boxes or monospace)</h2>
+  <h2>Asymmetric cartoon callout archetypes (C1–C4 · fixed C2 pill · 27px body · oversize settle)</h2>
   <div class="row">
     <figure>
       <canvas id="calloutSheet" width="2592" height="520"></canvas>
-      <figcaption>Thick #191624 cartoon ink contours, warm paper grain + halftone shading, and expressive Bricolage Grotesque + Plus Jakarta Sans hierarchy.</figcaption>
+      <figcaption>Upgraded 27px phone-legible body copy, fixed high-contrast C2 tag capsule (<code>ASAM!</code>), oversize/edge-slide entry (never <code>scale(0)</code>), and tapered spline arrow on C4.</figcaption>
     </figure>
   </div>
 
-  <h2>Canonical palette &amp; typography (local SIL OFL)</h2>
+  <h2>Canonical palette &amp; typography (local SIL OFL · added Warm Teal contrast guard)</h2>
   <div class="sw-grid">
-    <div class="sw" style="background:#FAF3E6;color:#191624">Warm Card<span>#FAF3E6 · Real-world stage</span></div>
-    <div class="sw" style="background:#161229;color:#FAF3E6">Dark Flip<span>#161229 · Cutaway stage</span></div>
-    <div class="sw" style="background:#191624;color:#FAF3E6">Cartoon Ink<span>#191624 · Contours &amp; type</span></div>
-    <div class="sw" style="background:#FFB82E;color:#191624">Koby Amber<span>#FFB82E · Mascot &amp; active word</span></div>
-    <div class="sw" style="background:#FF4D38;color:#FFFDF7">Coral Pulse<span>#FF4D38 · Pain / heat / boots</span></div>
-    <div class="sw" style="background:#2CE0C2;color:#191624">Nerve Cyan<span>#2CE0C2 · Signals &amp; eureka</span></div>
-    <div class="sw" style="background:#38BDF8;color:#191624">Sky Cryo<span>#38BDF8 · Water / tears / cold</span></div>
-    <div class="sw" style="background:#C8F53B;color:#191624">Acid Lime<span>#C8F53B · Volatile gas / emphasis</span></div>
-    <div class="sw" style="background:#A855F7;color:#FFFDF7">Violet Cell<span>#A855F7 · Tissue &amp; vacuoles</span></div>
-    <div class="sw" style="background:#FFFDF7;color:#191624">Paper White<span>#FFFDF7 · Tactile callout slabs</span></div>
+    <div class="sw" style="background:#FAF3E6;color:#191624">Warm Card<span>#FAF3E6 · Real-world</span></div>
+    <div class="sw" style="background:#161229;color:#FAF3E6">Dark Flip<span>#161229 · Cutaway</span></div>
+    <div class="sw" style="background:#191624;color:#FAF3E6">Cartoon Ink<span>#191624 · Contours</span></div>
+    <div class="sw" style="background:#FFB82E;color:#191624">Koby Amber<span>#FFB82E · Mascot/CC</span></div>
+    <div class="sw" style="background:#FF4D38;color:#FFFDF7">Coral Pulse<span>#FF4D38 · Heat/boots</span></div>
+    <div class="sw" style="background:#2CE0C2;color:#191624">Nerve Cyan<span>#2CE0C2 · Dark accent</span></div>
+    <div class="sw" style="background:#0D9480;color:#FFFDF7">Warm Teal<span>#0D9480 · Warm text</span></div>
+    <div class="sw" style="background:#38BDF8;color:#191624">Sky Cryo<span>#38BDF8 · Water/cold</span></div>
+    <div class="sw" style="background:#C8F53B;color:#191624">Acid Lime<span>#C8F53B · Gas/pop</span></div>
+    <div class="sw" style="background:#A855F7;color:#FFFDF7">Violet Cell<span>#A855F7 · Tissue</span></div>
+    <div class="sw" style="background:#FFFDF7;color:#191624">Paper White<span>#FFFDF7 · Callouts</span></div>
+    <div class="sw" style="background:#E6D2B5;color:#191624">Warm Counter<span>#E6D2B5 · Benchtop</span></div>
   </div>
 
   <div class="type-row" style="margin-top:24px;">
@@ -251,24 +316,26 @@
       </div>
     </div>
     <div class="spec-box">
-      <small>Body &amp; Centered Kinetic Captions · Plus Jakarta Sans (700–800)</small>
-      <p style="font-size:22px;margin:6px 0 18px;line-height:1.38;">
-        Centered CC pill around <code>x = 540</code> with active-word spring pop, paired with anime starbursts, speed-lines &amp; camera shake.
+      <small>Body (27px) &amp; Wide-Gap Centered Captions · Plus Jakarta Sans (700–800)</small>
+      <p style="font-size:21px;margin:6px 0 18px;line-height:1.38;">
+        Centered CC pill around <code>x = 540</code> with 24px inter-word clearance so <code>1.14×</code> active pop never touches adjacent words, plus pinned <b>Lab Koby</b> closing highlight.
       </p>
       <div style="text-align:center;">
-        <div style="display:inline-block;background:#191624;color:#FAF3E6;padding:14px 26px;border-radius:18px;font-size:26px;font-weight:800;border:4px solid #191624;">
-          Begitu pisau <span style="display:inline-block;background:#FFB82E;color:#191624;padding:3px 11px;border-radius:10px;transform:scale(1.08);">membelah</span> sel bawang,
+        <div style="display:inline-flex;align-items:center;gap:14px;background:#191624;color:#FAF3E6;padding:12px 24px;border-radius:18px;font-size:24px;font-weight:800;border:4px solid #191624;">
+          <span>seru di</span>
+          <span style="background:#FFB82E;color:#191624;padding:3px 10px;border-radius:10px;">Lab</span>
+          <span style="background:#FFB82E;color:#191624;padding:3px 10px;border-radius:10px;">Koby?</span>
         </div>
       </div>
     </div>
   </div>
 
-  <h2>12-Transition master vocabulary (anti-bias rules: no back-to-back repeats, &ge;3 families/episode)</h2>
+  <h2>12-Transition cross-composited engine (T01–T12 · zero blank frames · no alpha ghosting)</h2>
   <div class="vocab-grid" id="vocabGrid"></div>
 
   <p class="note">
-    All sample copy and numbers are illustrative demonstrations of the Lab Koby creative system; productions verify every scientific claim independently.
-    Bricolage Grotesque (Atelier Anchor, SIL OFL 1.1) and Plus Jakarta Sans (Tokotype, SIL OFL 1.1) are bundled locally under <code>assets/fonts/</code>.
+    All sample copy and numbers are illustrative demonstrations of the Lab Koby v2 creative system; productions verify every scientific claim independently.
+    Previous approved v1 package is preserved under <code>revisions/v1/</code>. Bricolage Grotesque (Atelier Anchor, SIL OFL 1.1) and Plus Jakarta Sans (Tokotype, SIL OFL 1.1) are bundled locally under <code>assets/fonts/</code>.
   </p>
 </main>
 
@@ -289,61 +356,69 @@
   await document.fonts.load('800 36px "Plus Jakarta Sans"');
   await document.fonts.ready;
 
-  // 1. Render 7-Pose Koby Expression & Action Sheet
+  // 1. Render 7-Pose Koby Expression & Action Sheet (Warm Stage 1-4 + Dark-Mode Sticker Rim 5-7!)
   const rc = document.getElementById("rigSheet").getContext("2d");
   rc.fillStyle = COLORS.warmCard;
-  rc.fillRect(0, 0, 2592, 580);
+  rc.fillRect(0, 0, 1478, 580);
   rc.fillStyle = COLORS.warmCounter;
-  rc.fillRect(0, 445, 2592, 135);
+  rc.fillRect(0, 445, 1478, 135);
+
+  rc.fillStyle = COLORS.darkCard;
+  rc.fillRect(1478, 0, 2592 - 1478, 580);
+  rc.fillStyle = "#221D3A";
+  rc.fillRect(1478, 445, 2592 - 1478, 135);
+
   rc.strokeStyle = INK;
   rc.lineWidth = 7;
   rc.beginPath();
   rc.moveTo(0, 445);
   rc.lineTo(2592, 445);
+  rc.moveTo(1478, 0);
+  rc.lineTo(1478, 580);
   rc.stroke();
 
   const poses = [
-    { label: "1 · Curious Idle", cfg: { lookX: 0.25, mouth: "smile", handL: [-68, 22], handR: [68, 22] } },
-    { label: "2 · Watery Sting", cfg: { apron: true, tears: 1, mouth: "quiver", bulb: COLORS.skyCryo, handL: [-54, 36], handR: [76, 12], t: 1.2 } },
-    { label: "3 · Brain Freeze!", cfg: { stretchY: 1.14, bend: -0.22, eyes: "freeze", mouth: "chatter", bulb: COLORS.skyCryo, handL: [-48, -46], handR: [48, -46] } },
-    { label: "4 · Dizzy Vertigo", cfg: { bend: 0.32, eyes: "dizzy", mouth: "jawdrop", antLagY: 16, handL: [-82, -12], handR: [82, 10], t: 1.0 } },
-    { label: "5 · Heavy Strain", cfg: { stretchY: 0.82, bend: 0.36, eyes: "wince", mouth: "chatter", bulb: COLORS.coralPulse, handL: [-42, -56], handR: [54, -52] } },
-    { label: "6 · 2.5D Point", cfg: { lookX: 0.65, eyes: "skeptic", mouth: "smile", bulb: COLORS.nerveCyan, handL: [-62, 22], handR: [104, -32], handTypeR: "point" } },
-    { label: "7 · Eureka Goggles", cfg: { goggles: true, mouth: "open", bulb: COLORS.nerveCyan, handL: [-76, -24], handR: [80, -44], handTypeR: "point" } },
+    { label: "1 · Curious Idle", dark: false, cfg: { lookX: 0.25, mouth: "smile", handL: [-68, 22], handR: [68, 22] } },
+    { label: "2 · Watery Sting", dark: false, cfg: { apron: true, tears: 1, mouth: "quiver", bulb: COLORS.skyCryo, handL: [-54, 36], handR: [76, 12], t: 1.2 } },
+    { label: "3 · Heavy Strain", dark: false, cfg: { stretchY: 0.84, bend: 0.32, eyes: "wince", mouth: "chatter", bulb: COLORS.coralPulse, handL: [-42, -56], handR: [54, -52] } },
+    { label: "4 · Dizzy Vertigo", dark: false, cfg: { bend: 0.28, eyes: "dizzy", mouth: "jawdrop", antLagY: 14, handL: [-82, -12], handR: [82, 10], t: 1.0 } },
+    { label: "5 · Dark Freeze (Rim)", dark: true, cfg: { darkMode: true, stretchY: 1.12, bend: -0.2, eyes: "freeze", mouth: "chatter", bulb: COLORS.skyCryo, handL: [-48, -46], handR: [48, -46] } },
+    { label: "6 · Dark 2.5D Point", dark: true, cfg: { darkMode: true, lookX: 0.65, eyes: "skeptic", mouth: "smile", bulb: COLORS.nerveCyan, handL: [-62, 22], handR: [104, -32], handTypeR: "point" } },
+    { label: "7 · Dark Eureka", dark: true, cfg: { darkMode: true, goggles: true, mouth: "open", bulb: COLORS.nerveCyan, handL: [-76, -24], handR: [80, -44], handTypeR: "point" } },
   ];
   poses.forEach((p, idx) => {
-    const cx = 200 + idx * 364;
-    drawKoby(rc, cx, 305, 1.72, p.cfg);
-    rc.fillStyle = INK;
+    const cx = 198 + idx * 365;
+    drawKoby(rc, cx, 305, 1.7, p.cfg);
+    rc.fillStyle = p.dark ? COLORS.warmCard : INK;
     rc.font = '800 24px "Bricolage Grotesque"';
     rc.textAlign = "center";
     rc.fillText(p.label, cx, 522);
   });
   finishTexturedCardFrame(rc, false, 2592, 580);
 
-  // 2. Render C1-C4 Callout Archetypes Sheet
+  // 2. Render Upgraded C1-C4 Callout Archetypes Sheet
   const cc = document.getElementById("calloutSheet").getContext("2d");
   cc.fillStyle = COLORS.darkCard;
   cc.fillRect(0, 0, 2592, 520);
   cc.fillStyle = COLORS.warmCard;
-  cc.fillRect(1296, 0, 648, 520);
+  cc.fillRect(1300, 0, 646, 520);
 
-  drawCalloutC1(cc, 72, 130, "Vakuola & Enzim Pecah!", "Cairan sel bercampur lepas", "uap belerang ringan ↗", { pop: 1.08 });
-  drawCalloutC2(cc, 700, 140, "01", "ASAM!", "Asam Tipis di Kornea", "Kelenjar lakrimal otomatis", "banjiri mata buat bilas!", { pop: 1.04 });
-  drawCalloutC3(cc, 1368, 140, "Suhu Dingin Rem Enzim", "Rendam di air es 10 menit", "sebelum bawang diiris!", { pop: 1.06 });
-  drawCalloutC4(cc, 1990, 165, "ENERGI TETAP 12%!", "Kafein cuma nutup rem kantuk", { pop: 1.04 });
+  drawCalloutC1(cc, 58, 122, "Vakuola & Enzim Pecah!", "Cairan sel bercampur lepas", "uap belerang ringan ↗", { enterP: 1, scale: 1.0 });
+  drawCalloutC2(cc, 672, 132, "01", "ASAM!", "Asam Tipis di Kornea", "Kelenjar lakrimal otomatis", "banjiri mata buat bilas!", { enterP: 1, scale: 0.96 });
+  drawCalloutC3(cc, 1344, 132, "Suhu Dingin Rem Enzim", "Rendam di air es 10 menit", "sebelum bawang diiris!", { enterP: 1, scale: 0.98 });
+  drawCalloutC4(cc, 1952, 160, "ENERGI TETAP 12%!", "Kafein cuma nutup rem kantuk", { enterP: 1, arrowProgress: 1.0, scale: 0.92 });
 
   const cLabels = [
-    ["C1 · Chamfered Paper Slab", 330, true],
-    ["C2 · Stepped Two-Block Ticket", 970, true],
-    ["C3 · Tilted Trapezoid Zine Note", 1620, false],
-    ["C4 · Borderless Skewed Ribbon", 2255, true],
+    ["C1 · Chamfered Paper Slab", 324, true],
+    ["C2 · Stepped Ticket (Fixed Tag)", 976, true],
+    ["C3 · Tilted Zine Note (27px)", 1622, false],
+    ["C4 · Skewed Ribbon + Spline", 2258, true],
   ];
   cLabels.forEach(([txt, lx, dark]) => {
     cc.fillStyle = dark ? COLORS.warmCard : INK;
     cc.font = '800 24px "Bricolage Grotesque"';
     cc.textAlign = "center";
-    cc.fillText(txt, lx, 456);
+    cc.fillText(txt, lx, 462);
   });
   finishTexturedCardFrame(cc, true, 2592, 520);
 

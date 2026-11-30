@@ -1,4 +1,5 @@
-"""Render the approved style board, Visual v5 section, thumbnail and income studies; fails on browser errors, missing font or clipped text."""
+"""Render the Visual v6 style board, v6 feature section, thumbnail, income and phone views;
+fails on browser errors, missing webfonts, horizontal overflow, or clipped text."""
 from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -14,15 +15,18 @@ with sync_playwright() as p:
     page.goto(url, wait_until="load")
     page.evaluate("document.fonts.ready")
     qa = page.evaluate(
-        """() => ({font: document.fonts.check('900 24px "DM Sans"'),
+        """() => ({
+      dmSans: document.fonts.check('800 24px "DM Sans"'),
+      bricolage: document.fonts.check('800 24px "Bricolage Grotesque"'),
       overflow: document.documentElement.scrollWidth > innerWidth,
       clipped: [...document.querySelectorAll('.price-tag p, .thumb-panel h2, figcaption')]
-        .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)})"""
+        .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)
+    })"""
     )
-    if errors or not qa["font"] or qa["overflow"] or qa["clipped"]:
+    if errors or not qa["dmSans"] or not qa["bricolage"] or qa["overflow"] or qa["clipped"]:
         raise SystemExit(f"{errors} {qa}")
     page.screenshot(path=str(here / "style-board.png"), full_page=True)
-    page.locator("section.rev").last.screenshot(path=str(here / "visual-v5-section.png"))
+    page.locator("section.rev").last.screenshot(path=str(here / "visual-v6-section.png"))
     width = page.evaluate("document.querySelector('#thumbnail').parentElement.getBoundingClientRect().width")
     big = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1080 / width)
     big.goto(url, wait_until="load")

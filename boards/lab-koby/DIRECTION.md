@@ -1,6 +1,6 @@
 # Lab Koby
 
-Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial v1 / visual v1`), ready for episode production selection.
+Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial v2 / visual v2`), ready for episode production selection. Previous approved `v1` package is preserved under [revisions/v1/](revisions/v1/).
 
 ## Brief and exploration history
 
@@ -19,17 +19,18 @@ Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial
 
 ## Package inventory
 
-- [Editorial framework v1](EDITORIAL.md)
-- [Visual specification v1](frame.md)
-- [Production contract](CONTRACT.json) — validated with `episode_qa.py --contract boards/lab-koby`
-- [Editable style board](style-board.html) and [rendered PNG](style-board.png), exported via [export-board.py](export-board.py)
+- [Editorial framework v2](EDITORIAL.md)
+- [Visual specification v2](frame.md)
+- [Production contract v2](CONTRACT.json) — validated with `episode_qa.py --contract boards/lab-koby` (`craft.dom_lint: true`, `craft.rubric_min_score: 7.0`, `craft.require_wow_fix: true`)
+- [Editable style board v2](style-board.html) and [rendered PNG](style-board.png), exported via [export-board.py](export-board.py)
 - [Four independent 1080×1920 studies](studies/studies.html): [hook.png](studies/hook.png), [cutaway.png](studies/cutaway.png), [molecular.png](studies/molecular.png), [habit.png](studies/habit.png)
 - [Playable motion preview MP4](motion-preview.mp4) and [editable HyperFrames project](motion-preview/index.html)
-- [Canonical drawing, rig, callout, transition & impact kit](assets/kit.js), [studies & pilot choreography](assets/scenes.js), [local font rules](assets/type.css)
+- [Canonical v2 drawing, darkMode rig, callout, transition & impact kit](assets/kit.js), [studies & pilot choreography](assets/scenes.js), [vendored MarkKit](assets/procedural-kit/mark-making.js), [vendored MotionKit](assets/procedural-kit/motion-kit.js), [Variant B thumbnail kit](assets/thumbnail-kit.js), [local font rules](assets/type.css)
 - [Episode thumbnail exporter](export-thumbnail.py) — renders each episode's fresh Variant B (*Big-Face Reaction Close-Up*) `video/thumbnail.html` into `exports/thumbnail.png` (`1080 × 1920`) for `content_package` and Google Drive archival (`lab-koby/<slug>/thumbnail.png`)
 - [Social media branding kit](social/SOCIAL_BRANDING.md) — avatar ([profile-avatar.png](social/profile-avatar.png)), YouTube banner ([youtube-banner.png](social/youtube-banner.png)), Facebook cover ([facebook-cover.png](social/facebook-cover.png)), and Indonesian bios/descriptions
 - [Voice configuration](AUDIO.json): `{"schema_version": 1, "voice_id": "6jwMWfN6lKRW2Q3BIOsz"}` (**Afri – Young Social Media Creator** on `eleven_v4`)
 - [Publishing accounts](ACCOUNTS.json): empty (`[]`), awaiting user target selection
+- [Preserved approved v1 archive](revisions/v1/) — retained intact for historical episodes (`pedas-dan-air-putih`, `kopi-dan-utang-kantuk`, `popcorn-biji-bandel`)
 
 ## Provenance and licenses
 
@@ -71,4 +72,8 @@ Inspected on 2026-11-29 across board scale (`1440 px`), full `1080 × 1920` stud
 - **2026-11-29 — Package accepted (`approved`):** User approved the complete `Lab Koby` (`editorial v1 / visual v1`) board package including `style-board.png`, `motion-preview.mp4`, Afri narration voice (`6jwMWfN6lKRW2Q3BIOsz`), centered kinetic captions, and cartoon/anime impact effects. `TRACKER.json` updated to `approved` and draft badge replaced with `APPROVED` on `style-board.html` / `style-board.png`.
 - **2026-11-29 — Operational deliverable update (fresh Variant B episode thumbnail + Drive archive & social kit):** Per user request and 4-variant thumbnail direction review on `pedas-dan-air-putih`, locked **Variant B (*Big-Face Reaction Close-Up*)** as the required fresh standalone `1080 × 1920` episode thumbnail (`video/thumbnail.html` → `exports/thumbnail.png` via [export-thumbnail.py](export-thumbnail.py), never raw video-frame grabs) + Google Drive archival (`lab-koby/<slug>/thumbnail.png`) in [frame.md](frame.md#7-episode-thumbnail--google-drive-deliverable-variant-b--big-face-reaction), [EDITORIAL.md](EDITORIAL.md#deliverables-and-archive), and [CONTRACT.json](CONTRACT.json), and added social branding assets under [social/](social/SOCIAL_BRANDING.md). Board approval and creative revision remain unchanged.
 - **2026-11-29 — Approved script refinement (natural `"Koby"` mentions + smooth `"Lab Koby"` closing CTA):** Per user approval, updated [EDITORIAL.md](EDITORIAL.md#mascot-mention--smooth-closing-cta), [frame.md](frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio), [CONTRACT.json](CONTRACT.json), and [assets/kit.js](assets/kit.js) for future productions: mention `"Koby"` naturally `2–3×` per episode (opening `S01/S02`, optional physical test `S11–S13`, closing `S14`), rotate across three anti-cliché closing CTA patterns weaving consecutive **`Lab Koby`**, hold `#FFB82E` highlight across both words of **`Lab Koby`**, and softly fade in the configured `ACCOUNTS.json` handle beneath the caption in the final ~2 s. Existing delivered episodes keep their original snapshots.
-- **Next action:** Ready for episode production selection via `/shortform-production` (and optional default target configuration in [ACCOUNTS.json](ACCOUNTS.json) when publishing channels are chosen).
+- **2026-11-30 — v2 refinement accepted (`approved`, `editorial v2 / visual v2`):** User accepted the `draft-v2/` package with *"approve"*. Archived the previous approved `v1` documents, visual source, exports, and assets under [revisions/v1/](revisions/v1/) (existing delivered episodes keep their original `v1` snapshots untouched), promoted `v2` into `boards/lab-koby/`, updated `APPROVED · EDITORIAL V2 & VISUAL V2` badges, and re-exported `style-board.png` + `studies/*.png`.
+  - *Upgrades locked in v2:* Physical **Bold TV-Toon Ink + Zine Risograph Halftone** mark-making hand + 3-layer split cutaways via vendored [mark-making.js](assets/procedural-kit/mark-making.js) & [motion-kit.js](assets/procedural-kit/motion-kit.js); caption-safe `Camera2D`, `impulseTrain` cell flex, `laggedFollowThrough` antennae, `lerpOklch`, `drawSmearArc`, `drawDappledLight`, `drawContactShadow`, `drawSpecularSweep`; `darkMode: true` Koby white sticker rim & amber stalks/legs; fixed `C2` tag capsule contrast bug (`MISEL`/`ASAM!`); `27px` phone-legible callouts entering via oversize/edge settle (zero `scale(0)`); `warmTeal (#0D9480)` warm-card contrast guard; wider active-word caption clearance; layered back/front starbursts; canonical cross-composited `renderTransition` (`T01`–`T12`) with arched `T11` eyelids; and enabled `CONTRACT.json` craft gating (`craft.dom_lint: true`, `craft.rubric_min_score: 7.0`, `craft.require_wow_fix: true`).
+  - *Verified v2 QA fingerprint (`episode_qa.py --fingerprint boards/lab-koby/motion-preview.mp4 --caption-region 64,1585,952,155`):* `first_motion_seconds: 0.2 s`, `longest_static_seconds: 0.0 s`, `held_share: 0.0`, `caption_region_masked: true`, `integrated_lufs: -14.65 LUFS`, `true_peak_dbtp: -1.45 dBTP`; `hyperframes check` passed (`ok: true`, `0` errors).
+  - *Preview server lifecycle:* `export-board.py` shut down its ephemeral local HTTP server in `finally`; `hyperframes` ran headless with no background server left running.
+- **Next action:** Ready for new episode productions on `Lab Koby v2` via `/shortform-production` (and optional default target configuration in [ACCOUNTS.json](ACCOUNTS.json) when publishing channels are chosen).

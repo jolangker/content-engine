@@ -1,0 +1,329 @@
+{
+  "tts_provider": "elevenlabs",
+  "voice_id": "6jwMWfN6lKRW2Q3BIOsz",
+  "tts_model": "eleven_v4",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lab-koby",
+    "path": "boards/lab-koby/AUDIO.json",
+    "key": "voice_id"
+  },
+  "request_sha256": "5906e9d3ed75ca11c1b23478a3caaf86bd86812405dd659946dfdcaf642c8b7e",
+  "voices": [
+    {
+      "id": "narration",
+      "path": ".media/audio/voice/narration-5906e9d3ed75ca11c1b2.mp3",
+      "duration_s": 16.64,
+      "words": [
+        {
+          "text": "Baru",
+          "start": 0.08,
+          "end": 0.28,
+          "id": "w0000"
+        },
+        {
+          "text": "ngiris",
+          "start": 0.32,
+          "end": 0.56,
+          "id": "w0001"
+        },
+        {
+          "text": "bawang",
+          "start": 0.64,
+          "end": 0.88,
+          "id": "w0002"
+        },
+        {
+          "text": "dikit",
+          "start": 0.92,
+          "end": 1.36,
+          "id": "w0003"
+        },
+        {
+          "text": "aja,",
+          "start": 1.44,
+          "end": 1.8,
+          "id": "w0004"
+        },
+        {
+          "text": "kok",
+          "start": 1.92,
+          "end": 2.0,
+          "id": "w0005"
+        },
+        {
+          "text": "mata",
+          "start": 2.08,
+          "end": 2.24,
+          "id": "w0006"
+        },
+        {
+          "text": "lu",
+          "start": 2.32,
+          "end": 2.4,
+          "id": "w0007"
+        },
+        {
+          "text": "bisa",
+          "start": 2.453,
+          "end": 2.56,
+          "id": "w0008"
+        },
+        {
+          "text": "langsung",
+          "start": 2.64,
+          "end": 2.8,
+          "id": "w0009"
+        },
+        {
+          "text": "banjir",
+          "start": 2.88,
+          "end": 3.12,
+          "id": "w0010"
+        },
+        {
+          "text": "air",
+          "start": 3.2,
+          "end": 3.28,
+          "id": "w0011"
+        },
+        {
+          "text": "mata?!",
+          "start": 3.36,
+          "end": 3.88,
+          "id": "w0012"
+        },
+        {
+          "text": "Begitu",
+          "start": 4.12,
+          "end": 4.4,
+          "id": "w0013"
+        },
+        {
+          "text": "pisau",
+          "start": 4.56,
+          "end": 4.8,
+          "id": "w0014"
+        },
+        {
+          "text": "membelah",
+          "start": 4.88,
+          "end": 5.2,
+          "id": "w0015"
+        },
+        {
+          "text": "sel",
+          "start": 5.28,
+          "end": 5.36,
+          "id": "w0016"
+        },
+        {
+          "text": "bawang,",
+          "start": 5.44,
+          "end": 5.92,
+          "id": "w0017"
+        },
+        {
+          "text": "cairan",
+          "start": 6.0,
+          "end": 6.32,
+          "id": "w0018"
+        },
+        {
+          "text": "dan",
+          "start": 6.4,
+          "end": 6.48,
+          "id": "w0019"
+        },
+        {
+          "text": "enzimnya",
+          "start": 6.56,
+          "end": 6.96,
+          "id": "w0020"
+        },
+        {
+          "text": "langsung",
+          "start": 7.04,
+          "end": 7.36,
+          "id": "w0021"
+        },
+        {
+          "text": "pecah",
+          "start": 7.48,
+          "end": 7.76,
+          "id": "w0022"
+        },
+        {
+          "text": "jadi",
+          "start": 7.84,
+          "end": 8.0,
+          "id": "w0023"
+        },
+        {
+          "text": "uap",
+          "start": 8.08,
+          "end": 8.16,
+          "id": "w0024"
+        },
+        {
+          "text": "belerang",
+          "start": 8.24,
+          "end": 8.48,
+          "id": "w0025"
+        },
+        {
+          "text": "ringan!",
+          "start": 8.56,
+          "end": 9.04,
+          "id": "w0026"
+        },
+        {
+          "text": "Pas",
+          "start": 9.248,
+          "end": 9.28,
+          "id": "w0027"
+        },
+        {
+          "text": "nyentuh",
+          "start": 9.32,
+          "end": 9.6,
+          "id": "w0028"
+        },
+        {
+          "text": "mata,",
+          "start": 9.64,
+          "end": 10.16,
+          "id": "w0029"
+        },
+        {
+          "text": "uap",
+          "start": 10.2,
+          "end": 10.4,
+          "id": "w0030"
+        },
+        {
+          "text": "ini",
+          "start": 10.48,
+          "end": 10.56,
+          "id": "w0031"
+        },
+        {
+          "text": "berubah",
+          "start": 10.64,
+          "end": 10.88,
+          "id": "w0032"
+        },
+        {
+          "text": "jadi",
+          "start": 11.0,
+          "end": 11.12,
+          "id": "w0033"
+        },
+        {
+          "text": "asam",
+          "start": 11.2,
+          "end": 11.36,
+          "id": "w0034"
+        },
+        {
+          "text": "tipis",
+          "start": 11.44,
+          "end": 11.68,
+          "id": "w0035"
+        },
+        {
+          "text": "yang",
+          "start": 11.76,
+          "end": 12.0,
+          "id": "w0036"
+        },
+        {
+          "text": "perih",
+          "start": 12.12,
+          "end": 12.4,
+          "id": "w0037"
+        },
+        {
+          "text": "banget!",
+          "start": 12.48,
+          "end": 12.88,
+          "id": "w0038"
+        },
+        {
+          "text": "Makanya",
+          "start": 12.949,
+          "end": 13.44,
+          "id": "w0039"
+        },
+        {
+          "text": "rendam",
+          "start": 13.6,
+          "end": 13.84,
+          "id": "w0040"
+        },
+        {
+          "text": "bawang",
+          "start": 13.92,
+          "end": 14.16,
+          "id": "w0041"
+        },
+        {
+          "text": "di",
+          "start": 14.2,
+          "end": 14.24,
+          "id": "w0042"
+        },
+        {
+          "text": "air",
+          "start": 14.32,
+          "end": 14.4,
+          "id": "w0043"
+        },
+        {
+          "text": "es",
+          "start": 14.48,
+          "end": 14.56,
+          "id": "w0044"
+        },
+        {
+          "text": "dulu",
+          "start": 14.64,
+          "end": 14.88,
+          "id": "w0045"
+        },
+        {
+          "text": "ya,",
+          "start": 14.96,
+          "end": 15.2,
+          "id": "w0046"
+        },
+        {
+          "text": "biar",
+          "start": 15.28,
+          "end": 15.44,
+          "id": "w0047"
+        },
+        {
+          "text": "uapnya",
+          "start": 15.48,
+          "end": 15.76,
+          "id": "w0048"
+        },
+        {
+          "text": "tenang!",
+          "start": 15.84,
+          "end": 16.64,
+          "id": "w0049"
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 16.64,
+  "tts_transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  }
+}

@@ -499,6 +499,22 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/menara-hidroponik-selada"
+    },
+    {
+      "slug": "inkubator-telur-puyuh-styrofoam",
+      "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/inkubator-telur-puyuh-styrofoam"
+    },
+    {
+      "slug": "kesemutan-habis-bersila",
+      "topic": "Why a leg falls asleep and then tingles after sitting cross-legged (duduk bersila): nerve and vasa nervorum compression silencing signals, post-release ectopic firing of recovering sensory fibres (paresthesia), and the safe straighten-move-wait counter-move",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kesemutan-habis-bersila"
     }
   ]
 }

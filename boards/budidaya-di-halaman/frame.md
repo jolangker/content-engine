@@ -1,28 +1,30 @@
 ---
 name: Budidaya di Halaman
-version: 5
+version: 6
 status: approved
 colors:
   paper: "#F6F1DD"
-  ink: "#202F27"
-  sky: "#EEE6BD"
+  ink: "#1E2B25"
+  sky: "#EED9A4"
+  skyTop: "#485B73"
   hill: "#8EB69C"
+  ridge: "#628E5C"
   grass: "#76AD58"
-  soil: "#9D5634"
-  deepSoil: "#743E2C"
+  soil: "#8C4828"
+  deepSoil: "#633221"
   sand: "#C9915D"
-  water: "#5EB5BC"
-  liner: "#2C7080"
-  storm: "#515C72"
+  water: "#46B5BC"
+  liner: "#1F5969"
+  storm: "#38465C"
   roof: "#A64C35"
   yellow: "#FFD44D"
   white: "#FFF9E8"
   captionOutline: "#281D18"
 typography:
   display:
-    fontFamily: DM Sans
-    fontWeight: 900
-    letterSpacing: "-0.045em"
+    fontFamily: Bricolage Grotesque
+    fontWeight: 800
+    letterSpacing: "-0.03em"
   body:
     fontFamily: DM Sans
     fontWeight: 500
@@ -34,23 +36,27 @@ typography:
 spacing:
   unit: 8px
   frameSideInset: 88px
+  captionClearance: 60px
 components:
   cover:
     referenceCanvas: 1080x1920
-    fontSize: 76px
-    lineHeight: 0.99
-    top: 240px
+    fontFamily: Bricolage Grotesque
+    fontSize: 78px
+    fontWeight: 800
+    lineHeight: 0.98
+    top: 236px
     textAlign: center
     accent: "#FFD44D"
   thumbnail:
     referenceCanvas: 1080x1920
+    layout: diagonal-before-after-split
     safeArea: "0 420px 1080px 1080px"
-    panelInset: 80px
-    panelTop: 449px
-    panelColor: "#281D18E6"
-    panelRadius: 32px
-    fontSize: 104px
-    lineHeight: 0.98
+    splitSeam: "612px 0 -> 444px 1920px"
+    fontFamily: Bricolage Grotesque
+    line1Size: 100px
+    line2BadgeSize: 88px
+    badgeTiltDeg: -1.4
+    fontWeight: 800
     maxLines: 2
     textAlign: center
     accent: "#FFD44D"
@@ -75,7 +81,9 @@ components:
     minHold1x: 3s
   caption:
     referenceCanvas: 1080x1920
+    fontFamily: DM Sans
     fontSize: 46px
+    fontWeight: 800
     lineHeight: 1.12
     color: "#FFF9E8"
     activeColor: "#FFD44D"
@@ -86,63 +94,76 @@ components:
     maxLines: 2
 ---
 
-# Visual treatment
+# Visual treatment — Kinetic Backyard Diorama (Visual v6)
 
-Build a living, flat-illustrated 2.5D backyard world from depth-separated sky, distant horizon, yard midground, soil cutaway, water, and infrastructure. A mild skew on rims and lids suggests depth, while true depth parallax during camera moves gives the yard physical space. The soil section exposes the deciding action. Most of the frame consists of crisp flat shapes with tactile surface marks, moving water glints, swaying foliage, and reactive weather around the active system. Warm clay and a pale sky establish the site. Clear water and dark liner separate the mechanism. Yellow belongs to the cover promise, the price-tag total, and the currently emphasized word.
+Build a tactile, lineless **2.5D cut-paper backyard diorama** from depth-separated sky, distant horizon, yard midground, terraced terracotta soil cutaway, luminous aqua water, and physical infrastructure. Rather than flat shapes ringed with dark outlines, every plane separates through **four directional lighting values** (lit top rim, sunlit mid-face, shaded side wall, and recessed interior cavity), soft **cut-paper drop shadows** (`dy: 4–10 px`), grounded **AO contact shadows**, sweeping **specular water/material glints**, and animated **dappled paranet sunlight**. Warm terracotta (`#8C4828`) and sunlit gold (`#EED9A4`) anchor the site; luminous aqua (`#46B5BC`) and deep recessed marine slate (`#1F5969`) expose the mechanism; yellow (`#FFD44D`) belongs strictly to the cover promise, price-tag total, active spoken word, and decisive focal highlight.
 
-The editable studies draw original 2D shapes on Canvas. The hexadecimal values, DM Sans family, dimensions, and timing ranges are selects for this board. They approximate the reference by function while upgrading the world to a living, event-reactive system.
+Productions inherit the board's deterministic Canvas 2D kit (`assets/mark-making.js`, `assets/motion-kit.js`, and `assets/world-v6.js`). Every draw helper is a pure function of explicit time `t` and deterministic seeds (zero `Math.random()`, zero inter-frame state) for bit-identical HyperFrames seeks.
+
+## Physical hand and diorama craft
+
+- **Lineless cut-paper planes:** World geometry, terrain, foliage, vessels, tools, and character shapes carry **no heavy dark cartoon outlines**. Form reads through layered shadow edges (`dy: 4–9 px`, `rgba(24, 18, 12, 0.22–0.32)`), subtle highlight bevels (`#8ED9D4` on cut water/liner rims, `#F6DDA4` on lit bamboo/wood tops), and crisp value separation. Reserve dark outlines (`#281D18`) strictly for screen-space captions (`4 px`), the closing handle (`3 px`), and the hanging paper price tag border (`4 px`) so mobile readability never drops.
+- **3-layer split cutaway housings (mandatory):** Any enclosing tank, pond, drum, bucket, coop, or tower MUST be drawn in three explicit depth layers:
+  1. `housing-back` — rear structural posts/frames and the darkest recessed interior cavity (`#1F5969` / `#163B46` with inner side-wall shadow planes).
+  2. `active-mechanism` — water column, fish/livestock, roots, aerator diffusers, pipes, pumps, leaks, burlap/mesh fixes, and rising bubbles.
+  3. `housing-front-cutaway` — lineless 3-value front cut bevel (`#163B46` side lips, `#102D36` bottom lip, `#8ED9D4` lit top rim edge). Never paste an internal mechanism flat on top of an uncut exterior box.
+- **Tactile lighting passes (`MotionKit`):**
+  - **OKLCH color transitions (`MotionKit.lerpOklch`):** Drive all sky, water, foliage, and time-of-day/weather blends in perceptual OKLCH space so day-to-dusk and rain transitions never desaturate into muddy grey.
+  - **Grounded contact shadows (`MotionKit.drawContactShadow`):** Place radial AO contact shadows beneath feet, basins, pots, posts, and dropped frames; tighten and darken as objects seat on the ground, soften as they lift.
+  - **Dappled sunlight & specular glints (`MotionKit.drawDappledLight`, `MotionKit.drawSpecularSweep`):** Sweep animated diagonal sunbeams under paranet shade or banana fronds and crisp specular highlights across water, wet liners, PVC pipes, and glass bottles.
+- **Articulated 2-bone IK keeper (`MotionKit.solveIK2Bone`):** Drive the keeper's arms from shoulder → elbow → hand toward the real prop target (shovel handle, hose, burlap pad, scale pan) with `anticipateThenMove` before forceful hits so limbs stay planted on tools and never terminate mid-viewport under camera moves.
+- **Exclusions (`BANNED`):** Flat untextured vector boxes with uniform dark outlines, muddy RGB color chaining, floating unmounted internal parts, neon dark-mode UI cards, monospace HUD readouts, `01/05` scene counters, and `scale(0)` UI pop-ins.
 
 ## Living world and parallax
 
-Keep the yard visibly alive in every frame without competing with the active mechanism or the lower caption band:
+Keep the yard visibly alive in every frame while preserving effortless caption contrast:
 
-- **Four depth planes (2.5D parallax):** Drive background layers from the active camera transform `(x, y, zoom)` at distinct parallax multipliers so every push-in, pan, and pull-out reveals spatial depth:
-  - **Plane 0 — Sky & Celestial (`0.18×` camera motion):** Time-of-day sky gradient, drifting multi-layer clouds (thickening and darkening before rain), moving sun/moon arc, subtle midday heat-shimmer bands, and faint night stars.
-  - **Plane 1 — Distant Horizon (`0.45×`):** Rolling hills, distant tree ridges, and occasional tiny silhouette birds gliding across the upper sky.
-  - **Plane 2 — Yard Midground (`0.80×`):** Neighborhood house (warm window glow and soft porch light turning on at dusk/night), wind-swaying banana leaves and backyard shrubs (sway amplitude and frequency increase during storms), yard fence/hedges, adjacent garden beds that grow visibly lusher over elapsed months, and delicate yard micro-life (an occasional small butterfly/dragonfly near daytime leaves, soft fireflies at night).
-  - **Plane 3 — Hero Cutaway & Foreground (`1.00×`, optional wide-shot edge blades at `1.14×`):** Soil strata, active pond/vessel/bed, keeper, tools, continuous gentle surface ripples and glints, reactive wet soil darkening under leaks or rain, and optional thin foreground grass silhouettes tucked at the far left/right edges on wide shots (kept clear of the caption band).
-- **Reactive lighting and weather:** Elapsed time and weather shift the whole environment together — sky gradient, sun/moon position, ambient wash, directional shadows, foliage sway, house window glow, and wet ground darkening — rather than swapping a single static tint.
-- **Figure-ground & caption discipline:** Background motion stays lower-contrast, lower-saturation, and slower than the primary hero interaction. The lower soil strata behind the caption band (`y 1380–1570`) stay calm, deep, and free of high-contrast moving shapes so 46 px captions remain effortlessly legible on phones.
+- **Five depth planes (2.5D diorama parallax):** Drive every background layer from `MotionKit.createCamera2D` `(x, y, zoom)` at distinct parallax multipliers:
+  - **Plane 0 — Sky & Celestial (`0.18×`):** OKLCH time-of-day sky gradient, drifting multi-layer clouds (thickening before rain), moving sun/moon halo arc, midday heat-shimmer bands, and faint dusk stars.
+  - **Plane 1 — Distant Horizon (`0.45×`):** Cut-paper rolling hills and layered foliage ridges with soft upper elevation shadows plus tiny gliding silhouette birds.
+  - **Plane 2 — Yard Midground (`0.80×`):** Neighborhood house with cast shadow and dusk warm window/porch glow, wind-swaying cut-paper banana fronds (`laggedFollowThrough` tip sway) and backyard shrubs growing lusher across elapsed months, wooden yard fence, daytime butterflies, and dusk fireflies.
+  - **Plane 3 — Hero Cutaway & Foreground (`1.00×`):** Terraced terracotta soil strata (`#8C4828`) with cut-paper turf lip shadow beneath the grass, 3-layer split cutaway vessel, articulated keeper, tools, continuous water glints/specular sweeps, reactive wet soil darkening under leaks or rain, and calm deep clay (`#633221`) behind the lower caption band.
+  - **Plane 4 — Foreground Edge Blades (`1.14×`):** Deep forest-green (`#21462D`) swaying grass silhouettes tucked at the far left/right edges (`x <= 24`, `x >= 516` in `540×960` world space) completely clear of the caption band.
+- **Reactive lighting and weather:** Elapsed time and weather shift every plane coherently via OKLCH — sky zenith/horizon, sun elevation, hill/ridge atmosphere, foliage sway, house window glow, wet clay darkening, and dappled light intensity.
+- **Figure-ground & caption discipline:** Background planes stay lower-contrast and slower than the active hero interaction. The lower clay stratum behind the caption band (`y 1380–1570` in `1080×1920`) remains deep, uninterrupted, and free of high-contrast geometry so `46 px` `DM Sans 800` captions stay razor-sharp on phones.
 
-## Framing and captions
+## Framing, typography, and captions
 
-- Compose in 1080 × 1920 portrait. In a wide study place the ground seam near 38–46% of frame height with a house and swaying vegetation behind it. Let a decisive vessel or interaction fill at least 40% of the frame width. A closer view may bring the seam upward to keep the whole action in view.
-- Keep an uninterrupted line from the start of an action to its consequence. Retain the inlet, outlet, containment edge, or another landmark when reframing. Give roots, strata, or rocks a distinct texture so they read as context.
-- Let the cover sit on a restrained dark scrim over a view of the result. Center the main phrase above the action and reserve yellow for its promise. In normal playback use short groups in the lower third and keep the action above or beside them. Preserve the 88 px side inset and reposition vertically if a flow path needs the space.
-- Reveal letters as whole words in time with speech. Keep prior words visible in warm white and highlight the current word in yellow. Reset with the next phrase. Preserve the 46 px size and break or shorten a phrase if it needs more than two lines. Use the dark outline for reading over both water and soil.
-- On the closing question's final ~2 seconds over the wide shot, suspend the per-word white reversion once the first word of the signature phrase **bikin di halaman** is spoken: keep each word of **bikin di halaman** highlighted in yellow (`#FFD44D`) as it is spoken so the full three-word phrase remains yellow through the end of the line, and fade in a subtle, small account handle (from `ACCOUNTS.json`) beneath the caption without obstructing the completed yard view.
+- Compose in `1080 × 1920` portrait (`30 fps` delivered at `1.25×` from a `24 fps` 1× master). In wide studies place the ground seam near `38–46%` of frame height with the house and swaying banana tree behind it. Let the decisive vessel or interaction span at least `40%` of frame width (`65–85%` on macro cutaways).
+- **Typography pairing:** Set covers (`78 px`) and thumbnails (`100 px` line 1 / `88 px` badge line 2) in **Bricolage Grotesque 800** (`-0.03em` tracking) for sculpted diorama character; set captions (`46 px`), price-tag figures, and supporting body text in **DM Sans 800/500** for crisp Indonesian legibility at small phone sizes.
+- Let the opening cover sit on a restrained top scrim (`#1B2430A6` → transparent) above the active first build action, reserving `#FFD44D` yellow for the promise line.
+- Reveal captions progressively word-by-word synced to speech (`88 px` side inset, `y = 1392 px`, max 2 lines, `#FFF9E8` prior words, `#FFD44D` active word, `4 px` `#281D18` stroke).
+- On the closing question's final ~2 seconds over the golden-dusk wide shot, lock `#FFD44D` yellow across all three consecutive words of **bikin di halaman** through the end of the line, and fade in the small account handle from `ACCOUNTS.json` (`28 px` `DM Sans 700`) beneath the caption without obstructing the completed yard.
 
 ## Price tag
 
-- In the income scene, keep the finished system in view as the landmark and make the weighing or counting the decisive interaction, at least 40% of the frame width.
-- Show the figures on a small paper tag hung by a string from a nail on the scale's beam, or on the nearest object in the scene. It stays beside the action and leaves the sky and the harvest open. It holds the sum (`10 kg × Rp25.000`), the total on a yellow chip, and a note with `estimasi`, the sale route and the price month.
-- Anchor the price tag in world/camera space (matching the beam nail's projected screen transform) so subtle camera settles and fish-drop reactions never detach the tag from its nail.
-- The tag drops onto its nail in 0.2 seconds and its swing dies out within half a second. Each figure pops in on the word that says it, in 0.15 seconds, and the tag grows downward as lines arrive. Hold the complete tag for at least 3 seconds at 1x (2.4 seconds delivered). Spoken numbers stay rounded; the tag shows the exact figures.
+- In the income scene, keep the finished system visible as the landmark and size the weighing/counting interaction to at least `40%` of frame width.
+- Hang the `400 px` warm-paper price tag (`#FFF9E8`, `4 px` `#281D18` border, hard offset shadow) from a nail on the scale beam (or nearest structural landmark) in world/camera space via `v6WorldToScreen` so camera settles and fish-drop impulses keep it pixel-locked to its nail.
+- Drop the tag in `0.2 s` (`expo.out`) with damped pendulum settle (`0.5 s`); pop each figure (`qty`, `price`, `total` chip) from oversize (`1.22× → 1.0×`, never `scale(0)`) in `0.15 s` locked to its spoken word; hold the completed tag at least `3.0 s` at 1× (`2.4 s` delivered). Spoken numbers stay rounded; the tag shows exact figures, `estimasi`, sale route, and price month.
 
 ## Thumbnail
 
-- The thumbnail is a 1080 × 1920 PNG (`exports/thumbnail.png`) showing the finished system in a wide view, with one dark headline panel above it. Keep the headline and the decisive vessel inside the central 1080 × 1080 square (y 420–1500), so 3:4 and 1:1 grid crops still show both.
-- Set the headline in DM Sans 900 at 104 px on two lines, warm white, with the promise in yellow. Use no other text, handle or badge.
-- Draw it from the episode's own final wide view, so the thumbnail shows the system the film actually built.
+- **T1 — Before / After Diagonal Split:** Deliver a `1080 × 1920` PNG (`exports/thumbnail.png`) splitting the frame along a crisp diagonal (`x = 612 → 444` in `1080 × 1920`, `#FFF9E8` seam with `#281D18` edge):
+  - **Left half (Before):** The episode's visibly bare/muted starting site (empty plot, bare corner, raw starter stakes/materials) under an `AWAL` micro-badge (`#281D18` pill, `#FFF9E8` text).
+  - **Right half (After):** The sunlit completed 2.5D diorama system with luminous water/produce, specular glints, and dappled light under a `HASIL` micro-badge (`#FFD44D` pill, `#281D18` text), linked across the seam by a bold curved `#FFD44D` transformation arrow.
+- **Central `1:1` safe framing (`y = 420..1500`):** Keep the headline, both `AWAL`/`HASIL` badges, transformation arrow, and decisive vessel/system inside the central `1080 × 1080` square so `3:4` and `1:1` feeds frame the entire transformation cleanly.
+- **No dark panel box:** Over a seamless top gradient scrim (`y = 0..860`), set the two-line **Bricolage Grotesque 800** headline: Line 1 in `#FFF9E8` (`100 px`, bold `#281D18` stroke + soft shadow) stating the starting state, and Line 2 inside a tilted (`-1.4°`) `#FFD44D` yellow promise badge (`88 px` `#281D18` text, thick `#281D18` border + hard offset shadow). No handle, watermark, or subtitle clutter.
 - Deliver `exports/thumbnail.png` alongside the video for manual cover upload on each platform; do not append an in-video thumbnail end card to the film.
 
-## Motion and event-driven camera
+## Motion and caption-safe event camera
 
-- Author and review motion in the 1x composition; the delivered file plays it at 1.25x with pitch kept. Holds and read windows that only just pass at 1x feel short at delivery speed, so give reveals their full hold.
-- Open on the first action within the first second.
-- **Event-driven camera choreography (beat-level, not just scene-level):** Treat the camera as an active observer of every interaction inside a scene, not a static tripod that only changes on cuts:
-  - **Action push / punch-in (`+10% to +25%` zoom + target pan):** Whenever a problem surfaces or a key component installs (driving stakes, exposing a leak, seating a valve, stretching a net, landing harvest), move cleanly toward the interaction with a snappy ease-out (`outExpo` / `outCubic`, `0.25–0.45 s`), then breathe back slightly (`power2.inOut`) to show the effect on the whole system.
-  - **Follow-the-action tracking:** Track laterally or diagonally along moving routes — hose filling, tarp/paranet pulling, runoff pipes, scoop transfers, and fish drops from basin to scale — within the same beat.
-  - **Tactile micro-impact settle:** Synchronize physical impacts (digging strokes, stake hammering, bricks/pipes landing, fish landing on the scale pan, heavy rain/thunder onset) with a damped `2–5 px` vertical/directional micro-impulse (`0.12–0.18 s`, damped cosine) paired with the matching SFX transient so 2D actions feel grounded and weighty.
-  - **No dead-freeze holds:** No beat longer than `3.0 s` holds a completely motionless camera (`motion.max_static_seconds: 3.0`). Even wide establishing and closing views carry a gentle living drift (`1.5–4%` zoom/pan settle) that activates depth parallax while keeping typography readable.
-- Show one primary movement at a time. Give the viewer the source before a flow cue travels and hold the destination briefly after it arrives. Repeated fish, bubbles, and living-world ambience stay subordinate to that primary action.
-- Reserve dotted streams, ripples, bubbles, or heat marks for the processes they describe. Distinguish a schematic cue from the object itself with lighter value or a distinct edge.
+- Author and review at 1× (`24 fps` master); deliver at `1.25×` (`30 fps`) with pitch-kept audio. Open on the first visible physical action within `1.0 s` (target `0.2–0.4 s`).
+- **Caption-safe `Camera2D` (`MotionKit.createCamera2D`):** Route all scene cameras through `Camera2D` with `captionRegion: [88, 1380, 904, 190]`, `safeMargin: 60`, and `focusBottomY` so logarithmic macro push-ins (`+15% to +75%`) automatically clamp upward and NEVER push the active pond, bucket, or turf into the caption zone.
+- **Kinetic diorama motion vocabulary:**
+  - **Warm/Cultivated base cadence:** `0.40–0.55 s` ease-out arrivals (`cubic-bezier(0.22,1,0.36,1)` / `expo.out`), `0.7–1.2 s` smooth camera push/track/pull (`power2.inOut` / `cubic.inOut`), organic `70–110 ms` part staggers.
+  - **Spring physics & tactile impacts:** Use closed-form damped springs (`MotionKit.springAt`, `zeta = 0.72–0.80`) with subtle volume-conserving `squashStretch` on dropped frames/posts/fish and damped `3–6 px` trauma shakes (`MotionKit.impulseTrain`) synced to foley hits.
+  - **Single-signal reactive coupling (`MotionKit.track`):** Drive coupled geometry (waterline, leak jet, wet soil, float height, fish depth) from one deterministic causal track so states never drift apart.
+  - **Shot variety & seams:** Never chain 3 consecutive push-ins (`storyboard.max_same_shot_run: 2`). Alternate wide, offset medium, lateral route-track, and macro cutaway shots, using `MotionKit.velocityHandoff` or carried physical landmarks across cuts. No static hold may exceed `3.0 s`.
 
 ## Audio
 
-Use warm Indonesian conversational narration to set the pace. Leave a short quiet space when a reveal needs room. Set the background music decision to `none` for the full episode, including the opening and closing.
+Warm Indonesian conversational narration (`AUDIO.json`: **Pribs – Friendly Casual Narration**, `5g0yKK2JwTRka0IG61Hh`, `eleven_v4`) sets the pace. `bgm` stays strictly `none` across the full episode including opening and closing.
 
-- **Board organic SFX library (hybrid sourcing):** Every production inherits the board's curated organic SFX kit in `assets/sfx/` (`manifest.json` and `CREDITS.md`), covering construction/material contact (digging, wood stakes, tarp rustle, net pull, PVC fitting snap), water and weather (pouring, splashing, draining, aerator bubbles, rain shower), yard interactions (pellet scatter, scale chain, gentle yard air), camera movement (`cam-whoosh`), and payoff cues (`tag-click`, `tag-pop`). Source new episode-specific effects **hybrid**: royalty-free **CC0 / CC BY** (Openverse/Freesound and bundled Pixabay) first, trimmed and loudness-balanced with FFmpeg; use **ElevenLabs Sound Effects** only when an essential organic cue has no clean royalty-free match and generation is authorized.
-- **Event-locked foley density:** Pair every visible build interaction, failure reveal, water/weather onset, camera punch-in/pan, and price-tag pop with 1–2 frame-accurate organic micro-SFX cues (target roughly `25–45` timed cues across a `90–112.5 s` 1x episode, ~1.5–2.5 cues per event) rather than sparse UI clicks.
-- **Short diegetic condition beds:** While `bgm` remains `none`, active environmental states (rain shower, continuous pouring/draining, running aerator, or ultra-gentle backyard morning/evening breeze on wide establishing/closing views) may layer a cleanly faded diegetic ambience bed kept strictly under speech (`~ −22 to −28 dB` below narration, passing the `>= 3.0 dB` vocal-band SNR check).
-- **Audible yet subordinate mix:** Keep foley clearly audible at phone playback volume (not buried below perception) while keeping narration firmly dominant and avoiding any transient that masks spoken syllables.
+- **Board organic SFX library (hybrid sourcing):** Inherit the 16-asset curated CC0/Pixabay kit in `assets/sfx/` (`manifest.json`, `CREDITS.md`). Source additional episode-specific sounds hybrid (CC0/CC BY first, trimmed & loudness-normalized; ElevenLabs Sound Effects only for authorized gaps).
+- **Event-locked foley density:** Lock 1–2 frame-accurate organic micro-SFX cues to every physical impact, drop, water/weather onset, camera whoosh, and price-tag pop (~25–45 cues per 90–112.5 s 1× episode).
+- **Subordinate diegetic condition beds:** Optional soft yard air, rain, or aerator beds stay strictly under speech (`~ −22 to −28 dB` below narration, passing `>= 3.0 dB` vocal-band SNR and `-15` to `-13 LUFS` / `<= -0.5 dBTP`).
