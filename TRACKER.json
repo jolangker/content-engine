@@ -499,6 +499,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/menara-hidroponik-selada"
+    },
+    {
+      "slug": "inkubator-telur-puyuh-styrofoam",
+      "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/inkubator-telur-puyuh-styrofoam"
     }
   ]
 }
