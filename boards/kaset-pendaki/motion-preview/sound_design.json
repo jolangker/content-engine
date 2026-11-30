@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "board": "kaset-pendaki",
+  "revision": "editorial v2 / visual v2",
   "purpose": "Board motion preview pilot audio mix (19.0s)",
   "narration": {
     "role": "use",
@@ -16,28 +17,25 @@
   },
   "bgm": {
     "role": "use",
-    "source": "Deterministic Python-synthesized nocturnal mountain wind + analog tape hiss + low A1/E2 dark ambient drone",
-    "path": "assets/audio/night-bed.wav",
+    "source": "Deterministic Python-synthesized nocturnal mountain wind + analog tape hiss + low A1/E2 dark ambient drone with pre-pause breath dip (audio/mix.py)",
     "level_db_relative_to_voice": -18
   },
   "sfx": {
     "role": "use",
     "source_library": ".agents/skills/media-use/audio/assets/sfx/",
     "cues": [
-      {"t": 0.04, "file": "assets/audio/click.mp3", "reason": "Tape transport REC start click"},
-      {"t": 4.80, "file": "assets/audio/glitch-3.mp3", "reason": "Subtle analog static texture as 6th silhouette emerges in IR spill"},
-      {"t": 6.92, "file": "assets/audio/glitch-1.mp3", "reason": "Hi8 tracking tear transition into basecamp"},
-      {"t": 7.00, "file": "assets/audio/click.mp3", "reason": "Soft camcorder cut click into basecamp scene"},
-      {"t": 13.26, "file": "assets/audio/glitch-1.mp3", "reason": "Hi8 tracking tear returning to NightShot tent"},
-      {"t": 14.30, "file": "assets/audio/click.mp3", "reason": "Crisp mechanical PAUSE click synchronized to II PAUSED freeze"},
-      {"t": 14.32, "file": "assets/audio/glitch-1.mp3", "reason": "3-frame CRT tracking tear on freeze"},
-      {"t": 14.38, "file": "assets/audio/impact-bass-1.mp3", "reason": "Restrained low bass emphasis as red forensic brackets lock"}
+      {"t": 0.04, "file": "click.mp3", "reason": "Tape transport REC start click"},
+      {"t": 4.78, "file": "glitch-3.mp3", "reason": "Subtle analog static texture as 6th silhouette emerges in IR spill"},
+      {"t": 6.88, "file": "glitch-1.mp3", "reason": "T01 Hi8 tracking tear transition into basecamp"},
+      {"t": 7.00, "file": "click.mp3", "reason": "Soft camcorder cut click into basecamp scene"},
+      {"t": 13.20, "file": "whoosh-short.mp3", "reason": "T06 foreground pine/mist wipe-by returning to NightShot tent"},
+      {"t": 14.35, "file": "click.mp3", "reason": "Crisp mechanical PAUSE click synchronized to II PAUSED freeze"},
+      {"t": 14.37, "file": "glitch-1.mp3", "reason": "T08 freeze-lock CRT tracking tear"},
+      {"t": 14.40, "file": "impact-bass-1.mp3", "reason": "Restrained low bass emphasis as red forensic brackets snap"}
     ]
   },
   "master": {
-    "path": "assets/audio/pilot-mix.wav",
-    "duration_s": 19.0,
-    "integrated_lufs": -14.06,
-    "true_peak_dbtp": -1.20
+    "path": "audio/pilot-mix.wav",
+    "duration_s": 19.0
   }
 }

@@ -1,13 +1,19 @@
 {
   "schema_version": 1,
   "board": "kaset-pendaki",
-  "revision": "editorial v1 / visual v1",
+  "revision": "editorial v2 / visual v2",
   "format": {"width": 1080, "height": 1920, "fps": 30},
+  "delivery": {"speed": 1.0},
   "duration_seconds": {"min": 60, "max": 95},
   "scene_count": {"min": 10, "max": 18},
   "narration": {"words": {"min": 135, "max": 230}, "max_words_per_scene": null},
   "hook": {"first_sentence_max_seconds": 4.8, "first_motion_max_seconds": 0.6},
-  "motion": {"max_static_seconds": 2.5},
+  "motion": {
+    "max_static_seconds": 2.5,
+    "min_active_area": 0.01,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
   "storyboard": {"max_same_shot_run": 2},
   "captions": {"region": [64, 1460, 952, 230]},
   "audio": {
@@ -17,58 +23,75 @@
     "loudness_lufs": {"min": -15.5, "max": -12.5},
     "true_peak_max_dbtp": -0.5
   },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.0,
+    "require_wow_fix": true
+  },
   "judged": [
     {
       "id": "fictional-respectful-folklore",
-      "rule": "The story is original fiction grounded in real, respectfully portrayed Indonesian mountain folklore or pamali, without fabricating real missing-person tragedies or mocking local beliefs.",
+      "rule": "The story is original fiction grounded in real, respectfully portrayed Indonesian mountain folklore or pamali, without fabricating real missing-person tragedies or mocking local beliefs, and keeps Indonesian naming/pronouns consistent.",
       "source": "EDITORIAL.md#epistemic--cultural-sourcing-rules"
     },
     {
       "id": "nightshot-hook-drop",
-      "rule": "The opening 4.8 seconds drop directly into an active NightShot illustrated frame with visible character motion and one eerie concrete detail, with zero generic vlog or channel introduction.",
+      "rule": "The opening 4.8 seconds drop directly into an active NightShot illustrated frame with visible character motion (<= 0.6 s) and one eerie concrete detail, with zero generic vlog or channel introduction.",
       "source": "EDITORIAL.md#story-shape-5-beat-spine"
+    },
+    {
+      "id": "noir-mark-making-and-depth",
+      "rule": "Scenes follow the Noir Ink-Wash + NightShot Hi8 physical hand (tapered ink contours, part-anchored cross-hatching, grounded AO shadows, 4-5 depth layers with inhabited forest/basecamp/tent details) rather than flat geometric silhouettes.",
+      "source": "frame.md#1-physical-mark-making-hand-markkit--motionkit"
     },
     {
       "id": "basecamp-amber-contrast",
-      "rule": "At least one pre-hike or contextual scene uses warm basecamp amber lighting featuring a local resident or juru kunci who anchors the mountain's taboo before the NightShot horror escalates.",
-      "source": "frame.md#medium-and-mark-making"
+      "rule": "At least one pre-hike or contextual scene uses inhabited warm basecamp amber lighting (#12100D to #E2AA59, swaying tungsten bulb, local props) featuring a resident or juru kunci who anchors the mountain's taboo before the NightShot horror escalates.",
+      "source": "frame.md#2-inhabited-environments-character-craft--cultural-specificity-assetskitjs"
     },
     {
       "id": "character-led-shot-variety",
-      "rule": "Illustrated 2D hiker and local characters carry the story across varied shot scales (close-up flash reaction, over-the-shoulder trail POV, wide camp/ridge silhouette) with recognizable Indonesian hiking gear.",
-      "source": "frame.md#shot-grammar"
+      "rule": "Articulated 2D hiker and local characters (recognizable Indonesian carrier/windbreaker/headlamp or peci/sarong attire) carry varied shot scales (close-up flash reaction, OTS trail POV, wide camp/ridge silhouette) with caption-safe Camera2D framing and max 2 consecutive push-ins.",
+      "source": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder"
+    },
+    {
+      "id": "analog-transition-variety",
+      "rule": "Scene transitions use cross-composited analog mechanics from T01-T08 spanning at least 3 of the 4 families (no back-to-back ID repeats, max 3 uses per ID, zero unintended blank frames) paired with frame-aligned SFX and clean vocal-band SNR.",
+      "source": "frame.md#5-analog-transition-vocabulary-t01t08--anti-bias-rules"
     },
     {
       "id": "forensic-pause-pamali-card",
-      "rule": "At the climax, the tape glitches into II PAUSED with red corner brackets zooming onto the uncanny detail and a grounded PAMALI LERENG field-note card linking the visual clue to the local belief.",
-      "source": "frame.md#composition-and-diegetic-chrome"
+      "rule": "At the climax, the tape jolts into II PAUSED with red corner brackets snapping onto the uncanny detail, a self-drawing tapered spline leader, and a tactile PAMALI LERENG field-note slip entering via clip/oversize settle (zero scale(0) UI pop) and holding readable above y=1320px.",
+      "source": "frame.md#3-diegetic-camcorder-hud-tactile-pamali-lereng-field-note-card--dom_lintpy-compatibility"
     },
     {
       "id": "uncanny-restraint",
-      "rule": "Supernatural presences remain subtle, motionless, and partially obscured at the edge of the flash beam or shadow; no gore, cartoonish monsters, or loud screaming jumpscares appear.",
+      "rule": "Supernatural presences remain subtle, motionless, and partially obscured at the edge of the flash beam, mist, or tent fabric; no gore, cartoonish monsters, or loud screaming jumpscares appear.",
       "source": "EDITORIAL.md#intended-audience--emotional-experience"
     },
     {
-      "id": "diegetic-nightshot-palette",
-      "rule": "On-trail footage adheres to the G1 NightShot phosphor-green palette (#050906 to #DCF0DA) with crisp dark ink contours, subtle scanlines, and legible >=28px IBM Plex Mono camcorder HUD.",
-      "source": "frame.md#medium-and-mark-making"
+      "id": "lingering-closing-echo",
+      "rule": "The ending resolves with a brief cold aftermath and a quiet closing line echoing respect for the mountain's belief, with zero spoken follow, like, or subscribe prompts (fading in the configured ACCOUNTS.json handle silently if present).",
+      "source": "EDITORIAL.md#story-shape-5-beat-spine"
     },
     {
-      "id": "lingering-closing-echo",
-      "rule": "The ending resolves with a brief cold aftermath and a quiet closing line echoing respect for the mountain's belief, with zero spoken follow, like, or subscribe prompts.",
-      "source": "EDITORIAL.md#story-shape-5-beat-spine"
+      "id": "episode-thumbnail-and-drive-archive",
+      "rule": "Every episode authors a fresh, standalone 1080x1920 Option A Forensic NightShot Tape Frame thumbnail (video/thumbnail.html exported to exports/thumbnail.png via export-thumbnail.py — never a raw video frame grab) with central 1:1 safe headline + red-bracketed anomaly and zero subtitles, and uploads it with the film and CONTENT_PACKAGE.md to Google Drive under kaset-pendaki/<slug>/.",
+      "source": "frame.md#7-episode-thumbnail--google-drive-deliverable-option-a--forensic-nightshot-tape-frame"
     }
   ],
   "sources": {
-    "format": "frame.md#composition-and-diegetic-chrome",
-    "duration_seconds": "EDITORIAL.md#duration-and-pace",
-    "scene_count": "EDITORIAL.md#duration-and-pace",
+    "format": "frame.md#3-diegetic-camcorder-hud-tactile-pamali-lereng-field-note-card--dom_lintpy-compatibility",
+    "delivery.speed": "EDITORIAL.md#duration-pace--storyboard-craft",
+    "duration_seconds": "EDITORIAL.md#duration-pace--storyboard-craft",
+    "scene_count": "EDITORIAL.md#duration-pace--storyboard-craft",
     "narration.words": "EDITORIAL.md#story-shape-5-beat-spine",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#story-shape-5-beat-spine",
-    "hook.first_motion_max_seconds": "frame.md#motion-language",
-    "motion.max_static_seconds": "frame.md#motion-language",
-    "storyboard.max_same_shot_run": "frame.md#shot-grammar",
-    "captions.region": "frame.md#typography-and-captions",
-    "audio": "frame.md#audio-direction"
+    "hook.first_motion_max_seconds": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder",
+    "motion": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder",
+    "storyboard": "EDITORIAL.md#duration-pace--storyboard-craft",
+    "captions.region": "frame.md#6-typography-captions--audio-discipline",
+    "audio": "frame.md#6-typography-captions--audio-discipline",
+    "craft": "EDITORIAL.md#audio-craft--mandatory-quality-gate"
   }
 }
