@@ -515,6 +515,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/kesemutan-habis-bersila"
+    },
+    {
+      "slug": "boks-ternak-jangkrik-halaman",
+      "topic": "Backyard field cricket (Gryllus bimaculatus) raised plywood box build: bare-yard assembly with egg trays, glossy tape escape collar, four-leg water ant moats, sliced banana-stem hydration, fine-mesh anti-gecko lid, sloped wide-eave rain roof, extra vertical egg trays and spread fine feed, egg-tray knock funnel harvest and first weighed 10 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/boks-ternak-jangkrik-halaman"
     }
   ]
 }
