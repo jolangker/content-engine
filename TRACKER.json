@@ -515,6 +515,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/kesemutan-habis-bersila"
+    },
+    {
+      "slug": "nasi-sisa-nasi-goreng",
+      "topic": "Why overnight refrigerated rice turns hard and loose (pera) yet makes better fried rice: gelatinized starch and leached surface stickiness, 4 C starch retrogradation and water expulsion, firmer oil-coating wok behavior, steam reheating reversal, and safe cooling",
+      "board": "lab-koby",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/nasi-sisa-nasi-goreng"
     }
   ]
 }
