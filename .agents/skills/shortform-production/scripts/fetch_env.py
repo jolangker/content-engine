@@ -23,12 +23,14 @@ DOPPLER_DOWNLOAD_URL = 'https://api.doppler.com/v3/configs/config/secrets/downlo
 USER_AGENT = 'content-engine/1.0'
 DEFAULT_TIMEOUT = 30
 EXPECTED_KEYS = (
-    'TRYPOST_BASE_URL',
-    'TRYPOST_API_KEY',
     'ELEVENLABS_API_KEY',
     'ELEVENLABS_VOICE_ID',
+    'GOOGLE_CLIENT_ID',
+    'GOOGLE_CLIENT_SECRET',
+    'GOOGLE_REFRESH_TOKEN',
+    'GOOGLE_DRIVE_ROOT_FOLDER_ID',
 )
-OPTIONAL_GDRIVE_KEYS = (
+GDRIVE_KEYS = (
     'GOOGLE_CLIENT_ID',
     'GOOGLE_CLIENT_SECRET',
     'GOOGLE_REFRESH_TOKEN',
@@ -140,18 +142,7 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
     else:
         results['elevenlabs'] = 'skipped (ELEVENLABS_API_KEY not in .env)'
 
-    if 'TRYPOST_BASE_URL' in keys and 'TRYPOST_API_KEY' in keys:
-        proc = subprocess.run(
-            [sys.executable, str(scripts_dir / 'trypost.py'), '--root', str(root), 'check'],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        results['trypost'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
-    else:
-        results['trypost'] = 'skipped (TRYPOST_BASE_URL/TRYPOST_API_KEY not in .env)'
-
-    if all(k in keys for k in OPTIONAL_GDRIVE_KEYS):
+    if all(k in keys for k in GDRIVE_KEYS):
         proc = subprocess.run(
             [sys.executable, str(scripts_dir / 'gdrive.py'), '--root', str(root), 'check'],
             capture_output=True,
@@ -182,7 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--project', default=None, help='Doppler project (only needed for personal/service-account tokens)')
     parser.add_argument('--config', default=None, help='Doppler config (only needed for personal/service-account tokens)')
     parser.add_argument('--token-stdin', action='store_true', help='Read Doppler token from stdin')
-    parser.add_argument('--check', action='store_true', help='Run ElevenLabs and Trypost connectivity checks after writing .env')
+    parser.add_argument('--check', action='store_true', help='Run ElevenLabs and Google Drive connectivity checks after writing .env')
     parser.add_argument('--json', action='store_true', dest='as_json', help='Print machine-readable summary without secret values')
     args = parser.parse_args(argv)
 
@@ -194,8 +185,8 @@ def main(argv: list[str] | None = None) -> int:
         target = write_env_atomic(root, content)
         present_expected = [k for k in EXPECTED_KEYS if k in keys]
         missing_expected = [k for k in EXPECTED_KEYS if k not in keys]
-        present_gdrive = [k for k in OPTIONAL_GDRIVE_KEYS if k in keys]
-        missing_gdrive = [k for k in OPTIONAL_GDRIVE_KEYS if k not in keys]
+        present_gdrive = [k for k in GDRIVE_KEYS if k in keys]
+        missing_gdrive = [k for k in GDRIVE_KEYS if k not in keys]
         checks = run_checks(root, set(keys)) if args.check else None
     except (ValueError, RuntimeError, OSError) as exc:
         print(f'fetch_env: {exc}', file=sys.stderr)
@@ -208,8 +199,8 @@ def main(argv: list[str] | None = None) -> int:
         'keys': keys,
         'expected_present': present_expected,
         'expected_missing': missing_expected,
-        'optional_gdrive_present': present_gdrive,
-        'optional_gdrive_missing': missing_gdrive,
+        'gdrive_present': present_gdrive,
+        'gdrive_missing': missing_gdrive,
     }
     if checks is not None:
         summary['checks'] = checks

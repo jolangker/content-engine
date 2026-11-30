@@ -67,7 +67,7 @@ Every script follows one continuous chain: **premature first system → problem 
 6. **Repeat the problem–improvement loop.** Plan **at least six full rounds** (counting beats 2–5 as the first two); **seven or eight rounds** is typical. Draw problems from genuinely distinct triggers: moisture/drainage, heat, heavy rain, late frost/cold snap, pests/predators, growth/crowding, nutrients/aeration, and maintenance/harvest ergonomics. Keep every problem grounded in real evidence.
 7. **The system is stable.** Show the completed build handling a condition that broke an earlier version, or trace one full working cycle through all upgrades. State calmly that the system now runs steadily.
 8. **Value tag (Grocery / Retail Replacement Value).** Once the system is stable, dedicate one beat (**~8–11 seconds at 1x**) to what the first harvest or usable output is worth. Show the harvest weighed or counted right beside the finished build, with a small world-anchored paper price tag hung from the scale beam showing `quantity × dated US price ≈ gross value`. Default framing is **US grocery or retail replacement value** (what that harvest saves at the store or garden center), using verified local farmers-market value only when selling is natural and realistic for the item. Speak rounded conversational numbers; show exact sourced figures on the tag. Never promise profit, break-even timelines, or passive income. See [value figures](#value-figures).
-9. **Close.** Pull back to the wide dusk backyard view showing the finished build thriving in place. Close with two spoken beats in order: first, congratulate the viewer and name what they built (`"Nice work—you've got your own raised potato bed, ready for heat or frost."` or natural equivalent); second, weave the exact consecutive phrase **`build in the yard`** into the closing question (`"Next up, what else should we build in the yard?"` or `"What do you want to build in the yard next?"`). Omit spoken follow/subscribe prompts; the handle fades in quietly beneath the caption before the hard cut to the 0.5 s thumbnail end card.
+9. **Close.** Pull back to the wide dusk backyard view showing the finished build thriving in place. Close with two spoken beats in order: first, congratulate the viewer and name what they built (`"Nice work—you've got your own raised potato bed, ready for heat or frost."` or natural equivalent); second, weave the exact consecutive phrase **`build in the yard`** into the closing question (`"Next up, what else should we build in the yard?"` or `"What do you want to build in the yard next?"`). Omit spoken follow/subscribe prompts; the handle fades in quietly beneath the caption.
 
 ### Round density
 
@@ -87,9 +87,9 @@ Use natural, down-to-earth conversational American English with `"you"`, concret
 
 ## Duration and event density
 
-Author and review every episode as a 1x composition of **83 to 103 seconds**, including the value scene, closing lines, and the 0.575 s end card. Deliver at **1.15×** speed with pitch kept, yielding **72 to 90 seconds delivered** — fitting cleanly under Facebook Reels' 90-second limit while clearing TikTok's 60-second Creator Rewards threshold and matching high-retention YouTube Shorts / Instagram Reels pacing.
+Author and review every episode as a 1x composition of **83 to 103 seconds**, including the value scene and closing lines. Deliver at **1.15×** speed with pitch kept, yielding **72 to 90 seconds delivered** — fitting cleanly under Facebook Reels' 90-second limit while clearing TikTok's 60-second Creator Rewards threshold and matching high-retention YouTube Shorts / Instagram Reels pacing.
 
-Budget the 1x cut roughly as: hook `7–11 s`, six to eight rounds at `6–9.5 s` each, stable system `4–7 s`, value scene `8–11 s`, and closing + end card `7–9 s`. Map **15 to 19 meaningful events** (hook, each problem and each improvement as one event, stable test, and value scene). Listen to the final 1.15× export once to verify that English articulation stays crisp and relaxed rather than rushed.
+Budget the 1x cut roughly as: hook `7–11 s`, six to eight rounds at `6–9.5 s` each, stable system `4–7 s`, value scene `8–11 s`, and closing `7–9 s`. Map **15 to 19 meaningful events** (hook, each problem and each improvement as one event, stable test, and value scene). Listen to the final 1.15× export once to verify that English articulation stays crisp and relaxed rather than rushed.
 
 ### Review the narration
 
@@ -129,7 +129,7 @@ Verify species/cultivar suitability, US hardiness-zone/seasonal assumptions, imp
 | 00:59–01:07 | Round 7 | By week eight, heavy foliage flops sideways over the walkway. Builder drives four cedar corner stakes and strings twine around the perimeter; vines stand upright with full airflow. |
 | 01:07–01:14 | Stable system | One continuous shot through sun and a passing shower shows cool mulched loam, steady drip moisture, tall supported vines, dry foliage, and clean drainage. |
 | 01:14–01:24 | Value tag | Beside the bed, fresh Yukon Gold potatoes drop onto a hanging scale. The world-anchored paper tag reads `18 lbs × $3.50/lb ≈ $63` (`est. US grocery value / Nov 2026`). |
-| 01:24–01:33 | Closing | Wide dusk pull-out of the thriving suburban yard. "Nice work—you've got your own raised potato bed, built for sun, rain, or frost. Next up, what else should we **build in the yard**?" Hard cut to the 0.575 s (0.5 s delivered) thumbnail end card. |
+| 01:24–01:33 | Closing | Wide dusk pull-out of the thriving suburban yard. "Nice work—you've got your own raised potato bed, built for sun, rain, or frost. Next up, what else should we **build in the yard**?" |
 
 Seven rounds give 17 events (~93 s at 1x → ~81 s delivered at 1.15×).
 
@@ -159,7 +159,7 @@ Write **one shared package** and use it unchanged across every configured accoun
 - **Caption.** The title line, a concise summary of the build and its key upgrades, any needed disclosures (e.g., approximate retail estimate), and the closing question. Under 2,200 characters.
 - **Hashtags.** Five at most, at the end of the caption, always including `#buildintheyard`.
 - **Keywords.** One comma-separated list for search and tag fields.
-- **Thumbnail.** One 1080 × 1920 PNG built to [thumbnail and end card](frame.md#thumbnail-and-end-card). Headline is 3 to 7 words, mirrors the title's promise in marigold-amber, and doubles as the film's 0.5 s delivered end card.
+- **Thumbnail.** One 1080 × 1920 PNG (`exports/thumbnail.png`) built to [thumbnail](frame.md#thumbnail). Headline is 3 to 7 words and mirrors the title's promise in marigold-amber; deliver it as a separate PNG for manual cover upload without appending an in-video end card.
 
 ## Visual studies
 

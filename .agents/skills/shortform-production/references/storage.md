@@ -22,13 +22,11 @@ Each production uses one row with these fields:
 | `slug` | Stable folder identifier. |
 | `topic` | Human-readable topic; lets the next agent detect what has already been covered. |
 | `board` | Selected board slug, or `null` for sufficient direct creative guidance. |
-| `stage` | Actual stage: `brief`, `research`, `script`, `storyboard`, `audio`, `production`, `verification`, `preview`, `export`, `content_package`, or optional `publishing`. |
+| `stage` | Actual stage: `brief`, `research`, `script`, `storyboard`, `audio`, `production`, `verification`, `preview`, `export`, `content_package`, or `drive_upload`. *(Legacy rows may retain historical `stage: "publishing"` untouched.)* |
 | `status` | Condition of that stage: `in_progress`, `awaiting_review`, `needs_revision`, `complete`, or `blocked`. |
 | `path` | Root-relative `productions/<slug>` path. |
 
-`complete` describes the recorded stage. `stage: export` with `status: complete` denotes a verified final video export; `stage: content_package` with `status: complete` denotes that export plus its finished content package. An export-only request can finish at export; full productions finish at content packaging by default. A script-only request can end at `stage: script`, `status: complete`; the requested endpoint and any future work are recorded in the episode brief. A blocker names a concrete missing input or failed dependency in that brief; it does not erase valid work.
-
-For requested external delivery, `stage: publishing` uses the endpoint-specific completion rules in [publishing](publishing.md). A complete draft or scheduling endpoint is not a claim that the post is live. Detailed asset IDs, post IDs, attempts, and service status belong in the production's `PUBLISHING.json` receipt, not in root tracker fields.
+`complete` describes the recorded stage. `stage: export` with `status: complete` denotes a verified final video export; `stage: content_package` with `status: complete` denotes that export plus its finished local content package; `stage: drive_upload` with `status: complete` denotes that all verified deliverables (`exports/*` + `CONTENT_PACKAGE.md`) were uploaded to Google Drive. Full productions finish at `drive_upload` by default; an export-only or `--until=content_package` request stops at its requested stage. A script-only request can end at `stage: script`, `status: complete`; the requested endpoint and any future work are recorded in the episode brief. A blocker (such as missing Google Drive credentials or a Drive upload failure) marks `status: blocked` and names the concrete cause and retry step in `EPISODE.md`; it does not erase valid local work.
 
 Keep pipeline rules in the skill and creative details in the board or production. Add no decisions, discussions, conventions, approval histories, or project configuration objects to the tracker.
 
@@ -42,19 +40,18 @@ Create only files needed by the requested stage:
 
 ```text
 productions/<slug>/
-  EPISODE.md       Production context, brief choices, requested endpoint, reviews, next action
+  EPISODE.md       Production context, brief choices, requested endpoint, reviews, Drive link, next action
   CONTRACT.json    Snapshot of the board's production contract plus this episode's targets
   SOURCES.md       Researched claims and their sources
   SCRIPT.md        Narration and on-screen text
-  CONTENT_PACKAGE.md Upload copy and verified delivery metadata, created after export
-  PUBLISHING.json  Optional external media/post receipts, created when delivery is attempted
+  CONTENT_PACKAGE.md Manual upload copy and verified delivery metadata, created after export
   video/           HyperFrames-owned project and its generated artifacts
   exports/         Delivered outputs, when requested
 ```
 
-`EPISODE.md` carries the chosen board/reference revision when available, links to the source direction, resolved editorial and visual choices, requested endpoint (including `until` when selected), execution/review policy, remaining material questions, current review outcome, and next action. Store hook options, the recommendation, and the selected hook with its selection provenance here under [research and script](research.md). While the hook choice is pending, `stage: script`, `status: awaiting_review` identifies that checkpoint; `SCRIPT.md` is created after selection. For external delivery, include confirmed account mappings, timing, and a link to `PUBLISHING.json`. Identify the artifact/version each human approval or delegated authorization covers. This is production-local context, not another root-level tracker. Reflect the resolved endpoint in `video/BRIEF.md` when present so downstream workflow handoffs retain the cap.
+`EPISODE.md` carries the chosen board/reference revision when available, links to the source direction, resolved editorial and visual choices, requested endpoint (including `until` when selected), execution/review policy, remaining material questions, current review outcome, Google Drive upload summary, and next action. Store hook options, the recommendation, and the selected hook with its selection provenance here under [research and script](research.md). While the hook choice is pending, `stage: script`, `status: awaiting_review` identifies that checkpoint; `SCRIPT.md` is created after selection. Identify the artifact/version each human approval or delegated authorization covers. This is production-local context, not another root-level tracker. Reflect the resolved endpoint in `video/BRIEF.md` when present so downstream workflow handoffs retain the cap.
 
-Store `publishing_targets` in `EPISODE.md` under [target inheritance](publishing.md#target-inheritance), including the full selected account set and board-file provenance when inherited. Board account edits affect future defaults; existing production targets and delivery receipts retain their identities. A package-only production can snapshot local account identities without MCP calls or external delivery.
+Store destination targets in `EPISODE.md` when inherited from `boards/<slug>/ACCOUNTS.json` (see [destination accounts](../../shortform-board/references/board-files.md#destination-accounts)), recording the board file path, SHA-256, and platform/handle list used for `CONTENT_PACKAGE.md` and closing handle cues. Board account edits affect future defaults; existing productions retain their recorded targets.
 
 For delayed automation, persist `automation_after`, `automation_state`, retained human checkpoints, and the activating decision/version under [automation activation](invocation.md#activation); mirror them in `video/BRIEF.md` when present. Before topic selection, retain the requested policy in the conversation rather than creating a production early. A resume preserves pending/active state and verifies its evidence instead of interpreting every automation policy as immediately active.
 
@@ -77,4 +74,4 @@ When committing production work, include these records at their existing paths w
 - `video/STORYBOARD.md` and `video/REVIEW.md`.
 - `video/boards/storyboard.png`, the current composite image of the complete storyboard. Keep just this composite for new runs. Restored historical storyboard PNGs retain their original paths and stages.
 
-In `EPISODE.md`, keep the rationale for the selected hook, the feedback that led to material revisions, and the concise [Google Drive archive](drive-archive.md) summary (folder URL, folder ID, synced files/MD5, or status) when synced. Drive archiving adds no separate local JSON receipt and does not change `TRACKER.json` or `PUBLISHING.json`. A fresh clone provides editorial context for planning and text revisions. Before continuing work that needs playback or rendering, verify the original composition and its assets are present and restore the full workspace from its saved copy if needed. Keep composition sources, individual storyboard stills, revision captures, audio, exports, caches, and publishing receipts outside Git.
+In `EPISODE.md`, keep the rationale for the selected hook, the feedback that led to material revisions, and the concise [Google Drive upload](drive-archive.md) summary (folder URL, folder ID, synced files/MD5, or blocker status) when synced. Drive upload adds no separate local JSON receipt and does not add extra fields to `TRACKER.json`. A fresh clone provides editorial context for planning and text revisions. Before continuing work that needs playback or rendering, verify the original composition and its assets are present and restore the full workspace from its saved copy if needed. Keep composition sources, individual storyboard stills, revision captures, audio, exports, and caches outside Git.

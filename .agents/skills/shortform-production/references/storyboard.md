@@ -4,7 +4,7 @@ Read before creating or revising a storyboard, or handing a production to HyperF
 
 ## Scope and execution policy
 
-Every new production reaching `storyboard` creates the complete visual storyboard before audio synthesis and animation, including `--automation` runs continuing to preview, export, content package, or publishing. Endpoints at brief, research, or script stop before this work.
+Every new production reaching `storyboard` creates the complete visual storyboard before audio synthesis and animation, including `--automation` runs continuing to preview, export, content package, or Google Drive upload. Endpoints at brief, research, or script stop before this work.
 
 Active automation delegates layout review to the agent while retaining every artifact below. Carry the resolved execution policy and storyboard requirement into `EPISODE.md` and `video/BRIEF.md` when present. Pending `--automation=after-storyboard` retains human review of the complete verified board, including its PNG; acceptance activates automation under [the invocation contract](invocation.md#activation). Reuse legacy `flow`, `storyboard`, and `mode` metadata when resuming, while the resolved pipeline policy determines the current review gate.
 
@@ -48,4 +48,4 @@ The storyboard stage is complete only when all required artifacts exist, their s
 
 Reuse valid artifacts and prior approval for the same layouts. On a continuation that includes storyboard or video work, repair missing storyboard artifacts from the existing valid scene layouts without regenerating narration or rebuilding the video merely to fill the gap. For an already animated project, scene snapshots may supply the missing board; identify them as a reconstruction from the current composition rather than an earlier human-approved sketch. Preserve the actual later tracker stage and record the repair in the episode.
 
-A package-only, publishing-only, or unrelated narrow revision reuses its existing inputs under the invocation contract; it does not initiate historical storyboard reconstruction. When storyboard layouts or scene order change, update the affected stills, HTML, and PNG together and repeat the affected checks. For completed historical work, distinguish the storyboard planning version from later video proof sheets; an earlier layout approval never implies approval of a changed final video.
+A package-only, Drive-upload-only, or unrelated narrow revision reuses its existing inputs under the invocation contract; it does not initiate historical storyboard reconstruction. When storyboard layouts or scene order change, update the affected stills, HTML, and PNG together and repeat the affected checks. For completed historical work, distinguish the storyboard planning version from later video proof sheets; an earlier layout approval never implies approval of a changed final video.

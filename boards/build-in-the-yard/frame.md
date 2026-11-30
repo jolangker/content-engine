@@ -123,12 +123,12 @@ Keep the suburban backyard visibly alive in every frame without competing with t
 - Anchor the price tag in world/camera space (matching the beam nail's projected screen transform via `v5WorldToScreen`) so camera settles and harvest drops never detach the tag from its nail.
 - The tag drops onto its nail in 0.2 s and its swing settles within 0.5 s. Each figure pops in on the spoken word in 0.15 s, and the tag expands downward as lines arrive. Hold the complete tag for at least 3.0 s at 1x (~2.6 s delivered at 1.15x). Spoken numbers stay conversational and rounded; the tag shows the exact sourced figures.
 
-## Thumbnail and end card
+## Thumbnail
 
-- The thumbnail is a 1080 × 1920 PNG showing the finished backyard system in a wide view under one dark headline panel (`#1C1A18E6`). Keep both the headline and the decisive system inside the central 1080 × 1080 square (`y 420–1500`), so 3:4 and 1:1 profile grid crops show both cleanly.
+- The thumbnail is a 1080 × 1920 PNG (`exports/thumbnail.png`) showing the finished backyard system in a wide view under one dark headline panel (`#1C1A18E6`). Keep both the headline and the decisive system inside the central 1080 × 1080 square (`y 420–1500`), so 3:4 and 1:1 profile grid crops show both cleanly.
 - Set the headline in DM Sans 900 at 104 px on two lines, warm white (`#FCFBF7`), with the concrete outcome/promise in marigold-amber (`#FFB830`). Use no extra badges, handles, or clutter.
 - Draw it from the episode's own final wide view so the thumbnail faithfully represents the system the film actually built.
-- The last **0.575 seconds** of the 1x composition (**0.50 seconds** delivered at 1.15×) is an exact copy of the thumbnail, entered on a hard cut after the closing line and handle cue. Captions clear on the end card. On Instagram, Trypost points `cover_offset_ms` at this frame (`delivered_ms - 250`). YouTube, Facebook, and TikTok use the PNG or cover frame as supported.
+- Deliver `exports/thumbnail.png` alongside the video for manual cover upload on each platform; do not append an in-video thumbnail end card to the film.
 
 ## Motion and event-driven camera
 
