@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "board": "lab-koby",
+  "revision": "editorial v2 / visual v2",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "delivery": {"speed": 1.0},
+  "duration_seconds": {"min": 55, "max": 90},
+  "scene_count": {"min": 12, "max": 16},
+  "hook": {"first_sentence_max_seconds": 5.0, "first_motion_max_seconds": 1.0},
+  "motion": {
+    "max_static_seconds": 2.5,
+    "min_active_area": 0.01,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
+  "storyboard": {"max_same_shot_run": 2},
+  "captions": {"region": [64, 1585, 952, 155]},
+  "audio": {
+    "narration": "use",
+    "bgm": null,
+    "sfx": "use",
+    "loudness_lufs": {"min": -15.0, "max": -13.0},
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.0,
+    "require_wow_fix": true
+  },
+  "judged": [
+    {
+      "id": "koby-test-subject",
+      "rule": "Koby appears in Frame 0 experiencing the everyday symptom or experiment physically, remains consistent in rig proportions and expressive reactions across all scenes, and uses the darkMode sticker halo plus visible antenna/leg strokes on every #161229 dark cutaway.",
+      "source": "frame.md#2-mascot-rig-specification-koby-assetskitjs"
+    },
+    {
+      "id": "asymmetric-textured-stage",
+      "rule": "Every scene renders on a single textured card (paper/film grain, directional halftone/part-anchored hatching, grounded AO shadows) with asymmetric Rule-of-Thirds polarity alternating across neighbouring shots, warmTeal (#0D9480) contrast on warm cards, and zero centered layouts or bento clutter.",
+      "source": "frame.md#1-textured-single-card-stage-physical-mark-making-hand--asymmetric-polarity"
+    },
+    {
+      "id": "five-layer-cutaway-craft",
+      "rule": "Real-world scenes include inhabited backgrounds, dappled light/specular glints, and grounded multi-tone props; dark-flip scenes (#161229) depict 3-layer split cutaways (housing-back, active-mechanism, housing-front-cutaway) filling 80-90% of the stage with tapered ink accents, reactive impulse flex, and 30fps causal particle flows.",
+      "source": "frame.md#3-five-layer-topic-illustration-richness"
+    },
+    {
+      "id": "cartoon-callout-cards",
+      "rule": "All on-screen callouts use the C1-C4 asymmetric cartoon-ink archetypes (27px+ phone-legible body, Bricolage Grotesque + Plus Jakarta Sans) arriving via oversize/edge settle rather than scale(0); thin neon UI boxes, monospace labels, scene counters, and blank C2 tag pills are absent.",
+      "source": "frame.md#4-cartoon-asymmetric-callout-cards-c1c4--banned-ui-patterns"
+    },
+    {
+      "id": "diverse-smooth-transitions",
+      "rule": "Scene changes use cross-composited 30fps transitions from the 12-transition vocabulary (T01-T12) spanning at least 3 of the 4 families with zero blank frames, zero alpha-ghosting, and no back-to-back repeats or >2 uses of one ID, obeying max 2 consecutive camera push-ins.",
+      "source": "frame.md#5-motion-personality-measured-curves--12-transition-engine-t01t12"
+    },
+    {
+      "id": "kinetic-impact-effects-and-centered-cc",
+      "rule": "Physical hits, ruptures, and shock turns trigger behind-hero comic starbursts, shockwave rings, speed-lines layered under callouts, and caption-safe damped camera shake paired with verified SFX, while centered subtitles (x=540) keep clean inter-word clearance around the #FFB82E active-word pill.",
+      "source": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio"
+    },
+    {
+      "id": "actionable-closing-answer",
+      "rule": "The ending returns to the physical stage to demonstrate one concrete test or counter-move, answers the opening hook question, and closes with a smooth 1-line CTA rotating among the three approved patterns weaving consecutive 'Lab Koby' (no generic like/follow/subscribe prompts), holding #FFB82E highlight on 'Lab Koby' and softly fading in the configured ACCOUNTS.json handle beneath the caption.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
+    },
+    {
+      "id": "koby-natural-mentions",
+      "rule": "Spoken Indonesian narration mentions 'Koby' naturally 2-3 times across the episode (at least once in S01/S02 without a channel greeting, optionally once during the S11-S13 physical test, and in the closing 'Lab Koby' CTA) while keeping viewer pronouns consistent.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
+    },
+    {
+      "id": "consistent-pronouns-and-sourcing",
+      "rule": "Indonesian narration keeps one consistent listener pronoun system throughout the episode, limits jargon to 1-2 immediately explained terms, and backs every scientific claim with verified sources.",
+      "source": "EDITORIAL.md#voice-and-language"
+    },
+    {
+      "id": "episode-thumbnail-and-drive-archive",
+      "rule": "Every episode authors a fresh, standalone 1080x1920 Variant B Big-Face Reaction thumbnail (video/thumbnail.html exported to exports/thumbnail.png — never a raw video frame grab) with dark comic starburst backdrop, giant darkMode expressive Koby close-up, episode props + stamp, and 2-line headline inside the central 1080x1080 crop without subtitles, and syncs it to Google Drive under lab-koby/<slug>/thumbnail.png.",
+      "source": "frame.md#7-episode-thumbnail--google-drive-deliverable-variant-b--big-face-reaction"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#1-textured-single-card-stage-physical-mark-making-hand--asymmetric-polarity",
+    "duration_seconds": "EDITORIAL.md#duration-pace-and-storyboard-craft",
+    "scene_count": "EDITORIAL.md#duration-pace-and-storyboard-craft",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#story-shape",
+    "hook.first_motion_max_seconds": "frame.md#5-motion-personality-measured-curves--12-transition-engine-t01t12",
+    "motion": "frame.md#5-motion-personality-measured-curves--12-transition-engine-t01t12",
+    "storyboard": "EDITORIAL.md#duration-pace-and-storyboard-craft",
+    "captions.region": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio",
+    "audio": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio",
+    "craft": "EDITORIAL.md#sourcing-audio-craft-and-quality-gate"
+  }
+}
