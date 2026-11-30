@@ -507,6 +507,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/inkubator-telur-puyuh-styrofoam"
+    },
+    {
+      "slug": "kesemutan-habis-bersila",
+      "topic": "Why a leg falls asleep and then tingles after sitting cross-legged (duduk bersila): nerve and vasa nervorum compression silencing signals, post-release ectopic firing of recovering sensory fibres (paresthesia), and the safe straighten-move-wait counter-move",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kesemutan-habis-bersila"
     }
   ]
 }
