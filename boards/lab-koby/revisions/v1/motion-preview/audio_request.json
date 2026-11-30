@@ -1,0 +1,19 @@
+{
+  "provider": "elevenlabs",
+  "board": "lab-koby",
+  "lang": "id",
+  "voice": "6jwMWfN6lKRW2Q3BIOsz",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lab-koby",
+    "path": "boards/lab-koby/AUDIO.json",
+    "key": "voice_id"
+  },
+  "tts_model": "eleven_v4",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[excited] Baru ngiris bawang dikit aja, kok mata lu bisa langsung banjir air mata?! [energetic] Begitu pisau membelah sel bawang, cairan dan enzimnya langsung pecah jadi uap belerang ringan! [intense] Pas nyentuh mata, uap ini berubah jadi asam tipis yang perih banget! [upbeat] Makanya rendam bawang di air es dulu ya, biar uapnya tenang!"
+    }
+  ]
+}
