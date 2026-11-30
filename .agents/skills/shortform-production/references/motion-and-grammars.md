@@ -49,3 +49,13 @@ When translating a board's emotional tone into concrete timing tokens:
 | **Warm / Cultivated** (*Budidaya di Halaman*) | `cubic-bezier(0.22,1,0.36,1)`, `0.40–0.55 s` | Smooth `0.8–1.2 s` cutaway push & lateral route follow | Organic `70–110 ms` staggers; calm day-to-dusk light shifts |
 | **Reflective / Human** (*Ruang di Antara*) | `sine.out` / `power3.out`, `0.45–0.65 s` | Intimate two-shot / reaction framing; deliberate stillness before turns | Phrase-paced reveals; `0.8–1.4 s` breath before emotional pivot |
 | **Investigative / Urgent** (Documentary / Tech) | `expo.out`, `0.24–0.32 s`, stepped `12 fps` callouts | Snappy desk pans + hard punch-ins on evidence | Crisp `35–50 ms` staggers; J-cut audio leading picture by `2–4 frames` |
+
+## 5. Deterministic Motion Kit (`motion-kit.js`)
+
+Pair [motion-kit.js](../../shortform-board/assets/procedural-kit/motion-kit.js) (`window.MotionKit`) with [mark-making.js](../../shortform-board/assets/procedural-kit/mark-making.js) (`window.MarkKit`) in Canvas 2D and SVG HyperFrames scenes. Every function is a pure function of explicit seek time `t` (zero `Math.random()`, zero inter-frame state):
+
+- **Reactive tracks & physical impulses:** Use `MotionKit.track(keyframes)` + `.derive(fn)` to lock coupled geometry, gauges, and tints to one causal signal, and `MotionKit.impulseTrain(t, hitTimes, { amp, omega, zeta })` for tactile wall/lever flex on discrete hits.
+- **Caption-safe 2D camera rig:** Use `MotionKit.createCamera2D({ worldWidth, worldHeight, captionRegion, safeMargin, keyframes, shakes })` for logarithmic zooms, damped trauma shakes, and automatic `focusBottomY` clamping so macro push-ins never push hero subjects into the caption band. Pair scene seams with `MotionKit.velocityHandoff(...)`.
+- **Splines & organic shape morphing:** Use `MotionKit.createSpline(knots)` (`pointAt`, `tangentAt`, `drawRange` with optional arrowheads) for routes and leader arcs, and `MotionKit.morphPolygon(polyA, polyB, p)` to transform silhouettes smoothly instead of swapping static shapes with opacity fades.
+- **Secondary motion & 2-bone IK:** Use `MotionKit.anticipateThenMove(...)` for decisive tool/hand entries, `MotionKit.laggedFollowThrough(fn, t, { lag })` for seek-safe tail/leaf/hair drag, `MotionKit.squashStretch(vx, vy)` + `MotionKit.drawSmearArc(...)` for fast physical slips or impacts, and `MotionKit.solveIK2Bone(root, target, len1, len2, bendDir)` to keep articulated limbs planted on props.
+- **Perceptual color & tactile finish:** Use `MotionKit.lerpOklch(hexA, hexB, p)` to avoid muddy RGB midpoints, plus `MotionKit.drawContactShadow(...)`, `MotionKit.drawDappledLight(...)`, and `MotionKit.drawSpecularSweep(...)` for grounded lighting and surface glints.

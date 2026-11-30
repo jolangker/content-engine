@@ -1,6 +1,6 @@
 # Procedural Mark-Making & Mechanism Cutaways
 
-Read when developing an illustrative 2D/2.5D board in `shortform-board` or building organic illustrations and mechanical cutaways in `shortform-production`. Pair with [`assets/procedural-kit/mark-making.js`](../assets/procedural-kit/mark-making.js) (`window.MarkKit`) for frame-seek deterministic rendering in Canvas 2D or inline SVG.
+Read when developing an illustrative 2D/2.5D board in `shortform-board` or building organic illustrations and mechanical cutaways in `shortform-production`. Pair with [`assets/procedural-kit/mark-making.js`](../assets/procedural-kit/mark-making.js) (`window.MarkKit`) and [`assets/procedural-kit/motion-kit.js`](../assets/procedural-kit/motion-kit.js) (`window.MotionKit`) for frame-seek deterministic mark-making, reactive kinematics, caption-safe 2D camera moves, splines/morphing, 2-bone IK, and tactile lighting in Canvas 2D or inline SVG.
 
 ## 1. A style is a way of making marks, not a palette swap
 
