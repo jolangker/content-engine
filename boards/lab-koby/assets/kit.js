@@ -1,8 +1,12 @@
-// Lab Koby — Canonical 1080x1920 2D TV-Toon Cel Rig, Textured Asymmetric Stage, C1-C4 Callouts & 12 Transitions.
+// Lab Koby v2 — Canonical 1080x1920 2D TV-Toon Cel Rig, MarkKit + MotionKit Integration,
+// Dark-Mode Sticker Rim, Textured Asymmetric Stage, C1-C4 Callouts & 12 Cross-Composited Transitions.
 // Pure deterministic functions of explicit inputs & seek time `t`. Zero Math.random(), zero wall-clock state.
 
 export const W = 1080;
 export const H = 1920;
+
+export const MarkKit = globalThis.MarkKit;
+export const MotionKit = globalThis.MotionKit;
 
 export const COLORS = {
   warmCard: "#FAF3E6",
@@ -14,6 +18,7 @@ export const COLORS = {
   kobyBelly: "#FFE399",
   coralPulse: "#FF4D38",
   nerveCyan: "#2CE0C2",
+  warmTeal: "#0D9480",
   skyCryo: "#38BDF8",
   acidLime: "#C8F53B",
   violetCell: "#A855F7",
@@ -21,26 +26,35 @@ export const COLORS = {
 };
 
 export const INK = COLORS.ink;
+export const CAPTION_REGION = { x: 64, y: 1585, width: 952, height: 155 };
 
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const clamp01 = (v) => Math.max(0, Math.min(1, v));
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const prog = (t, a, b) => clamp01((t - a) / (b - a));
-export const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp01(x)));
-export const easeInOutCubic = (x) => {
-  const u = clamp01(x);
-  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-};
+export const easeOutExpo = (x) => (MotionKit ? MotionKit.ease("expo.out", x) : x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp01(x)));
+export const easeInOutCubic = (x) => (MotionKit ? MotionKit.ease("power3.inOut", x) : clamp01(x));
 export const easeInOutQuart = (x) => {
   const u = clamp01(x);
   return u < 0.5 ? 8 * u * u * u * u : 1 - Math.pow(-2 * u + 2, 4) / 2;
 };
-export const logZoom = (s0, s1, p) => s0 * Math.pow(s1 / s0, clamp01(p));
+export const logZoom = (s0, s1, p) => (MotionKit ? MotionKit.logZoom(s0, s1, p) : s0 * Math.pow(s1 / s0, clamp01(p)));
 
-export function springAt(dt, omega = 14, zeta = 0.68) {
+export function springAt(dt, omega = 14, zeta = 0.72) {
+  if (MotionKit) return MotionKit.springAt(dt, 0, { from: 0, to: 1, omega, zeta });
   if (dt <= 0) return 0;
   const wd = omega * Math.sqrt(Math.max(0.01, 1 - zeta * zeta));
-  return 1 - Math.exp(-zeta * omega * dt) * (Math.cos(wd * dt) + (zeta * omega / wd) * Math.sin(wd * dt));
+  return 1 - Math.exp(-zeta * omega * dt) * (Math.cos(wd * dt) + ((zeta * omega) / wd) * Math.sin(wd * dt));
+}
+
+export function createLabCamera(opts = {}) {
+  return MotionKit.createCamera2D({
+    worldWidth: W,
+    worldHeight: H,
+    captionRegion: CAPTION_REGION,
+    safeMargin: 60,
+    ...opts,
+  });
 }
 
 // ============================================================================
@@ -63,9 +77,9 @@ export function getTextures(ctx) {
     for (let i = 0; i < img.data.length; i += 4) {
       const v = rnd();
       const hi = v > 0.51;
-      img.data[i] = dark ? (hi ? 236 : 8) : (hi ? 255 : 44);
-      img.data[i + 1] = dark ? (hi ? 228 : 6) : (hi ? 250 : 32);
-      img.data[i + 2] = dark ? (hi ? 255 : 20) : (hi ? 238 : 20);
+      img.data[i] = dark ? (hi ? 236 : 8) : hi ? 255 : 44;
+      img.data[i + 1] = dark ? (hi ? 228 : 6) : hi ? 250 : 32;
+      img.data[i + 2] = dark ? (hi ? 255 : 20) : hi ? 238 : 20;
       img.data[i + 3] = Math.floor(Math.abs(v - 0.5) * 30);
     }
     g.putImageData(img, 0, 0);
@@ -88,7 +102,10 @@ export function getTextures(ctx) {
     const g = c.getContext("2d");
     g.fillStyle = col;
     g.globalAlpha = alpha;
-    [[step * 0.5, step * 0.5], [step * 1.5, step * 1.5]].forEach(([x, y]) => {
+    [
+      [step * 0.5, step * 0.5],
+      [step * 1.5, step * 1.5],
+    ].forEach(([x, y]) => {
       g.beginPath();
       g.arc(x, y, rad, 0, Math.PI * 2);
       g.fill();
@@ -139,6 +156,144 @@ export function polyPath(ctx, pts) {
   ctx.closePath();
 }
 
+/** Draw part-anchored directional hatching inside a local polygon (zero viewport boiling). */
+export function drawAnchoredHatch(ctx, polygon, opts = {}) {
+  if (!MarkKit) return;
+  const segs = MarkKit.buildAnchoredHatchLines(polygon, {
+    spacing: opts.spacing || 10,
+    angleDeg: opts.angleDeg !== undefined ? opts.angleDeg : -36,
+    anchorX: opts.anchorX || 0,
+    anchorY: opts.anchorY || 0,
+    seed: opts.seed !== undefined ? opts.seed : 42,
+    progress: opts.progress !== undefined ? opts.progress : 1,
+  });
+  ctx.save();
+  ctx.strokeStyle = opts.color || "rgba(25, 22, 36, 0.16)";
+  ctx.lineWidth = opts.lineWidth || 2.2;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let i = 0; i < segs.length; i++) {
+    ctx.moveTo(segs[i][0][0], segs[i][0][1]);
+    ctx.lineTo(segs[i][1][0], segs[i][1][1]);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+/** Draw a tapered ink spline with optional arrowhead (self-drawing along centreline). */
+export function drawTaperedSplineArrow(ctx, knots, opts = {}) {
+  const p = opts.progress !== undefined ? clamp01(opts.progress) : 1;
+  if (p <= 0.02 || !MotionKit || !MarkKit) return;
+  const sp = MotionKit.createSpline(knots, { tension: opts.tension !== undefined ? opts.tension : 0.5 });
+  const pts = sp.slice(0, p, opts.stepPx || 6);
+  if (pts.length < 2) return;
+  if (opts.outlineColor) {
+    MarkKit.drawTaperedStroke(ctx, pts, {
+      width: (opts.width || 9) + (opts.outlineExtra || 7),
+      color: opts.outlineColor,
+      taperStart: opts.taperStart !== undefined ? opts.taperStart : 0.2,
+      taperEnd: opts.taperEnd !== undefined ? opts.taperEnd : 0.12,
+      pressure: opts.pressure !== undefined ? opts.pressure : 0.25,
+      wobble: opts.wobble !== undefined ? opts.wobble : 0.55,
+      seed: opts.seed || 11,
+    });
+  }
+  MarkKit.drawTaperedStroke(ctx, pts, {
+    width: opts.width || 9,
+    color: opts.color || COLORS.kobyAmber,
+    taperStart: opts.taperStart !== undefined ? opts.taperStart : 0.2,
+    taperEnd: opts.taperEnd !== undefined ? opts.taperEnd : 0.12,
+    pressure: opts.pressure !== undefined ? opts.pressure : 0.25,
+    wobble: opts.wobble !== undefined ? opts.wobble : 0.55,
+    seed: opts.seed || 11,
+  });
+  if (opts.arrow !== false && p > 0.25) {
+    const tip = pts[pts.length - 1];
+    const prev = pts[Math.max(0, pts.length - 3)];
+    const ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
+    const sz = opts.arrowSize || (opts.width || 9) * 2.5;
+    ctx.save();
+    ctx.translate(tip[0], tip[1]);
+    ctx.rotate(ang);
+    ctx.beginPath();
+    ctx.moveTo(4, 0);
+    ctx.lineTo(-sz, -sz * 0.62);
+    ctx.lineTo(-sz * 0.72, 0);
+    ctx.lineTo(-sz, sz * 0.62);
+    ctx.closePath();
+    if (opts.outlineColor) {
+      ctx.strokeStyle = opts.outlineColor;
+      ctx.lineWidth = 6.5;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+    }
+    ctx.fillStyle = opts.color || COLORS.kobyAmber;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
+/** Reusable #161229 Dark-Flip Stage with 0.45x parallax cross-grid, bokeh motes & local radial spotlight. */
+export function drawDarkGridStage(ctx, camY = 0, opts = {}) {
+  const {
+    glowX = 540,
+    glowY = 920,
+    glowR = 580,
+    glowRgba = "rgba(56, 189, 248, 0.22)",
+    gridRgba = "rgba(56, 189, 248, 0.085)",
+    moteCol = "rgba(255, 253, 247, 0.12)",
+    t = 0,
+    seed = 77,
+  } = opts;
+
+  ctx.fillStyle = COLORS.darkCard;
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle radial spotlight (no banding full-screen linear gradient)
+  const g = ctx.createRadialGradient(glowX, glowY, 40, glowX, glowY, glowR);
+  g.addColorStop(0, glowRgba);
+  g.addColorStop(1, "rgba(22, 18, 41, 0)");
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(glowX, glowY, glowR, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 0.45x parallax micro cross-grid
+  ctx.save();
+  ctx.translate(0, (-camY * 0.45) % 120);
+  ctx.strokeStyle = gridRgba;
+  ctx.lineWidth = 2.2;
+  for (let x = 90; x < W; x += 120) {
+    for (let y = -240; y < H + 240; y += 120) {
+      ctx.beginPath();
+      ctx.moveTo(x - 9, y);
+      ctx.lineTo(x + 9, y);
+      ctx.moveTo(x, y - 9);
+      ctx.lineTo(x, y + 9);
+      ctx.stroke();
+    }
+  }
+  ctx.restore();
+
+  // Deterministic ambient depth motes
+  if (MotionKit) {
+    const rnd = MotionKit.mulberry32(seed);
+    ctx.save();
+    ctx.fillStyle = moteCol;
+    for (let i = 0; i < 16; i++) {
+      const bx = 90 + rnd() * (W - 180);
+      const by = 220 + rnd() * (H - 520);
+      const br = 4 + rnd() * 9;
+      const driftX = Math.sin(t * (0.7 + rnd() * 0.6) + i * 2.1) * 14;
+      const driftY = Math.cos(t * (0.6 + rnd() * 0.5) + i * 1.4) * 12;
+      ctx.beginPath();
+      ctx.arc(bx + driftX, by + driftY, br, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+}
+
 export function finishTexturedCardFrame(ctx, isDark, w = W, h = H) {
   const tex = getTextures(ctx);
   ctx.save();
@@ -160,9 +315,20 @@ export function finishTexturedCardFrame(ctx, isDark, w = W, h = H) {
 }
 
 // ============================================================================
-// 2-BONE ANALYTIC IK + PARAMETRIC KOBY MASCOT RIG (A2 BOLD TV-TOON CEL)
+// 2-BONE ANALYTIC IK + PARAMETRIC KOBY MASCOT RIG (V2: DARK-MODE STICKER RIM)
 // ============================================================================
 export function solveIK(sx, sy, tx, ty, L1, L2, bendDir = 1) {
+  if (MotionKit) {
+    const res = MotionKit.solveIK2Bone([sx, sy], [tx, ty], L1, L2, bendDir);
+    return {
+      sx: res.root[0],
+      sy: res.root[1],
+      ex: res.joint[0],
+      ey: res.joint[1],
+      wx: res.end[0],
+      wy: res.end[1],
+    };
+  }
   let dx = tx - sx;
   let dy = ty - sy;
   let d = Math.hypot(dx, dy) || 0.001;
@@ -174,14 +340,7 @@ export function solveIK(sx, sy, tx, ty, L1, L2, bendDir = 1) {
   }
   const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
   const ang = Math.atan2(dy, dx) + bendDir * Math.acos(cosA);
-  return {
-    sx,
-    sy,
-    ex: sx + Math.cos(ang) * L1,
-    ey: sy + Math.sin(ang) * L1,
-    wx: sx + dx,
-    wy: sy + dy,
-  };
+  return { sx, sy, ex: sx + Math.cos(ang) * L1, ey: sy + Math.sin(ang) * L1, wx: sx + dx, wy: sy + dy };
 }
 
 export function drawKoby(ctx, x, y, scale, o = {}) {
@@ -196,6 +355,7 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
     handTypeR = "fist",
     legLiftL = 0,
     legLiftR = 0,
+    antLagX = 0,
     antLagY = 0,
     bulb = COLORS.kobyAmber,
     eyes = "normal", // 'normal' | 'freeze' | 'dizzy' | 'wince' | 'skeptic' | 'sleepy' | 'wired' | 'eureka' | 'blink'
@@ -205,6 +365,8 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
     tears = 0,
     shiver = 0,
     hideLegs = false,
+    darkMode = false,
+    stickerHalo = "rgba(255, 253, 247, 0.92)",
     t = 0,
   } = o;
 
@@ -216,27 +378,6 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
   ctx.save();
   ctx.translate(x + jx, y + jy);
   ctx.scale(scale, scale);
-
-  if (!hideLegs) {
-    ctx.fillStyle = "rgba(25,22,36,0.22)";
-    ctx.beginPath();
-    ctx.ellipse(bend * 10, 92, 58 * invV, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    [
-      [-23 * invV, 84 - legLiftL, -1],
-      [23 * invV, 84 - legLiftR, 1],
-    ].forEach(([fx, fy, dir]) => {
-      ctx.strokeStyle = INK;
-      ctx.lineWidth = 9.5;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(dir * 21 * invV, 48);
-      ctx.quadraticCurveTo(fx + dir * 4, (48 + fy) * 0.5, fx, fy);
-      ctx.stroke();
-      rr(ctx, fx - 14, fy - 5, 28, 14, 7, COLORS.coralPulse, INK, 4.5);
-    });
-  }
 
   const p0 = [0, 50];
   const p1 = [bend * 22, -4 * stretchY];
@@ -258,33 +399,139 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
     right.push([c[0] + hw, c[1]]);
   }
   const poly = left.concat(right.slice().reverse());
-
-  // Spring-delayed neural antennae
   const cr = spAt(0.96);
-  const droop = eyes === "sleepy" ? 26 : Math.sin(t * 5.2) * 4 + antLagY;
+  const droop = eyes === "sleepy" ? 26 : Math.sin(t * 5.2) * 3.5 + antLagY;
+  const sh = spAt(0.55);
+
+  // Grounded AO Contact Shadow
+  if (!hideLegs) {
+    const liftH = Math.max(0, Math.min(legLiftL, legLiftR)) * 2.4;
+    if (MotionKit) {
+      MotionKit.drawContactShadow(ctx, bend * 10, 92, 62 * invV, 13, {
+        height: liftH,
+        maxHeight: 90,
+        alpha: darkMode ? 0.5 : 0.28,
+        rgb: darkMode ? "6, 4, 16" : "25, 22, 36",
+      });
+    } else {
+      ctx.fillStyle = "rgba(25,22,36,0.22)";
+      ctx.beginPath();
+      ctx.ellipse(bend * 10, 92, 58 * invV, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Dark-Mode Sticker Rim Pass (ensures 100% silhouette readability on #161229 cutaways!)
+  if (darkMode) {
+    ctx.save();
+    ctx.strokeStyle = stickerHalo;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+
+    // Sticker rim behind legs + boots
+    if (!hideLegs) {
+      [
+        [-23 * invV, 84 - legLiftL, -1],
+        [23 * invV, 84 - legLiftR, 1],
+      ].forEach(([fx, fy, dir]) => {
+        ctx.lineWidth = 17.5;
+        ctx.beginPath();
+        ctx.moveTo(dir * 21 * invV, 48);
+        ctx.quadraticCurveTo(fx + dir * 4, (48 + fy) * 0.5, fx, fy);
+        ctx.stroke();
+        rr(ctx, fx - 17, fy - 8, 34, 20, 9, stickerHalo, null);
+      });
+    }
+
+    // Sticker rim behind antennae stalks + bulbs
+    [-1, 1].forEach((sd) => {
+      const bx = cr[0] + sd * 17;
+      const by = cr[1] + 4;
+      const tx = bx + sd * 14 + antLagX;
+      const ty = by - 38 + droop * (sd === 1 ? 1 : 0.85);
+      ctx.lineWidth = 14.5;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(bx + sd * 18 + antLagX * 0.5, by - 20 + droop * 0.4, tx, ty);
+      ctx.stroke();
+      ctx.fillStyle = stickerHalo;
+      ctx.beginPath();
+      ctx.arc(tx, ty, 14.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Sticker rim behind torso
+    polyPath(ctx, poly);
+    ctx.lineWidth = 15.5;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Legs + Coral Boots
+  if (!hideLegs) {
+    [
+      [-23 * invV, 84 - legLiftL, -1],
+      [23 * invV, 84 - legLiftR, 1],
+    ].forEach(([fx, fy, dir]) => {
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 9.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(dir * 21 * invV, 48);
+      ctx.quadraticCurveTo(fx + dir * 4, (48 + fy) * 0.5, fx, fy);
+      ctx.stroke();
+      if (darkMode) {
+        ctx.strokeStyle = COLORS.kobyAmber;
+        ctx.lineWidth = 4.2;
+        ctx.stroke();
+      }
+      rr(ctx, fx - 14, fy - 5, 28, 14, 7, COLORS.coralPulse, INK, 4.5);
+    });
+  }
+
+  // Spring-Delayed Follow-Through Neural Antennae
   [-1, 1].forEach((sd) => {
     const bx = cr[0] + sd * 17;
     const by = cr[1] + 4;
-    const tx = bx + sd * 14;
+    const tx = bx + sd * 14 + antLagX;
     const ty = by - 38 + droop * (sd === 1 ? 1 : 0.85);
     ctx.strokeStyle = INK;
-    ctx.lineWidth = 6.5;
+    ctx.lineWidth = 6.8;
     ctx.lineCap = "round";
     ctx.beginPath();
     ctx.moveTo(bx, by);
-    ctx.quadraticCurveTo(bx + sd * 18, by - 20 + droop * 0.4, tx, ty);
+    ctx.quadraticCurveTo(bx + sd * 18 + antLagX * 0.5, by - 20 + droop * 0.4, tx, ty);
     ctx.stroke();
+    if (darkMode) {
+      ctx.strokeStyle = COLORS.kobyAmber;
+      ctx.lineWidth = 2.8;
+      ctx.stroke();
+    }
     ctx.fillStyle = bulb;
+    ctx.strokeStyle = INK;
     ctx.beginPath();
     ctx.arc(tx, ty, 9.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.lineWidth = 4.2;
     ctx.stroke();
+    // Crisp glossy highlight on antenna bulb
+    ctx.fillStyle = "rgba(255,255,255,0.68)";
+    ctx.beginPath();
+    ctx.arc(tx - 3, ty - 3, 2.8, 0, Math.PI * 2);
+    ctx.fill();
   });
 
-  const sh = spAt(0.55);
   const drawArm = (sx, sy, target, handType, dir) => {
     const ik = solveIK(sx, sy, target[0], target[1], 38, 38, dir);
+    if (darkMode) {
+      ctx.strokeStyle = stickerHalo;
+      ctx.lineWidth = 21.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(ik.sx, ik.sy);
+      ctx.quadraticCurveTo(ik.ex, ik.ey, ik.wx, ik.wy);
+      ctx.stroke();
+    }
     ctx.strokeStyle = INK;
     ctx.lineWidth = 14;
     ctx.lineCap = "round";
@@ -299,6 +546,12 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
     ctx.save();
     ctx.translate(ik.wx, ik.wy);
     ctx.rotate(Math.atan2(ik.wy - ik.ey, ik.wx - ik.ex));
+    if (darkMode) {
+      ctx.fillStyle = stickerHalo;
+      ctx.beginPath();
+      ctx.arc(2, 0, 14.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
     ctx.fillStyle = COLORS.kobyAmber;
     ctx.strokeStyle = INK;
     ctx.lineWidth = 4.2;
@@ -328,7 +581,7 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
   if (lookX >= 0) drawArm(sh[0] - 44 * invV, sh[1], handL, handTypeL, -1);
   else drawArm(sh[0] + 44 * invV, sh[1], handR, handTypeR, 1);
 
-  // Body Fill + Cel Shade + Halftone + Rim Light
+  // Body Fill + Cel Shade + Part-Anchored Hatching + Halftone + Rim Light
   polyPath(ctx, poly);
   ctx.fillStyle = COLORS.kobyAmber;
   ctx.fill();
@@ -341,6 +594,19 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
   ctx.fill();
   ctx.fillStyle = tex.amberDots;
   ctx.fillRect(-70, 12, 140, 58);
+
+  // Part-anchored comic hatching along lower-left shadow curve (zero boiling)
+  drawAnchoredHatch(
+    ctx,
+    [
+      [-65, 16],
+      [-10, 26],
+      [-12, 62],
+      [-65, 58],
+    ],
+    { spacing: 8.5, angleDeg: -38, color: "rgba(154, 91, 37, 0.24)", lineWidth: 1.7, seed: 307 }
+  );
+
   ctx.fillStyle = COLORS.kobyBelly;
   ctx.beginPath();
   ctx.ellipse(lookX * 10, 26, 30 * invV, 20, 0, 0, Math.PI * 2);
@@ -351,6 +617,7 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
   }
   ctx.strokeStyle = "#FFFBEB";
   ctx.lineWidth = 6;
+  ctx.lineCap = "round";
   ctx.beginPath();
   for (let i = 5; i <= 15; i++) {
     i === 5 ? ctx.moveTo(right[i][0] - 5, right[i][1]) : ctx.lineTo(right[i][0] - 5, right[i][1]);
@@ -532,12 +799,14 @@ export function drawKoby(ctx, x, y, scale, o = {}) {
 }
 
 // ============================================================================
-// ASYMMETRIC DISPLAY HEADERS & SYNCHRONIZED LEFT-ANCHORED CAPTIONS (1080x1920)
+// ASYMMETRIC DISPLAY HEADERS & CENTERED KINETIC CAPTIONS (V2 CLEARANCE FIX)
 // ============================================================================
 export function drawAsymHeader(ctx, align, x, y, kicker, line1, line2, accentCol, isDark, alpha = 1) {
   if (alpha <= 0.01) return;
+  // Auto-guard bright cyan text on warm #FAF3E6 card so contrast stays razor-sharp
+  const textAccent = !isDark && accentCol.toLowerCase() === COLORS.nerveCyan.toLowerCase() ? COLORS.warmTeal : accentCol;
   ctx.save();
-  ctx.globalAlpha = alpha;
+  ctx.globalAlpha = clamp01(alpha);
   ctx.textAlign = align;
 
   const barX = align === "left" ? x - 28 : x + 18;
@@ -545,7 +814,7 @@ export function drawAsymHeader(ctx, align, x, y, kicker, line1, line2, accentCol
 
   let curY = y;
   if (kicker) {
-    ctx.fillStyle = accentCol;
+    ctx.fillStyle = textAccent;
     ctx.font = '800 22px "Plus Jakarta Sans"';
     ctx.fillText(kicker.toUpperCase(), x, curY + 18);
     curY += 38;
@@ -555,7 +824,7 @@ export function drawAsymHeader(ctx, align, x, y, kicker, line1, line2, accentCol
   ctx.font = '800 62px "Bricolage Grotesque"';
   ctx.fillText(line1, x, curY + 52);
 
-  ctx.fillStyle = accentCol;
+  ctx.fillStyle = textAccent;
   ctx.fillText(line2, x, curY + 120);
   ctx.restore();
 }
@@ -564,13 +833,20 @@ export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop
   if (!words || !words.length) return;
   ctx.save();
   ctx.font = '800 38px "Plus Jakarta Sans"';
-  const gap = 18;
+  // Reserve extra breathing room around active/pinned highlight pills so 1.14x pop NEVER kisses neighbours
   const ws = words.map((w) => ctx.measureText(w).width);
-  const tot = ws.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  const padFor = (i) => (i === activeIdx || (pinnedIndices && pinnedIndices.has(i)) ? 14 : 0);
+  const slotWidths = ws.map((w, i) => w + padFor(i) * 2);
+  let gap = 20;
+  let tot = slotWidths.reduce((a, b) => a + b, 0) + gap * Math.max(0, words.length - 1);
+  if (tot > 884 && words.length > 1) {
+    gap = Math.max(12, Math.floor((884 - slotWidths.reduce((a, b) => a + b, 0)) / (words.length - 1)));
+    tot = slotWidths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  }
 
-  const bw = Math.min(952, tot + 72);
+  const bw = Math.min(952, tot + 68);
   const bh = 92;
-  const bx = Math.round((W - bw) / 2); // Horizontally centered around x = 540!
+  const bx = Math.round((W - bw) / 2);
   rr(ctx, bx + 8, y + 9, bw, bh, 24, isDark ? "rgba(0,0,0,0.52)" : "rgba(25,22,36,0.25)", null);
   rr(ctx, bx, y, bw, bh, 24, isDark ? COLORS.paperWhite : INK, INK, 6);
 
@@ -579,13 +855,15 @@ export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop
   words.forEach((w, i) => {
     const isActive = i === activeIdx;
     const isPinned = pinnedIndices && pinnedIndices.has(i);
+    const pad = padFor(i);
     if (isActive || isPinned) {
       ctx.save();
-      const midX = cx + ws[i] / 2;
+      const midX = cx + pad + ws[i] / 2;
       const midY = y + 46;
+      const clampedPop = Math.min(1.14, isActive ? wordPop : 1);
       ctx.translate(midX, midY);
-      ctx.scale(isActive ? wordPop : 1, isActive ? wordPop : 1);
-      rr(ctx, -ws[i] / 2 - 11, -30, ws[i] + 22, 60, 14, COLORS.kobyAmber, INK, 4.5);
+      ctx.scale(clampedPop, clampedPop);
+      rr(ctx, -ws[i] / 2 - 10, -29, ws[i] + 20, 58, 14, COLORS.kobyAmber, INK, 4.5);
       ctx.fillStyle = INK;
       ctx.textAlign = "center";
       ctx.fillText(w, 0, 1);
@@ -595,7 +873,7 @@ export function drawAsymCaption(ctx, words, activeIdx, isDark, y = 1610, wordPop
       ctx.textAlign = "left";
       ctx.fillText(w, cx, y + 47);
     }
-    cx += ws[i] + gap;
+    cx += slotWidths[i] + gap;
   });
   ctx.restore();
 }
@@ -638,9 +916,8 @@ export function drawTimedCaptionAt(ctx, groups, t, isDark, y = 1610, opts = null
   if (!g || t > g[g.length - 1].end + 0.35) return;
   const active = Math.max(0, g.findLastIndex((w) => w.start <= t + 0.06));
   const dt = Math.max(0, t - g[active].start);
-  const pop = 1 + 0.16 * Math.exp(-dt * 18) * Math.cos(dt * 28);
+  const pop = 1 + 0.14 * Math.exp(-dt * 18) * Math.cos(dt * 28);
 
-  // On the closing group, keep consecutive "Lab Koby" pinned in #FFB82E once spoken
   let pinned = null;
   let handleAlpha = 0;
   const pinBrand = !opts || opts.pinBrandPhrase !== false;
@@ -663,27 +940,33 @@ export function drawTimedCaptionAt(ctx, groups, t, isDark, y = 1610, opts = null
 }
 
 // ============================================================================
-// CARTOON / ANIME IMPACT EFFECTS KIT (Starburst, Shockwave, Speed-Lines, Shake)
+// CARTOON / ANIME IMPACT EFFECTS KIT (LAYERED BACK/FRONT STARBURST + SHAKE)
 // ============================================================================
 
 export function getCameraImpact(t, hits) {
   let dx = 0;
   let dy = 0;
   let zoom = 1;
+  let rot = 0;
   for (let i = 0; i < hits.length; i++) {
     const h = hits[i];
     const dt = t - h.t;
-    if (dt >= 0 && dt < 0.38) {
-      const decay = Math.exp(-dt * 19);
+    if (dt >= 0 && dt < 0.42) {
+      const decay = Math.exp(-dt * 18);
       const amp = (h.amp !== undefined ? h.amp : 18) * decay;
       dx += Math.sin(dt * 95 + i * 1.7) * amp;
       dy += Math.cos(dt * 83 + i * 2.3) * amp * 0.78;
       zoom += (h.zoom !== undefined ? h.zoom : 0.048) * Math.exp(-dt * 14);
+      rot += (h.rot !== undefined ? h.rot : 0.008) * Math.sin(dt * 72 + i) * decay;
     }
   }
-  return { dx, dy, zoom };
+  return { dx, dy, zoom, rot };
 }
 
+/**
+ * Layered comic impact burst. Pass `layer: 'back'` behind Koby/hero props so hits never obscure faces,
+ * and `layer: 'front'` for crisp shockwave rings & splatter sparks on top!
+ */
 export function drawImpactStarburst(ctx, x, y, dt, opts = {}) {
   const dur = opts.dur || 0.42;
   if (dt < 0 || dt > dur) return;
@@ -691,75 +974,78 @@ export function drawImpactStarburst(ctx, x, y, dt, opts = {}) {
   const outerCol = opts.color || COLORS.coralPulse;
   const innerCol = opts.innerColor || COLORS.kobyAmber;
   const maxR = opts.radius || 210;
+  const layer = opts.layer || "both"; // 'both' | 'back' | 'front'
 
   ctx.save();
   ctx.translate(x, y);
 
-  // 1. Expanding Concentric Shockwave Ring
-  const ringR = lerp(34, maxR * 1.35, easeOutExpo(p));
-  ctx.save();
-  ctx.globalAlpha = clamp01(1 - p * 1.05);
-  ctx.strokeStyle = opts.ringColor || COLORS.paperWhite;
-  ctx.lineWidth = Math.max(2, (1 - p) * 18);
-  ctx.beginPath();
-  ctx.arc(0, 0, ringR, 0, Math.PI * 2);
-  ctx.stroke();
-  ctx.restore();
+  // Back Layer: 12-Point Jagged Comic Hit-Burst
+  if (layer === "both" || layer === "back") {
+    if (p < 0.62) {
+      const spP = p / 0.62;
+      const sc = spP < 0.24 ? lerp(0.55, 1.12, easeOutExpo(spP / 0.24)) : lerp(1.12, 0.12, (spP - 0.24) / 0.76);
+      ctx.save();
+      ctx.scale(sc, sc);
+      ctx.rotate(dt * 4.2);
+      const spikes = 12;
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const ang = (i / (spikes * 2)) * Math.PI * 2;
+        const r = i % 2 === 0 ? maxR * (i % 4 === 0 ? 1.05 : 0.84) : maxR * 0.34;
+        i === 0 ? ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r) : ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = outerCol;
+      ctx.fill();
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = INK;
+      ctx.lineJoin = "round";
+      ctx.stroke();
 
-  // 2. Jagged 12-Point Cartoon Hit-Burst (snaps big in first 0.16s, then contracts cleanly)
-  if (p < 0.58) {
-    const spP = p / 0.58;
-    const sc = spP < 0.25 ? lerp(0.4, 1.15, spP / 0.25) : lerp(1.15, 0.1, (spP - 0.25) / 0.75);
-    ctx.save();
-    ctx.scale(sc, sc);
-    ctx.rotate(dt * 4.5);
-    const spikes = 12;
-    ctx.beginPath();
-    for (let i = 0; i < spikes * 2; i++) {
-      const ang = (i / (spikes * 2)) * Math.PI * 2;
-      const r = i % 2 === 0 ? maxR * (i % 4 === 0 ? 1.05 : 0.84) : maxR * 0.34;
-      i === 0 ? ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r) : ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      ctx.beginPath();
+      for (let i = 0; i < spikes * 2; i++) {
+        const ang = (i / (spikes * 2)) * Math.PI * 2 + 0.12;
+        const r = i % 2 === 0 ? maxR * 0.56 : maxR * 0.2;
+        i === 0 ? ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r) : ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = p < 0.14 ? "#FFFFFF" : innerCol;
+      ctx.fill();
+      ctx.restore();
     }
-    ctx.closePath();
-    ctx.fillStyle = outerCol;
-    ctx.fill();
-    ctx.lineWidth = 7;
-    ctx.strokeStyle = INK;
-    ctx.lineJoin = "round";
-    ctx.stroke();
-
-    // Bright White/Yellow Inner Flash Core
-    ctx.beginPath();
-    for (let i = 0; i < spikes * 2; i++) {
-      const ang = (i / (spikes * 2)) * Math.PI * 2 + 0.12;
-      const r = i % 2 === 0 ? maxR * 0.56 : maxR * 0.20;
-      i === 0 ? ctx.moveTo(Math.cos(ang) * r, Math.sin(ang) * r) : ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
-    }
-    ctx.closePath();
-    ctx.fillStyle = p < 0.14 ? "#FFFFFF" : innerCol;
-    ctx.fill();
-    ctx.restore();
   }
 
-  // 3. Ballistic Splatter Sparks / Droplets Flying Outward
-  const nDrops = 9;
-  for (let k = 0; k < nDrops; k++) {
-    const ang = (k / nDrops) * Math.PI * 2 + 0.35;
-    const dist = lerp(28, maxR * 1.45, easeOutExpo(p));
-    const dr = Math.max(2.5, (1 - p) * 14);
-    const px = Math.cos(ang) * dist;
-    const py = Math.sin(ang) * dist + p * p * 42;
+  // Front Layer: Concentric Shockwave Ring + Ballistic Splatter Sparks
+  if (layer === "both" || layer === "front") {
+    const ringR = lerp(34, maxR * 1.35, easeOutExpo(p));
     ctx.save();
-    ctx.translate(px, py);
-    ctx.rotate(ang);
-    ctx.fillStyle = k % 2 === 0 ? innerCol : outerCol;
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
+    ctx.globalAlpha = clamp01(1 - p * 1.05);
+    ctx.strokeStyle = opts.ringColor || COLORS.paperWhite;
+    ctx.lineWidth = Math.max(2, (1 - p) * 16);
     ctx.beginPath();
-    ctx.ellipse(0, 0, dr * 1.45, dr * 0.75, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.arc(0, 0, ringR, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
+
+    const nDrops = 9;
+    for (let k = 0; k < nDrops; k++) {
+      const ang = (k / nDrops) * Math.PI * 2 + 0.35;
+      const dist = lerp(32, maxR * 1.45, easeOutExpo(p));
+      const dr = Math.max(2.5, (1 - p) * 13);
+      const px = Math.cos(ang) * dist;
+      const py = Math.sin(ang) * dist + p * p * 42;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(ang);
+      ctx.fillStyle = k % 2 === 0 ? innerCol : outerCol;
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, dr * 1.45, dr * 0.75, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   ctx.restore();
@@ -773,10 +1059,10 @@ export function drawActionSpeedLines(ctx, focusX, focusY, alpha, col = COLORS.pa
   const count = 30;
   const stepPhase = Math.floor(t * 18);
   for (let i = 0; i < count; i++) {
-    const ang = (i / count) * Math.PI * 2 + ((stepPhase % 3) * 0.04);
+    const ang = (i / count) * Math.PI * 2 + (stepPhase % 3) * 0.04;
     const outerDist = 1180;
     const innerDist = 370 + ((i * 73 + stepPhase * 29) % 190);
-    const halfSpread = 0.018 + ((i % 3) * 0.007);
+    const halfSpread = 0.018 + (i % 3) * 0.007;
     const x1 = focusX + Math.cos(ang - halfSpread) * outerDist;
     const y1 = focusY + Math.sin(ang - halfSpread) * outerDist;
     const x2 = focusX + Math.cos(ang + halfSpread) * outerDist;
@@ -822,28 +1108,53 @@ export function drawElectricStingSpikes(ctx, cx, cy, baseR, alpha, col = COLORS.
 }
 
 // ============================================================================
-// CARTOON ASYMMETRIC CALLOUT CARDS (C1 - C4, ZERO NEON UI BOXES OR MONOSPACE)
+// CARTOON ASYMMETRIC CALLOUT CARDS (C1 - C4, V2: OVERSIZE/SLIDE SETTLE, 27PX BODY)
 // ============================================================================
+
+/**
+ * Oversize-and-edge-slide entrance (NEVER scale(0)!).
+ * enterP in [0..1] over 0.34-0.42s settles from 1.12x -> 1.0x with a 42px edge slide on expo.out.
+ */
+function _applyCalloutEntrance(ctx, x, y, opts, anchorW = 460, anchorH = 190) {
+  const hasEnterP = opts.enterP !== undefined;
+  const p = hasEnterP ? clamp01(opts.enterP) : opts.pop !== undefined ? clamp01(opts.pop) : 1;
+  if (p <= 0.01) return false;
+  const eased = easeOutExpo(p);
+  const alpha = clamp01(p / 0.32);
+  const slideDir = opts.slideDir !== undefined ? opts.slideDir : -1; // -1 from left, +1 from right
+  const slideX = (1 - eased) * 44 * slideDir;
+  const scale = lerp(1.12, 1.0, eased) * (opts.scale || 1);
+  ctx.globalAlpha *= alpha;
+  ctx.translate(x + slideX + anchorW * 0.5, y + anchorH * 0.5);
+  ctx.scale(scale, scale);
+  ctx.translate(-anchorW * 0.5, -anchorH * 0.5);
+  return true;
+}
 
 // C1: Asymmetric Cut-Corner Paper Slab + Protruding Badge + Pointer Wedge
 export function drawCalloutC1(ctx, x, y, title, line1, line2, opts = {}) {
   const {
     shadowCol = COLORS.acidLime,
     badgeCol = COLORS.kobyAmber,
-    accentTextCol = "#D97706",
-    pointerSide = "right", // 'right' | 'left' | 'down' | 'none'
-    pop = 1,
+    accentTextCol = "#C2410C",
+    pointerSide = "right",
     iconFn = null,
   } = opts;
-  if (pop <= 0.02) return;
   const tex = getTextures(ctx);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(pop, pop);
+  ctx.font = '800 34px "Bricolage Grotesque"';
+  const tw = ctx.measureText(title).width;
+  ctx.font = '700 27px "Plus Jakarta Sans"';
+  const bw = Math.max(tw, ctx.measureText(line1).width, line2 ? ctx.measureText(line2).width : 0);
+  const w = Math.max(480, Math.ceil(bw + 92));
+  const h = line2 ? 214 : 172;
+
+  if (!_applyCalloutEntrance(ctx, x, y, opts, w, h)) {
+    ctx.restore();
+    return;
+  }
   ctx.rotate(-0.02);
 
-  const w = 470;
-  const h = line2 ? 204 : 164;
   const slab = [
     [0, 10],
     [w - 42, 0],
@@ -869,7 +1180,7 @@ export function drawCalloutC1(ctx, x, y, title, line1, line2, opts = {}) {
   ctx.save();
   ctx.clip();
   ctx.fillStyle = tex.amberDots;
-  ctx.fillRect(0, h - 82, w, 90);
+  ctx.fillRect(0, h - 84, w, 92);
   ctx.fillStyle = tex.lightGrain;
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = COLORS.coralPulse;
@@ -917,11 +1228,11 @@ export function drawCalloutC1(ctx, x, y, title, line1, line2, opts = {}) {
   ctx.font = '800 34px "Bricolage Grotesque"';
   ctx.fillText(title, 34, 88);
   ctx.fillStyle = "#334155";
-  ctx.font = '700 25px "Plus Jakarta Sans"';
-  ctx.fillText(line1, 34, 132);
+  ctx.font = '700 27px "Plus Jakarta Sans"';
+  ctx.fillText(line1, 34, 134);
   if (line2) {
     ctx.fillStyle = accentTextCol;
-    ctx.fillText(line2, 34, 168);
+    ctx.fillText(line2, 34, 174);
   }
 
   if (pointerSide === "right") {
@@ -940,73 +1251,87 @@ export function drawCalloutC1(ctx, x, y, title, line1, line2, opts = {}) {
   ctx.restore();
 }
 
-// C2: Stepped Two-Block Ticket (auto-widths right card so long titles never clip)
+// C2: Stepped Two-Block Ticket (FIXED blank pill bug + 27px phone-legible body!)
 export function drawCalloutC2(ctx, x, y, stepNum, stepTag, title, line1, line2, opts = {}) {
-  const { stubCol = COLORS.nerveCyan, accentCol = "#0284C7", pop = 1 } = opts;
-  if (pop <= 0.02) return;
+  const { stubCol = COLORS.nerveCyan, accentCol = "#0369A1" } = opts;
   const tex = getTextures(ctx);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(pop, pop);
 
-  ctx.font = '800 32px "Bricolage Grotesque"';
+  ctx.font = '800 33px "Bricolage Grotesque"';
   const tw = ctx.measureText(title).width;
-  ctx.font = '700 24px "Plus Jakarta Sans"';
+  ctx.font = '700 27px "Plus Jakarta Sans"';
   const bw = Math.max(tw, ctx.measureText(line1).width, line2 ? ctx.measureText(line2).width : 0);
-  const rightW = Math.max(376, Math.ceil(bw + 76));
+  const rightW = Math.max(396, Math.ceil(bw + 82));
 
-  rr(ctx, 118 + 10, 22 + 12, rightW, 174, 22, "#0B0914", null);
-  rr(ctx, 118, 22, rightW, 174, 22, COLORS.warmCard, INK, 7.5);
+  if (!_applyCalloutEntrance(ctx, x, y, opts, 118 + rightW, 200)) {
+    ctx.restore();
+    return;
+  }
+
+  rr(ctx, 118 + 10, 22 + 12, rightW, 184, 22, "#0B0914", null);
+  rr(ctx, 118, 22, rightW, 184, 22, COLORS.warmCard, INK, 7.5);
   ctx.save();
-  rrPath(ctx, 118, 22, rightW, 174, 22);
+  rrPath(ctx, 118, 22, rightW, 184, 22);
   ctx.clip();
   ctx.fillStyle = tex.cyanDots;
-  ctx.fillRect(118, 118, rightW, 80);
+  ctx.fillRect(118, 122, rightW, 86);
   ctx.fillStyle = tex.lightGrain;
-  ctx.fillRect(118, 22, rightW, 174);
+  ctx.fillRect(118, 22, rightW, 184);
   ctx.restore();
-  rr(ctx, 118, 22, rightW, 174, 22, null, INK, 7.5);
+  rr(ctx, 118, 22, rightW, 184, 22, null, INK, 7.5);
 
   // Taller Left Stepped Stub
-  rr(ctx, 0, -6, 138, 184, 24, stubCol, INK, 7.5);
+  rr(ctx, 0, -6, 138, 192, 24, stubCol, INK, 7.5);
   ctx.fillStyle = INK;
   ctx.textAlign = "center";
   ctx.font = '800 20px "Plus Jakarta Sans"';
   ctx.fillText("TAHAP", 69, 38);
   ctx.font = '800 64px "Bricolage Grotesque"';
   ctx.fillText(stepNum, 69, 108);
-  rr(ctx, 26, 124, 86, 34, 999, COLORS.paperWhite, INK, 4.5);
-  ctx.font = '800 18px "Plus Jakarta Sans"';
-  ctx.fillText(stepTag, 69, 147);
+
+  // White capsule tag pill — explicitly reset fillStyle = INK before drawing stepTag!
+  rr(ctx, 20, 126, 98, 38, 999, COLORS.paperWhite, INK, 4.5);
+  ctx.fillStyle = INK;
+  ctx.font = '800 19px "Plus Jakarta Sans"';
+  ctx.fillText(stepTag, 69, 152);
 
   ctx.textAlign = "left";
   ctx.fillStyle = INK;
-  ctx.font = '800 32px "Bricolage Grotesque"';
+  ctx.font = '800 33px "Bricolage Grotesque"';
   ctx.fillText(title, 156, 82);
   ctx.fillStyle = "#334155";
-  ctx.font = '700 24px "Plus Jakarta Sans"';
-  ctx.fillText(line1, 156, 124);
+  ctx.font = '700 27px "Plus Jakarta Sans"';
+  ctx.fillText(line1, 156, 128);
   if (line2) {
     ctx.fillStyle = accentCol;
-    ctx.fillText(line2, 156, 160);
+    ctx.fillText(line2, 156, 168);
   }
   ctx.restore();
 }
 
-// C3: Tilted Trapezoid Zine Note + Marker Highlight
+// C3: Tilted Trapezoid Zine Note + Marker Highlight (27px phone-legible body!)
 export function drawCalloutC3(ctx, x, y, title, line1, line2, opts = {}) {
-  const { markerCol = "#FFE066", pinCol = COLORS.coralPulse, pop = 1 } = opts;
-  if (pop <= 0.02) return;
+  const { markerCol = "#FFE066", pinCol = COLORS.coralPulse } = opts;
   const tex = getTextures(ctx);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(pop, pop);
+
+  ctx.font = '800 34px "Bricolage Grotesque"';
+  const tw = ctx.measureText(title).width;
+  ctx.font = '700 27px "Plus Jakarta Sans"';
+  const bw = Math.max(tw, ctx.measureText(line1).width, line2 ? ctx.measureText(line2).width : 0);
+  const cardW = Math.max(484, Math.ceil(bw + 92));
+  const cardH = line2 ? 206 : 168;
+
+  if (!_applyCalloutEntrance(ctx, x, y, opts, cardW, cardH)) {
+    ctx.restore();
+    return;
+  }
 
   const trap = [
     [0, 12],
-    [468, 0],
-    [448, 194],
-    [18, 184],
+    [cardW, 0],
+    [cardW - 20, cardH],
+    [18, cardH - 10],
   ];
   ctx.save();
   ctx.translate(10, 13);
@@ -1021,15 +1346,15 @@ export function drawCalloutC3(ctx, x, y, title, line1, line2, opts = {}) {
   ctx.save();
   ctx.clip();
   ctx.fillStyle = tex.amberDots;
-  ctx.fillRect(0, 0, 470, 54);
+  ctx.fillRect(0, 0, cardW, 56);
   ctx.fillStyle = tex.lightGrain;
-  ctx.fillRect(0, 0, 470, 200);
+  ctx.fillRect(0, 0, cardW, cardH);
   ctx.fillStyle = markerCol;
   polyPath(ctx, [
     [24, 38],
-    [418, 30],
-    [408, 88],
-    [18, 94],
+    [cardW - 56, 30],
+    [cardW - 66, 90],
+    [18, 96],
   ]);
   ctx.fill();
   ctx.restore();
@@ -1044,39 +1369,41 @@ export function drawCalloutC3(ctx, x, y, title, line1, line2, opts = {}) {
   ctx.strokeStyle = INK;
   ctx.lineWidth = 5.5;
   ctx.beginPath();
-  ctx.arc(424, 24, 15, 0, Math.PI * 2);
+  ctx.arc(cardW - 44, 24, 15, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
 
   ctx.textAlign = "left";
   ctx.fillStyle = INK;
-  ctx.font = '800 33px "Bricolage Grotesque"';
-  ctx.fillText(title, 34, 76);
+  ctx.font = '800 34px "Bricolage Grotesque"';
+  ctx.fillText(title, 34, 78);
   ctx.fillStyle = "#334155";
-  ctx.font = '700 24px "Plus Jakarta Sans"';
-  ctx.fillText(line1, 34, 126);
-  if (line2) ctx.fillText(line2, 34, 160);
+  ctx.font = '700 27px "Plus Jakarta Sans"';
+  ctx.fillText(line1, 34, 132);
+  if (line2) ctx.fillText(line2, 34, 170);
   ctx.restore();
 }
 
-// C4: Borderless Skewed Ribbon Slab + Hand-Drawn Curved Arrow (auto-sized to text width)
+// C4: Borderless Skewed Ribbon Slab + Self-Drawing Tapered Curved Arrow
 export function drawCalloutC4(ctx, x, y, title, subline, opts = {}) {
-  const { slabCol = COLORS.acidLime, arrowDir = 1, pop = 1 } = opts;
-  if (pop <= 0.02) return;
+  const { slabCol = COLORS.acidLime, arrowDir = 1, arrowProgress = 1 } = opts;
   ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(pop, pop);
 
-  ctx.font = '800 34px "Bricolage Grotesque"';
-  const w1 = Math.max(410, Math.ceil(ctx.measureText(title).width + 64));
-  ctx.font = '800 23px "Plus Jakarta Sans"';
-  const w2 = Math.max(360, Math.ceil(ctx.measureText(subline).width + 68));
+  ctx.font = '800 35px "Bricolage Grotesque"';
+  const w1 = Math.max(420, Math.ceil(ctx.measureText(title).width + 68));
+  ctx.font = '800 25px "Plus Jakarta Sans"';
+  const w2 = Math.max(380, Math.ceil(ctx.measureText(subline).width + 72));
+
+  if (!_applyCalloutEntrance(ctx, x, y, opts, Math.max(w1, w2 + 30), 146)) {
+    ctx.restore();
+    return;
+  }
 
   const rib1 = [
     [10, 0],
     [10 + w1, -12],
-    [w1 - 4, 70],
-    [-6, 80],
+    [w1 - 4, 72],
+    [-6, 82],
   ];
   ctx.save();
   ctx.translate(9, 9);
@@ -1093,15 +1420,15 @@ export function drawCalloutC4(ctx, x, y, title, subline, opts = {}) {
   ctx.stroke();
 
   ctx.fillStyle = INK;
-  ctx.font = '800 34px "Bricolage Grotesque"';
+  ctx.font = '800 35px "Bricolage Grotesque"';
   ctx.textAlign = "left";
-  ctx.fillText(title, 24, 49);
+  ctx.fillText(title, 24, 51);
 
   const rib2 = [
-    [28, 72],
-    [28 + w2, 66],
-    [18 + w2, 134],
-    [18, 140],
+    [28, 74],
+    [28 + w2, 68],
+    [18 + w2, 140],
+    [18, 146],
   ];
   polyPath(ctx, rib2);
   ctx.fillStyle = COLORS.paperWhite;
@@ -1110,24 +1437,254 @@ export function drawCalloutC4(ctx, x, y, title, subline, opts = {}) {
   ctx.strokeStyle = INK;
   ctx.stroke();
   ctx.fillStyle = INK;
-  ctx.font = '800 23px "Plus Jakarta Sans"';
-  ctx.fillText(subline, 44, 112);
+  ctx.font = '800 25px "Plus Jakarta Sans"';
+  ctx.fillText(subline, 44, 117);
 
   if (arrowDir !== 0) {
     const ax0 = 38 + w2;
-    ctx.strokeStyle = COLORS.kobyAmber;
-    ctx.lineWidth = 9;
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(ax0, 102);
-    ctx.quadraticCurveTo(ax0 + 75, 132, ax0 + 108, 78);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(ax0 + 84, 78);
-    ctx.lineTo(ax0 + 110, 72);
-    ctx.lineTo(ax0 + 114, 102);
-    ctx.stroke();
+    drawTaperedSplineArrow(
+      ctx,
+      [
+        [ax0, 108],
+        [ax0 + 46, 128],
+        [ax0 + 88, 106],
+        [ax0 + 114, 76],
+      ],
+      {
+        progress: arrowProgress,
+        width: 10,
+        color: COLORS.kobyAmber,
+        outlineColor: INK,
+        outlineExtra: 7,
+        seed: 44,
+      }
+    );
   }
+  ctx.restore();
+}
+
+// ============================================================================
+// CANONICAL ZERO-BLANK-FRAME CROSS-COMPOSITED TRANSITION ENGINE (T01 - T12)
+// ============================================================================
+export function renderTransition(ctx, id, prevFn, nextFn, rawP, opts = {}) {
+  const p = clamp01(rawP);
+  const fx = opts.focusX !== undefined ? opts.focusX : W * 0.5;
+  const fy = opts.focusY !== undefined ? opts.focusY : H * 0.5;
+  const accent = opts.accent || COLORS.kobyAmber;
+
+  if (id === "T01") {
+    // Opaque Logarithmic Circular Portal Zoom-In (zero rectangular card-in-card edges!)
+    const ep = easeInOutQuart(p);
+    const z = logZoom(1.0, opts.maxZoom || 18.0, ep);
+    ctx.save();
+    ctx.translate(fx, fy);
+    ctx.scale(z, z);
+    ctx.translate(-fx, -fy);
+    prevFn(ctx);
+    ctx.restore();
+
+    if (ep > 0.24) {
+      const sub = easeOutExpo(prog(ep, 0.24, 1.0));
+      const rad = lerp(24, 1680, sub);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+      ctx.clip();
+      nextFn(ctx);
+      ctx.restore();
+      if (sub < 0.96) {
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 14 * (1 - sub * 0.5);
+        ctx.beginPath();
+        ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    return;
+  }
+
+  if (id === "T02") {
+    // Logarithmic Pull-Back Context Reveal
+    const ep = easeInOutCubic(p);
+    nextFn(ctx);
+    if (ep < 0.92) {
+      const s = logZoom(1.0, 0.28, ep);
+      const rad = lerp(1620, 12, ep);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.translate(fx, fy);
+      ctx.scale(s, s);
+      ctx.translate(-fx, -fy);
+      prevFn(ctx);
+      ctx.restore();
+    }
+    return;
+  }
+
+  if (id === "T03" || id === "T09") {
+    // X-Ray Lens Expand (T03) / Focal Cartoon Iris Splash Expand (T09)
+    const ep = easeInOutCubic(p);
+    prevFn(ctx);
+    const rad = lerp(opts.startR || 36, 1780, ep);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+    ctx.clip();
+    nextFn(ctx);
+    ctx.restore();
+    if (ep < 0.96) {
+      ctx.strokeStyle = id === "T03" ? COLORS.nerveCyan : accent;
+      ctx.lineWidth = 16;
+      ctx.beginPath();
+      ctx.arc(fx, fy, rad, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+    }
+    return;
+  }
+
+  if (id === "T04" || id === "T05" || id === "T10") {
+    // Spatial Slide / Whip-Pan / Koby Frame-Push (Zero Blank Frames!)
+    const ep = easeInOutCubic(p);
+    const vertical = id === "T04";
+    const dir = opts.dir !== undefined ? opts.dir : -1;
+    const dist = vertical ? H : W;
+    const off = ep * dist * dir;
+    ctx.save();
+    ctx.translate(vertical ? 0 : off, vertical ? off : 0);
+    prevFn(ctx);
+    ctx.restore();
+    ctx.save();
+    ctx.translate(vertical ? 0 : off - dist * dir, vertical ? off - dist * dir : 0);
+    nextFn(ctx);
+    ctx.restore();
+    // Crisp seam divider bar
+    ctx.fillStyle = accent;
+    if (vertical) {
+      const seamY = dir < 0 ? H + off : off;
+      ctx.fillRect(0, seamY - 7, W, 14);
+    } else {
+      const seamX = dir < 0 ? W + off : off;
+      ctx.fillRect(seamX - 7, 0, 14, H);
+    }
+    return;
+  }
+
+  if (id === "T06") {
+    // Full-Height Foreground Wipe-By Curtain (y = 0..1920, zero exposed edges)
+    const ep = easeInOutCubic(p);
+    const wx = lerp(-340, W + 340, ep);
+    prevFn(ctx);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, Math.max(0, wx), H);
+    ctx.clip();
+    nextFn(ctx);
+    ctx.restore();
+    // Full-height foreground sweep band
+    ctx.save();
+    ctx.fillStyle = accent;
+    ctx.strokeStyle = INK;
+    ctx.lineWidth = 12;
+    ctx.beginPath();
+    ctx.moveTo(wx - 110, -40);
+    ctx.lineTo(wx + 110, -40);
+    ctx.lineTo(wx + 50, H + 40);
+    ctx.lineTo(wx - 170, H + 40);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (id === "T07" || id === "T12") {
+    // Zero-Ghost Opaque Match-Cut Glide (T07) / Angled Split-Compare Sweep (T12)
+    const ep = easeInOutCubic(p);
+    const skew = id === "T12" ? 260 : 0;
+    const cutX = lerp(-skew, W + skew, ep);
+    prevFn(ctx);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(-skew, 0);
+    ctx.lineTo(cutX, 0);
+    ctx.lineTo(cutX - skew, H);
+    ctx.lineTo(-skew, H);
+    ctx.closePath();
+    ctx.clip();
+    nextFn(ctx);
+    ctx.restore();
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(cutX, -20);
+    ctx.lineTo(cutX - skew, H + 20);
+    ctx.stroke();
+    return;
+  }
+
+  if (id === "T08") {
+    // Contextual Fluid / Foam / Vapor Wave Surge
+    const ep = easeInOutCubic(p);
+    const waveY = lerp(H + 160, -160, ep);
+    prevFn(ctx);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, H);
+    for (let x = 0; x <= W; x += 60) {
+      const wy = waveY + Math.sin(x * 0.012 + ep * 10) * 52;
+      ctx.lineTo(x, wy);
+    }
+    ctx.lineTo(W, H);
+    ctx.closePath();
+    ctx.clip();
+    nextFn(ctx);
+    ctx.restore();
+    // Foam crest line
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 22;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 60) {
+      const wy = waveY + Math.sin(x * 0.012 + ep * 10) * 52;
+      x === 0 ? ctx.moveTo(x, wy) : ctx.lineTo(x, wy);
+    }
+    ctx.stroke();
+    return;
+  }
+
+  // T11: Arched Cartoon Eyelid Blink (curved arched lids instead of flat straight bars!)
+  const closeP = p < 0.5 ? easeInOutCubic(p * 2) : easeInOutCubic((1 - p) * 2);
+  if (p < 0.5) prevFn(ctx);
+  else nextFn(ctx);
+
+  const archH = lerp(0, H * 0.58, closeP);
+  const curve = 160 * (1 - closeP * 0.65);
+  ctx.save();
+  ctx.fillStyle = INK;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 12;
+  // Upper arched eyelid
+  ctx.beginPath();
+  ctx.moveTo(-20, -20);
+  ctx.lineTo(W + 20, -20);
+  ctx.lineTo(W + 20, archH - curve * 0.4);
+  ctx.quadraticCurveTo(W * 0.5, archH + curve, -20, archH - curve * 0.4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  // Lower arched eyelid
+  ctx.beginPath();
+  ctx.moveTo(-20, H + 20);
+  ctx.lineTo(W + 20, H + 20);
+  ctx.lineTo(W + 20, H - archH + curve * 0.4);
+  ctx.quadraticCurveTo(W * 0.5, H - archH - curve, -20, H - archH + curve * 0.4);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -1135,16 +1692,16 @@ export function drawCalloutC4(ctx, x, y, title, subline, opts = {}) {
 // 12-TRANSITION VOCABULARY CATALOG METADATA (FOR BOARD SHEET & PRODUCTIONS)
 // ============================================================================
 export const TRANSITION_VOCAB = [
-  { id: "T01", family: "Scale", name: "Portal Zoom-In", desc: "Logarithmic dive through dark/colored object core" },
+  { id: "T01", family: "Scale", name: "Circular Portal Zoom", desc: "Opaque logarithmic circular dive; speed-lines under callouts" },
   { id: "T02", family: "Scale", name: "Pull-Back Reveal", desc: "Macro-to-wide logarithmic zoom revealing context" },
   { id: "T03", family: "Scale", name: "X-Ray Lens Expand", desc: "Body-scanner loupe expands to become full stage" },
-  { id: "T04", family: "Camera", name: "Carried-Object Track", desc: "Diagonal/vertical pan tracking moving particles" },
+  { id: "T04", family: "Camera", name: "Velocity Follow-Track", desc: "Velocity-handoff track carrying particles with 0.45x grid" },
   { id: "T05", family: "Camera", name: "Surface Whip-Pan", desc: "Continuous countertop/floor horizontal whip" },
-  { id: "T06", family: "Camera", name: "Foreground Wipe-By", desc: "Oversized foreground silhouette sweeps lens" },
-  { id: "T07", family: "Morph", name: "Shape Match-Cut", desc: "Shared geometry morphs at identical coordinates" },
-  { id: "T08", family: "Morph", name: "Fluid / Vapor Surge", desc: "Contextual liquid, foam, or steam floods frame" },
+  { id: "T06", family: "Camera", name: "Full-Height Wipe-By", desc: "Full-height (y=0..1920) foreground prop curtain sweeps lens" },
+  { id: "T07", family: "Morph", name: "Zero-Ghost Match-Cut", desc: "Crisp opaque match-cut glide with amber divider (no alpha ghost)" },
+  { id: "T08", family: "Morph", name: "Fluid / Vapor Surge", desc: "Contextual liquid, foam, or steam wave floods frame" },
   { id: "T09", family: "Morph", name: "Focal Cartoon Iris", desc: "Iris closes on Koby expression, opens on next target" },
   { id: "T10", family: "Action", name: "Koby Frame-Push", desc: "Koby physically shoves or pulls scene boundary" },
-  { id: "T11", family: "Action", name: "Eyelid Blink / Light", desc: "6-frame blink or room light snap shifts world" },
+  { id: "T11", family: "Action", name: "Arched Eyelid Blink", desc: "Curved cartoon eyelids blink smoothly across world shift" },
   { id: "T12", family: "Action", name: "Split-Compare Sweep", desc: "Angled myth-vs-fact split sweeps to full frame" },
 ];
