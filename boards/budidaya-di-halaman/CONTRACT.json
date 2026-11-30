@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
   "board": "budidaya-di-halaman",
-  "revision": "editorial v10 / visual v5",
+  "revision": "editorial v10 / visual v6",
   "format": {
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "fps": 30
   },
   "delivery": {
     "speed": 1.25
@@ -24,7 +25,11 @@
     }
   },
   "motion": {
-    "max_static_seconds": 3.0
+    "max_static_seconds": 3.0,
+    "min_active_area": 0.01
+  },
+  "storyboard": {
+    "max_same_shot_run": 2
   },
   "captions": {
     "region": [
@@ -37,7 +42,17 @@
   "audio": {
     "narration": "use",
     "bgm": "none",
-    "sfx": "use"
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.0,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
   },
   "judged": [
     {
@@ -77,17 +92,22 @@
     },
     {
       "id": "closing-signature",
-      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; the film then cuts to an end card that exactly matches the episode thumbnail, held 0.5 s delivered.",
+      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; the film then cuts to a 0.5 s delivered end card that exactly matches the episode's T1 Before/After diagonal-split thumbnail (bare starting site vs completed diorama with curved yellow arrow, AWAL/HASIL cues, and 2-line Bricolage Grotesque 800 headline + tilted yellow promise badge inside 1:1 crop).",
       "source": "frame.md#thumbnail-and-end-card"
     },
     {
+      "id": "diorama-cutaway",
+      "rule": "World art follows the lineless 2.5D cut-paper diorama medium with 4-value directional planes, layered cast/contact shadows, dappled light or specular glints, and 3-layer split cutaway housings (housing-back -> active-mechanism -> housing-front-cutaway) with articulated 2-bone IK keeper interactions.",
+      "source": "frame.md#physical-hand-and-diorama-craft"
+    },
+    {
       "id": "reframing",
-      "rule": "Camera choreography reacts at the event/interaction level rather than sitting static per scene: snappy push-ins or re-centering on problem/fix interactions, tracking along active routes, tactile micro-impact settles on physical hits, and no dead-freeze holds past 3 s.",
-      "source": "frame.md#motion-and-event-driven-camera"
+      "rule": "Camera choreography uses caption-safe Camera2D logarithmic push-ins, lateral route tracking, tactile spring/impact settles, and varied shot scales (never 3 consecutive push-ins, >= 60 px clearance above y=1380 captions, and no dead-freeze holds past 3 s).",
+      "source": "frame.md#motion-and-caption-safe-event-camera"
     },
     {
       "id": "living-world",
-      "rule": "The backyard world stays alive with 4-plane 2.5D depth parallax during camera moves, continuous ambient motion (drifting clouds, swaying foliage/grass, water ripples, subtle yard micro-life), and reactive lighting/weather, while keeping the lower soil behind the caption band calm and legible.",
+      "rule": "The backyard world stays alive with 5-plane 2.5D diorama parallax during camera moves, continuous ambient motion (drifting clouds, swaying foliage/grass, water specular glints, subtle yard micro-life), and OKLCH reactive lighting/weather, while keeping the lower deep clay behind the caption band calm and legible.",
       "source": "frame.md#living-world-and-parallax"
     },
     {
@@ -97,20 +117,22 @@
     },
     {
       "id": "vessel-scale",
-      "rule": "In each view the decisive vessel or interaction fills at least 40% of the frame width and keeps a landmark when reframed.",
-      "source": "frame.md#framing-and-captions"
+      "rule": "In each view the decisive vessel or interaction fills at least 40% of the frame width (65-85% in macro cutaways) and keeps a landmark when reframed.",
+      "source": "frame.md#framing-typography-and-captions"
     }
   ],
   "sources": {
-    "format": "frame.md#framing-and-captions",
+    "format": "frame.md#framing-typography-and-captions",
     "duration_seconds.min": "EDITORIAL.md#duration-and-event-density",
     "duration_seconds.max": "EDITORIAL.md#duration-and-event-density (112.5 s at 1x is 90 s delivered at 1.25x)",
     "delivery.speed": "EDITORIAL.md#duration-and-event-density",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-pattern",
-    "hook.first_motion_max_seconds": "frame.md#motion-and-event-driven-camera",
+    "hook.first_motion_max_seconds": "frame.md#motion-and-caption-safe-event-camera",
     "hook.turn": "EDITORIAL.md#hook-pattern",
-    "motion.max_static_seconds": "frame.md#motion-and-event-driven-camera",
+    "motion.max_static_seconds": "frame.md#motion-and-caption-safe-event-camera",
+    "storyboard.max_same_shot_run": "frame.md#motion-and-caption-safe-event-camera",
     "captions.region": "frame.md components.caption (top 1392, 46 px, two lines, 88 px side inset) plus the closing handle beneath it; widen it in a production snapshot that repositions a caption",
-    "audio": "frame.md#audio"
+    "audio": "frame.md#audio",
+    "craft": "quality-gate.md#production-defaults"
   }
 }

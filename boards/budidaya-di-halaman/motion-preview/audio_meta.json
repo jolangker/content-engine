@@ -8,372 +8,480 @@
     "path": "boards/budidaya-di-halaman/AUDIO.json",
     "key": "voice_id"
   },
-  "request_sha256": "c3dcf045bd7385eb74b098a87c7e3a662fb8b4cd8d37a0cfe16d1626688fd527",
+  "request_sha256": "129f0ab931f300d8a67b67e644cee683842d0a12e806eb5171c0d1e73f24d482",
   "voices": [
     {
       "id": "narration",
-      "path": ".media/audio/voice/narration-c3dcf045bd7385eb74b0.mp3",
-      "duration_s": 23.36,
+      "path": ".media/audio/voice/narration-129f0ab931f300d8a67b.mp3",
+      "duration_s": 30.0,
       "words": [
         {
-          "text": "Kalau",
+          "text": "Kalo",
           "start": 0.081,
           "end": 0.241,
           "id": "w0000"
         },
         {
           "text": "kamu",
-          "start": 0.281,
+          "start": 0.321,
           "end": 0.481,
           "id": "w0001"
         },
         {
-          "text": "gali",
-          "start": 0.521,
-          "end": 0.721,
+          "text": "rakit",
+          "start": 0.561,
+          "end": 0.881,
           "id": "w0002"
         },
         {
-          "text": "lubang",
-          "start": 0.801,
+          "text": "rangka",
+          "start": 0.961,
           "end": 1.121,
           "id": "w0003"
         },
         {
-          "text": "di",
-          "start": 1.161,
-          "end": 1.201,
+          "text": "bambu",
+          "start": 1.201,
+          "end": 1.521,
           "id": "w0004"
         },
         {
-          "text": "sudut",
-          "start": 1.241,
-          "end": 1.441,
+          "text": "di",
+          "start": 1.561,
+          "end": 1.601,
           "id": "w0005"
         },
         {
-          "text": "halaman,",
-          "start": 1.521,
-          "end": 2.281,
+          "text": "sudut",
+          "start": 1.681,
+          "end": 1.921,
           "id": "w0006"
         },
         {
-          "text": "pasang",
-          "start": 2.401,
-          "end": 2.641,
+          "text": "halaman,",
+          "start": 2.041,
+          "end": 2.721,
           "id": "w0007"
         },
         {
-          "text": "terpal,",
-          "start": 2.721,
-          "end": 3.481,
+          "text": "terus",
+          "start": 2.881,
+          "end": 3.121,
           "id": "w0008"
         },
         {
-          "text": "terus",
-          "start": 3.601,
-          "end": 3.841,
+          "text": "kamu",
+          "start": 3.201,
+          "end": 3.361,
           "id": "w0009"
         },
         {
-          "text": "isi",
-          "start": 3.961,
-          "end": 4.081,
+          "text": "pasang",
+          "start": 3.441,
+          "end": 3.681,
           "id": "w0010"
         },
         {
-          "text": "air,",
-          "start": 4.241,
-          "end": 4.641,
+          "text": "terpal",
+          "start": 3.841,
+          "end": 4.161,
           "id": "w0011"
         },
         {
-          "text": "jadilah",
-          "start": 4.801,
-          "end": 5.121,
+          "text": "dan",
+          "start": 4.241,
+          "end": 4.321,
           "id": "w0012"
         },
         {
-          "text": "kolam",
-          "start": 5.201,
-          "end": 5.361,
+          "text": "isi",
+          "start": 4.401,
+          "end": 4.641,
           "id": "w0013"
         },
         {
-          "text": "lele",
-          "start": 5.441,
-          "end": 5.601,
+          "text": "air,",
+          "start": 4.801,
+          "end": 5.281,
           "id": "w0014"
         },
         {
-          "text": "sendiri.",
-          "start": 5.721,
-          "end": 6.321,
+          "text": "kamu",
+          "start": 5.521,
+          "end": 5.681,
           "id": "w0015"
         },
         {
-          "text": "Beberapa",
-          "start": 6.633,
-          "end": 6.961,
+          "text": "sudah",
+          "start": 5.761,
+          "end": 5.961,
           "id": "w0016"
         },
         {
-          "text": "bulan",
-          "start": 7.081,
-          "end": 7.201,
+          "text": "punya",
+          "start": 6.001,
+          "end": 6.161,
           "id": "w0017"
         },
         {
-          "text": "kemudian,",
-          "start": 7.281,
-          "end": 8.041,
+          "text": "kolam",
+          "start": 6.241,
+          "end": 6.401,
           "id": "w0018"
         },
         {
-          "text": "panen",
-          "start": 8.081,
-          "end": 8.321,
+          "text": "lele.",
+          "start": 6.481,
+          "end": 6.961,
           "id": "w0019"
         },
         {
-          "text": "pertama",
-          "start": 8.401,
-          "end": 8.881,
+          "text": "Tapi",
+          "start": 7.281,
+          "end": 7.521,
           "id": "w0020"
         },
         {
-          "text": "kamu",
-          "start": 8.921,
-          "end": 9.121,
+          "text": "besok",
+          "start": 7.601,
+          "end": 7.761,
           "id": "w0021"
         },
         {
-          "text": "timbang.",
-          "start": 9.241,
-          "end": 9.921,
+          "text": "paginya,",
+          "start": 7.841,
+          "end": 8.601,
           "id": "w0022"
         },
         {
-          "text": "Kira-kira",
-          "start": 9.974,
-          "end": 10.641,
+          "text": "airnya",
+          "start": 8.641,
+          "end": 9.041,
           "id": "w0023"
         },
         {
-          "text": "sepuluh",
-          "start": 10.801,
-          "end": 11.041,
+          "text": "surut",
+          "start": 9.161,
+          "end": 9.361,
           "id": "w0024"
         },
         {
-          "text": "kilo.",
-          "start": 11.201,
-          "end": 11.921,
+          "text": "sejengkal.",
+          "start": 9.441,
+          "end": 10.121,
           "id": "w0025"
         },
         {
-          "text": "Di",
-          "start": 11.961,
-          "end": 12.001,
+          "text": "Sudut",
+          "start": 10.401,
+          "end": 10.641,
           "id": "w0026"
         },
         {
-          "text": "pengepul",
-          "start": 12.081,
-          "end": 12.481,
+          "text": "bambu",
+          "start": 10.721,
+          "end": 10.961,
           "id": "w0027"
         },
         {
-          "text": "sekitar",
-          "start": 12.561,
-          "end": 12.961,
+          "text": "yang",
+          "start": 11.041,
+          "end": 11.121,
           "id": "w0028"
         },
         {
-          "text": "dua",
-          "start": 13.041,
-          "end": 13.161,
+          "text": "tajam",
+          "start": 11.201,
+          "end": 11.601,
           "id": "w0029"
         },
         {
-          "text": "puluh",
-          "start": 13.201,
-          "end": 13.334,
+          "text": "menusuk",
+          "start": 11.801,
+          "end": 12.081,
           "id": "w0030"
         },
         {
-          "text": "lima",
-          "start": 13.361,
-          "end": 13.601,
+          "text": "terpalnya.",
+          "start": 12.161,
+          "end": 13.068,
           "id": "w0031"
         },
         {
-          "text": "ribu",
-          "start": 13.681,
-          "end": 13.881,
+          "text": "Kamu",
+          "start": 13.094,
+          "end": 13.281,
           "id": "w0032"
         },
         {
-          "text": "per",
-          "start": 13.921,
-          "end": 14.001,
+          "text": "lapisi",
+          "start": 13.361,
+          "end": 13.601,
           "id": "w0033"
         },
         {
-          "text": "kilo,",
-          "start": 14.081,
-          "end": 14.641,
+          "text": "sudutnya",
+          "start": 13.681,
+          "end": 14.001,
           "id": "w0034"
         },
         {
-          "text": "jadi",
-          "start": 14.721,
-          "end": 15.121,
+          "text": "dengan",
+          "start": 14.081,
+          "end": 14.321,
           "id": "w0035"
         },
         {
-          "text": "kurang",
-          "start": 15.201,
-          "end": 15.441,
+          "text": "karung,",
+          "start": 14.441,
+          "end": 15.041,
           "id": "w0036"
         },
         {
-          "text": "lebih",
-          "start": 15.521,
-          "end": 15.921,
+          "text": "airnya",
+          "start": 15.121,
+          "end": 15.521,
           "id": "w0037"
         },
         {
-          "text": "dua",
-          "start": 16.001,
-          "end": 16.121,
+          "text": "sekarang",
+          "start": 15.561,
+          "end": 15.761,
           "id": "w0038"
         },
         {
-          "text": "ratus",
-          "start": 16.161,
-          "end": 16.401,
+          "text": "bertahan.",
+          "start": 15.841,
+          "end": 16.728,
           "id": "w0039"
         },
         {
-          "text": "lima",
-          "start": 16.481,
-          "end": 16.641,
+          "text": "Panen",
+          "start": 16.801,
+          "end": 17.041,
           "id": "w0040"
         },
         {
-          "text": "puluh",
-          "start": 16.681,
-          "end": 16.881,
+          "text": "pertama",
+          "start": 17.161,
+          "end": 17.521,
           "id": "w0041"
         },
         {
-          "text": "ribu.",
-          "start": 16.961,
-          "end": 17.601,
+          "text": "sepuluh",
+          "start": 17.601,
+          "end": 17.841,
           "id": "w0042"
         },
         {
-          "text": "Selamat,",
-          "start": 17.817,
-          "end": 18.561,
+          "text": "kilo.",
+          "start": 18.001,
+          "end": 18.668,
           "id": "w0043"
         },
         {
-          "text": "kamu",
-          "start": 18.601,
-          "end": 18.881,
+          "text": "Di",
+          "start": 18.694,
+          "end": 18.721,
           "id": "w0044"
         },
         {
-          "text": "sudah",
-          "start": 18.961,
-          "end": 19.161,
+          "text": "pengepul",
+          "start": 18.801,
+          "end": 19.201,
           "id": "w0045"
         },
         {
-          "text": "punya",
-          "start": 19.201,
-          "end": 19.361,
+          "text": "sekitar",
+          "start": 19.281,
+          "end": 19.681,
           "id": "w0046"
         },
         {
-          "text": "kolam",
-          "start": 19.441,
-          "end": 19.601,
+          "text": "dua",
+          "start": 19.761,
+          "end": 19.881,
           "id": "w0047"
         },
         {
-          "text": "lele",
-          "start": 19.681,
-          "end": 19.841,
+          "text": "puluh",
+          "start": 19.921,
+          "end": 20.041,
           "id": "w0048"
         },
         {
-          "text": "sendiri.",
-          "start": 19.961,
-          "end": 20.641,
+          "text": "lima",
+          "start": 20.081,
+          "end": 20.321,
           "id": "w0049"
         },
         {
-          "text": "Habis",
-          "start": 20.721,
-          "end": 20.881,
+          "text": "ribu",
+          "start": 20.401,
+          "end": 20.601,
           "id": "w0050"
         },
         {
-          "text": "ini,",
-          "start": 20.961,
-          "end": 21.441,
+          "text": "per",
+          "start": 20.641,
+          "end": 20.721,
           "id": "w0051"
         },
         {
-          "text": "apa",
-          "start": 21.521,
-          "end": 21.601,
+          "text": "kilo,",
+          "start": 20.881,
+          "end": 21.574,
           "id": "w0052"
         },
         {
-          "text": "lagi",
-          "start": 21.681,
-          "end": 21.881,
+          "text": "jadi",
+          "start": 21.708,
+          "end": 21.841,
           "id": "w0053"
         },
         {
-          "text": "yang",
+          "text": "kurang",
           "start": 21.921,
-          "end": 22.001,
+          "end": 22.081,
           "id": "w0054"
         },
         {
-          "text": "mau",
-          "start": 22.041,
-          "end": 22.121,
+          "text": "lebih",
+          "start": 22.161,
+          "end": 22.641,
           "id": "w0055"
         },
         {
-          "text": "kamu",
-          "start": 22.161,
-          "end": 22.321,
+          "text": "dua",
+          "start": 22.721,
+          "end": 22.841,
           "id": "w0056"
         },
         {
-          "text": "bikin",
-          "start": 22.361,
-          "end": 22.561,
+          "text": "ratus",
+          "start": 22.881,
+          "end": 23.121,
           "id": "w0057"
         },
         {
-          "text": "di",
-          "start": 22.601,
-          "end": 22.641,
+          "text": "lima",
+          "start": 23.201,
+          "end": 23.321,
           "id": "w0058"
         },
         {
-          "text": "halaman?",
-          "start": 22.721,
-          "end": 23.36,
+          "text": "puluh",
+          "start": 23.361,
+          "end": 23.521,
           "id": "w0059"
+        },
+        {
+          "text": "ribu.",
+          "start": 23.601,
+          "end": 24.249,
+          "id": "w0060"
+        },
+        {
+          "text": "Selamat,",
+          "start": 24.321,
+          "end": 25.081,
+          "id": "w0061"
+        },
+        {
+          "text": "kamu",
+          "start": 25.121,
+          "end": 25.441,
+          "id": "w0062"
+        },
+        {
+          "text": "sudah",
+          "start": 25.481,
+          "end": 25.681,
+          "id": "w0063"
+        },
+        {
+          "text": "punya",
+          "start": 25.761,
+          "end": 25.921,
+          "id": "w0064"
+        },
+        {
+          "text": "kolam",
+          "start": 26.001,
+          "end": 26.161,
+          "id": "w0065"
+        },
+        {
+          "text": "lele",
+          "start": 26.241,
+          "end": 26.401,
+          "id": "w0066"
+        },
+        {
+          "text": "sendiri.",
+          "start": 26.521,
+          "end": 27.321,
+          "id": "w0067"
+        },
+        {
+          "text": "Habis",
+          "start": 27.361,
+          "end": 27.601,
+          "id": "w0068"
+        },
+        {
+          "text": "ini,",
+          "start": 27.841,
+          "end": 28.121,
+          "id": "w0069"
+        },
+        {
+          "text": "apa",
+          "start": 28.161,
+          "end": 28.321,
+          "id": "w0070"
+        },
+        {
+          "text": "lagi",
+          "start": 28.401,
+          "end": 28.601,
+          "id": "w0071"
+        },
+        {
+          "text": "yang",
+          "start": 28.641,
+          "end": 28.721,
+          "id": "w0072"
+        },
+        {
+          "text": "mau",
+          "start": 28.761,
+          "end": 28.881,
+          "id": "w0073"
+        },
+        {
+          "text": "kamu",
+          "start": 28.934,
+          "end": 29.041,
+          "id": "w0074"
+        },
+        {
+          "text": "bikin",
+          "start": 29.121,
+          "end": 29.281,
+          "id": "w0075"
+        },
+        {
+          "text": "di",
+          "start": 29.321,
+          "end": 29.361,
+          "id": "w0076"
+        },
+        {
+          "text": "halaman?",
+          "start": 29.441,
+          "end": 30.0,
+          "id": "w0077"
         }
       ]
     }
@@ -381,10 +489,9 @@
   "sfx": [],
   "bgm": null,
   "bgm_pending": false,
-  "total_duration_s": 23.36,
-  "tts_transport": "elevenlabs_cli",
-  "cli": {
-    "version": "elevenlabs 1.12.2",
-    "command": "text-to-speech convert_with_timestamps"
+  "total_duration_s": 30.0,
+  "tts_transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
   }
 }
