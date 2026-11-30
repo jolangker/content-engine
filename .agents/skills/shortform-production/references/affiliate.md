@@ -6,13 +6,24 @@ Read this guide when a production opts into affiliate mode via `--affiliate`, `-
 
 - **Opt-in per production:** standard episodes remain purely editorial with no affiliate links or disclosures.
 - **No change to publishing channels:** external delivery still targets only the resolved accounts (for example Instagram, YouTube, and Facebook in the board's `ACCOUNTS.json`). Shopee Video is not added as a publishing destination.
-- **1 to 3 depicted items per episode:** every referenced product must genuinely appear in the build shown in the video.
-  - *Product-first:* anchor the episode around 1 hero product supplied or selected by the user, plus up to 2 complementary active items from the board catalog that naturally appear in the build (max 3 total).
-  - *Topic-first:* design the build naturally first, then match 1 to 3 key depicted items from active entries in `boards/<slug>/AFFILIATE.json` (plus any user-supplied ad-hoc items).
+- **1 hero product by default (up to 3 only when explicitly requested):** every referenced product must genuinely appear in the build shown in the video.
+  - *Default quota:* select **1 hero product per episode** during topic discovery, product-first intake, and topic-first matching. The validator (`affiliate.py`) still permits up to 3 items when the user explicitly supplies or requests 2–3 products.
+  - *Product-first:* anchor the episode around 1 hero product supplied or selected by the user (add complementary catalog items up to 3 total only when explicitly requested).
+  - *Topic-first:* design the build naturally first, then match 1 key depicted hero item (or up to 3 if explicitly requested) from active entries in `boards/<slug>/AFFILIATE.json` (plus any user-supplied ad-hoc items).
 - **Strict valid links only (no placeholders, no scraping):**
   - Only accept verified HTTPS Shopee URLs on `s.shopee.co.id`, `shopee.co.id`, `www.shopee.co.id`, or `shp.ee` with a non-empty product/shortlink path.
   - **Never scrape `shopee.co.id`** or fabricate specs from a bare shortlink. Capture `name`, `functional_specs`, `visual_notes`, `category`, and `use_cases` from user-pasted product descriptions/specs or user-supplied screenshots of the Shopee product page. If the user provides only a bare URL for an item not yet in `AFFILIATE.json`, stop and ask for pasted specs or a screenshot before continuing.
   - **Never write placeholder links** (`[ISI_LINK_SHOPEE]`, `TBD`, `TODO`, etc.). If affiliate mode is active and zero valid-link items match the episode, stop and report a concrete blocker.
+
+## Product selection criteria (default for discovery & matching)
+
+When proposing products during affiliate topic discovery or selecting a hero item for an episode, follow these locked editorial selection rules:
+
+1. **One hero product per episode by default:** Pair every topic candidate and episode with **1 single hero product** so the story has one unmistakable mechanical/functional spotlight. Only expand to 2–3 items when the user explicitly asks for or supplies multiple products.
+2. **"Unexpectedly useful" (*aha-mechanism*) filter:** Prioritize specific, clever, underrated problem-solving tools, components, or hardware that general viewers do not immediately think of as useful—parts that solve a frustrating real-world bottleneck mechanically, passively, or automatically (for example: an automatic digital thermostat switching a heater bulb on/off, a V-slot acrylic fry-separating breeding box, a zero-electricity terracotta capillary watering spike, a mini mechanical float valve, a pheromone fruit-fly trap, a battery-free analog soil moisture probe, or a perforated rabbit footrest).
+3. **Avoid generic everyday commodities:** Do not default to obvious, ubiquitous staples viewers already take for granted (plain buckets, basic tarps, ordinary shelving racks, standard pots, generic seeds, or raw timber) unless the user explicitly supplies one as the hero item.
+4. **Visible cutaway payoff:** The hero item must visibly solve a real, concrete failure inside the episode's cutaway animation—earning organic curiosity toward the caption and pinned comment while keeping the video 100% editorial with zero spoken affiliate CTA.
+5. **Discovery-ready Shopee keywords:** When `--affiliate` is active during topic discovery and the user has not yet supplied a product (or no catalog entry fits), present **1 proposed unexpectedly useful hero product**, its short "aha!" visual payoff, and **concrete Shopee Indonesia search keywords** alongside every topic candidate so the user can find the item and return a verified link plus specs or screenshots.
 
 ## Board catalog (`boards/<slug>/AFFILIATE.json`)
 
