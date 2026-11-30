@@ -499,6 +499,14 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/menara-hidroponik-selada"
+    },
+    {
+      "slug": "kandang-jangkrik-kalung-halaman",
+      "topic": "Backyard collared cricket (Gryllus bimaculatus) elevated plywood egg-tray rearing box (Feed and harvest pillar): bare-yard assembly, glossy inner tape escape barrier, water-and-oil leg ant moats, framed wire-mesh lid against geckos, sliced banana-stem hydration, sloped overhang rain/shade roof, spaced vertical egg-tray stacks against molting cannibalism, gentle tap-out harvest into smooth bucket/mesh sack and weighed Day-30 10 kg gross estimate",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kandang-jangkrik-kalung-halaman"
     }
   ]
 }
