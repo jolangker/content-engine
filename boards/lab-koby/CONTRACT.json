@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "lab-koby",
-  "revision": "editorial v2 / visual v2",
+  "revision": "editorial v3 / visual v2",
   "format": {"width": 1080, "height": 1920, "fps": 30},
   "delivery": {"speed": 1.0},
   "duration_seconds": {"min": 55, "max": 90},
@@ -30,7 +30,7 @@
   "judged": [
     {
       "id": "koby-test-subject",
-      "rule": "Koby appears in Frame 0 experiencing the everyday symptom or experiment physically, remains consistent in rig proportions and expressive reactions across all scenes, and uses the darkMode sticker halo plus visible antenna/leg strokes on every #161229 dark cutaway.",
+      "rule": "Koby appears in Frame 0 experiencing the everyday symptom, outdoor encounter, myth test, or psychological concept physically, remains consistent in rig proportions and expressive reactions across all scenes, and uses the darkMode sticker halo plus visible antenna/leg strokes on every #161229 dark cutaway.",
       "source": "frame.md#2-mascot-rig-specification-koby-assetskitjs"
     },
     {
@@ -60,7 +60,7 @@
     },
     {
       "id": "actionable-closing-answer",
-      "rule": "The ending returns to the physical stage to demonstrate one concrete test or counter-move, answers the opening hook question, and closes with a smooth 1-line CTA rotating among the three approved patterns weaving consecutive 'Lab Koby' (no generic like/follow/subscribe prompts), holding #FFB82E highlight on 'Lab Koby' and softly fading in the configured ACCOUNTS.json handle beneath the caption.",
+      "rule": "The ending returns to the physical stage to demonstrate one concrete test, verdict, or counter-move, answers the opening hook question, and closes with a smooth 1-line CTA rotating among the three approved patterns weaving consecutive 'Lab Koby' (no generic like/follow/subscribe prompts), holding #FFB82E highlight on 'Lab Koby' and softly fading in the configured ACCOUNTS.json handle beneath the caption.",
       "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "id": "consistent-pronouns-and-sourcing",
-      "rule": "Indonesian narration keeps one consistent listener pronoun system throughout the episode, limits jargon to 1-2 immediately explained terms, and backs every scientific claim with verified sources.",
-      "source": "EDITORIAL.md#voice-and-language"
+      "rule": "Indonesian narration keeps one consistent listener pronoun system throughout the episode, limits jargon to 1-2 immediately explained terms, backs every scientific claim with verified sources across all five pillars, and never diagnoses medical/mental-health conditions or prescribes clinical cures.",
+      "source": "EDITORIAL.md#sourcing-audio-craft-and-quality-gate"
     },
     {
       "id": "episode-thumbnail-and-drive-archive",

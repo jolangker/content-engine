@@ -1,6 +1,6 @@
 # Lab Koby
 
-Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial v2 / visual v2`), ready for episode production selection. Previous approved `v1` package is preserved under [revisions/v1/](revisions/v1/).
+Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial v3 / visual v2`), ready for episode production selection. Previous approved `v1` package is preserved under [revisions/v1/](revisions/v1/) and previous `editorial v2` documents under [revisions/editorial-v2/](revisions/editorial-v2/).
 
 ## Brief and exploration history
 
@@ -19,9 +19,9 @@ Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial
 
 ## Package inventory
 
-- [Editorial framework v2](EDITORIAL.md)
+- [Editorial framework v3](EDITORIAL.md) — 5 topic pillars (`Body & Everyday Physiological Reflexes`, `Everyday Kitchen, Household & Micro-Science`, `Nature, Weather & Everyday Creatures`, `Everyday Myth-Busters`, `Psychology Concepts & Behavioral Effects`)
 - [Visual specification v2](frame.md)
-- [Production contract v2](CONTRACT.json) — validated with `episode_qa.py --contract boards/lab-koby` (`craft.dom_lint: true`, `craft.rubric_min_score: 7.0`, `craft.require_wow_fix: true`)
+- [Production contract (`editorial v3 / visual v2`)](CONTRACT.json) — validated with `episode_qa.py --contract boards/lab-koby` (`craft.dom_lint: true`, `craft.rubric_min_score: 7.0`, `craft.require_wow_fix: true`)
 - [Editable style board v2](style-board.html) and [rendered PNG](style-board.png), exported via [export-board.py](export-board.py)
 - [Four independent 1080×1920 studies](studies/studies.html): [hook.png](studies/hook.png), [cutaway.png](studies/cutaway.png), [molecular.png](studies/molecular.png), [habit.png](studies/habit.png)
 - [Playable motion preview MP4](motion-preview.mp4) and [editable HyperFrames project](motion-preview/index.html)
@@ -30,7 +30,8 @@ Working name: **Lab Koby** (`boards/lab-koby`). Status: **approved** (`editorial
 - [Social media branding kit](social/SOCIAL_BRANDING.md) — avatar ([profile-avatar.png](social/profile-avatar.png)), YouTube banner ([youtube-banner.png](social/youtube-banner.png)), Facebook cover ([facebook-cover.png](social/facebook-cover.png)), and Indonesian bios/descriptions
 - [Voice configuration](AUDIO.json): `{"schema_version": 1, "voice_id": "6jwMWfN6lKRW2Q3BIOsz"}` (**Afri – Young Social Media Creator** on `eleven_v4`)
 - [Publishing accounts](ACCOUNTS.json): empty (`[]`), awaiting user target selection
-- [Preserved approved v1 archive](revisions/v1/) — retained intact for historical episodes (`pedas-dan-air-putih`, `kopi-dan-utang-kantuk`, `popcorn-biji-bandel`)
+- [Preserved approved v1 archive](revisions/v1/) — retained intact for historical episodes (`pedas-dan-air-putih`, `kopi-dan-utang-kantuk`, `popcorn-biji-bandel`, `kesemutan-habis-bersila`)
+- [Preserved approved editorial v2 archive](revisions/editorial-v2/) — retained intact for episodes snapshotted on `editorial v2 / visual v2` (`nasi-sisa-nasi-goreng`)
 
 ## Provenance and licenses
 
@@ -76,4 +77,7 @@ Inspected on 2026-11-29 across board scale (`1440 px`), full `1080 × 1920` stud
   - *Upgrades locked in v2:* Physical **Bold TV-Toon Ink + Zine Risograph Halftone** mark-making hand + 3-layer split cutaways via vendored [mark-making.js](assets/procedural-kit/mark-making.js) & [motion-kit.js](assets/procedural-kit/motion-kit.js); caption-safe `Camera2D`, `impulseTrain` cell flex, `laggedFollowThrough` antennae, `lerpOklch`, `drawSmearArc`, `drawDappledLight`, `drawContactShadow`, `drawSpecularSweep`; `darkMode: true` Koby white sticker rim & amber stalks/legs; fixed `C2` tag capsule contrast bug (`MISEL`/`ASAM!`); `27px` phone-legible callouts entering via oversize/edge settle (zero `scale(0)`); `warmTeal (#0D9480)` warm-card contrast guard; wider active-word caption clearance; layered back/front starbursts; canonical cross-composited `renderTransition` (`T01`–`T12`) with arched `T11` eyelids; and enabled `CONTRACT.json` craft gating (`craft.dom_lint: true`, `craft.rubric_min_score: 7.0`, `craft.require_wow_fix: true`).
   - *Verified v2 QA fingerprint (`episode_qa.py --fingerprint boards/lab-koby/motion-preview.mp4 --caption-region 64,1585,952,155`):* `first_motion_seconds: 0.2 s`, `longest_static_seconds: 0.0 s`, `held_share: 0.0`, `caption_region_masked: true`, `integrated_lufs: -14.65 LUFS`, `true_peak_dbtp: -1.45 dBTP`; `hyperframes check` passed (`ok: true`, `0` errors).
   - *Preview server lifecycle:* `export-board.py` shut down its ephemeral local HTTP server in `finally`; `hyperframes` ran headless with no background server left running.
-- **Next action:** Ready for new episode productions on `Lab Koby v2` via `/shortform-production` (and optional default target configuration in [ACCOUNTS.json](ACCOUNTS.json) when publishing channels are chosen).
+- **2026-12-01 — Editorial v3 accepted (`approved`, `editorial v3 / visual v2`):** User approved the 5-pillar editorial expansion (`"approve dan buatkan pr"`). Preserved previous `editorial v2` `EDITORIAL.md` and `CONTRACT.json` under [revisions/editorial-v2/](revisions/editorial-v2/), promoted `EDITORIAL.md` (`editorial v3`) and `CONTRACT.json` (`editorial v3 / visual v2`) into `boards/lab-koby/`, and removed `draft-editorial-v3/`.
+  - *5 active topic pillars:* **Pillar A — Body & Everyday Physiological Reflexes**, **Pillar B — Everyday Kitchen, Household & Micro-Science**, **Pillar C — Nature, Weather & Everyday Creatures**, **Pillar D — Everyday Myth-Busters**, and **Pillar E — Psychology Concepts & Behavioral Effects (*Konsep Psikologi*)**, with explicit non-overlap guards against `ruang-di-antara`, `budidaya-di-halaman`, and `di-balik-benda` plus replication-checked psychology sourcing.
+  - *Visual v2 preserved:* `frame.md`, `style-board.png`, `studies/*.png`, `motion-preview.mp4`, and `assets/` remain unchanged and valid.
+- **Next action:** Ready for new episode productions across all 5 pillars on `Lab Koby` (`editorial v3 / visual v2`) via `/shortform-production` (and optional future updates to [ACCOUNTS.json](ACCOUNTS.json) or [social/SOCIAL_BRANDING.md](social/SOCIAL_BRANDING.md)).
