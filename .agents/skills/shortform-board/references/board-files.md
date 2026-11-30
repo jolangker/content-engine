@@ -32,7 +32,7 @@ boards/<slug>/
   frame.md           Canonical visual tokens and implementation guidance
   EDITORIAL.md       Board-specific content and storytelling framework
   CONTRACT.json      Checkable production rules snapshotted by new productions
-  ACCOUNTS.json      Publishing-account list inherited by new productions
+  ACCOUNTS.json      Destination platform/handle list inherited by new productions
   AFFILIATE.json     Optional reusable affiliate product catalog (e.g. Shopee)
   AUDIO.json         Optional narration voice ID; null inherits the root default
   style-board.html   Editable static board source; another suitable source format is acceptable
@@ -41,7 +41,6 @@ boards/<slug>/
   motion-preview/    Editable motion study project with required local assets
   motion-preview.mp4 Inspected clip for direct playback
   assets/           Fonts, licenses, or imagery actually used
-  insights/         Dated performance snapshots and analyses of published episodes
 ```
 
 `DIRECTION.md` records the board's working name, intended audience/experience, chosen creative concept, source references and provenance, current phase, requested endpoint, accepted versus proposed decisions, review results, and next action. Record enough to resume without reconstructing the conversation. Keep it concise; link detailed editorial and visual information instead of duplicating it.
@@ -105,15 +104,29 @@ Set `voice_id` to the selected ElevenLabs voice ID. `null`, an empty/whitespace 
 
 Link the file from `DIRECTION.md` and record the user's voice selection there. This operational change preserves the board's creative version, approval, and static exports. Voice precedence, production request provenance, and synthesis validation belong to [audio generation](../../shortform-production/references/audio.md#voiceover-elevenlabs). Configuration changes leave completed recordings and historical metadata intact; regenerate only within an authorized production revision.
 
-## Publishing accounts
+## Destination accounts
 
-`ACCOUNTS.json` is the board's source of truth for default publishing targets. Keep it as UTF-8 JSON with two-space indentation, root `schema_version: 1`, and an `accounts` array. An empty array (or an older board without this file) means no configured targets. A board may have any number of accounts, across platforms or on the same platform; every listed account is a default target, not an alternative to choose among.
+`ACCOUNTS.json` is the board's lightweight, provider-free list of manual publishing destinations used for `CONTENT_PACKAGE.md` copy formatting and closing handle cues. Keep it as UTF-8 JSON with two-space indentation, root `schema_version: 2`, and an `accounts` array:
 
-Each account contains `provider: trypost`, `workspace_id`, `workspace_name`, `social_account_id`, `service` (the Trypost platform value), and `handle` (the returned username). Resolve these against the connected workspace and paginated account list using the active Trypost transport (REST API via `trypost.py` first, MCP fallback) under the production's [publishing contract](../../shortform-production/references/publishing.md#choose-the-trypost-transport). Use exact provider-returned IDs. Account identity needs the user's selection or unambiguous board/account evidence; a connection's sole account is not a default for unrelated boards. Record selection provenance in `DIRECTION.md`. Keep credentials, tokens, live connection state, capabilities, and posting schedules out of this identity file; refresh those through the active Trypost transport when delivering.
+```json
+{
+  "schema_version": 2,
+  "accounts": [
+    {
+      "platform": "instagram",
+      "handle": "example.id"
+    },
+    {
+      "platform": "youtube",
+      "handle": "example_id"
+    }
+  ]
+}
+```
 
-Require nonempty identity fields and unique `(provider, workspace_id, social_account_id)` tuples. Validate JSON and identities before saving; preserve unrelated accounts on an addition or removal. Record unresolved requested accounts in `DIRECTION.md` rather than inventing IDs or inserting partial entries. An unavailable or malformed configuration must not silently shrink a requested target list.
+An empty array (or an older board without this file) means no configured destinations. Each account contains only `platform` (lowercase platform name, such as `instagram`, `youtube`, `facebook`, `tiktok`) and `handle` (the channel username or page display name). Require nonempty `platform` and `handle` fields and unique `(platform, handle)` pairs. Keep external provider IDs, workspace IDs, credentials, tokens, and API configuration out of this file; publishing to each platform is manual.
 
-Link this file from `DIRECTION.md`; editorial guidance may link to it rather than duplicating handles. Create an empty list for a new board whose targets are undecided. For a requested operational account change, update this file and its direction note in place; unchanged creative approval and visual artifacts remain valid, so the board tracker status does not change. Account-list history is independent of creative revision numbers. Existing productions retain their saved target snapshots and remote attempts under [target inheritance](../../shortform-production/references/publishing.md#target-inheritance); configuring accounts does not publish anything.
+Link this file from `DIRECTION.md`; editorial guidance may link to it rather than duplicating handles. Create an empty list for a new board whose destinations are undecided. For a requested operational account change, update this file and its direction note in place; unchanged creative approval and visual artifacts remain valid, so the board tracker status does not change. Account-list history is independent of creative revision numbers. Existing productions retain their recorded destination snapshots.
 
 ## Review and completion
 

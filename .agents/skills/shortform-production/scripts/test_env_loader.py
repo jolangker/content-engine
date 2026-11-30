@@ -39,14 +39,14 @@ class EnvLoaderTests(unittest.TestCase):
 
     def test_dotenv_fallback_when_no_doppler_token(self):
         (self.root / '.env').write_text(
-            'export TRYPOST_API_KEY="local-key"\n'
+            'export GOOGLE_CLIENT_SECRET="local-secret"\n'
             'ELEVENLABS_VOICE_ID=local-voice # inline comment\n',
             encoding='utf-8',
         )
         with patch.dict(os.environ, {'ELEVENLABS_API_KEY': 'shell-ignored', 'DOPPLER_TOKEN': ''}, clear=False):
             values, meta = env_loader.load_env(self.root)
 
-        self.assertEqual(values, {'TRYPOST_API_KEY': 'local-key', 'ELEVENLABS_VOICE_ID': 'local-voice'})
+        self.assertEqual(values, {'GOOGLE_CLIENT_SECRET': 'local-secret', 'ELEVENLABS_VOICE_ID': 'local-voice'})
         self.assertNotIn('ELEVENLABS_API_KEY', values)
         self.assertEqual(meta['source'], 'dotenv')
         self.assertFalse(meta['doppler_ok'])
@@ -55,7 +55,7 @@ class EnvLoaderTests(unittest.TestCase):
 
     def test_doppler_primary_with_per_key_dotenv_layering(self):
         (self.root / '.env').write_text(
-            'TRYPOST_API_KEY="local-old"\n'
+            'GOOGLE_CLIENT_SECRET="local-old"\n'
             'GOOGLE_DRIVE_ROOT_FOLDER_ID="local-only-folder"\n',
             encoding='utf-8',
         )
@@ -65,17 +65,17 @@ class EnvLoaderTests(unittest.TestCase):
             captured['url'] = req.full_url
             captured['auth'] = req.get_header('Authorization')
             return _FakeResponse({
-                'TRYPOST_API_KEY': 'doppler-live-key',
+                'GOOGLE_CLIENT_SECRET': 'doppler-live-secret',
                 'ELEVENLABS_API_KEY': 'doppler-el-key',
             })
 
-        with patch.dict(os.environ, {'DOPPLER_TOKEN': 'dp.st.prd.token123', 'TRYPOST_API_KEY': 'shell-ignored'}, clear=False):
+        with patch.dict(os.environ, {'DOPPLER_TOKEN': 'dp.st.prd.token123', 'GOOGLE_CLIENT_SECRET': 'shell-ignored'}, clear=False):
             values, meta = env_loader.load_env(self.root, opener=fake_open)
 
         self.assertEqual(captured['url'], f'{env_loader.DOPPLER_DOWNLOAD_URL}?format=json')
         expected_auth = 'Basic ' + base64.b64encode(b'dp.st.prd.token123:').decode('ascii')
         self.assertEqual(captured['auth'], expected_auth)
-        self.assertEqual(values['TRYPOST_API_KEY'], 'doppler-live-key')
+        self.assertEqual(values['GOOGLE_CLIENT_SECRET'], 'doppler-live-secret')
         self.assertEqual(values['ELEVENLABS_API_KEY'], 'doppler-el-key')
         self.assertEqual(values['GOOGLE_DRIVE_ROOT_FOLDER_ID'], 'local-only-folder')
         self.assertEqual(meta['source'], 'doppler+dotenv')
@@ -107,7 +107,7 @@ class EnvLoaderTests(unittest.TestCase):
         self.assertFalse(meta['dotenv_loaded'])
 
     def test_doppler_failure_falls_back_gracefully_to_dotenv_without_leaking_token(self):
-        (self.root / '.env').write_text('TRYPOST_API_KEY="fallback-local"\n', encoding='utf-8')
+        (self.root / '.env').write_text('GOOGLE_CLIENT_SECRET="fallback-local"\n', encoding='utf-8')
         err_body = io.BytesIO(json.dumps({'messages': ['Invalid token']}).encode('utf-8'))
         http_err = urllib.error.HTTPError(env_loader.DOPPLER_DOWNLOAD_URL, 401, 'Unauthorized', {}, err_body)
 
@@ -117,7 +117,7 @@ class EnvLoaderTests(unittest.TestCase):
         with patch.dict(os.environ, {'DOPPLER_TOKEN': 'dp.st.prd.supersecret'}, clear=False):
             values, meta = env_loader.load_env(self.root, opener=fake_open)
 
-        self.assertEqual(values['TRYPOST_API_KEY'], 'fallback-local')
+        self.assertEqual(values['GOOGLE_CLIENT_SECRET'], 'fallback-local')
         self.assertEqual(meta['source'], 'dotenv')
         self.assertFalse(meta['doppler_ok'])
         self.assertIn('HTTP 401', meta['doppler_error'])
@@ -127,12 +127,12 @@ class EnvLoaderTests(unittest.TestCase):
         (self.root / '.env').write_text('DOPPLER_TOKEN="dp.st.prd.fromdotenv"\n', encoding='utf-8')
 
         def fake_open(req, timeout=15):
-            return _FakeResponse({'TRYPOST_API_KEY': 'from-doppler'})
+            return _FakeResponse({'GOOGLE_CLIENT_SECRET': 'from-doppler'})
 
         with patch.dict(os.environ, {'DOPPLER_TOKEN': ''}, clear=False):
             values, meta = env_loader.load_env(self.root, opener=fake_open)
 
-        self.assertEqual(values['TRYPOST_API_KEY'], 'from-doppler')
+        self.assertEqual(values['GOOGLE_CLIENT_SECRET'], 'from-doppler')
         self.assertTrue(meta['doppler_ok'])
 
     def test_in_memory_cache_avoids_repeat_requests(self):
@@ -141,7 +141,7 @@ class EnvLoaderTests(unittest.TestCase):
         def fake_open(req, timeout=15):
             nonlocal calls
             calls += 1
-            return _FakeResponse({'TRYPOST_API_KEY': 'cached-key'})
+            return _FakeResponse({'GOOGLE_CLIENT_SECRET': 'cached-secret'})
 
         with (
             patch.dict(os.environ, {'DOPPLER_TOKEN': 'dp.st.prd.cachetest'}, clear=False),
@@ -151,11 +151,11 @@ class EnvLoaderTests(unittest.TestCase):
             v2 = env_loader.read_env(self.root)
 
         self.assertEqual(calls, 1)
-        self.assertEqual(v1['TRYPOST_API_KEY'], 'cached-key')
-        self.assertEqual(v2['TRYPOST_API_KEY'], 'cached-key')
+        self.assertEqual(v1['GOOGLE_CLIENT_SECRET'], 'cached-secret')
+        self.assertEqual(v2['GOOGLE_CLIENT_SECRET'], 'cached-secret')
 
     def test_unclosed_quote_in_dotenv_raises_value_error(self):
-        (self.root / '.env').write_text('TRYPOST_API_KEY="unclosed\n', encoding='utf-8')
+        (self.root / '.env').write_text('GOOGLE_CLIENT_SECRET="unclosed\n', encoding='utf-8')
         with self.assertRaises(ValueError):
             env_loader.read_dotenv(self.root)
 

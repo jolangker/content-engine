@@ -119,12 +119,12 @@ Keep the yard visibly alive in every frame without competing with the active mec
 - Anchor the price tag in world/camera space (matching the beam nail's projected screen transform) so subtle camera settles and fish-drop reactions never detach the tag from its nail.
 - The tag drops onto its nail in 0.2 seconds and its swing dies out within half a second. Each figure pops in on the word that says it, in 0.15 seconds, and the tag grows downward as lines arrive. Hold the complete tag for at least 3 seconds at 1x (2.4 seconds delivered). Spoken numbers stay rounded; the tag shows the exact figures.
 
-## Thumbnail and end card
+## Thumbnail
 
-- The thumbnail is a 1080 × 1920 PNG showing the finished system in a wide view, with one dark headline panel above it. Keep the headline and the decisive vessel inside the central 1080 × 1080 square (y 420–1500), so 3:4 and 1:1 grid crops still show both.
+- The thumbnail is a 1080 × 1920 PNG (`exports/thumbnail.png`) showing the finished system in a wide view, with one dark headline panel above it. Keep the headline and the decisive vessel inside the central 1080 × 1080 square (y 420–1500), so 3:4 and 1:1 grid crops still show both.
 - Set the headline in DM Sans 900 at 104 px on two lines, warm white, with the promise in yellow. Use no other text, handle or badge.
 - Draw it from the episode's own final wide view, so the thumbnail shows the system the film actually built.
-- The last 0.625 seconds of the 1x composition (0.5 seconds delivered) is an exact copy of the thumbnail, entered on a hard cut after the closing line and its handle cue. Captions are cleared on the end card. On Instagram, Trypost points the cover at this frame (`cover_offset_ms` = delivered duration in ms − 250). YouTube and Facebook receive the PNG as a manual upload.
+- Deliver `exports/thumbnail.png` alongside the video for manual cover upload on each platform; do not append an in-video thumbnail end card to the film.
 
 ## Motion and event-driven camera
 

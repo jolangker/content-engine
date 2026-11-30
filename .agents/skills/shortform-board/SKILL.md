@@ -1,6 +1,6 @@
 ---
 name: shortform-board
-description: Explore, create, or revise reusable creative boards for short-form content, including editorial and visual direction, static style boards, playable motion previews, board-level narration voices, and publishing accounts. Episode scripts, storyboards, and finished videos belong to shortform-production.
+description: Explore, create, or revise reusable creative boards for short-form content, including editorial and visual direction, static style boards, playable motion previews, board-level narration voices, and destination account lists. Episode scripts, storyboards, and finished videos belong to shortform-production.
 ---
 
 # Shortform Board
@@ -17,9 +17,7 @@ If invoked without context, briefly show available boards and ask whether the us
 
 Discuss before making board artifacts when the user asks to discuss. A discussion, bare invocation, or ephemeral [direction peek](references/direction-peek.md) during exploration does not create a board folder or tracker entry. Once a concrete direction is selected for development, or the user requests a persistent visual artifact, read [board files and state](references/board-files.md), choose a stable slug, and save the work there. Preserve a provisional direction as draft when it has not been accepted.
 
-For publishing-account setup or changes on an existing board, use [publishing accounts](references/board-files.md#publishing-accounts). This operational edit does not require creative exploration, new style-board exports, or another approval of unchanged editorial/visual direction.
-
-For insights on how a board's published episodes perform, use the production skill's [performance review](../shortform-production/references/performance.md); its findings reach this board as proposed experiments.
+For destination-account setup or changes on an existing board, use [destination accounts](references/board-files.md#destination-accounts). This operational edit does not require creative exploration, new style-board exports, or another approval of unchanged editorial/visual direction.
 
 For narration-voice configuration, use [narration voice](references/board-files.md#narration-voice). Update the operational configuration and direction note in place; existing creative approval and exports remain valid.
 
@@ -27,7 +25,7 @@ For supplied URLs or references, inspect the actual material using the project's
 
 ## Explore distinct directions
 
-For visual exploration, a new visual package, or a visual revision/revamp, read [visual craft](references/visual-craft.md) before proposing or building the treatment. It guides art direction, static composition studies, and rendered critique. When the chosen direction uses 3D, follow its [reusable 3D treatment](references/visual-craft.md#define-a-reusable-3d-treatment) branch to develop the look, review rendered studies, and record production inheritance. Editorial-only discussions, narration-voice changes, and publishing-account configuration do not need this branch.
+For visual exploration, a new visual package, or a visual revision/revamp, read [visual craft](references/visual-craft.md) before proposing or building the treatment. It guides art direction, static composition studies, and rendered critique. When the chosen direction uses 3D, follow its [reusable 3D treatment](references/visual-craft.md#define-a-reusable-3d-treatment) branch to develop the look, review rendered studies, and record production inheritance. Editorial-only discussions, narration-voice changes, and destination-account configuration do not need this branch.
 
 For an open brief, first understand the audience experience, intended emotion, content purpose, and viewing surface. Ask only for missing information that materially changes the exploration. If the user has no picture in mind, offer a small number of clear starting choices instead of a long questionnaire.
 

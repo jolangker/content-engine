@@ -77,8 +77,8 @@
     },
     {
       "id": "closing-signature",
-      "rule": "On the closing question the consecutive words “build in the yard” stay highlighted in marigold-amber (#FFB830) through the end of the line and a small handle fades in beneath the caption; the film then hard-cuts to an end card matching the episode thumbnail, held 0.5 s delivered (0.575 s at 1x).",
-      "source": "frame.md#thumbnail-and-end-card"
+      "rule": "On the closing question the consecutive words “build in the yard” stay highlighted in marigold-amber (#FFB830) through the end of the line and a small handle fades in beneath the caption; deliver exports/thumbnail.png separately for manual cover upload without appending an in-video thumbnail end card.",
+      "source": "frame.md#thumbnail"
     },
     {
       "id": "reframing",
