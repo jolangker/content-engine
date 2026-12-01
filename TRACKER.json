@@ -501,6 +501,13 @@
       "path": "productions/menara-hidroponik-selada"
     },
     {
+      "slug": "kandang-jangkrik-kalung-halaman",
+      "topic": "Backyard collared cricket (Gryllus bimaculatus) elevated plywood egg-tray rearing box (Feed and harvest pillar): bare-yard assembly, glossy inner tape escape barrier, water-and-oil leg ant moats, framed wire-mesh lid against geckos, sliced banana-stem hydration, sloped overhang rain/shade roof, spaced vertical egg-tray stacks against molting cannibalism, gentle tap-out harvest into smooth bucket/mesh sack and weighed Day-30 10 kg gross estimate",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kandang-jangkrik-kalung-halaman"
+    },
       "slug": "inkubator-telur-puyuh-styrofoam",
       "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
       "board": "budidaya-di-halaman",
@@ -523,6 +530,13 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/boks-ternak-jangkrik-halaman"
+    },
+      "slug": "nasi-sisa-nasi-goreng",
+      "topic": "Why overnight refrigerated rice turns hard and loose (pera) yet makes better fried rice: gelatinized starch and leached surface stickiness, 4 C starch retrogradation and water expulsion, firmer oil-coating wok behavior, steam reheating reversal, and safe cooling",
+      "board": "lab-koby",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/nasi-sisa-nasi-goreng"
     }
   ]
 }
