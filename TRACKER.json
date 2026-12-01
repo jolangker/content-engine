@@ -508,6 +508,7 @@
       "status": "complete",
       "path": "productions/kandang-jangkrik-kalung-halaman"
     },
+    {
       "slug": "inkubator-telur-puyuh-styrofoam",
       "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
       "board": "budidaya-di-halaman",
@@ -531,12 +532,21 @@
       "status": "complete",
       "path": "productions/boks-ternak-jangkrik-halaman"
     },
+    {
       "slug": "nasi-sisa-nasi-goreng",
       "topic": "Why overnight refrigerated rice turns hard and loose (pera) yet makes better fried rice: gelatinized starch and leached surface stickiness, 4 C starch retrogradation and water expulsion, firmer oil-coating wok behavior, steam reheating reversal, and safe cooling",
       "board": "lab-koby",
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/nasi-sisa-nasi-goreng"
+    },
+    {
+      "slug": "lubang-kompos-biopori-halaman",
+      "topic": "Backyard rotating PVC-sleeved biopore infiltration and compost holes (Lubang Resapan Biopori): soil-boring build, perforated 4-inch PVC upper wall sleeve, flush walkable slotted cap, dry-leaf carbon balance, 2-3 cm cement rim collar, dry-season watering, 4-hole 50-100 cm rotation, auger harvest and coarse sieve, through to first weighed 6 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/lubang-kompos-biopori-halaman"
     }
   ]
 }
