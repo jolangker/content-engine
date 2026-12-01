@@ -508,6 +508,7 @@
       "status": "complete",
       "path": "productions/kandang-jangkrik-kalung-halaman"
     },
+    {
       "slug": "inkubator-telur-puyuh-styrofoam",
       "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
       "board": "budidaya-di-halaman",
@@ -531,12 +532,21 @@
       "status": "complete",
       "path": "productions/boks-ternak-jangkrik-halaman"
     },
+    {
       "slug": "nasi-sisa-nasi-goreng",
       "topic": "Why overnight refrigerated rice turns hard and loose (pera) yet makes better fried rice: gelatinized starch and leached surface stickiness, 4 C starch retrogradation and water expulsion, firmer oil-coating wok behavior, steam reheating reversal, and safe cooling",
       "board": "lab-koby",
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/nasi-sisa-nasi-goreng"
+    },
+    {
+      "slug": "kolam-lobster-di-halaman",
+      "topic": "Backyard redclaw crayfish (Cherax quadricarinatus) framed tarpaulin pond (Editorial v10 / Visual v6 reproduction of kolam-lobster-air-tawar): bare-yard build, inward rim escape barrier, paranet midday shade, stacked PVC molting shelters, screened rain overflow, overhead-suspended aeration, screened bottom drain flush, nighttime predator net lid, and first weighed 3 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kolam-lobster-di-halaman"
     }
   ]
 }
