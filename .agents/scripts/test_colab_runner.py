@@ -479,6 +479,106 @@ class ColabRunnerTests(unittest.TestCase):
         self.assertNotIn('=old', text)
         self.assertEqual(stat.S_IMODE(env_path.stat().st_mode), 0o600)
 
+    def test_cli_parser_supports_flags_after_slug_with_and_without_dashdash(self) -> None:
+        parser = colab_runner.build_parser()
+
+        # Exact documented pattern: flags after <slug>, `--` before remote command.
+        a1 = parser.parse_args([
+            'hyperframes', 'my-ep',
+            '--board', 'budidaya-di-halaman',
+            '--pull', 'productions/my-ep/video/verification/proof.mp4',
+            '--webgl', '--gpu', 'T4',
+            '--', 'render', '--fps', '24', '--gpu', '--output', 'verification/proof.mp4',
+        ])
+        self.assertEqual(a1.slug, 'my-ep')
+        self.assertEqual(a1.board, 'budidaya-di-halaman')
+        self.assertEqual(a1.pull, ['productions/my-ep/video/verification/proof.mp4'])
+        self.assertTrue(a1.webgl)
+        self.assertEqual(a1.gpu, 'T4')
+        self.assertEqual(a1.command, ['render', '--fps', '24', '--gpu', '--output', 'verification/proof.mp4'])
+
+        # Without `--`: flags after <slug> still belong to colab_runner, remote command starts at `render`.
+        a2 = parser.parse_args([
+            'hyperframes', 'my-ep',
+            '--board=budidaya-di-halaman',
+            '--pull', 'productions/my-ep/video/verification/proof.mp4',
+            'render', '--fps', '24', '--quality', 'draft', '--output', 'verification/proof.mp4',
+        ])
+        self.assertEqual(a2.slug, 'my-ep')
+        self.assertEqual(a2.board, 'budidaya-di-halaman')
+        self.assertEqual(a2.pull, ['productions/my-ep/video/verification/proof.mp4'])
+        self.assertEqual(a2.command, ['render', '--fps', '24', '--quality', 'draft', '--output', 'verification/proof.mp4'])
+
+        # Flags before <slug> and top-level --root still work.
+        a3 = parser.parse_args([
+            '--root', '/tmp/ws',
+            'hyperframes', '--board', 'b1', 'my-ep', '--', 'render', '--help',
+        ])
+        self.assertEqual(a3.root, Path('/tmp/ws'))
+        self.assertEqual(a3.board, 'b1')
+        self.assertEqual(a3.slug, 'my-ep')
+        self.assertEqual(a3.command, ['render', '--help'])
+
+        # rea-video without `--` keeps `--out` and `--gpu` instead of swallowing them into command.
+        a4 = parser.parse_args([
+            'rea-video', 'references/clip.mp4', '--out', 'references/_analysis', '--gpu', 'L4',
+        ])
+        self.assertEqual(a4.target, 'references/clip.mp4')
+        self.assertEqual(a4.out, 'references/_analysis')
+        self.assertEqual(a4.gpu, 'L4')
+        self.assertEqual(a4.command, [])
+
+        # blender / align / ffmpeg / run with flags after positional.
+        a5 = parser.parse_args(['blender', 'my-ep', '--gpu', 'L4', '--', '-b', 'scene.blend', '-a'])
+        self.assertEqual(a5.slug, 'my-ep')
+        self.assertEqual(a5.gpu, 'L4')
+        self.assertEqual(a5.command, ['-b', 'scene.blend', '-a'])
+
+        a6 = parser.parse_args(['blender', 'my-ep', '--gpu', 'L4', '-b', 'scene.blend', '-a'])
+        self.assertEqual(a6.gpu, 'L4')
+        self.assertEqual(a6.command, ['-b', 'scene.blend', '-a'])
+
+        a7 = parser.parse_args(['ffmpeg', 'my-ep', '--pull', 'productions/my-ep/exports/out.mp4', '--', '-y', '-i', 'in.mp4'])
+        self.assertEqual(a7.pull, ['productions/my-ep/exports/out.mp4'])
+        self.assertEqual(a7.command, ['-y', '-i', 'in.mp4'])
+
+        a8 = parser.parse_args(['run', '--scope', 's1', '--sync', 'a', '--', 'echo', '--foo'])
+        self.assertEqual(a8.scope, 's1')
+        self.assertEqual(a8.sync, ['a'])
+        self.assertEqual(a8.command, ['echo', '--foo'])
+
+        # Unknown runner flag before `--` must still fail argparse cleanly.
+        with mock.patch('sys.stderr', new=io.StringIO()):
+            with self.assertRaises(SystemExit) as ctx:
+                parser.parse_args(['hyperframes', 'my-ep', '--typo-flag', '--', 'render'])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_preset_hyperframes_parses_flags_and_auto_pulls_explicit_output(self) -> None:
+        (self.root / 'productions' / 'ep-z' / 'video').mkdir(parents=True)
+        (self.root / 'boards' / 'b-z').mkdir(parents=True)
+        parser = colab_runner.build_parser()
+        args = parser.parse_args([
+            'hyperframes', 'ep-z',
+            '--board', 'b-z',
+            'render', '--fps', '24', '--quality', 'draft', '--output', 'verification/proof.mp4',
+        ])
+        captured: dict[str, object] = {}
+
+        def _fake_offload(**kwargs: object) -> dict[str, object]:
+            captured.update(kwargs)
+            return {'status': 'ok', 'returncode': 0}
+
+        with mock.patch.object(colab_runner, 'run_offload_job', side_effect=_fake_offload):
+            res = colab_runner._preset_hyperframes(args, self.root)
+
+        self.assertEqual(res['status'], 'ok')
+        self.assertIn(Path('boards/b-z'), captured['sync_paths'])
+        self.assertIn('productions/ep-z/video/verification/proof.mp4', captured['pull_paths'])
+        self.assertIn(
+            'hyperframes render --fps 24 --quality draft --output verification/proof.mp4',
+            str(captured['remote_cmd']),
+        )
+
 
 if __name__ == '__main__':
     unittest.main()
