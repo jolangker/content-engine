@@ -5,7 +5,7 @@ Read this guide when a production opts into affiliate mode via `--affiliate`, `-
 ## Scope and core rules
 
 - **Opt-in per production:** standard episodes remain purely editorial with no affiliate links or disclosures.
-- **No change to publishing channels:** external delivery still targets only the resolved accounts (for example Instagram, YouTube, and Facebook in the board's `ACCOUNTS.json`). Shopee Video is not added as a publishing destination.
+- **No change to destination channels:** manual upload copy still targets only the board's resolved destinations (for example Instagram, YouTube, and Facebook in the board's `ACCOUNTS.json`). Shopee Video is not added as a publishing destination.
 - **1 hero product by default (up to 3 only when explicitly requested):** every referenced product must genuinely appear in the build shown in the video.
   - *Default quota:* select **1 hero product per episode** during topic discovery, product-first intake, and topic-first matching. The validator (`affiliate.py`) still permits up to 3 items when the user explicitly supplies or requests 2–3 products.
   - *Product-first:* anchor the episode around 1 hero product supplied or selected by the user (add complementary catalog items up to 3 total only when explicitly requested).
@@ -86,16 +86,16 @@ Follow the selected board's `EDITORIAL.md` (for `budidaya-di-halaman`, see `Opti
   - Add a plain Shopee affiliate disclosure sentence inside the caption's `Catatan:` paragraph (e.g. `Tautan perlengkapan di atas merupakan tautan afiliasi Shopee.`).
   - Include a ready-to-copy `### Pinned Comment` fenced text block containing the same 1–3 items, valid Shopee URLs, and a brief affiliate note.
 
-## Verification before completion or publishing
+## Verification before completion or Drive upload
 
-Before completing `content_package` or executing any Trypost `--delivery=draft|queue|publish` on an affiliate-enabled production, run:
+Before completing `content_package` or uploading an affiliate-enabled production in `drive_upload`, run:
 
 ```bash
 python .agents/skills/shortform-production/scripts/affiliate.py check-package productions/<slug>/CONTENT_PACKAGE.md \
   --expected-url "https://s.shopee.co.id/..."
 ```
 
-Repeat `--expected-url` for every snapshotted item in `EPISODE.md`. Fix any reported error (placeholder text, invalid/non-Shopee URL, > 3 items, rupiah price on an affiliate line, missing disclosure, missing Pinned Comment, caption length, or forbidden hashtag) before marking `content_package` complete or creating/updating Trypost posts.
+Repeat `--expected-url` for every snapshotted item in `EPISODE.md`. Fix any reported error (placeholder text, invalid/non-Shopee URL, > 3 items, rupiah price on an affiliate line, missing disclosure, missing Pinned Comment, caption length, or forbidden hashtag) before marking `content_package` complete or uploading to Google Drive.
 
 ## Package-only retrofit on existing exports
 

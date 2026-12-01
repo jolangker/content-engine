@@ -1,11 +1,11 @@
-# Google Drive deliverables archive
+# Google Drive deliverables upload (`drive_upload`)
 
-Read when archiving verified deliverables at the end of `content_package`, configuring Google Drive credentials, running a manual retry or backfill, or managing Cloudflare R2 retention alongside Trypost.
+Read when running the terminal `drive_upload` stage after `content_package`, configuring Google Drive credentials, or running a manual retry or backfill.
 
-## Hybrid role (Drive archive vs. Trypost/R2 staging)
+## Role in the pipeline
 
-- **Google Drive (permanent archive):** stores one clean copy of each production's deliverables (`exports/*` plus `CONTENT_PACKAGE.md`) in a private folder under the user's personal My Drive.
-- **Trypost + Cloudflare R2 (temporary publishing staging):** Trypost copies uploaded media per post/account internally on R2 even when a workspace media ID is reused, and its URL attachment route downloads into R2 while rejecting HTTP redirects. Keep Trypost/R2 solely as staging for queuing and publishing, and rely on Google Drive as the durable single-copy archive.
+- **Google Drive is the terminal handoff destination:** every full production ends by uploading one clean copy of its verified deliverables (`exports/*` plus `CONTENT_PACKAGE.md`) to a private folder under the user's personal My Drive.
+- **Manual platform publishing:** social platform uploads (Instagram Reels, YouTube Shorts, Facebook Reels, TikTok, etc.) are performed manually by the user from those uploaded deliverables and copy-ready `CONTENT_PACKAGE.md`.
 
 ## Folder layout and files
 
@@ -25,27 +25,40 @@ Read when archiving verified deliverables at the end of `content_package`, confi
 
 ## Environment resolution (Doppler primary, `.env` fallback)
 
-All workspace API scripts ([narration.py](../scripts/narration.py), [trypost.py](../scripts/trypost.py), and [gdrive.py](../scripts/gdrive.py)) load credentials through [env_loader.py](../scripts/env_loader.py):
+All workspace API scripts ([narration.py](../scripts/narration.py) and [gdrive.py](../scripts/gdrive.py)) load credentials through [env_loader.py](../scripts/env_loader.py):
 
 1. **Doppler REST API (primary, in-memory):** when `DOPPLER_TOKEN` is set in the environment (or bootstrapped in `.env`), secrets are fetched directly from `https://api.doppler.com/v3/configs/config/secrets/download?format=json` without invoking the `doppler` CLI. If both `DOPPLER_PROJECT` and `DOPPLER_CONFIG` are set (for personal or service-account tokens), they are forwarded automatically; scoped Service Tokens omit both.
 2. **Project root `.env` (per-key fallback):** Doppler values always win per key; any key absent from Doppler falls back to root `.env`. If `DOPPLER_TOKEN` is unset or the Doppler API is unreachable, all keys fall back to `.env`.
 3. Ordinary non-Doppler shell environment variables are ignored, and no script ever prints credentials or tokens.
 
-## Pipeline hook (`content_package`)
+## Stage execution (`drive_upload`)
 
-At the end of `content_package` (after `CONTENT_PACKAGE.md` and export verification succeed, whether the endpoint is `--delivery=package` or continues to Trypost):
+### Preflight
+
+1. Confirm `content_package` is complete: `CONTENT_PACKAGE.md` exists, matches the verified export, and every linked local file in `exports/` exists.
+2. If affiliate mode is active in `EPISODE.md`, confirm `python .agents/skills/shortform-production/scripts/affiliate.py check-package productions/<slug>/CONTENT_PACKAGE.md --expected-url <url>` (one `--expected-url` per snapshotted item) passes before uploading; stop as blocked on any error (never upload placeholder or unverified affiliate links).
+
+### Upload (blocking)
+
+Run [gdrive.py](../scripts/gdrive.py) strictly without `--graceful`:
 
 ```bash
-python .agents/skills/shortform-production/scripts/gdrive.py sync <slug> --graceful
+python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>
 ```
 
-Handle the outcome non-blockingly:
+Handle the outcome as a blocking terminal stage:
 
-- **`status: "ok"`:** record a concise **Google Drive archive** summary in `EPISODE.md` (folder URL, folder ID, `remote_path`, synced timestamp, and synced file names with MD5/action). Include the clickable folder URL in the user handoff.
-- **`status: "not_configured"`:** skip silently (`drive_archive: not_configured` in `EPISODE.md`). Do not block `content_package` or Trypost delivery.
-- **Error (exit code 1):** keep local `content_package` as `complete` and do not block downstream Trypost delivery. Record `drive_archive: failed`, the error summary, and the one-line retry command (`python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>`) in `EPISODE.md`, and report the failure clearly in chat.
+- **Success (exit code 0, `status: "ok"`):**
+  - Record a concise **Google Drive upload** summary in `EPISODE.md` (folder URL, folder ID, `remote_path`, synced timestamp, and synced file names with MD5/action).
+  - Update `TRACKER.json` to `stage: drive_upload`, `status: complete`.
+  - Include the clickable Google Drive folder URL, recommended title, and local deliverable links in the user handoff.
+  - When this is a full active `--automation` run without `--until`, proceed to [Git commit and PR handoff](invocation.md#git-commit-and-pr-handoff) once all quality gates and independent review have passed.
+- **Missing configuration or upload error (non-zero exit code, `not_configured`, or API/network error):**
+  - Preserve the valid local export and `CONTENT_PACKAGE.md` untouched.
+  - Record `stage: drive_upload`, `status: blocked` in `TRACKER.json`, and record the exact blocker cause plus the one-line retry command (`python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>`) in `EPISODE.md`.
+  - Report the blocker and retry command clearly in chat, and **do not** mark the production complete or run Git commit/PR handoff until `drive_upload` succeeds.
 
-Do not create a separate local JSON receipt file and do not modify `TRACKER.json` or `PUBLISHING.json` schemas for Drive archive state.
+Do not create a separate local JSON receipt file and do not add extra fields to `TRACKER.json` for Drive upload state.
 
 ## CLI commands and backfill
 
@@ -76,11 +89,3 @@ Service Accounts cannot upload new files to a personal Gmail My Drive (`storageQ
 4. Create a private root folder in Google Drive (for example, `Content Engine Deliverables`) and copy its folder ID from the URL (`https://drive.google.com/drive/folders/<GOOGLE_DRIVE_ROOT_FOLDER_ID>`).
 5. Store `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_DRIVE_ROOT_FOLDER_ID` in Doppler (or `.env`), then run `python .agents/skills/shortform-production/scripts/gdrive.py auth`. The helper requests the `https://www.googleapis.com/auth/drive` scope so it can read and write inside your manually created root folder.
 6. Save the printed `GOOGLE_REFRESH_TOKEN` in Doppler (primary) or `.env` (fallback) and verify with `python .agents/skills/shortform-production/scripts/gdrive.py check`.
-
-## Cloudflare R2 lifecycle recommendation
-
-Because Trypost duplicates uploaded videos per post on its R2 bucket while permanent deliverables now live in Google Drive, configure an **Object Lifecycle Rule** on Trypost's Cloudflare R2 bucket to expire old media automatically:
-
-1. Open Cloudflare Dashboard → **R2 Object Storage** → select Trypost's bucket → **Settings** → **Object lifecycle rules**.
-2. Add a rule (for example, `expire-trypost-staging-30d`) with action **Delete uploaded objects after `30` days** (choose a retention window safely longer than your furthest scheduled queue slot).
-3. Keep the bucket scoped to Trypost's media prefix if the bucket is shared with non-Trypost assets.

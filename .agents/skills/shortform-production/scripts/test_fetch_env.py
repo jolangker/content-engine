@@ -46,7 +46,7 @@ class FetchEnvTests(unittest.TestCase):
         def fake_urlopen(req, timeout=30):
             captured['url'] = req.full_url
             captured['auth'] = req.get_header('Authorization')
-            return _FakeResponse('ELEVENLABS_API_KEY="sk_test_123"\nTRYPOST_API_KEY="tp_456"')
+            return _FakeResponse('ELEVENLABS_API_KEY="sk_test_123"\nGOOGLE_CLIENT_ID="cid_456"')
 
         with patch('fetch_env.urllib.request.urlopen', side_effect=fake_urlopen):
             content = fetch_doppler_env('dp.st.prd.secret123')
@@ -55,14 +55,14 @@ class FetchEnvTests(unittest.TestCase):
         expected_auth = 'Basic ' + base64.b64encode(b'dp.st.prd.secret123:').decode('ascii')
         self.assertEqual(captured['auth'], expected_auth)
         self.assertTrue(content.endswith('\n'))
-        self.assertEqual(parse_env_keys(content), ['ELEVENLABS_API_KEY', 'TRYPOST_API_KEY'])
+        self.assertEqual(parse_env_keys(content), ['ELEVENLABS_API_KEY', 'GOOGLE_CLIENT_ID'])
 
     def test_fetch_doppler_env_with_project_and_config(self):
         captured = {}
 
         def fake_urlopen(req, timeout=30):
             captured['url'] = req.full_url
-            return _FakeResponse('TRYPOST_BASE_URL="https://trypost.example.test"\n')
+            return _FakeResponse('GOOGLE_DRIVE_ROOT_FOLDER_ID="folder_123"\n')
 
         with patch('fetch_env.urllib.request.urlopen', side_effect=fake_urlopen):
             fetch_doppler_env('dp.pt.personal', project='content-engine', config='prd')
@@ -97,10 +97,12 @@ class FetchEnvTests(unittest.TestCase):
 
     def test_main_writes_env_and_never_prints_secret_values(self):
         payload = (
-            'TRYPOST_BASE_URL="https://trypost.example.test"\n'
-            'TRYPOST_API_KEY="SUPER_SECRET_TRYPOST"\n'
             'ELEVENLABS_API_KEY="SUPER_SECRET_ELEVEN"\n'
             'ELEVENLABS_VOICE_ID="voice_abc"\n'
+            'GOOGLE_CLIENT_ID="cid_123"\n'
+            'GOOGLE_CLIENT_SECRET="SUPER_SECRET_GOOGLE"\n'
+            'GOOGLE_REFRESH_TOKEN="SUPER_SECRET_REFRESH"\n'
+            'GOOGLE_DRIVE_ROOT_FOLDER_ID="folder_xyz"\n'
         )
         stdout = io.StringIO()
         with (
@@ -112,19 +114,20 @@ class FetchEnvTests(unittest.TestCase):
 
         self.assertEqual(code, 0)
         out = stdout.getvalue()
-        self.assertNotIn('SUPER_SECRET_TRYPOST', out)
         self.assertNotIn('SUPER_SECRET_ELEVEN', out)
+        self.assertNotIn('SUPER_SECRET_GOOGLE', out)
+        self.assertNotIn('SUPER_SECRET_REFRESH', out)
         self.assertNotIn('dp.st.prd.token', out)
         parsed = json.loads(out)
         self.assertTrue(parsed['ok'])
-        self.assertEqual(parsed['key_count'], 4)
+        self.assertEqual(parsed['key_count'], 6)
         self.assertEqual(parsed['expected_missing'], [])
-        self.assertEqual(parsed['optional_gdrive_present'], [])
-        self.assertEqual(len(parsed['optional_gdrive_missing']), 4)
+        self.assertEqual(len(parsed['gdrive_present']), 4)
+        self.assertEqual(parsed['gdrive_missing'], [])
         self.assertTrue((self.root / '.env').exists())
 
     def test_run_checks_invokes_gdrive_only_when_all_keys_present(self):
-        from fetch_env import OPTIONAL_GDRIVE_KEYS, run_checks
+        from fetch_env import GDRIVE_KEYS, run_checks
 
         class _Proc:
             returncode = 0
@@ -136,7 +139,7 @@ class FetchEnvTests(unittest.TestCase):
             self.assertIn('skipped', skipped['gdrive'])
             mock_run.assert_not_called()
 
-            checked = run_checks(self.root, set(OPTIONAL_GDRIVE_KEYS))
+            checked = run_checks(self.root, set(GDRIVE_KEYS))
             self.assertEqual(checked['gdrive'], 'ok')
             self.assertEqual(mock_run.call_count, 1)
             cmd = mock_run.call_args[0][0]

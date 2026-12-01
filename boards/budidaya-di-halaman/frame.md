@@ -141,14 +141,14 @@ Keep the yard visibly alive in every frame while preserving effortless caption c
 - Hang the `400 px` warm-paper price tag (`#FFF9E8`, `4 px` `#281D18` border, hard offset shadow) from a nail on the scale beam (or nearest structural landmark) in world/camera space via `v6WorldToScreen` so camera settles and fish-drop impulses keep it pixel-locked to its nail.
 - Drop the tag in `0.2 s` (`expo.out`) with damped pendulum settle (`0.5 s`); pop each figure (`qty`, `price`, `total` chip) from oversize (`1.22× → 1.0×`, never `scale(0)`) in `0.15 s` locked to its spoken word; hold the completed tag at least `3.0 s` at 1× (`2.4 s` delivered). Spoken numbers stay rounded; the tag shows exact figures, `estimasi`, sale route, and price month.
 
-## Thumbnail and end card
+## Thumbnail
 
-- **T1 — Before / After Diagonal Split:** Deliver a `1080 × 1920` PNG splitting the frame along a crisp diagonal (`x = 612 → 444` in `1080 × 1920`, `#FFF9E8` seam with `#281D18` edge):
+- **T1 — Before / After Diagonal Split:** Deliver a `1080 × 1920` PNG (`exports/thumbnail.png`) splitting the frame along a crisp diagonal (`x = 612 → 444` in `1080 × 1920`, `#FFF9E8` seam with `#281D18` edge):
   - **Left half (Before):** The episode's visibly bare/muted starting site (empty plot, bare corner, raw starter stakes/materials) under an `AWAL` micro-badge (`#281D18` pill, `#FFF9E8` text).
   - **Right half (After):** The sunlit completed 2.5D diorama system with luminous water/produce, specular glints, and dappled light under a `HASIL` micro-badge (`#FFD44D` pill, `#281D18` text), linked across the seam by a bold curved `#FFD44D` transformation arrow.
 - **Central `1:1` safe framing (`y = 420..1500`):** Keep the headline, both `AWAL`/`HASIL` badges, transformation arrow, and decisive vessel/system inside the central `1080 × 1080` square so `3:4` and `1:1` feeds frame the entire transformation cleanly.
 - **No dark panel box:** Over a seamless top gradient scrim (`y = 0..860`), set the two-line **Bricolage Grotesque 800** headline: Line 1 in `#FFF9E8` (`100 px`, bold `#281D18` stroke + soft shadow) stating the starting state, and Line 2 inside a tilted (`-1.4°`) `#FFD44D` yellow promise badge (`88 px` `#281D18` text, thick `#281D18` border + hard offset shadow). No handle, watermark, or subtitle clutter.
-- End the 1× composition with an exact `0.625 s` (`0.5 s` delivered) hard-cut copy of the T1 thumbnail with captions cleared (`cover_offset_ms = delivered_ms - 250` on Instagram). YouTube and Facebook receive the PNG directly.
+- Deliver `exports/thumbnail.png` alongside the video for manual cover upload on each platform; do not append an in-video thumbnail end card to the film.
 
 ## Motion and caption-safe event camera
 

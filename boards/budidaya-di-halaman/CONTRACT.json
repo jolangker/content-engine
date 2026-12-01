@@ -92,8 +92,8 @@
     },
     {
       "id": "closing-signature",
-      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; the film then cuts to a 0.5 s delivered end card that exactly matches the episode's T1 Before/After diagonal-split thumbnail (bare starting site vs completed diorama with curved yellow arrow, AWAL/HASIL cues, and 2-line Bricolage Grotesque 800 headline + tilted yellow promise badge inside 1:1 crop).",
-      "source": "frame.md#thumbnail-and-end-card"
+      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; deliver exports/thumbnail.png separately for manual cover upload (T1 Before/After diagonal-split thumbnail: bare starting site vs completed diorama with curved yellow arrow, AWAL/HASIL cues, and 2-line Bricolage Grotesque 800 headline + tilted yellow promise badge inside 1:1 crop) without appending an in-video thumbnail end card.",
+      "source": "frame.md#thumbnail"
     },
     {
       "id": "diorama-cutaway",

@@ -80,7 +80,7 @@ Use conversational Indonesian with “kamu”, short clauses and concrete nouns.
 
 ## Duration and event density
 
-The episode is authored and reviewed as a 1x composition of **90 to 112.5 seconds**, including the income scene, the spoken sign-off, the next-build question and the end card. It is delivered at **1.25x** speed with pitch kept, so the delivered file runs 72 to 90 seconds and still fits a 90-second Facebook Reel. Set this window in the episode brief, estimate speaking and action time at script review, reconcile it with measured narration during assembly, and verify the 1x composition and the 1.25x export at the requested video endpoint. Listen to the delivered file once: the faster speech must stay easy to follow. Budget the 1x cut roughly as hook 8–12 s, six to eight rounds at 6–10 s each, stable system 4–8 s, income scene 8–12 s and closing 8–10 s. Map roughly **fifteen to nineteen meaningful events** as a planning starting point: the hook, each problem and each improvement as one event, the stable check and the income scene. Spend the runtime on more rounds rather than longer ones. Keep the hook compact so the premature first version is already in use when “Tapi, …” arrives. Add a round when the project supports another real change, and cut a weak round rather than stretch it.
+The episode is authored and reviewed as a 1x composition of **90 to 112.5 seconds**, including the income scene, the spoken sign-off, and the next-build question. It is delivered at **1.25x** speed with pitch kept, so the delivered file runs 72 to 90 seconds and still fits a 90-second Facebook Reel. Set this window in the episode brief, estimate speaking and action time at script review, reconcile it with measured narration during assembly, and verify the 1x composition and the 1.25x export at the requested video endpoint. Listen to the delivered file once: the faster speech must stay easy to follow. Budget the 1x cut roughly as hook 8–12 s, six to eight rounds at 6–10 s each, stable system 4–8 s, income scene 8–12 s and closing 8–10 s. Map roughly **fifteen to nineteen meaningful events** as a planning starting point: the hook, each problem and each improvement as one event, the stable check and the income scene. Spend the runtime on more rounds rather than longer ones. Keep the hook compact so the premature first version is already in use when “Tapi, …” arrives. Add a round when the project supports another real change, and cut a weak round rather than stretch it.
 
 ### Review the narration
 
@@ -113,7 +113,7 @@ Show the scale and sequence necessary to understand causality. Mark conceptual, 
 | 00:59–01:08 | Round 7 | The larger catfish start biting the small ones. The keeper sorts them by size with a scoop into a netted divider. |
 | 01:08–01:16 | Stable system | At a later rain and feeding, one continuous shot shows the level holding, clear water, a dry path, the net in place and even-sized fish. |
 | 01:16–01:27 | Monetization | Beside the pond, the first catfish go on a hanging scale. A price tag on the scale reads quantity × collector price ≈ gross value, marked as an estimate. |
-| 01:27–01:37 | Closing | Return to the wide view of the operating pond. “Selamat, kamu sudah punya kolam lele sendiri, lengkap dengan jalur untuk air hujan. Habis ini, apa lagi yang mau kamu bikin di halaman?” The film ends on the thumbnail end card. |
+| 01:27–01:37 | Closing | Return to the wide view of the operating pond. “Selamat, kamu sudah punya kolam lele sendiri, lengkap dengan jalur untuk air hujan. Habis ini, apa lagi yang mau kamu bikin di halaman?” |
 
 Seven rounds give 17 events. At 1.25x this 97-second outline is delivered in about 78 seconds.
 
@@ -152,7 +152,7 @@ Write one package and use it unchanged for every account in [ACCOUNTS.json](ACCO
 - **Caption.** The title line, then a short description of what was built and its main changes, any disclosures the episode needs, and the closing question. Keep it under 2,200 characters.
 - **Hashtags.** Five at most, at the end of the caption, always including `#bikindihalaman`.
 - **Keywords.** One comma-separated list for search and for any platform with a tag field.
-- **Thumbnail.** One PNG built to the [thumbnail spec](frame.md#thumbnail-and-end-card). Its headline is 3 to 7 words, makes the same promise as the title and uses yellow for the promise. The same image closes the film as its end card.
+- **Thumbnail.** One PNG (`exports/thumbnail.png`) built to the [thumbnail spec](frame.md#thumbnail). Its headline is 3 to 7 words, makes the same promise as the title and uses yellow for the promise. Deliver it as a separate PNG for manual cover upload without appending an in-video end card.
 
 ## Optional Shopee affiliate references
 

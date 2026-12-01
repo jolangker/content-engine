@@ -2,9 +2,9 @@
 
 Status: `approved`. On 2026-11-02, after reviewing POV discontinuities in published scripts, the user instructed "implementasi semua yang lu sarankan". This accepts editorial v1.4: stable audience roles, explicit dialogue ownership and a narration-only continuity check, retaining the narrative structure accepted as v1.3 on 2026-10-25 with "apply adjustment ini". Visual v1.2, revision 02, remains the package accepted on 2026-10-21 with "cocok". This is the active reusable board for subsequent productions selecting `ruang-di-antara`.
 
-## Publishing accounts
+## Destination accounts
 
-Default publishing targets are maintained in [ACCOUNTS.json](ACCOUNTS.json). It currently maps this board to Instagram `@eliansatya` in Trypost's `Admin's Workspace`; the workspace and exact account identity were verified during the 2026-11-02 analytics pull. Historical Buffer accounts and deliveries are preserved in their production records. Account configuration changes future target inheritance without changing this board's creative approval or authorizing delivery.
+Destination platforms and handles are maintained in [ACCOUNTS.json](ACCOUNTS.json). It currently maps this board to Instagram `@eliansatya` for `CONTENT_PACKAGE.md` copy and account context. Historical external deliveries remain preserved in their production records. Account configuration updates future package destinations without changing this board's creative approval.
 
 ## Purpose and audience
 

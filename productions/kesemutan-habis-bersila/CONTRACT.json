@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "board": "lab-koby",
+  "revision": "editorial v1 / visual v1",
+  "format": {"width": 1080, "height": 1920, "fps": 30},
+  "delivery": {"speed": 1.0},
+  "duration_seconds": {"min": 55, "max": 90},
+  "scene_count": {"min": 12, "max": 16},
+  "hook": {"first_sentence_max_seconds": 5.0, "first_motion_max_seconds": 1.0},
+  "motion": {"max_static_seconds": 2.5, "min_active_area": 0.01},
+  "storyboard": {"max_same_shot_run": 2},
+  "captions": {"region": [64, 1585, 952, 155]},
+  "audio": {
+    "narration": "use",
+    "bgm": null,
+    "sfx": "use",
+    "loudness_lufs": {"min": -15.0, "max": -13.0},
+    "true_peak_max_dbtp": -0.5
+  },
+  "judged": [
+    {
+      "id": "koby-test-subject",
+      "rule": "Koby appears in Frame 0 experiencing the everyday symptom or experiment physically, and remains consistent in rig proportions and expressive reactions across both real-world and dark-cutaway scenes.",
+      "source": "EDITORIAL.md#story-shape"
+    },
+    {
+      "id": "asymmetric-textured-stage",
+      "rule": "Every scene renders on a single textured card (subtle paper/film grain and halftone shadow accents) with asymmetric left/right Rule-of-Thirds composition that alternates visual polarity across neighbouring shots; centered layouts and multi-card bento clutter are absent.",
+      "source": "frame.md#1-textured-single-card-stage--asymmetric-polarity"
+    },
+    {
+      "id": "five-layer-topic-detail",
+      "rule": "Real-world scenes include inhabited backgrounds, foreground cabinetry/surfaces, and multi-tone props; dark-flip scenes (#161229) depict multi-part cellular, anatomical, or molecular cutaways filling 80-90% of the usable stage with active 30fps particle/signal flows.",
+      "source": "frame.md#3-five-layer-topic-illustration-richness"
+    },
+    {
+      "id": "cartoon-callout-cards",
+      "rule": "All on-screen callouts use the C1-C4 asymmetric cartoon-ink paper/ribbon archetypes set in Bricolage Grotesque and Plus Jakarta Sans; thin neon-bordered dark UI boxes, monospace labels, and scene counters are absent.",
+      "source": "frame.md#4-cartoon-asymmetric-callout-cards-c1c4--banned-ui-patterns"
+    },
+    {
+      "id": "diverse-smooth-transitions",
+      "rule": "Scene changes use smooth 30fps transitions from the 12-transition vocabulary (T01-T12) spanning at least 3 of the 4 families, never repeating the same transition back-to-back or more than twice in an episode.",
+      "source": "frame.md#5-motion--12-transition-vocabulary-t01t12"
+    },
+    {
+      "id": "kinetic-impact-effects-and-centered-cc",
+      "rule": "Physical collisions, ruptures, and shock turns are punctuated with visible cartoon/anime impact effects (starburst flashes, shockwave rings, radial speed-lines, and damped camera shake) paired with punchy impact SFX, while subtitles sit horizontally centered around x=540 with an active-word highlight pop.",
+      "source": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio"
+    },
+    {
+      "id": "actionable-closing-answer",
+      "rule": "The ending returns to the physical stage to demonstrate one concrete test or counter-move, answers the opening hook question, and closes with a smooth 1-line CTA rotating among the three approved patterns weaving consecutive 'Lab Koby' (no generic like/follow/subscribe prompts), holding #FFB82E highlight on 'Lab Koby' and softly fading in the configured ACCOUNTS.json handle beneath the caption.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
+    },
+    {
+      "id": "koby-natural-mentions",
+      "rule": "Spoken Indonesian narration mentions 'Koby' naturally 2-3 times across the episode (at least once in S01/S02 without a channel greeting, optionally once during the S11-S13 physical test, and in the closing 'Lab Koby' CTA) while keeping viewer pronouns consistent.",
+      "source": "EDITORIAL.md#mascot-mention--smooth-closing-cta"
+    },
+    {
+      "id": "consistent-pronouns-and-sourcing",
+      "rule": "Indonesian narration keeps one consistent listener pronoun system throughout the episode, limits jargon to 1-2 immediately explained terms, and backs every scientific claim with verified sources.",
+      "source": "EDITORIAL.md#voice-and-language"
+    },
+    {
+      "id": "episode-thumbnail-and-drive-archive",
+      "rule": "Every episode authors a fresh, standalone 1080x1920 Variant B Big-Face Reaction thumbnail (video/thumbnail.html exported to exports/thumbnail.png — never a raw video frame grab) with dark comic starburst backdrop, giant expressive Koby close-up, episode props + stamp, and 2-line headline inside the central 1080x1080 crop without subtitles, and syncs it to Google Drive under lab-koby/<slug>/thumbnail.png.",
+      "source": "frame.md#7-episode-thumbnail--google-drive-deliverable-variant-b--big-face-reaction"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#1-textured-single-card-stage--asymmetric-polarity",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace",
+    "scene_count": "EDITORIAL.md#duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#story-shape",
+    "hook.first_motion_max_seconds": "frame.md#5-motion--12-transition-vocabulary-t01t12",
+    "motion.max_static_seconds": "frame.md#5-motion--12-transition-vocabulary-t01t12",
+    "captions.region": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio",
+    "audio": "frame.md#6-cartoon--anime-impact-effects-centered-captions-and-audio"
+  }
+}

@@ -47,7 +47,7 @@
     },
     {
       "slug": "kaset-pendaki",
-      "status": "awaiting_review",
+      "status": "approved",
       "path": "boards/kaset-pendaki"
     }
   ],
@@ -507,6 +507,29 @@
       "stage": "content_package",
       "status": "complete",
       "path": "productions/kandang-jangkrik-kalung-halaman"
+    },
+      "slug": "inkubator-telur-puyuh-styrofoam",
+      "topic": "Backyard automatic Japanese quail (Coturnix coturnix japonica) styrofoam box incubator (50 fertile eggs): bare-table build, 220V STC-1000 digital thermostat with egg-level NTC probe, indirect circulation fan, sliding turning rack, bottom water tray, Day-7 dark candling, staggered vent holes, Day-15 lockdown wet sponge, non-slip textured hatch mesh, Day-17 hatch and counted 40-DOQ gross estimate (Shopee affiliate product-first)",
+      "board": "budidaya-di-halaman",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/inkubator-telur-puyuh-styrofoam"
+    },
+    {
+      "slug": "kesemutan-habis-bersila",
+      "topic": "Why a leg falls asleep and then tingles after sitting cross-legged (duduk bersila): nerve and vasa nervorum compression silencing signals, post-release ectopic firing of recovering sensory fibres (paresthesia), and the safe straighten-move-wait counter-move",
+      "board": "lab-koby",
+      "stage": "content_package",
+      "status": "complete",
+      "path": "productions/kesemutan-habis-bersila"
+    },
+    {
+      "slug": "nasi-sisa-nasi-goreng",
+      "topic": "Why overnight refrigerated rice turns hard and loose (pera) yet makes better fried rice: gelatinized starch and leached surface stickiness, 4 C starch retrogradation and water expulsion, firmer oil-coating wok behavior, steam reheating reversal, and safe cooling",
+      "board": "lab-koby",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/nasi-sisa-nasi-goreng"
     }
   ]
 }
