@@ -1856,6 +1856,32 @@ def _strip_leading_dashdash(items: Sequence[str]) -> list[str]:
     return result
 
 
+def _extract_hyperframes_output_path(hf_args: Sequence[str], video_dir: Path, root: Path) -> str | None:
+    out_raw: str | None = None
+    i = 0
+    while i < len(hf_args):
+        tok = hf_args[i]
+        if tok in ('-o', '--output') and i + 1 < len(hf_args):
+            out_raw = hf_args[i + 1]
+            i += 2
+            continue
+        if tok.startswith('--output='):
+            out_raw = tok.split('=', 1)[1]
+        i += 1
+    if not out_raw:
+        return None
+    out_path = Path(out_raw)
+    if out_path.is_absolute():
+        return None
+    resolved_root = root.resolve()
+    candidate = (resolved_root / video_dir / out_path).resolve()
+    try:
+        rel = candidate.relative_to(resolved_root)
+    except ValueError:
+        return None
+    return rel.as_posix()
+
+
 def _preset_hyperframes(args: argparse.Namespace, root: Path) -> dict[str, object]:
     hf_args = _strip_leading_dashdash(args.command)
     if not hf_args:
@@ -1872,11 +1898,17 @@ def _preset_hyperframes(args: argparse.Namespace, root: Path) -> dict[str, objec
         sync_paths.append(Path(extra))
 
     webgl = bool(args.webgl or detect_webgl_project(root / video_dir))
-    pull_paths = list(args.pull) or [
-        (prod_dir / 'exports').as_posix(),
-        (video_dir / 'out').as_posix(),
-        (prod_dir / 'frames').as_posix(),
-    ]
+    if args.pull:
+        pull_paths = list(args.pull)
+    else:
+        pull_paths = [
+            (prod_dir / 'exports').as_posix(),
+            (video_dir / 'out').as_posix(),
+            (prod_dir / 'frames').as_posix(),
+        ]
+        explicit_out = _extract_hyperframes_output_path(hf_args, video_dir, root)
+        if explicit_out and explicit_out not in pull_paths:
+            pull_paths.append(explicit_out)
     remote_hf_args = list(hf_args)
     if webgl and remote_hf_args and remote_hf_args[0] == 'render':
         if '--browser-gpu' not in remote_hf_args and '--no-browser-gpu' not in remote_hf_args:
@@ -2009,8 +2041,116 @@ def _preset_ffmpeg(args: argparse.Namespace, root: Path) -> dict[str, object]:
     )
 
 
+_COMMAND_SUBCOMMAND_LEADING_POSITIONALS: dict[str, int] = {
+    'run': 0,
+    'hyperframes': 1,
+    'blender': 1,
+    'rea-video': 1,
+    'align': 1,
+    'ffmpeg': 1,
+}
+
+
+def _option_takes_value_map(parser: argparse.ArgumentParser) -> dict[str, bool]:
+    opts: dict[str, bool] = {}
+    for action in parser._actions:
+        if not action.option_strings:
+            continue
+        takes_val = action.nargs != 0
+        for opt in action.option_strings:
+            opts[opt] = takes_val
+    return opts
+
+
+class _ColabArgumentParser(argparse.ArgumentParser):
+    """ArgumentParser that supports colab_runner flags both before and after `<slug>`/`<target>`
+    and passes trailing remote commands (after `--` or first remote token) verbatim."""
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        super().__init__(*args, **kwargs)
+        self._subparser_map: dict[str, argparse.ArgumentParser] = {}
+
+    def _split_passthrough(self, tokens: list[str]) -> tuple[list[str], list[str] | None]:
+        top_opts = _option_takes_value_map(self)
+        idx = 0
+        sub_name: str | None = None
+        while idx < len(tokens):
+            tok = tokens[idx]
+            if tok in ('--', '-h', '--help'):
+                return tokens, None
+            if tok.startswith('-'):
+                opt_name = tok.split('=', 1)[0]
+                if top_opts.get(opt_name, False) and '=' not in tok:
+                    idx += 2
+                else:
+                    idx += 1
+                continue
+            sub_name = tok
+            break
+
+        if sub_name is None or sub_name not in _COMMAND_SUBCOMMAND_LEADING_POSITIONALS:
+            return tokens, None
+
+        subparser = self._subparser_map.get(sub_name)
+        if subparser is None:
+            return tokens, None
+
+        prefix = tokens[: idx + 1]
+        rest = tokens[idx + 1 :]
+        sub_opts = _option_takes_value_map(subparser)
+        expected_pos = _COMMAND_SUBCOMMAND_LEADING_POSITIONALS[sub_name]
+
+        head_rest: list[str] = []
+        pos_seen = 0
+        i = 0
+        while i < len(rest):
+            tok = rest[i]
+            if tok == '--':
+                return prefix + head_rest, rest[i + 1 :]
+            if tok in ('-h', '--help'):
+                head_rest.append(tok)
+                i += 1
+                continue
+            if tok.startswith('-'):
+                opt_name = tok.split('=', 1)[0]
+                if opt_name in sub_opts:
+                    head_rest.append(tok)
+                    if sub_opts[opt_name] and '=' not in tok and i + 1 < len(rest):
+                        head_rest.append(rest[i + 1])
+                        i += 2
+                    else:
+                        i += 1
+                    continue
+                if pos_seen >= expected_pos and '--' not in rest[i:]:
+                    return prefix + head_rest, rest[i:]
+                head_rest.append(tok)
+                i += 1
+                continue
+            if pos_seen < expected_pos:
+                head_rest.append(tok)
+                pos_seen += 1
+                i += 1
+                continue
+            return prefix + head_rest, rest[i:]
+
+        return prefix + head_rest, []
+
+    def parse_args(  # type: ignore[override]
+        self,
+        args: Sequence[str] | None = None,
+        namespace: argparse.Namespace | None = None,
+    ) -> argparse.Namespace:
+        tokens = list(sys.argv[1:] if args is None else args)
+        head, tail = self._split_passthrough(tokens)
+        ns = super().parse_args(head, namespace)
+        if tail is not None:
+            existing = list(getattr(ns, 'command', []) or [])
+            ns.command = [*existing, *tail]
+        return ns
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(
+    parser = _ColabArgumentParser(
         prog='colab_runner.py',
         description='Unified Google Colab compute offload runner for content-engine.',
     )
@@ -2045,7 +2185,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_run.add_argument('--webgl', action='store_true', help='Treat job as WebGL/GPU-required')
     p_run.add_argument('--install-fonts', action='store_true', help='Register synced font files on remote Colab')
     p_run.add_argument('--local-cmd', default=None, help='Optional shell command used for local fallback / --local')
-    p_run.add_argument('command', nargs=argparse.REMAINDER, help='Remote command after `--`')
+    p_run.add_argument('command', nargs='*', help='Remote command after `--`')
 
     p_hf = sub.add_parser('hyperframes', help='Offload HyperFrames render/snapshot for an episode')
     p_hf.add_argument('slug', help='Production slug under productions/<slug>')
@@ -2057,7 +2197,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_hf.add_argument('--local', action='store_true')
     p_hf.add_argument('--strict-remote', action='store_true')
     p_hf.add_argument('--teardown', action='store_true')
-    p_hf.add_argument('command', nargs=argparse.REMAINDER)
+    p_hf.add_argument('command', nargs='*', help='HyperFrames command after `--` (e.g. `-- render`)')
 
     p_bl = sub.add_parser('blender', help='Offload Blender 5.2 LTS headless execution')
     p_bl.add_argument('slug', help='Production or asset slug')
@@ -2066,7 +2206,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bl.add_argument('--pull', action='append', default=[])
     p_bl.add_argument('--local', action='store_true')
     p_bl.add_argument('--teardown', action='store_true')
-    p_bl.add_argument('command', nargs=argparse.REMAINDER)
+    p_bl.add_argument('command', nargs='*', help='Blender arguments after `--`')
 
     p_rv = sub.add_parser('rea-video', help='Offload rea-video[ocr,asr] reference video analysis')
     p_rv.add_argument('target', help='Relative path to reference video file or folder')
@@ -2076,7 +2216,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rv.add_argument('--pull', action='append', default=[])
     p_rv.add_argument('--local', action='store_true')
     p_rv.add_argument('--teardown', action='store_true')
-    p_rv.add_argument('command', nargs=argparse.REMAINDER)
+    p_rv.add_argument('command', nargs='*', help='Optional raw rea-video arguments after `--`')
 
     p_al = sub.add_parser('align', help='Offload align_narration.py ML forced alignment')
     p_al.add_argument('slug', help='Production slug under productions/<slug>')
@@ -2086,7 +2226,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_al.add_argument('--local', action='store_true')
     p_al.add_argument('--strict-remote', action='store_true')
     p_al.add_argument('--teardown', action='store_true')
-    p_al.add_argument('command', nargs=argparse.REMAINDER)
+    p_al.add_argument('command', nargs='*', help='align_narration.py arguments after `--`')
 
     p_ff = sub.add_parser('ffmpeg', help='Offload heavy FFmpeg processing')
     p_ff.add_argument('slug', help='Production slug')
@@ -2096,7 +2236,16 @@ def build_parser() -> argparse.ArgumentParser:
     p_ff.add_argument('--local', action='store_true')
     p_ff.add_argument('--strict-remote', action='store_true')
     p_ff.add_argument('--teardown', action='store_true')
-    p_ff.add_argument('command', nargs=argparse.REMAINDER)
+    p_ff.add_argument('command', nargs='*', help='FFmpeg arguments after `--`')
+
+    parser._subparser_map = {
+        'run': p_run,
+        'hyperframes': p_hf,
+        'blender': p_bl,
+        'rea-video': p_rv,
+        'align': p_al,
+        'ffmpeg': p_ff,
+    }
 
     p_reap = sub.add_parser('_reap', help=argparse.SUPPRESS)
     p_reap.add_argument('--session', required=True)
