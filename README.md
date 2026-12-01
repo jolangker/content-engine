@@ -57,13 +57,15 @@ Every episode snapshots its board's `CONTRACT.json` at `brief` and passes the [q
 
 ## Setup
 
-1. **Environment variables (Doppler primary → `.env` fallback):** All API scripts (`narration.py`, `gdrive.py`) read secrets through [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py), fetching from the **Doppler REST API** in memory whenever `DOPPLER_TOKEN` is set (plus optional `DOPPLER_PROJECT` and `DOPPLER_CONFIG` for non-service tokens) and falling back per key to the project root `.env`. To work offline or materialize `.env`, copy [`.env.example`](.env.example) to `.env` or run `DOPPLER_TOKEN=<service-token> python .agents/skills/shortform-production/scripts/fetch_env.py --check`. Populate:
+1. **Environment variables (Doppler primary → `.env` fallback):** All API scripts (`narration.py`, `gdrive.py`, `colab_runner.py`) read secrets through [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py), fetching from the **Doppler REST API** in memory whenever `DOPPLER_TOKEN` is set (plus optional `DOPPLER_PROJECT` and `DOPPLER_CONFIG` for non-service tokens) and falling back per key to the project root `.env`. To work offline or materialize `.env`, copy [`.env.example`](.env.example) to `.env` or run `DOPPLER_TOKEN=<service-token> python .agents/skills/shortform-production/scripts/fetch_env.py --check`. Populate:
    - `ELEVENLABS_API_KEY` — default ElevenLabs REST API transport for narration (`eleven_v4` with timestamps), optional SFX, and music (transport priority: API key → CLI → MCP; see [audio transport choice](.agents/skills/shortform-production/references/audio.md#choose-the-elevenlabs-transport)).
    - `ELEVENLABS_VOICE_ID` — workspace fallback voice ID. Voice resolution runs in order: episode override → `boards/<slug>/AUDIO.json` → Doppler/`.env`.
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_DRIVE_ROOT_FOLDER_ID` — Google OAuth 2.0 credentials plus the personal My Drive root folder for the terminal `drive_upload` stage (`gdrive.py`; see [Google Drive upload](.agents/skills/shortform-production/references/drive-archive.md) for one-time `gdrive.py auth` setup and `sync-all` backfill).
+   - `COLAB_REFRESH_TOKEN` (optional, recommended on low-RAM VMs) — Google AI Pro OAuth refresh token for automatic heavy-compute offloading via [colab_runner.py](.agents/scripts/colab_runner.py) (`python3 .agents/scripts/colab_runner.py auth` once; see [Google Colab offload](.agents/skills/shortform-production/references/colab-offload.md)).
 2. **Local CLI tools on `PATH`:**
-   - **Python 3** — runs QA, storyboard/DOM lint, narration synthesis/alignment, Google Drive deliverables uploader (`gdrive.py`), Doppler fetcher (`fetch_env.py`), and reference-comparison scripts.
+   - **Python 3** — runs QA, storyboard/DOM lint, narration synthesis/alignment, Google Drive deliverables uploader (`gdrive.py`), Google Colab offload runner (`colab_runner.py`), Doppler fetcher (`fetch_env.py`), and reference-comparison scripts.
    - **Node.js & HyperFrames CLI** — video scaffolding, preview, checks, and rendering.
+   - **`google-colab-cli` (`colab`)** — official CLI for offloading HyperFrames, Blender, `rea-video`, ML alignment, and heavy FFmpeg onto Google Colab runtimes; provisioned via [`.agents/environment.json`](.agents/environment.json).
    - **`ffmpeg` / `ffprobe`** — audio/video inspection, loudness measurement, and mixing.
    - **`@elevenlabs/cli` (fallback)** — second-priority ElevenLabs transport when `ELEVENLABS_API_KEY` is not configured or unavailable (`elevenlabs auth status` to verify login, `elevenlabs auth login` to sign in).
    - **Playwright (optional, required when `craft.dom_lint` is enabled)** — powers `dom_lint.py` headless anti-slop and text read-time checks.
@@ -78,8 +80,9 @@ Every episode snapshots its board's `CONTRACT.json` at `brief` and passes the [q
 Run the offline regression suites (no external API calls):
 
 ```bash
-python -m unittest discover -s .agents/skills/shortform-production/scripts -p "test_*.py"
-python -m unittest discover -s .agents/skills/video-to-board/scripts -p "test_*.py"
+env -u DOPPLER_TOKEN python3 -m unittest discover -s .agents/skills/shortform-production/scripts -p "test_*.py"
+env -u DOPPLER_TOKEN python3 -m unittest discover -s .agents/skills/video-to-board/scripts -p "test_*.py"
+env -u DOPPLER_TOKEN python3 -m unittest discover -s .agents/scripts -p "test_*.py"
 ```
 
 Validate a board's or episode's production contract:
