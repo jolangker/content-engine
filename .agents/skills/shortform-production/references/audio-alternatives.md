@@ -1,10 +1,10 @@
 # Audio integration compatibility
 
-Read for timing recovery or historical production recordings. Generate new narration on the [selected ElevenLabs transport](audio.md#choose-the-elevenlabs-transport).
+Read for timing recovery or historical production recordings. Generate new narration through a registered [voiceover provider adapter](audio.md#voiceover-providers-adapter-architecture) (`elevenlabs` or `fish_audio`).
 
 ## Recover timing for a saved API or CLI take
 
-If `narration.py` reports a saved API or CLI take with invalid timing, align the exact MP3 it names using the maintained two-stage aligner + ASR verifier:
+If `narration.py` reports a saved API or CLI take without valid native timing (including Fish Audio takes run without `--auto-align`, or ElevenLabs takes with invalid native alignment), align the exact MP3 it names using the maintained two-stage aligner + ASR verifier:
 
 ```bash
 python .agents/skills/shortform-production/scripts/align_narration.py --audio <SAVED_MP3> --request productions/<slug>/video/audio_request.json --output productions/<slug>/video/timings.json

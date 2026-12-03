@@ -133,7 +133,8 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
 
     if 'ELEVENLABS_API_KEY' in keys:
         proc = subprocess.run(
-            [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root), '--check-api'],
+            [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root),
+             '--provider', 'elevenlabs', '--check-api'],
             capture_output=True,
             text=True,
             check=False,
@@ -141,6 +142,16 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
         results['elevenlabs'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
     else:
         results['elevenlabs'] = 'skipped (ELEVENLABS_API_KEY not in .env)'
+
+    if 'FISH_AUDIO_API_KEY' in keys or 'FISH_API_KEY' in keys:
+        proc = subprocess.run(
+            [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root),
+             '--provider', 'fish_audio', '--check-api'],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        results['fish_audio'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
 
     if all(k in keys for k in GDRIVE_KEYS):
         proc = subprocess.run(

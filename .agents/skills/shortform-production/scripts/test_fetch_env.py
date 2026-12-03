@@ -146,6 +146,24 @@ class FetchEnvTests(unittest.TestCase):
             self.assertTrue(cmd[1].endswith('gdrive.py'))
             self.assertEqual(cmd[-1], 'check')
 
+    def test_run_checks_invokes_fish_audio_when_configured(self):
+        from fetch_env import run_checks
+
+        class _Proc:
+            returncode = 0
+            stdout = '{"status": "ok"}'
+            stderr = ''
+
+        with patch('fetch_env.subprocess.run', return_value=_Proc()) as mock_run:
+            checked = run_checks(self.root, {'FISH_AUDIO_API_KEY'})
+            self.assertEqual(checked['fish_audio'], 'ok')
+            self.assertEqual(mock_run.call_count, 1)
+            cmd = mock_run.call_args[0][0]
+            self.assertTrue(cmd[1].endswith('narration.py'))
+            self.assertIn('--provider', cmd)
+            self.assertIn('fish_audio', cmd)
+            self.assertIn('--check-api', cmd)
+
 
 if __name__ == '__main__':
     unittest.main()

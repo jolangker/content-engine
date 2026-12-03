@@ -91,7 +91,7 @@ Write the contract with the editorial framework and update it in the same revisi
 
 ## Narration voice
 
-`AUDIO.json` is the board's source of truth for its narration voice override. Use UTF-8 JSON with two-space indentation:
+`AUDIO.json` is the board's source of truth for its narration voice (and optional voiceover provider/model) override. Use UTF-8 JSON with two-space indentation:
 
 ```json
 {
@@ -100,9 +100,20 @@ Write the contract with the editorial framework and update it in the same revisi
 }
 ```
 
-Set `voice_id` to the selected ElevenLabs voice ID. `null`, an empty/whitespace string, an omitted `voice_id`, or an absent file inherits the root project `.env` default. Create this file with `null` for a new board whose voice is undecided. Validate the schema and value type; malformed configuration is an error rather than an implicit fallback. Preserve unrelated fields when editing.
+Optional provider fields for non-default adapters (omitting `provider` defaults to `"elevenlabs"`):
 
-Link the file from `DIRECTION.md` and record the user's voice selection there. This operational change preserves the board's creative version, approval, and static exports. Voice precedence, production request provenance, and synthesis validation belong to [audio generation](../../shortform-production/references/audio.md#voiceover-elevenlabs). Configuration changes leave completed recordings and historical metadata intact; regenerate only within an authorized production revision.
+```json
+{
+  "schema_version": 1,
+  "provider": "fish_audio",
+  "voice_id": "<fish-audio-reference-id>",
+  "tts_model": "s3-pro"
+}
+```
+
+Set `voice_id` to the selected provider's voice ID (ElevenLabs `voice_id` or Fish Audio `reference_id`). `null`, an empty/whitespace string, an omitted `voice_id`, or an absent file inherits the root project `.env` default for the active provider (`ELEVENLABS_VOICE_ID` or `FISH_AUDIO_VOICE_ID`). Create this file with `null` for a new board whose voice is undecided. Validate the schema, provider name, model, and value types; malformed configuration or a provider mismatch between `AUDIO.json` and `audio_request.json` is an error rather than an implicit fallback. Preserve unrelated fields when editing.
+
+Link the file from `DIRECTION.md` and record the user's voice selection there. This operational change preserves the board's creative version, approval, and static exports. Voice precedence, production request provenance, and synthesis validation belong to [audio generation](../../shortform-production/references/audio.md#voiceover-providers-adapter-architecture). Configuration changes leave completed recordings and historical metadata intact; regenerate only within an authorized production revision.
 
 ## Destination accounts
 

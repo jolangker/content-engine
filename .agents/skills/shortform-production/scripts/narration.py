@@ -1,31 +1,39 @@
-"""Generate timed narration with ElevenLabs (API key -> CLI -> MCP) and reuse verified recordings."""
+"""Generate timed narration via voiceover provider adapters (ElevenLabs, Fish Audio) and reuse verified recordings."""
 from __future__ import annotations
 
 import argparse
-import base64
-import hashlib
 import json
 import math
-import os
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import sys
-import tempfile
-import urllib.error
-import urllib.parse
-import urllib.request
 
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 import env_loader
+from voiceover_adapters import (
+    DEFAULT_PROVIDER,
+    atomic_write,
+    file_hash,
+    fingerprint,
+    get_adapter,
+    list_adapters,
+    registered_providers,
+)
+from voiceover_adapters.elevenlabs import (
+    ELEVENLABS_API_BASE,
+    ELEVENLABS_API_KEY_PLACEHOLDERS,
+    cli_launcher,
+    cli_response as _elevenlabs_cli_response,
+    mcp_arguments,
+    run_cli,
+    validate_mcp_receipt,
+)
 
 
 NATIVE_TAIL_TOLERANCE_S = 0.1
-ELEVENLABS_API_BASE = 'https://api.elevenlabs.io'
-ELEVENLABS_API_KEY_PLACEHOLDERS = {'', 'your-elevenlabs-api-key'}
 USER_AGENT = 'content-engine/1.0'
 
 
@@ -44,6 +52,33 @@ def board_audio_path(root: Path, board: str) -> Path:
     return folder / 'AUDIO.json'
 
 
+def load_board_audio_config(root: Path, board: str) -> tuple[Path, dict | None]:
+    path = board_audio_path(root, board)
+    if not path.exists():
+        return path, None
+    config = json.loads(path.read_text(encoding='utf-8-sig'))
+    if not isinstance(config, dict) or type(config.get('schema_version')) is not int or config['schema_version'] != 1:
+        raise ValueError(f'Expected schema_version=1 in {path}')
+    board_provider = config.get('provider')
+    if board_provider is not None:
+        if not isinstance(board_provider, str) or not board_provider.strip():
+            raise ValueError(f'provider must be a nonempty string or null in {path}')
+        get_adapter(board_provider.strip())
+    tts_model = config.get('tts_model')
+    if tts_model is not None:
+        if not isinstance(tts_model, str) or not tts_model.strip():
+            raise ValueError(f'tts_model must be a nonempty string or null in {path}')
+        configured_provider = board_provider.strip() if isinstance(board_provider, str) and board_provider.strip() else DEFAULT_PROVIDER
+        if tts_model.strip() not in get_adapter(configured_provider).supported_models:
+            raise ValueError(
+                f'Unsupported tts_model {tts_model!r} for provider {configured_provider!r} in {path}'
+            )
+    voice = config.get('voice_id')
+    if voice is not None and not isinstance(voice, str):
+        raise ValueError(f'voice_id must be a string or null in {path}')
+    return path, config
+
+
 def production_board(video: Path, root: Path) -> str | None:
     tracker_path = root / 'TRACKER.json'
     if not tracker_path.exists():
@@ -57,44 +92,67 @@ def production_board(video: Path, root: Path) -> str | None:
 
 
 def resolve_voice(root: Path, override: str | None = None, reason: str = '', *,
-                  board: str | None = None) -> tuple[str, dict]:
+                  board: str | None = None, provider: str | None = None) -> tuple[str, dict]:
     if override:
         if not reason.strip():
             raise ValueError('An episode voice override requires its user-authorized reason')
         return override, {'source': 'episode_override', 'reason': reason.strip()}
+    board_provider: str | None = None
     if board is not None:
-        path = board_audio_path(root, board)
-        if path.exists():
-            config = json.loads(path.read_text(encoding='utf-8-sig'))
-            if not isinstance(config, dict) or type(config.get('schema_version')) is not int or config['schema_version'] != 1:
-                raise ValueError(f'Expected schema_version=1 in {path}')
+        path, config = load_board_audio_config(root, board)
+        if config is not None:
+            raw_provider = config.get('provider')
+            board_provider = raw_provider.strip() if isinstance(raw_provider, str) and raw_provider.strip() else None
+            configured_provider = board_provider or DEFAULT_PROVIDER
+            if provider is not None and board_provider is not None and provider.strip() != board_provider:
+                raise ValueError(
+                    f'Board {board!r} AUDIO.json configures provider={board_provider!r}, '
+                    f'not {provider.strip()!r}; use episode_override or update AUDIO.json'
+                )
             voice = config.get('voice_id')
-            if voice is not None and not isinstance(voice, str):
-                raise ValueError(f'voice_id must be a string or null in {path}')
             if voice and voice.strip():
-                if voice.strip() == 'your-elevenlabs-voice-id':
+                effective_provider = provider.strip() if isinstance(provider, str) and provider.strip() else configured_provider
+                if provider is not None and effective_provider != configured_provider:
+                    raise ValueError(
+                        f'Board {board!r} AUDIO.json configures voice_id for provider={configured_provider!r}, '
+                        f'not {effective_provider!r}; use episode_override or update AUDIO.json'
+                    )
+                adapter = get_adapter(effective_provider)
+                if adapter.is_placeholder_voice(voice):
                     raise ValueError(f'Replace the placeholder voice_id in {path}')
-                return voice.strip(), {'source': 'board_config', 'board': board,
-                                       'path': path.relative_to(root.resolve()).as_posix(), 'key': 'voice_id'}
-    voice = read_env(root).get('ELEVENLABS_VOICE_ID', '').strip()
-    if not voice or voice == 'your-elevenlabs-voice-id':
-        raise ValueError('Set ELEVENLABS_VOICE_ID in the project root .env; no fallback voice is selected')
-    return voice, {'source': 'project_env', 'key': 'ELEVENLABS_VOICE_ID'}
+                return voice.strip(), {
+                    'source': 'board_config',
+                    'board': board,
+                    'path': path.relative_to(root.resolve()).as_posix(),
+                    'key': 'voice_id',
+                }
+    effective_provider = (
+        provider.strip() if isinstance(provider, str) and provider.strip()
+        else (board_provider or DEFAULT_PROVIDER)
+    )
+    adapter = get_adapter(effective_provider)
+    return adapter.resolve_env_voice(read_env(root))
 
 
 def generation_payload(request: dict, root: Path, *, board: str | None = None) -> dict:
     if board is not None and request.get('board') not in (None, board):
         raise ValueError('Request board differs from the registered production board')
     board = board if board is not None else request.get('board')
+    raw_provider = request.get('provider')
+    if not isinstance(raw_provider, str) or not raw_provider.strip():
+        available = ', '.join(registered_providers())
+        raise ValueError(f'Explicit voiceover provider is required ({available})')
+    adapter = get_adapter(raw_provider.strip())
+
     resolution = request.get('voice_resolution', {'source': 'project_env'})
     if resolution.get('source') == 'episode_override':
         if not request.get('voice'):
             raise ValueError('An episode voice override requires a voice ID')
-        voice, _ = resolve_voice(root, request.get('voice'), resolution.get('reason', ''))
+        voice, _ = resolve_voice(root, request.get('voice'), resolution.get('reason', ''), provider=adapter.name)
     elif resolution.get('source') in ('project_env', 'board_config'):
         if resolution['source'] == 'board_config' and board is None:
             raise ValueError('A board_config request requires a board slug')
-        voice, expected = resolve_voice(root, board=board)
+        voice, expected = resolve_voice(root, board=board, provider=adapter.name)
         if (resolution['source'] != expected['source'] or
                 (expected['source'] == 'board_config' and resolution != expected)):
             raise ValueError('Voice source changed; prepare the request again before synthesis')
@@ -102,28 +160,17 @@ def generation_payload(request: dict, root: Path, *, board: str | None = None) -
         raise ValueError('Unknown voice_resolution source')
     if request.get('voice') != voice:
         raise ValueError('Request voice differs from the resolved voice; prepare the request again before synthesis')
-    if request.get('provider') != 'elevenlabs' or request.get('tts_model') != 'eleven_v4':
-        raise ValueError('This project requires explicit provider=elevenlabs and tts_model=eleven_v4')
-    lines = request.get('lines', [])
-    if len(lines) != 1 or lines[0].get('id') != 'narration' or not lines[0].get('text', '').strip():
-        raise ValueError('Use one nonempty full-script line with id=narration')
-    if request.get('speed', 1) != 1:
-        raise ValueError('Keep narration at native speed')
-    return {
-        'provider': request['provider'], 'voice_id': voice,
-        'model_id': request['tts_model'], 'text': lines[0]['text'],
-        'language_code': request.get('lang', 'id'), 'output_format': 'mp3_44100_128',
-        **({'voice_settings': request['voice_settings']} if 'voice_settings' in request else {}),
-        **({'seed': request['seed']} if 'seed' in request else {}),
-    }
+    if board is not None and resolution.get('source') != 'episode_override':
+        _, board_config = load_board_audio_config(root, board)
+        if board_config is not None:
+            board_model = board_config.get('tts_model')
+            if isinstance(board_model, str) and board_model.strip() and request.get('tts_model') != board_model.strip():
+                raise ValueError(
+                    f'Board {board!r} AUDIO.json configures tts_model={board_model.strip()!r}, '
+                    f'not {request.get("tts_model")!r}; prepare the request again or use episode_override'
+                )
 
-
-def fingerprint(payload: dict) -> str:
-    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
-
-
-def file_hash(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return adapter.build_payload(request, voice)
 
 
 def cached_result(dest: Path, identity: str) -> dict | None:
@@ -205,187 +252,21 @@ def _alignment_words(align: dict | None) -> list[dict] | None:
     return words if not in_tag and words and all(w['end'] > w['start'] for w in words) else None
 
 
-def mcp_arguments(payload: dict) -> dict:
-    """Only advertise fields supported by the connected creative speech tool."""
-    if any(key in payload for key in ('voice_settings', 'seed')):
-        raise ValueError('creative_generate_speech does not expose voice_settings or seed; resolve these settings before generation')
-    return {'model_id': payload['model_id'], 'voice_id': payload['voice_id'],
-            'prompt': payload['text'], 'generations_count': 1}
+def resolve_api_key(root: Path, *, provider: str = DEFAULT_PROVIDER) -> str | None:
+    return get_adapter(provider).resolve_api_key(read_env(root))
 
 
-def validate_mcp_receipt(receipt: dict, payload: dict, identity: str, source: Path) -> dict:
-    if receipt.get('request_sha256') != identity or receipt.get('tool') != 'creative_generate_speech':
-        raise ValueError('MCP receipt does not match this narration request')
-    expected = mcp_arguments(payload)
-    args = receipt.get('arguments', {})
-    if type(args.get('generations_count')) is not int or args['generations_count'] != 1:
-        raise ValueError('MCP speech requires explicit generations_count=1 for a single take')
-    if any(args.get(key) != value for key, value in expected.items()):
-        raise ValueError('MCP speech arguments differ from the prepared request')
-    if set(args) - (set(expected) | {'flow_id'}):
-        raise ValueError('Unsupported MCP speech arguments in receipt')
-    if receipt.get('audio_sha256') != file_hash(source):
-        raise ValueError('Downloaded audio does not match the MCP receipt hash')
-    if not all(receipt.get(key) for key in ('flow_id', 'node_id', 'session_ids', 'generation_id')):
-        raise ValueError('MCP receipt requires flow, node, sessions, and selected generation IDs')
-    if args.get('flow_id') not in (None, receipt['flow_id']):
-        raise ValueError('MCP speech arguments belong to a different flow')
-    response = receipt.get('response', {})
-    if response.get('flow_id') not in (None, receipt['flow_id']):
-        raise ValueError('MCP response belongs to a different flow')
-    selected = [item for item in response.get('media', [])
-                if item.get('generation_id') == receipt['generation_id'] and item.get('kind') == 'audio']
-    if len(selected) != 1:
-        raise ValueError('Selected generation is not a finished audio result in the MCP response')
-    media = selected[0]
-    if (media.get('model_id') not in (None, payload['model_id']) or
-            media.get('prompt') not in (None, payload['text']) or
-            media.get('voice', {}).get('voice_id') not in (None, payload['voice_id'])):
-        raise ValueError('Selected MCP audio has a different model, text, or voice')
-    # Persist stable provenance, not short-lived signed media URLs.
-    return {key: receipt[key] for key in ('tool', 'arguments', 'flow_id', 'node_id', 'session_ids', 'generation_id')}
-
-
-def resolve_api_key(root: Path) -> str | None:
-    key = read_env(root).get('ELEVENLABS_API_KEY', '').strip()
-    if key.lower() in ELEVENLABS_API_KEY_PLACEHOLDERS:
-        return None
-    return key
-
-
-def check_api_key(root: Path, *, timeout: int = 15, opener=None) -> dict:
-    api_key = resolve_api_key(root)
-    if not api_key:
-        raise ValueError('Set ELEVENLABS_API_KEY in the project root .env')
-    req = urllib.request.Request(
-        f'{ELEVENLABS_API_BASE}/v1/user',
-        headers={'xi-api-key': api_key, 'Accept': 'application/json', 'User-Agent': USER_AGENT},
-        method='GET',
-    )
-    open_fn = opener or urllib.request.urlopen
-    try:
-        with open_fn(req, timeout=timeout) as resp:
-            raw = resp.read().decode('utf-8', errors='replace')
-    except urllib.error.HTTPError as exc:
-        if exc.code in (401, 403):
-            raise ValueError(f'ElevenLabs API key check failed (HTTP {exc.code}). Check ELEVENLABS_API_KEY in .env.') from None
-        raise ValueError(f'ElevenLabs API key check failed (HTTP {exc.code})') from None
-    except urllib.error.URLError:
-        raise ValueError('ElevenLabs API key check failed (network error)') from None
-    try:
-        data = json.loads(raw) if raw.strip() else {}
-    except json.JSONDecodeError:
-        data = {}
-    tier = data.get('subscription', {}).get('tier') if isinstance(data, dict) and isinstance(data.get('subscription'), dict) else None
-    return {'status': 'ok', 'transport': 'elevenlabs_api', 'tier': tier}
+def check_api_key(root: Path, *, provider: str = DEFAULT_PROVIDER, timeout: int = 15, opener=None) -> dict:
+    return get_adapter(provider).check_api_key(read_env(root), timeout=timeout, opener=opener)
 
 
 def api_response(payload: dict, api_key: str, *, timeout: int = 180, opener=None) -> dict:
-    voice_id = urllib.parse.quote(payload['voice_id'], safe='')
-    query = urllib.parse.urlencode({'output_format': payload['output_format']})
-    url = f'{ELEVENLABS_API_BASE}/v1/text-to-speech/{voice_id}/with-timestamps?{query}'
-    body: dict[str, object] = {'text': payload['text'], 'model_id': payload['model_id']}
-    if payload.get('language_code') is not None:
-        body['language_code'] = payload['language_code']
-    for key in ('voice_settings', 'seed'):
-        if key in payload:
-            body[key] = payload[key]
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body, ensure_ascii=False).encode('utf-8'),
-        headers={
-            'xi-api-key': api_key,
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            'User-Agent': USER_AGENT,
-        },
-        method='POST',
-    )
-    open_fn = opener or urllib.request.urlopen
-    try:
-        with open_fn(req, timeout=timeout) as resp:
-            raw = resp.read().decode('utf-8', errors='replace')
-    except urllib.error.HTTPError as exc:
-        if exc.code in (401, 403):
-            raise ValueError(
-                f'ElevenLabs API authentication or access failed (HTTP {exc.code}). '
-                'Check ELEVENLABS_API_KEY in .env and voice access.'
-            ) from None
-        raise ValueError(f'ElevenLabs API text-to-speech failed (HTTP {exc.code})') from None
-    except urllib.error.URLError:
-        raise ValueError('ElevenLabs API text-to-speech failed (network error)') from None
-    try:
-        response = json.loads(raw)
-    except json.JSONDecodeError:
-        raise ValueError('ElevenLabs API returned invalid speech JSON') from None
-    return {
-        'api': {'endpoint': '/v1/text-to-speech/{voice_id}/with-timestamps'},
-        'response': response,
-        'request_sha256': fingerprint(payload),
-    }
-
-
-def cli_launcher() -> list[str]:
-    executable = shutil.which('elevenlabs.exe' if os.name == 'nt' else 'elevenlabs')
-    if executable:
-        return [executable]
-    if os.name == 'nt':
-        shim = shutil.which('elevenlabs.cmd')
-        if shim:
-            folder = Path(shim).parent
-            node = folder / 'node.exe'
-            node = str(node) if node.is_file() else shutil.which('node.exe')
-            entry = folder / 'node_modules/@elevenlabs/cli/bin/cli.js'
-            # Use the npm entry point directly so cmd.exe never parses narration text.
-            if node and entry.is_file():
-                return [node, str(entry)]
-    raise ValueError('ElevenLabs CLI not found on PATH. Install @elevenlabs/cli and run elevenlabs auth status.')
-
-
-def run_cli(launcher: list[str], args: list[str], root: Path) -> str:
-    proc = subprocess.run([*launcher, *args], cwd=root, capture_output=True, encoding='utf-8', errors='replace')
-    if proc.returncode:
-        # CLI diagnostics can contain request details. Only expose numeric error codes.
-        code = re.search(r'"code"\s*:\s*(\d{3})|\bHTTP[/\s]+(\d{3})\b', proc.stderr)
-        if code and (code[1] or code[2]) in ('401', '403'):
-            raise ValueError(f'ElevenLabs CLI authentication or access failed (HTTP {code[1] or code[2]}). Check elevenlabs auth status and voice access.')
-        status = f'HTTP {code[1] or code[2]}' if code else f'exit {proc.returncode}'
-        raise ValueError(f'ElevenLabs CLI {args[0]} failed ({status})')
-    return proc.stdout
+    adapter = get_adapter(payload.get('provider'))
+    return adapter.api_response(payload, api_key, timeout=timeout, opener=opener)
 
 
 def cli_response(payload: dict, root: Path) -> dict:
-    launcher = cli_launcher()
-    version = run_cli(launcher, ['--version'], root).strip()
-    command = 'text-to-speech convert_with_timestamps'
-    args = [
-        *command.split(), f"--voice-id={payload['voice_id']}", f"--model-id={payload['model_id']}",
-        f"--output-format={payload['output_format']}",
-        f"--text={payload['text']}", '--no-retry', '--no-extract', '--format', 'raw',
-    ]
-    if payload['language_code'] is not None:
-        args.append(f"--language-code={payload['language_code']}")
-    for key in ('voice_settings', 'seed'):
-        if key in payload:
-            args.append(f"--{key.replace('_', '-')}={json.dumps(payload[key])}")
-    try:
-        response = json.loads(run_cli(launcher, args, root))
-    except json.JSONDecodeError:
-        raise ValueError('ElevenLabs CLI returned invalid speech JSON') from None
-    return {'cli': {'version': version, 'command': command}, 'response': response,
-            'request_sha256': fingerprint(payload)}
-
-
-def atomic_write(path: Path, data: bytes) -> None:
-    temporary = None
-    try:
-        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
-            temporary = Path(handle.name)
-            handle.write(data)
-        temporary.replace(path)
-    finally:
-        if temporary is not None:
-            temporary.unlink(missing_ok=True)
+    return _elevenlabs_cli_response(payload, root, launcher_fn=cli_launcher, runner_fn=run_cli)
 
 
 def write_json(path: Path, data: dict) -> None:
@@ -395,8 +276,10 @@ def write_json(path: Path, data: dict) -> None:
 def audio_duration(path: Path) -> float:
     if not shutil.which('ffprobe'):
         raise ValueError('Install ffprobe to verify the narration MP3 duration')
-    probe = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration,format_name', '-of', 'json', str(path)],
-                           capture_output=True, text=True, check=True)
+    probe = subprocess.run(
+        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration,format_name', '-of', 'json', str(path)],
+        capture_output=True, text=True, check=True,
+    )
     info = json.loads(probe.stdout)['format']
     duration = float(info['duration'])
     if info.get('format_name') != 'mp3' or not math.isfinite(duration) or duration <= 0:
@@ -439,34 +322,14 @@ def run_auto_alignment(audio: Path, payload: dict, request: dict) -> dict:
 
 
 def recover_saved_take(pending: Path, dest: Path, identity: str, timings: Path | None, *,
-                       transport: str = 'elevenlabs_cli') -> tuple[dict, dict]:
-    label = 'API' if transport == 'elevenlabs_api' else 'CLI'
-    saved = json.loads(pending.read_text(encoding='utf-8'))
-    if saved.get('request_sha256') != identity:
-        raise ValueError(f'Saved {label} response belongs to a different request: {pending}')
-    response = saved['response']
-    try:
-        audio = base64.b64decode(response['audio_base64'], validate=True)
-    except (TypeError, KeyError, ValueError):
-        raise ValueError(f'ElevenLabs {label} response contains no usable audio: {pending}') from None
-    if not audio:
-        raise ValueError(f'ElevenLabs {label} response contains empty audio: {pending}')
-    if dest.is_file():
-        if dest.read_bytes() != audio:
-            raise ValueError(f'Pending {label} response does not match existing audio: {dest}')
-    else:
-        atomic_write(dest, audio)
-    if timings:
-        result = load_timings(timings, dest)
-    else:
-        result = {key: response.get(key) for key in ('alignment', 'normalized_alignment')}
-    if transport == 'elevenlabs_api':
-        return result, {'transport': 'elevenlabs_api', 'api': saved['api']}
-    return result, {'transport': 'elevenlabs_cli', 'cli': saved['cli']}
+                       transport: str = 'elevenlabs_cli', provider: str | None = None) -> tuple[dict, dict]:
+    inferred_provider = provider or ('fish_audio' if transport.startswith('fish_audio') else DEFAULT_PROVIDER)
+    adapter = get_adapter(inferred_provider)
+    return adapter.recover_saved_take(pending, dest, identity, timings, load_timings, transport=transport)
 
 
 def recover_cli_take(pending: Path, dest: Path, identity: str, timings: Path | None) -> tuple[dict, dict]:
-    return recover_saved_take(pending, dest, identity, timings, transport='elevenlabs_cli')
+    return recover_saved_take(pending, dest, identity, timings, transport='elevenlabs_cli', provider='elevenlabs')
 
 
 def measured_words(result: dict, path: Path) -> tuple[list[dict], float]:
@@ -488,11 +351,20 @@ def write_metadata(video: Path, request: dict, payload: dict, summary: dict,
         for key in ('alignment_method', 'align_model', 'asr_model', 'asr_verification'):
             if alignment_info.get(key) is not None:
                 voice_entry[key] = alignment_info[key]
-    meta = {'tts_provider': payload['provider'], 'voice_id': payload['voice_id'], 'tts_model': payload['model_id'],
-            'voice_resolution': request.get('voice_resolution'), 'request_sha256': summary['request_sha256'],
-            'voices': [voice_entry],
-            'sfx': [], 'bgm': None, 'bgm_pending': False, 'total_duration_s': duration}
-    if receipt.get('transport') in ('elevenlabs_api', 'elevenlabs_cli', 'elevenlabs_mcp'):
+    meta = {
+        'tts_provider': payload['provider'],
+        'voice_id': payload['voice_id'],
+        'tts_model': payload['model_id'],
+        'voice_resolution': request.get('voice_resolution'),
+        'request_sha256': summary['request_sha256'],
+        'voices': [voice_entry],
+        'sfx': [],
+        'bgm': None,
+        'bgm_pending': False,
+        'total_duration_s': duration,
+    }
+    adapter = get_adapter(payload['provider'])
+    if receipt.get('transport') in adapter.valid_transports():
         meta['tts_transport'] = receipt['transport']
         for key in ('api', 'cli', 'mcp'):
             if key in receipt:
@@ -535,30 +407,28 @@ def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: P
                  transport: str = 'auto') -> dict:
     request = json.loads((video / 'audio_request.json').read_text(encoding='utf-8-sig'))
     payload = generation_payload(request, root, board=production_board(video, root))
+    adapter = get_adapter(payload['provider'])
+    adapter.validate_transport(transport)
     identity = fingerprint(payload)
     dest = video / '.media/audio/voice' / f'narration-{identity[:20]}.mp3'
     alignment = dest.with_suffix('.alignment.json')
     receipt_path = dest.with_suffix('.request.json')
-    pending_api = dest.with_suffix('.api-response.json')
-    pending_cli = dest.with_suffix('.cli-response.json')
-    has_pending = pending_api.is_file() or pending_cli.is_file()
+    pending_map = adapter.pending_paths(dest)
+    has_pending = any(p.is_file() for p in pending_map.values())
     result = cached_result(dest, identity)
-    summary = {'provider': payload['provider'], 'voice': payload['voice_id'], 'model': payload['model_id'],
-               'request_sha256': identity, 'path': dest.relative_to(video).as_posix(), 'cache_hit': result is not None}
+    summary = {
+        'provider': payload['provider'],
+        'voice': payload['voice_id'],
+        'model': payload['model_id'],
+        'request_sha256': identity,
+        'path': dest.relative_to(video).as_posix(),
+        'cache_hit': result is not None,
+    }
     if result is None and (receipt_path.exists() or
                            (not has_pending and (dest.exists() or alignment.exists()))):
         raise ValueError('Incomplete or corrupt audio cache; recover or archive it before starting a new take')
     if check:
-        if result is not None:
-            status = 'cached'
-        elif pending_api.is_file():
-            status = 'resume_api'
-        elif pending_cli.is_file():
-            status = 'resume_cli'
-        elif transport == 'api' or (transport == 'auto' and resolve_api_key(root) is not None):
-            status = 'awaiting_api'
-        else:
-            status = 'awaiting_cli'
+        status = 'cached' if result is not None else adapter.check_status(dest, read_env(root), transport=transport)
         return {**summary, 'status': status}
     if result is not None:
         validate_asr_verification(result)
@@ -567,36 +437,52 @@ def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: P
     else:
         pending_used: Path | None = None
         if mcp_receipt:
-            if pending_api.exists() or pending_cli.exists():
+            if not adapter.supports_mcp_import:
+                raise ValueError(f'Provider {adapter.name!r} does not support MCP import')
+            if has_pending:
                 raise ValueError('A saved API or CLI take already exists for this request; resume it before importing MCP audio')
             saved = json.loads(mcp_receipt.read_text(encoding='utf-8-sig'))
-            provenance = {'transport': 'elevenlabs_mcp',
-                          'mcp': validate_mcp_receipt(saved, payload, identity, audio)}
+            provenance = {
+                'transport': 'elevenlabs_mcp',
+                'mcp': validate_mcp_receipt(saved, payload, identity, audio),
+            }
             result = run_auto_alignment(audio, payload, request) if auto_align else load_timings(timings, audio)
             words, duration = measured_words(result, audio)
             atomic_write(dest, audio.read_bytes())
         else:
-            if pending_api.is_file():
-                pending_used, active_transport = pending_api, 'elevenlabs_api'
-            elif pending_cli.is_file():
-                pending_used, active_transport = pending_cli, 'elevenlabs_cli'
-            else:
+            active_transport: str | None = None
+            for transport_name, pending_path in pending_map.items():
+                if pending_path.is_file():
+                    pending_used, active_transport = pending_path, transport_name
+                    break
+            if pending_used is None:
                 if timings:
                     raise ValueError('--timings requires a saved API or CLI response for this request')
                 if not shutil.which('ffprobe'):
                     raise ValueError('Install ffprobe before generating narration')
-                api_key = resolve_api_key(root)
-                use_api = transport == 'api' or (transport == 'auto' and api_key is not None)
+                api_key = resolve_api_key(root, provider=adapter.name)
+                api_transport_name = f'{adapter.name}_api'
+                supports_cli = 'cli' in adapter.supported_transports
+                use_api = (
+                    not supports_cli
+                    or transport == 'api'
+                    or (transport == 'auto' and api_key is not None)
+                )
                 if use_api:
                     if not api_key:
-                        raise ValueError('Set ELEVENLABS_API_KEY in the project root .env')
-                    pending_used, active_transport = pending_api, 'elevenlabs_api'
+                        primary_env = adapter.api_key_env_keys[0]
+                        raise ValueError(f'Set {primary_env} in the project root .env')
+                    pending_used, active_transport = pending_map[api_transport_name], api_transport_name
                     write_json(pending_used, api_response(payload, api_key))
                 else:
-                    pending_used, active_transport = pending_cli, 'elevenlabs_cli'
+                    cli_transport_name = f'{adapter.name}_cli'
+                    pending_used, active_transport = pending_map[cli_transport_name], cli_transport_name
                     write_json(pending_used, cli_response(payload, root))
-            label = 'API' if active_transport == 'elevenlabs_api' else 'CLI'
-            result, provenance = recover_saved_take(pending_used, dest, identity, timings, transport=active_transport)
+            assert active_transport is not None
+            label = 'API' if active_transport.endswith('_api') else 'CLI'
+            result, provenance = recover_saved_take(
+                pending_used, dest, identity, timings, transport=active_transport, provider=adapter.name,
+            )
             try:
                 words, duration = measured_words(result, dest)
             except ValueError as error:
@@ -604,13 +490,25 @@ def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: P
                     result = run_auto_alignment(dest, payload, request)
                     words, duration = measured_words(result, dest)
                 else:
+                    if not adapter.supports_native_alignment and not timings:
+                        raise ValueError(
+                            f'Provider {adapter.name!r} does not return native word timings; '
+                            f'rerun with --auto-align or align with align_narration.py and pass --timings. '
+                            f'Saved {label} take: {dest}'
+                        ) from None
                     raise ValueError(f'{error}. Saved {label} take: {dest}') from None
             except subprocess.CalledProcessError as error:
                 raise ValueError(f'{error}. Saved {label} take: {dest}') from None
         result['audio_sha256'] = file_hash(dest)
         write_json(alignment, result)
-        receipt = {**summary, **provenance, 'voice_resolution': request.get('voice_resolution'), 'payload': payload,
-                   'audio_sha256': result['audio_sha256'], 'alignment_sha256': file_hash(alignment)}
+        receipt = {
+            **summary,
+            **provenance,
+            'voice_resolution': request.get('voice_resolution'),
+            'payload': payload,
+            'audio_sha256': result['audio_sha256'],
+            'alignment_sha256': file_hash(alignment),
+        }
         write_json(receipt_path, receipt)
         if pending_used is not None:
             pending_used.unlink(missing_ok=True)
@@ -637,9 +535,13 @@ def main():
     parser.add_argument('--project-root', type=Path, default=Path(__file__).resolve().parents[4])
     parser.add_argument('--check', action='store_true', help='Inspect request and cache without generating or writing')
     parser.add_argument('--check-api', action='store_true',
-                        help='Verify ELEVENLABS_API_KEY from .env via GET /v1/user without spending credits')
+                        help='Verify provider API key from Doppler/.env without spending credits')
+    parser.add_argument('--provider', choices=registered_providers(), default=DEFAULT_PROVIDER,
+                        help='Voiceover provider for --check-api (default: elevenlabs)')
+    parser.add_argument('--list-providers', action='store_true',
+                        help='Print registered voiceover provider adapters and exit')
     parser.add_argument('--transport', choices=('auto', 'api', 'cli'), default='auto',
-                        help='Synthesis transport: auto (API key in .env first, then CLI), api, or cli')
+                        help='Synthesis transport: auto (API key first, then CLI if supported), api, or cli')
     parser.add_argument('--import-mcp', type=Path, help='Receipt for a completed single-take MCP narration')
     parser.add_argument('--audio', type=Path, help='Downloaded MP3 for an MCP import')
     parser.add_argument('--timings', type=Path, help='Measured timing JSON bound to the saved MP3 by audio_sha256')
@@ -647,11 +549,14 @@ def main():
                         help='Run local ASR script check + Wav2Vec2 CTC forced alignment when native timings are absent')
     args = parser.parse_args()
     try:
+        if args.list_providers:
+            print(json.dumps({'providers': list_adapters()}, indent=2))
+            return
         if args.check_api:
-            print(json.dumps(check_api_key(args.project_root.resolve())))
+            print(json.dumps(check_api_key(args.project_root.resolve(), provider=args.provider)))
             return
         if not args.video:
-            parser.error('--video is required unless --check-api is specified')
+            parser.error('--video is required unless --check-api or --list-providers is specified')
         print(json.dumps(synthesize(args.video.resolve(), args.project_root.resolve(), check=args.check,
                                     mcp_receipt=args.import_mcp, audio=args.audio, timings=args.timings,
                                     auto_align=args.auto_align, transport=args.transport)))
