@@ -39,10 +39,12 @@ document.getElementById('lab').textContent = SPEC.label || '';
 const X0 = 120, X1 = 940, Y0 = 1330, Y1 = 770;            // chart box: 0 at Y0, the highest value at Y1
 const V = SPEC.values.map(Number);
 const M = SPEC.labels || [];
-const vmax = Math.max(...V) || 1;
-const last = V[V.length - 1] || 1;
+const vmin = Math.min(0, ...V);
+const vmax = Math.max(0, ...V);
+const vspan = (vmax - vmin) || 1;
+const last = V.length ? V[V.length - 1] : 0;
 const FINAL = SPEC.final != null ? Number(SPEC.final) : last;
-const scale = FINAL / last;                                // the count shows (value under the tip) x scale
+const scale = last !== 0 ? FINAL / last : 1;               // the count shows (value under the tip) x scale
 const dec = SPEC.decimals || 0;
 const fmt = (x) => (SPEC.prefix || '') + x.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + (SPEC.suffix || '');
 // shrink the big number if its widest state would run past the right margin
@@ -55,7 +57,7 @@ const num = document.getElementById('num');
   num.style.fontSize = size.toFixed(0) + 'px';
 }
 const px = i => X0 + i * (X1 - X0) / (V.length - 1);
-const py = v => Y0 - v / vmax * (Y0 - Y1);
+const py = v => Y0 - (v - vmin) / vspan * (Y0 - Y1);
 const P = V.map((v, i) => [px(i), py(v)]);
 // Catmull-Rom -> cubic beziers, for one smooth line through every point
 let d = `M${P[0][0]},${P[0][1]}`;
@@ -87,9 +89,10 @@ function draw() {
   const pt = line.getPointAtLength(Math.max(.01, q));
   tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
   halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
-  const v = st.p <= 0 ? 0 : Math.max(0, (Y0 - pt.y) / (Y0 - Y1) * vmax);
-  const shown = st.p >= 1 ? FINAL : Math.round(v * scale * 10 ** dec) / 10 ** dec;
-  num.textContent = fmt(st.p <= 0 ? 0 : shown);
+  const v = st.p <= 0 ? (V[0] ?? 0) : vmin + (Y0 - pt.y) / (Y0 - Y1) * vspan;
+  const raw = Math.round(v * scale * 10 ** dec) / 10 ** dec;
+  const shown = st.p >= 1 ? FINAL : (Object.is(raw, -0) ? 0 : raw);
+  num.textContent = fmt(shown);
 }
 draw();
 // axes draw in, labels fade up
