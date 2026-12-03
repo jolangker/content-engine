@@ -3,65 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920" />
-  <title>Kaset Pendaki v2 — Independent Study Renderer</title>
+  <title>Kaset Pendaki v3 — Independent 3D PS1 Study</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/type.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050906; }
-    canvas { display: block; width: 1080px; height: 1920px; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050906;
+    }
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #gl {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    #hud {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      pointer-events: none;
+    }
   </style>
-  <script src="../assets/procedural-kit/mark-making.js"></script>
-  <script src="../assets/procedural-kit/motion-kit.js"></script>
 </head>
 <body>
-  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="stage">
+    <canvas id="gl" width="360" height="640"></canvas>
+    <canvas id="hud" width="1080" height="1920"></canvas>
+  </div>
   <script type="module">
-    import {
-      renderStudyHook,
-      renderStudyBasecamp,
-      renderStudyTrailPOV,
-      renderStudyPausePamali,
-    } from "../assets/scenes.js";
-    import { drawOptionAThumbnail, waitThumbnailFonts } from "../assets/thumbnail-kit.js";
+    import { createKasetEngine } from "../assets/ps1-scenes.js";
 
     const params = new URLSearchParams(window.location.search);
     const study = params.get("study") || "hook";
-    const ctx = document.getElementById("c").getContext("2d");
 
-    await Promise.all([
-      waitThumbnailFonts(),
-      document.fonts.load('700 78px "Oswald"'),
-      document.fonts.load('600 30px "IBM Plex Mono"'),
-      document.fonts.load('600 48px "Plus Jakarta Sans"'),
-      document.fonts.load('700 48px "Plus Jakarta Sans"'),
-      document.fonts.load('500 33px "Plus Jakarta Sans"'),
-    ]);
-    await document.fonts.ready;
+    async function run() {
+      await Promise.all([
+        document.fonts.load('700 76px "Oswald"'),
+        document.fonts.load('600 30px "IBM Plex Mono"'),
+        document.fonts.load('500 32px "Plus Jakarta Sans"'),
+        document.fonts.load('600 48px "Plus Jakarta Sans"'),
+        document.fonts.load('700 48px "Plus Jakarta Sans"'),
+      ]);
+      await document.fonts.ready;
 
-    if (study === "hook") {
-      renderStudyHook(ctx);
-    } else if (study === "basecamp") {
-      renderStudyBasecamp(ctx);
-    } else if (study === "trail-pov") {
-      renderStudyTrailPOV(ctx);
-    } else if (study === "pause-pamali") {
-      renderStudyPausePamali(ctx);
-    } else if (study === "thumbnail") {
-      drawOptionAThumbnail(ctx, {
-        headlineLine1: "ORANG KEENAM",
-        headlineLine2: "DI POS 3",
-        pamaliBadge: "PAMALI · POS 3",
-        tapeTag: "KASET 04 · 12 NOV 2003",
-        rightHud: "ZOOM 2X",
-      });
-    } else {
-      throw new Error(`Unknown study: ${study}`);
+      const engine = createKasetEngine(
+        document.getElementById("gl"),
+        document.getElementById("hud")
+      );
+      engine.renderStudy(study);
+      window.__ready = true;
     }
 
-    window.__ready = true;
+    run();
   </script>
 </body>
 </html>
