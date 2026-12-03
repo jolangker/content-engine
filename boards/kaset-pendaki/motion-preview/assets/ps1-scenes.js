@@ -464,18 +464,23 @@ function buildTentWorld(T) {
     side: THREE.DoubleSide,
   });
 
-  // Left sloped wall
-  const leftWall = new THREE.Mesh(scaleUV(new THREE.PlaneGeometry(3.6, 1.95), 2, 2), wallMat);
-  leftWall.position.set(-0.88, 0.85, -0.25);
+  // Left & right A-frame sloped walls meeting at the ridge pole (0, 1.66)
+  // Using YXZ Euler order so local X tilt pitches each wall inward toward x=0
+  const slopeAngle = Math.atan2(1.05, 1.66);
+  const slopeLen = Math.hypot(1.05, 1.66);
+
+  const leftWall = new THREE.Mesh(scaleUV(new THREE.PlaneGeometry(3.6, slopeLen), 2, 2), wallMat);
+  leftWall.position.set(-0.525, 0.83, -0.25);
+  leftWall.rotation.order = "YXZ";
   leftWall.rotation.y = Math.PI / 2;
-  leftWall.rotation.x = -0.46;
+  leftWall.rotation.x = slopeAngle;
   scene.add(leftWall);
 
-  // Right sloped wall
-  const rightWall = new THREE.Mesh(scaleUV(new THREE.PlaneGeometry(3.6, 1.95), 2, 2), wallMat);
-  rightWall.position.set(0.88, 0.85, -0.25);
+  const rightWall = new THREE.Mesh(scaleUV(new THREE.PlaneGeometry(3.6, slopeLen), 2, 2), wallMat);
+  rightWall.position.set(0.525, 0.83, -0.25);
+  rightWall.rotation.order = "YXZ";
   rightWall.rotation.y = -Math.PI / 2;
-  rightWall.rotation.x = -0.46;
+  rightWall.rotation.x = slopeAngle;
   scene.add(rightWall);
 
   // Back triangular translucent wall
