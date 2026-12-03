@@ -160,6 +160,15 @@ def generation_payload(request: dict, root: Path, *, board: str | None = None) -
         raise ValueError('Unknown voice_resolution source')
     if request.get('voice') != voice:
         raise ValueError('Request voice differs from the resolved voice; prepare the request again before synthesis')
+    if board is not None and resolution.get('source') != 'episode_override':
+        _, board_config = load_board_audio_config(root, board)
+        if board_config is not None:
+            board_model = board_config.get('tts_model')
+            if isinstance(board_model, str) and board_model.strip() and request.get('tts_model') != board_model.strip():
+                raise ValueError(
+                    f'Board {board!r} AUDIO.json configures tts_model={board_model.strip()!r}, '
+                    f'not {request.get("tts_model")!r}; prepare the request again or use episode_override'
+                )
 
     return adapter.build_payload(request, voice)
 

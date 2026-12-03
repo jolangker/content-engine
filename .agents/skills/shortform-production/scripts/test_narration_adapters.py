@@ -283,11 +283,24 @@ class VoiceoverAdapterTests(unittest.TestCase):
         api_mock.assert_called_once()
 
     def test_board_audio_json_provider_resolution_and_mismatch_guards(self):
-        # Board configured for Fish Audio with explicit voice
-        self.configure_board({'schema_version': 1, 'provider': 'fish_audio', 'voice_id': 'fish-board', 'tts_model': 's3-pro'})
+        # Board configured for Fish Audio with explicit voice & tts_model enforces tts_model unless overridden
+        self.configure_board({'schema_version': 1, 'provider': 'fish_audio', 'voice_id': 'fish-board', 'tts_model': 's3-pro-free'})
         voice, res = resolve_voice(self.root, board='example', provider='fish_audio')
         self.assertEqual(voice, 'fish-board')
         self.assertEqual(res['source'], 'board_config')
+        board_req = {**self.fish_request, 'board': 'example', 'voice': voice, 'voice_resolution': res}
+        with self.assertRaisesRegex(ValueError, "tts_model='s3-pro-free'"):
+            generation_payload(board_req, self.root)
+        self.assertEqual(
+            generation_payload({**board_req, 'tts_model': 's3-pro-free'}, self.root)['model_id'],
+            's3-pro-free',
+        )
+        override_req = {
+            **board_req,
+            'voice_resolution': {'source': 'episode_override', 'reason': 'Test paid model on one episode'},
+            'tts_model': 's3-pro',
+        }
+        self.assertEqual(generation_payload(override_req, self.root)['model_id'], 's3-pro')
         with self.assertRaisesRegex(ValueError, "provider='fish_audio'"):
             resolve_voice(self.root, board='example', provider='elevenlabs')
 
