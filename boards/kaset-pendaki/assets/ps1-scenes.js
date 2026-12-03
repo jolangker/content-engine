@@ -512,8 +512,8 @@ function buildTentWorld(T) {
 
   // Stark dark motionless silhouette standing right OUTSIDE the translucent rear tent wall
   const shadowFig = buildUncannyFigure({ color: 0x020403, emissive: 0x000000 });
-  shadowFig.position.set(0.34, 0.02, -1.52);
-  shadowFig.scale.set(1.12, 1.08, 1.08);
+  shadowFig.position.set(0.32, 0.02, -1.52);
+  shadowFig.scale.set(0.98, 0.9, 0.98);
   scene.add(shadowFig);
 
   // Subtle backlit outer moon/mist glow plane behind the exterior figure so silhouette pops unmistakably
@@ -714,8 +714,15 @@ export function createKasetEngine(glCanvas, hudCanvas) {
 
     renderer.render(tentW.scene, camera);
 
-    const shadowScreen = projectToScreen(new THREE.Vector3(0.34, 1.02, -1.52), camera);
-    return { isFrozen, zoomP, shadowScreen };
+    const headTop = projectToScreen(new THREE.Vector3(0.32, 1.58, -1.52), camera);
+    const torsoBot = projectToScreen(new THREE.Vector3(0.32, 0.78, -1.52), camera);
+    const shadowBox = {
+      cx: (headTop.x + torsoBot.x) * 0.5,
+      cy: (headTop.y + torsoBot.y) * 0.5,
+      bw: 276,
+      bh: Math.max(360, Math.abs(torsoBot.y - headTop.y) + 72),
+    };
+    return { isFrozen, zoomP, shadowBox };
   }
 
   // ============================================================================
@@ -776,7 +783,7 @@ export function createKasetEngine(glCanvas, hudCanvas) {
     }
 
     if (studyName === "pause-pamali") {
-      const { shadowScreen } = renderTentScene(2.4, { freezeAt: 0.95 });
+      const { shadowBox } = renderTentScene(2.4, { freezeAt: 0.95 });
       drawScanlinesAndVignette(hudCtx, { scanAlpha: 0.18 });
       drawDiegeticHud(hudCtx, {
         paused: true,
@@ -784,13 +791,13 @@ export function createKasetEngine(glCanvas, hudCanvas) {
         timecode: "12 NOV 2003 · 02:19:02",
         progress: 0.82,
       });
-      const bx = clamp(shadowScreen.x, 540, 860);
-      const by = clamp(shadowScreen.y, 500, 740);
-      drawForensicBrackets(hudCtx, bx, by, 270, 390, 1);
+      const bx = clamp(shadowBox.cx, 500, 860);
+      const by = clamp(shadowBox.cy, 380, 760);
+      drawForensicBrackets(hudCtx, bx, by, shadowBox.bw, shadowBox.bh, 1);
       drawPamaliFieldNoteSlip(hudCtx, {
         progress: 1,
         anchorX: bx,
-        anchorY: by + 195,
+        anchorY: by + shadowBox.bh / 2,
         x: 530,
         y: 1142,
       });
@@ -917,7 +924,7 @@ export function createKasetEngine(glCanvas, hudCanvas) {
     } else {
       const lt = t - 13.4;
       const freezeAt = 0.95; // t = 14.35s
-      const { isFrozen, shadowScreen } = renderTentScene(lt, { freezeAt });
+      const { isFrozen, shadowBox } = renderTentScene(lt, { freezeAt });
       drawScanlinesAndVignette(hudCtx, { scanAlpha: isFrozen ? 0.18 : 0.14 });
 
       // T06 foreground pine wipe-by exit
@@ -942,15 +949,15 @@ export function createKasetEngine(glCanvas, hudCanvas) {
 
       if (isFrozen) {
         const dtF = lt - freezeAt;
-        const bx = clamp(shadowScreen.x, 540, 860);
-        const by = clamp(shadowScreen.y, 500, 740);
-        drawForensicBrackets(hudCtx, bx, by, 270, 390, dtF / 0.28);
+        const bx = clamp(shadowBox.cx, 500, 860);
+        const by = clamp(shadowBox.cy, 380, 760);
+        drawForensicBrackets(hudCtx, bx, by, shadowBox.bw, shadowBox.bh, dtF / 0.28);
 
         if (dtF >= 0.35) {
           drawPamaliFieldNoteSlip(hudCtx, {
             progress: (dtF - 0.35) / 0.55,
             anchorX: bx,
-            anchorY: by + 195,
+            anchorY: by + shadowBox.bh / 2,
             x: 530,
             y: 1142,
           });
