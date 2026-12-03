@@ -12,6 +12,6 @@ Unlike the 6 full visual style templates, these 3 files are **specialized shot p
 
 ## Usage rules
 
-1. Treat these files as **reference code** for HyperFrames scenes—re-skin their palette (`--bg`, `--fg`, `--accent`) and fonts to match the active board's `frame.md` before shipping.
+1. Treat these files as **reference treatments, not standalone renders**: wire their relative `vendor/` (GSAP, Three.js) and `fonts/` paths to the target HyperFrames project's local dependencies and `assets/fonts/`, and re-skin their palette (`--bg`, `--fg`, `--accent`) and fonts to match the active board's `frame.md` before shipping.
 2. Never invent data in `graph` or technical specs in `breakdown`; verify every number via `shortform-production/references/research.md`.
 3. For 3D primitives (`map-route`, `breakdown`), follow `shortform-production/references/threejs.md` and offload heavy WebGL renders to Colab when building full episodes.

@@ -29,6 +29,8 @@ See [primitives/README.md](../templates/primitives/README.md) for usage and re-s
 
 ## Workflow when a user selects a template
 
+> **Reference HTML files are not standalone renders.** Like HyperFrames' `frame-presets`, the `reference*.html` and `primitives/*.html` files are reference treatments to inspect for visual/motion mechanics; their relative `vendor/` (GSAP, Three.js) and `fonts/` paths are placeholders that must be wired to the target board or production HyperFrames project's local dependencies and `assets/fonts/` before rendering.
+
 1. **Confirm seed and customizations:** Copy the template's `frame.md` into `boards/<slug>/frame.md` (switching `status: template` to `status: draft` and updating `name`), and copy any needed kit/shader modules (`stick-kit.js`, `zach-3d/src/*`) into `boards/<slug>/assets/` along with `LICENSE-UPSTREAM.txt` attribution. Ask only whether the user wants to tweak palette/accents/language or keep the template defaults.
 2. **Skip open-ended visual exploration:** Because the visual direction is already chosen, do not run a 3–5 option direction-peek pitch unless the user asks to remix multiple templates.
 3. **Keep `content-engine` pipeline ownership:** All narration, alignment, SFX/BGM, rendering, and QA use `content-engine`'s HyperFrames + `narration.py` + `episode_qa.py` + Colab offload pipeline—never upstream Kokoro/Parakeet or standalone Playwright runners.
