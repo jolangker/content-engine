@@ -89,13 +89,16 @@ function draw() {
   const pt = line.getPointAtLength(Math.max(.01, q));
   tip.setAttribute('cx', pt.x); tip.setAttribute('cy', pt.y);
   halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y);
-  const v = st.p <= 0 ? (V[0] ?? 0) : vmin + (Y0 - pt.y) / (Y0 - Y1) * vspan;
+  const rawV = vmin + (Y0 - pt.y) / (Y0 - Y1) * vspan;
+  const v = st.p <= 0 ? (V[0] ?? 0) : Math.min(vmax, Math.max(vmin, rawV));
   const raw = Math.round(v * scale * 10 ** dec) / 10 ** dec;
   const shown = st.p >= 1 ? FINAL : (Object.is(raw, -0) ? 0 : raw);
   num.textContent = fmt(shown);
 }
 draw();
 // axes draw in, labels fade up
+const zeroY = py(0);
+tl.set('#g0', { attr: { y1: zeroY, y2: zeroY } }, 0);
 tl.to('#g0', { attr: { x2: X1 }, duration: .45, ease: 'power3.out' }, 0);
 tl.to('#g1', { attr: { x2: X1 }, duration: .45, ease: 'power3.out' }, .06);
 tl.to('#g2', { attr: { x2: X1 }, duration: .45, ease: 'power3.out' }, .12);
@@ -104,11 +107,15 @@ mg.querySelectorAll('text').forEach((el, i) => tl.fromTo(el, { opacity: 0 }, { o
 const T0 = .3, TD = 2.7, TE = T0 + TD;
 tl.to('#tip', { opacity: 1, duration: .15 }, T0);
 tl.to(st, { p: 1, duration: TD, ease: 'power1.inOut', onUpdate: draw }, T0);
-// landing: a soft ring, a dotted drop to the baseline
+// landing: a soft ring, a dotted drop to the zero baseline
 const end = P[P.length - 1];
 tl.fromTo('#halo', { opacity: .18, attr: { r: 13 } }, { opacity: 0, attr: { r: 60 }, duration: .7, ease: 'power2.out' }, TE);
-tl.set('#drop', { attr: { x1: end[0], x2: end[0], y1: end[1] + 22, y2: end[1] + 22 }, opacity: 1 }, TE);
-tl.to('#drop', { attr: { y2: Y0 }, duration: .45, ease: 'power2.inOut' }, TE + .05);
+const dropDir = Math.sign(zeroY - end[1]);
+if (Math.abs(zeroY - end[1]) > 22) {
+  const dropStart = end[1] + dropDir * 22;
+  tl.set('#drop', { attr: { x1: end[0], x2: end[0], y1: dropStart, y2: dropStart }, opacity: 1 }, TE);
+  tl.to('#drop', { attr: { y2: zeroY }, duration: .45, ease: 'power2.inOut' }, TE + .05);
+}
 tl.set({}, {}, 4.0);
 window.__timelines = window.__timelines || {};
 window.__timelines["main"] = tl;
