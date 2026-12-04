@@ -587,6 +587,14 @@
       "stage": "drive_upload",
       "status": "awaiting_review",
       "path": "productions/irigasi-kendi-tomat-halaman"
+    },
+    {
+      "slug": "karung-lipat-jahe-merah",
+      "topic": "Backyard folded-sack red ginger (Zingiber officinale var. rubrum) stepped-hilling garden: bare-yard sack setup, brick-and-gravel drainage base, sprouting shade net, gradual lip-unrolling and stepped soil hilling as rhizomes rise, organic wood-ash/trichoderma rot prevention, bamboo wind-lodging support frame, foliar pest care, and split-sack harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/karung-lipat-jahe-merah"
     }
   ]
 }
