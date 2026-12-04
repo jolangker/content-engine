@@ -1,5 +1,5 @@
-"""Export Kaset Pendaki v2 1080x1920 static studies, Option A thumbnail sample, 1680px style board PNG,
-and sync assets/ into motion-preview/assets/."""
+"""Export Kaset Pendaki v3 (Low-Poly PS1 3D) 1080x1920 static studies, Option A thumbnail sample,
+1680px style board PNG, and sync assets/ into motion-preview/assets/."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -33,7 +33,14 @@ def main():
     errs = []
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
+            browser = pw.chromium.launch(
+                args=[
+                    "--use-gl=angle",
+                    "--use-angle=swiftshader",
+                    "--enable-webgl",
+                    "--ignore-gpu-blocklist",
+                ]
+            )
             page = browser.new_page()
             page.on("pageerror", lambda e: errs.append(str(e)))
             page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)

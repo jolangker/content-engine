@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "kaset-pendaki",
-  "revision": "editorial v2 / visual v2",
+  "revision": "editorial v3 / visual v3",
   "format": {"width": 1080, "height": 1920, "fps": 30},
   "delivery": {"speed": 1.0},
   "duration_seconds": {"min": 60, "max": 95},
@@ -36,37 +36,37 @@
     },
     {
       "id": "nightshot-hook-drop",
-      "rule": "The opening 4.8 seconds drop directly into an active NightShot illustrated frame with visible character motion (<= 0.6 s) and one eerie concrete detail, with zero generic vlog or channel introduction.",
+      "rule": "The opening 4.8 seconds drop directly into an active 3D PS1 NightShot frame with visible character or camera motion (<= 0.6 s) and one eerie concrete detail, with zero generic vlog or channel introduction.",
       "source": "EDITORIAL.md#story-shape-5-beat-spine"
     },
     {
-      "id": "noir-mark-making-and-depth",
-      "rule": "Scenes follow the Noir Ink-Wash + NightShot Hi8 physical hand (tapered ink contours, part-anchored cross-hatching, grounded AO shadows, 4-5 depth layers with inhabited forest/basecamp/tent details) rather than flat geometric silhouettes.",
-      "source": "frame.md#1-physical-mark-making-hand-markkit--motionkit"
+      "id": "ps1-low-poly-shader-and-depth",
+      "rule": "Scenes render 3D Three.js WebGL internally at 360x640 (3x nearest-neighbor pixelated upscale) with flat-shaded low-poly geometry, ps1() vertex-snap wobble + 15-bit Bayer dithering, 16-64px NearestFilter pixel textures, and tight linear fog rather than smooth modern PBR or flat untextured silhouettes.",
+      "source": "frame.md#1-reusable-3d-treatment-ps1-low-poly--nightshot-hi8"
     },
     {
       "id": "basecamp-amber-contrast",
-      "rule": "At least one pre-hike or contextual scene uses inhabited warm basecamp amber lighting (#12100D to #E2AA59, swaying tungsten bulb, local props) featuring a resident or juru kunci who anchors the mountain's taboo before the NightShot horror escalates.",
-      "source": "frame.md#2-inhabited-environments-character-craft--cultural-specificity-assetskitjs"
+      "rule": "At least one pre-hike or contextual scene uses inhabited warm basecamp amber 3D lighting (#12100D to #E2AA59, swaying tungsten bulb, timber/bamboo porch, thermos and coffee glass) featuring a resident or juru kunci who anchors the mountain's taboo before NightShot horror escalates.",
+      "source": "frame.md#2-inhabited-3d-environments-character-craft--cultural-specificity"
     },
     {
       "id": "character-led-shot-variety",
-      "rule": "Articulated 2D hiker and local characters (recognizable Indonesian carrier/windbreaker/headlamp or peci/sarong attire) carry varied shot scales (close-up flash reaction, OTS trail POV, wide camp/ridge silhouette) with caption-safe Camera2D framing and max 2 consecutive push-ins.",
-      "source": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder"
+      "rule": "Chunky low-poly Indonesian hiker and local characters (recognizable carrier pack/sleeping mat/windbreaker/headlamp or peci/sarong) carry varied 3D shot scales (close-up flash reaction, OTS trail POV, wide camp/ridge silhouette) with deterministic seekable framing and max 2 consecutive push-ins.",
+      "source": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-ps1-camcorder"
     },
     {
       "id": "analog-transition-variety",
-      "rule": "Scene transitions use cross-composited analog mechanics from T01-T08 spanning at least 3 of the 4 families (no back-to-back ID repeats, max 3 uses per ID, zero unintended blank frames) paired with frame-aligned SFX and clean vocal-band SNR.",
+      "rule": "Scene transitions use cross-composited analog or foreground-occluder mechanics from T01-T08 spanning at least 3 of the 4 families (no back-to-back ID repeats, max 3 uses per ID, zero unintended blank frames) paired with frame-aligned SFX and clean vocal-band SNR.",
       "source": "frame.md#5-analog-transition-vocabulary-t01t08--anti-bias-rules"
     },
     {
       "id": "forensic-pause-pamali-card",
-      "rule": "At the climax, the tape jolts into II PAUSED with red corner brackets snapping onto the uncanny detail, a self-drawing tapered spline leader, and a tactile PAMALI LERENG field-note slip entering via clip/oversize settle (zero scale(0) UI pop) and holding readable above y=1320px.",
+      "rule": "At the climax, the tape jolts into II PAUSED with 3D-projected red corner brackets snapping onto the uncanny detail, a self-drawing leader line, and a tactile PAMALI LERENG field-note slip entering via clip/oversize settle (zero scale(0) UI pop) and holding readable above y=1320px.",
       "source": "frame.md#3-diegetic-camcorder-hud-tactile-pamali-lereng-field-note-card--dom_lintpy-compatibility"
     },
     {
       "id": "uncanny-restraint",
-      "rule": "Supernatural presences remain subtle, motionless, and partially obscured at the edge of the flash beam, mist, or tent fabric; no gore, cartoonish monsters, or loud screaming jumpscares appear.",
+      "rule": "Supernatural presences remain subtle, motionless, and partially obscured at the edge of the IR flash beam, deep fog, or translucent tent fabric; no gore, cartoonish monsters, or loud screaming jumpscares appear.",
       "source": "EDITORIAL.md#intended-audience--emotional-experience"
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "id": "episode-thumbnail-and-drive-archive",
-      "rule": "Every episode authors a fresh, standalone 1080x1920 Option A Forensic NightShot Tape Frame thumbnail (video/thumbnail.html exported to exports/thumbnail.png via export-thumbnail.py — never a raw video frame grab) with central 1:1 safe headline + red-bracketed anomaly and zero subtitles, and uploads it with the film and CONTENT_PACKAGE.md to Google Drive under kaset-pendaki/<slug>/.",
+      "rule": "Every episode authors a fresh, standalone 1080x1920 Option A Forensic NightShot Tape Frame thumbnail (video/thumbnail.html exported to exports/thumbnail.png — never a raw video frame grab) with central 1:1 safe headline + red-bracketed anomaly and zero subtitles, and uploads it with the film and CONTENT_PACKAGE.md to Google Drive under kaset-pendaki/<slug>/.",
       "source": "frame.md#7-episode-thumbnail--google-drive-deliverable-option-a--forensic-nightshot-tape-frame"
     }
   ],
@@ -87,8 +87,8 @@
     "scene_count": "EDITORIAL.md#duration-pace--storyboard-craft",
     "narration.words": "EDITORIAL.md#story-shape-5-beat-spine",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#story-shape-5-beat-spine",
-    "hook.first_motion_max_seconds": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder",
-    "motion": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-camcorder",
+    "hook.first_motion_max_seconds": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-ps1-camcorder",
+    "motion": "frame.md#4-shot-grammar--motion-personality-atmospheric--uncanny-ps1-camcorder",
     "storyboard": "EDITORIAL.md#duration-pace--storyboard-craft",
     "captions.region": "frame.md#6-typography-captions--audio-discipline",
     "audio": "frame.md#6-typography-captions--audio-discipline",

@@ -42,7 +42,14 @@ def export_thumbnail(production_dir: Path, source_rel: str, out_rel: str) -> Pat
     errs: list[str] = []
     try:
         with sync_playwright() as pw:
-            browser = pw.chromium.launch()
+            browser = pw.chromium.launch(
+                args=[
+                    "--use-gl=angle",
+                    "--use-angle=swiftshader",
+                    "--enable-webgl",
+                    "--ignore-gpu-blocklist",
+                ]
+            )
             page = browser.new_page(viewport={"width": 1080, "height": 1920})
             page.on("pageerror", lambda e: errs.append(str(e)))
             page.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
