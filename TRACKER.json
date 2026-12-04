@@ -557,6 +557,54 @@
       "path": "productions/kolam-lobster-di-halaman"
     },
     {
+      "slug": "rak-cacing-sutra-halaman",
+      "topic": "Backyard tiered shallow-tray thin-flow Tubifex (cacing sutra) recirculating culture rack: bare-yard build, continuous trickle circulation, anti-washout mesh baffles, paranet shade, rain overhang and overflow, fermented organic substrate replenishment, fine-mesh predator/debris screen, clean clump harvest and first measured harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/rak-cacing-sutra-halaman"
+    },
+    {
+      "slug": "bak-ternak-guppy-halaman",
+      "topic": "Backyard guppy (Poecilia reticulata) nursery and breeding rack (Hatchery and stock pillar): bare-yard plastic tub build, perforated mesh broodstock basket with combed raffia fry shelter, paranet midday shade, fine-mesh screened rain overflow, air-driven sponge filter, mesh-tipped air-hose micro-siphon with overnight aged-water bucket, framed mosquito-mesh predator lid, tiered male-female sorting tubs, and first counted 20-pair harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/bak-ternak-guppy-halaman"
+    },
+    {
+      "slug": "kebun-melon-planterbag-halaman",
+      "topic": "Backyard trellised planter-bag melon garden (Cucumis melo, Related backyard builds pillar): 6 planter bags with loose husk-compost mix, bamboo trellis and vine ties, arched clear UV plastic rain canopy, side-shoot pruning (wiwil), morning hand-pollination, hanging fruit slings, breathable fruit wraps (brongsong) with attractant bottle trap, rice-husk mulch and steady root watering, through to weighed Day-70 10 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kebun-melon-planterbag-halaman"
+    },
+    {
+      "slug": "irigasi-kendi-tomat-halaman",
+      "topic": "Backyard buried clay-pot (olla) subsurface irrigation for tomatoes (Solanum lycopersicum): bare-bed build, unglazed porous terracotta swap, saucer anti-mosquito lid, moist-halo planting radius, straw surface mulch, perimeter rain drainage trench, bamboo staking, strained silt-free refills, and first weighed 10 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "awaiting_review",
+      "path": "productions/irigasi-kendi-tomat-halaman"
+    },
+    {
+      "slug": "karung-lipat-jahe-merah",
+      "topic": "Backyard folded-sack red ginger (Zingiber officinale var. rubrum) stepped-hilling garden: bare-yard sack setup, brick-and-gravel drainage base, sprouting shade net, gradual lip-unrolling and stepped soil hilling as rhizomes rise, organic wood-ash/trichoderma rot prevention, bamboo wind-lodging support frame, foliar pest care, and split-sack harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/karung-lipat-jahe-merah"
+    },
+    {
+      "slug": "kandang-kelinci-pisah-urin",
+      "topic": "Backyard elevated bamboo-slat rabbit hutch (Oryctolagus cuniculus) with urine-manure separation: bare-yard build, spaced smooth bamboo floor slats, sloped urine-diverting under-tray to closed jerrycan, wall V-hay rack, hanging nipple drinker, shade roof and cool ceramic tile, wooden kindling nest box and rat wire, through to first weaned kit and bio-urine harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kandang-kelinci-pisah-urin"
+    },
+    {
       "slug": "kolam-patin-di-halaman",
       "topic": "Backyard deep-walled Pangasius catfish (Pangasianodon hypophthalmus) framed tarpaulin pond: bare-yard low build, 1 m frame and 80 cm deep column against startle reflex, paranet midday shade, measured floating pellets, bottom fine-bubble aeration, 80 cm screened rain overflow, post-rain dolomite pH buffer, bottom sludge drain valve, gentle waring harvest and first weighed 20 kg harvest",
       "board": "budidaya-di-halaman",
