@@ -603,6 +603,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kandang-kelinci-pisah-urin"
+    },
+    {
+      "slug": "kolam-patin-di-halaman",
+      "topic": "Backyard deep-walled Pangasius catfish (Pangasianodon hypophthalmus) framed tarpaulin pond: bare-yard low build, 1 m frame and 80 cm deep column against startle reflex, paranet midday shade, measured floating pellets, bottom fine-bubble aeration, 80 cm screened rain overflow, post-rain dolomite pH buffer, bottom sludge drain valve, gentle waring harvest and first weighed 20 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kolam-patin-di-halaman"
     }
   ]
 }
