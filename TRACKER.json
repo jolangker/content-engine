@@ -548,12 +548,21 @@
       "status": "complete",
       "path": "productions/lubang-kompos-biopori-halaman"
     },
+    {
       "slug": "kolam-lobster-di-halaman",
       "topic": "Backyard redclaw crayfish (Cherax quadricarinatus) framed tarpaulin pond (Editorial v10 / Visual v6 reproduction of kolam-lobster-air-tawar): bare-yard build, inward rim escape barrier, paranet midday shade, stacked PVC molting shelters, screened rain overflow, overhead-suspended aeration, screened bottom drain flush, nighttime predator net lid, and first weighed 3 kg harvest",
       "board": "budidaya-di-halaman",
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-lobster-di-halaman"
+    },
+    {
+      "slug": "kolam-patin-di-halaman",
+      "topic": "Backyard deep-walled Pangasius catfish (Pangasianodon hypophthalmus) framed tarpaulin pond: bare-yard low build, 1 m frame and 80 cm deep column against startle reflex, paranet midday shade, measured floating pellets, bottom fine-bubble aeration, 80 cm screened rain overflow, post-rain dolomite pH buffer, bottom sludge drain valve, gentle waring harvest and first weighed 20 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kolam-patin-di-halaman"
     }
   ]
 }
