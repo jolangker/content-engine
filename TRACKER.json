@@ -571,6 +571,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/bak-ternak-guppy-halaman"
+    },
+    {
+      "slug": "kebun-melon-planterbag-halaman",
+      "topic": "Backyard trellised planter-bag melon garden (Cucumis melo, Related backyard builds pillar): 6 planter bags with loose husk-compost mix, bamboo trellis and vine ties, arched clear UV plastic rain canopy, side-shoot pruning (wiwil), morning hand-pollination, hanging fruit slings, breathable fruit wraps (brongsong) with attractant bottle trap, rice-husk mulch and steady root watering, through to weighed Day-70 10 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kebun-melon-planterbag-halaman"
     }
   ]
 }
