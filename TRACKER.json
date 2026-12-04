@@ -611,6 +611,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-patin-di-halaman"
+    },
+    {
+      "slug": "kolam-ikan-gabus-di-halaman",
+      "topic": "Backyard stacked concrete-block (batako) tarpaulin pond for striped snakehead (Channa striata): bare-yard build, lowered freeboard and framed mesh jump lid, floating water hyacinth shade/shelter, floating PVC corral ring restoring open surface breathing, high-protein floating pellets, screened rain overflow, size-grading waring divider, bottom sludge drain valve and first weighed 10 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kolam-ikan-gabus-di-halaman"
     }
   ]
 }
