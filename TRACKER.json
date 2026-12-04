@@ -619,6 +619,15 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/bak-kultur-kutu-air-halaman"
+    },
+    {
+      "slug": "bak-pemijahan-mas-koki",
+      "topic": "Backyard goldfish (Carassius auratus) spawning and nursery station (Hatchery and stock pillar): bare-yard round tub build, floating water-hyacinth root egg catcher and separate hatching tub, gentle fine-bubble egg aeration, Day-4 strained live kutu air micro-feed, bamboo-paranet shade roof, fine-mesh screened rain overflow, air-driven sponge filter with overnight aged water, white-bowl size sorting into grow-out basin, and first counted 100-fish oxygen-bag harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/bak-pemijahan-mas-koki",
+      "updated": "2026-12-04"
     }
   ]
 }
