@@ -1,12 +1,14 @@
 ---
 name: Kaset Pendaki
-version: 2
+version: 3
 status: approved
+medium: 3d-threejs
+provenance: "shortform-board/templates/low-poly (adapted from https://github.com/artemnovitckii/claude-animation-skills, MIT; see assets/LICENSE-UPSTREAM.txt)"
 visualMedium:
-  lock: 2D chiaroscuro noir ink-wash and part-anchored cross-hatching viewed through recovered 2000s Hi8 / MiniDV NightShot camcorder playback with warm amber basecamp contrast and forensic pause-zoom field notes
-  construction: deterministic Canvas 2D reusable kit (MarkKit + MotionKit) with tapered flexible-nib ink contours, part-anchored directional hatching, multi-layer inhabited forest/basecamp/tent environments, articulated 2-bone IK hiker limbs, lagged follow-through cloth/vapor/bulb physics, and tactile analog PAMALI LERENG field-note slips
-  camera: full 30fps smooth evaluation via MotionKit.createCamera2D (caption-safe focusBottomY clamp >= 60px above captions), 3-plane parallax (1.0:1.08:1.16), deterministic handheld breathe, velocity-handoff trail pans, damped impulse freeze jolts, and 8 cross-composited analog transitions (T01-T08)
-  exclusions: flat untextured geometric silhouettes, generic neon-bordered dark UI boxes, scale(0) card pop-ins, gore or rubber monsters, screaming jumpscares, fake FPS/BPM/slide-deck counters, full-screen banding linear gradients, 3D renders
+  lock: "3D PS1/N64 retro low-poly Three.js WebGL rendered internally at 360x640 (3x nearest-neighbor upscale) with vertex-snap wobble and 15-bit Bayer dithering, adapted to recovered 2000s NightShot Hi8 camcorder playback, warm basecamp amber contrast, and forensic pause-zoom field notes"
+  construction: "deterministic Three.js WebGL kit (assets/ps1-kit.js + assets/vendor/three.module.js) with flatShading low-poly primitives, ps1() vertex-snap + 4x4 Bayer 15-bit dither shader patch, 16-64px NearestFilter procedural pixel textures, 5x7 bitmap diegetic signs, and a crisp 1080x1920 2D overlay layer for Hi8 HUD, projected red forensic brackets, tactile PAMALI LERENG field-note slips, and captions"
+  camera: "full 30fps deterministic PerspectiveCamera (fov 50-54, tight linear fog matching night/amber backdrop) driven purely by HyperFrames seek time t, slow handheld camcorder breathe, OTS trail tracking, passing foreground pine/mist wipes, damped freeze-jolt optical zoom on II PAUSED, and analog transitions (T01-T08)"
+  exclusions: "smooth modern PBR shading, anti-aliased high-poly renders, bloom or post-processing glow, gore or rubber monsters, screaming jumpscares, generic neon-bordered dark UI boxes, scale(0) card pop-ins, fake FPS/BPM/slide-deck counters"
 colors:
   nightVoid: "#050906"
   phosphorDeep: "#0B140D"
@@ -46,9 +48,14 @@ typography:
     fontWeight: 600
     fontSize: 48px
     lineHeight: 1.28
+  diegeticSign:
+    fontFamily: Bitmap5x7
+    fontWeight: 700
 spacing:
   unit: 8px
   frame: 1080x1920
+  internalRender: 360x640
+  upscaleFactor: 3
   safeMarginX: 64px
   hudTopY: 72px
   scrubberY: 1412px
@@ -68,110 +75,81 @@ components:
   heroFraming:
     referenceCanvas: 1080x1920
     usableStage: "x=64..1016, y=150..1380"
-    occupancyTarget: "45-68% of frame height for primary character, elder, landmark, or locked anomaly"
-    captionClearance: "at least 60px above y=1460 (enforced by MotionKit.createCamera2D focusBottomY)"
+    occupancyTarget: "45-68% of frame height for primary hiker, elder, landmark, or locked anomaly"
+    captionClearance: "at least 60px above y=1460"
 ---
 
-# Kaset Pendaki — visual specification v2
+# Kaset Pendaki — visual specification v3 (Low-Poly PS1 3D)
 
-Reusable visual system for fictional Indonesian mountain-hiking horror told as recovered 2000s NightShot Hi8/MiniDV camcorder tapes paired with warm basecamp amber contrast and forensic `II PAUSED` / `PAMALI LERENG` field-note analysis.
+Reusable visual system for fictional Indonesian mountain-hiking horror built on the `low-poly` PS1 retro 3D template (`shortform-board/templates/low-poly`), adapted to **Kaset Pendaki**'s recovered 2000s NightShot Hi8 phosphor-green palette, warm basecamp amber contrast, and forensic `II PAUSED` / `PAMALI LERENG` field-note analysis.
 
-## 1. Physical mark-making hand (`MarkKit` + `MotionKit`)
+Reusable 3D kit and scenes: [assets/ps1-kit.js](assets/ps1-kit.js), [assets/ps1-scenes.js](assets/ps1-scenes.js), vendored Three.js in [assets/vendor/](assets/vendor/), upstream MIT attribution in [assets/LICENSE-UPSTREAM.txt](assets/LICENSE-UPSTREAM.txt), static studies in [style-board.html](style-board.html) -> [style-board.png](style-board.png), and playable pilot in [motion-preview/index.html](motion-preview/index.html) -> [motion-preview.mp4](motion-preview.mp4).
 
-**Kaset Pendaki** uses a **Noir Chiaroscuro Ink-Wash + 2000s NightShot Hi8** hand anchored across four axes via vendored [mark-making.js](assets/procedural-kit/mark-making.js) (`window.MarkKit`) and [motion-kit.js](assets/procedural-kit/motion-kit.js) (`window.MotionKit`) so scenes never collapse into flat geometric vector shapes:
+## 1. Reusable 3D treatment (PS1 Low-Poly + NightShot Hi8)
 
-| Axis | Kaset Pendaki v2 Standard |
+| Decision | Reusable direction |
 | --- | --- |
-| **Edge & nib character** | Bold chiaroscuro outer contours (`#0A100B`, `5–8px` at 1080p) accented by **tapered flexible-nib ink strokes** (`MarkKit.drawTaperedStroke`: `pressure: 0.40`, `wobble: 0.9`, `taperStart: 0.18`, `taperEnd: 0.35`) on jacket folds, carrier straps, gnarled tree bark, tent creases, hanging cords, and wispy mist/breath curls. |
-| **Tone, color & grounded lighting** | Hard two-tone NightShot IR flash shading (`#DCF0DA` overexposed highlight dropping abruptly into `#1E3022` shadow) reinforced by **part-anchored directional cross-hatching** (`MarkKit.buildAnchoredHatchLines` with local coordinates and stable integer `seed` per part so moving limbs/props carry their ink shading without shimmer), **grounded AO contact shadows** (`MotionKit.drawContactShadow`), and directional tungsten/IR light beams (`MotionKit.drawDappledLight`, radial flash cones—never flat full-screen banding linear gradients). Shifts between NightShot green, Basecamp amber, and cold dawn mist interpolate perceptually in **OKLCH** (`MotionKit.lerpOklch`). |
-| **Order of marks (self-drawing reveals)** | Forensic leader connectors (`MotionKit.createSpline` + `MarkKit.drawTaperedStroke(..., { progress })`), red boundary-cloth ties, headlamp sweeps, and title underlines draw progressively along their paths instead of fading in via generic `opacity: 0 -> 1`. |
-| **Multi-layer spatial depth** | Every environment stages 4–5 distinct depth layers with parallax (`1.0 : 1.08 : 1.16`): deep nocturnal ridge/pine silhouettes -> midground misty trunks/trail/props -> translucent mist or flysheet veil -> hero hiker/elder/anomaly -> foreground framing foliage, analog CRT scanlines (`6px` pitch, `18–24%` dark), subtle baked grain, and radial lens vignette. |
+| **Form** | Chunky PS1/N64 low-poly silhouettes built from boxes, cones, cylinders, and low-segment primitives (`4–8` radial segments) with `flatShading: true` so polygon facets catch IR flash and tungsten light crisply. Scene scale: `1 unit = 1 meter` (adult hiker `~1.70 m` tall, carrier pack `~0.75 m`, A-frame tent `~1.45 m` ridge height). |
+| **Materials** | `MeshLambertMaterial` and `MeshBasicMaterial` patched via `ps1(material)` in `assets/ps1-kit.js`: screen-space vertex snapping to the internal half-resolution grid (`vec2(180.0, 320.0)`) and 4x4 Bayer-matrix 15-bit colour dithering (`31.0` levels per RGB channel). Procedural canvas textures drawn at `16–64 px` with `NearestFilter` and `generateMipmaps = false` (pine bark, pine needles, mossy soil, timber planks, woven bamboo, tent flysheet, nylon carrier, windbreaker, peci, sarong). No PBR roughness/metalness reflections or smooth high-res maps. |
+| **Light and depth** | Two distinct motivated lighting moods with tight linear fog (`THREE.Fog(fogHex, near, far)`) matching `scene.background` so distant pines dissolve into oppressive darkness: (1) **NightShot IR mode** (`#050906` / `#0B140D` fog, `near: 2.2, far: 13.5`) lit by a camera-mounted cold phosphor-green IR flash (`#DCF0DA` / `#A6C2A7` `PointLight` + `SpotLight` headlamp cone) and minimal ambient (`#1E3022`), and (2) **Basecamp Amber mode** (`#12100D` fog, `near: 3.0, far: 16.0`) lit by a swaying warm tungsten hanging bulb (`#E2AA59` `PointLight`) with dark timber shadow fill (`#3B2618`). Grounded dark contact shadow discs under feet, boots, tables, and props. |
+| **Camera and movement** | `THREE.PerspectiveCamera` (`fov: 50–54`, aspect `360/640`, `near: 0.08, far: 60`) evaluated purely as a deterministic function of HyperFrames seek time `t` (`renderAt(t)` — zero `requestAnimationFrame`, zero `Math.random` per frame). Slow deliberate handheld camcorder breathe (`0.015–0.03 m`), OTS trail tracking behind the carrier pack, passing foreground pine trunks/mist for temporal wipes, restrained character motion (head turn, breath rise, swaying bulb, fluttering red cloth), and a damped tape-stop optical zoom (`fov` tighten + micro-jolt) on `II PAUSED`. |
+| **Finishing and annotations** | Render WebGL internally at `360 x 640` (`antialias: false`, `pixelRatio: 1`) and display at `1080 x 1920` via CSS `image-rendering: pixelated; image-rendering: crisp-edges`. No bloom or modern post-processing. Layer a crisp `1080 x 1920` 2D overlay canvas on top for subtle Hi8 scanlines (`6px` pitch, `14–18%` alpha), lens vignette, diegetic camcorder HUD (`● REC · SP` / `II PAUSED`, timecode, analog scrubber), 3D-projected `#D93B30` forensic brackets (`worldPos.project(camera)`), tactile `PAMALI LERENG` field-note slip, and `Plus Jakarta Sans` captions in `[64, 1460, 952, 230]`. Diegetic in-world signs (`POS 3`, `BASECAMP`) use the `5x7` bitmap pixel font baked onto low-res textures. |
 
-## 2. Inhabited environments, character craft & cultural specificity (`assets/kit.js`)
+### Core PS1 shader recipe (`assets/ps1-kit.js`)
 
-Flat single-color backdrops and primitive capsule characters are prohibited:
+Every scene material passes through `ps1(material)`:
+- **Vertex snap:** quantizes `gl_Position.xy / gl_Position.w` to `vec2(180.0, 320.0)` inside `#include <project_vertex>` for authentic PS1 vertex wobble.
+- **15-bit Bayer dither:** applies a 4x4 Bayer threshold matrix inside `#include <dithering_fragment>` and quantizes RGB to `31` levels per channel, giving NightShot fog gradients authentic retro banding and grit.
 
-1. **NightShot Mountain Trail & Camp (`#050906` → `#DCF0DA`):** Layered pine ridges, bark-hatched trunks, uneven mossy ground/stones, drifting mist veils, and motivated radial IR flash or headlamp cones. When staging a tent interior, draw translucent ribbed flysheet walls, ridge poles, center zipper seam, groundsheet gear, and a diffused exterior shadow cast through the fabric—never a lone flat triangle.
-2. **Basecamp Amber Contrast Mode (`#12100D` → `#E2AA59`):** Pre-hike warning scenes with local residents or *juru kunci* shift to warm tungsten porch/warung light so the human world contrasts starkly against the cold mountain. Populate the room with hatched timber wall planks, framed notice board/trail map, thermos, steaming coffee glass, hanging jacket, condensation window, and a gently swaying hanging bulb (`MotionKit.laggedFollowThrough`) casting soft dust-mote cones (`MotionKit.drawDappledLight`).
-3. **Articulated Indonesian Character Craft:** Semi-realistic 2D illustrated figures with recognizable local gear—50–60L carrier pack with rolled mat, buckle straps, hooded windbreaker/ponco, knit beanie or neck buff, headlamp strap, trekking pole; basecamp elders wear grounded local attire (*peci*, weathered jacket, draped sarong). Use **2-bone analytic IK** (`MotionKit.solveIK2Bone`) whenever hands hold flashlights, grip straps, point, or drop coins, and **lagged follow-through** (`MotionKit.laggedFollowThrough`) for wind-blown red boundary cloths (*kain merah*), breath vapor, and hanging cords.
-4. **Uncanny Restraint:** Supernatural presences remain still, human-proportioned, and partially obscured at the margin of the flash cone or through translucent mist/tent fabric—never cartoonish monsters, glowing neon ghosts, or gore.
+## 2. Inhabited 3D environments, character craft & cultural specificity
+
+Empty primitive planes and generic capsules are prohibited:
+
+1. **NightShot Mountain Trail & Camp (`#050906` -> `#DCF0DA`):** Layered low-poly pine groves with gnarled trunks and stacked conical needle tiers, uneven mossy dirt trail with scattered rocks, wooden `POS 3 · 2.640 MDPL` bitmap-font signpost, drifting low-poly mist planes, and a motivated camera IR flash or headlamp cone. Tent interiors stage an actual 3D A-frame shelter with translucent ribbed flysheet walls, ridge poles, center zipper seam, sleeping mat, lantern, and a dark human silhouette standing outside against the back wall.
+2. **Basecamp Amber Contrast Mode (`#12100D` -> `#E2AA59`):** Pre-hike warning scenes with local residents or *juru kunci* shift to warm tungsten porch/warung light so the human world contrasts starkly against the cold NightShot mountain. Populate the 3D porch with timber plank walls, bamboo railing, framed pixel-art mountain trail map poster, wooden table with metal thermos and steaming coffee glass, and a gently swaying overhead hanging bulb.
+3. **Low-Poly Indonesian Character Craft (`buildHiker`, `buildMbahJuruKunci`):** Chunky flat-shaded PS1 figures with unmistakable Indonesian hiking and local gear — 50–60L carrier pack with rolled foam sleeping mat strapped on top, hooded windbreaker jacket, knit beanie, headlamp unit on forehead with glowing lens, trekking boots; basecamp elders wear a black *peci*, weathered jacket, and patterned woven *sarong*.
+4. **Uncanny Restraint (`buildUncannyFigure`):** Supernatural presences remain motionless, human-proportioned, featureless dark silhouettes positioned at the outer edge of the IR flash cone, between deep pine trunks, or looming behind translucent tent fabric — never gore, glowing neon eyes, or cartoonish monsters.
 
 ## 3. Diegetic camcorder HUD, tactile `PAMALI LERENG` field-note card & `dom_lint.py` compatibility
 
-- **Canvas:** `1080 × 1920`, `30 fps` (vertical 9:16). Primary character, elder, landmark, or locked anomaly fills `45–68%` of frame height for instant legibility at `360–390px` phone width.
+- **Canvas stack:** `1080 x 1920` composition hosting `<canvas id="gl" width="360" height="640">` (CSS-scaled 3x with `image-rendering: pixelated`) beneath `<canvas id="hud" width="1080" height="1920">` (crisp 2D analog HUD, brackets, `PAMALI LERENG` slip, and captions).
 - **Intentional Diegetic Camcorder Chrome (Board Chrome Contract):**
-  - Top-left (`x = 64px, y = 72px`): Active recording indicator (`● REC · SP` in `#DCF0DA` with `#D93B30` blinking tally dot) OR playback freeze pill (`II PAUSED` with `#D93B30` border and red phosphor tint).
+  - Top-left (`x = 64px, y = 72px`): Active recording badge (`● REC · SP` in `#DCF0DA` with `#D93B30` blinking tally dot) OR playback freeze pill (`II PAUSED` with `#D93B30` border and red phosphor tint).
   - Top-right (`x = 1016px, y = 72px`): Context readout (`NIGHTSHOT`, `BASECAMP`, `2.640 MDPL`, or `ZOOM 2X · POS 3`) in `IBM Plex Mono 30px`.
   - Lower tape strip (`y = 1360–1422px`, over a grounded bottom scrim above the caption band): Date/timecode (`12 NOV 2003 · 02:18:44`) and thin analog scrubber (`#253828` track, `#D93B30` / `#E2AA59` progress fill, playhead dot).
-  - **Gate G5 (`dom_lint.py`) Compatibility:** Render diegetic camcorder HUD inside the `<canvas>` layer (or mark any DOM wrapper with `data-board-chrome` so `dom_lint.py` recognizes intentional camcorder chrome rather than false-positive `C4` metadata slop). **Never** include fake `FPS`, `BPM`, or `01 / 05` slide-deck counters anywhere. Expose non-caption readable text blocks (episode display title & `PAMALI LERENG` card text) via `window.TEXTS(t)` so `dom_lint.py` `readcheck` verifies continuous reading hold times (`>= 0.50s + 0.28s × words`).
-- **Forensic Pause & Tactile `PAMALI LERENG` Field-Note Slip (G3 Mechanic):**
-  - When the tape freezes on an anomaly, four crisp `#D93B30` forensic corner brackets (`stroke-width: 8px`) snap from `1.24×` → `1.0×` (`0.26s expo.out`) onto the target with a damped tape-stop camera jolt (`MotionKit.impulseTrain`).
-  - A **self-drawing tapered curved spline leader** (`MotionKit.createSpline` + `MarkKit.drawTaperedStroke`) grows from the bracket into a tactile **analog field-note index slip** (`#101611` at `96%` opacity with subtle paper grain, hatched left amber spine tab, notched top-right archival corner, double hairline inner rule, max width `804px`, strictly above `y = 1320px` without occluding the hero face or anomaly).
-  - **No `scale(0)` pops:** The field-note slip enters via **vertical clip-reveal + subtle oversize/edge settle (`1.04× -> 1.0×`, `0.32s power4.out`)** and holds dead still while read. Header uses `IBM Plex Mono 28px` uppercase in `#E2AA59` (`PAMALI LERENG · POS 3`); body uses `Plus Jakarta Sans 32–34px` in `#EEF6EE` with key warning phrase in `#E2AA59`.
+  - **Gate G5 (`dom_lint.py`) Compatibility:** Diegetic camcorder HUD renders on the 2D `<canvas id="hud">` layer (or any DOM chrome is tagged `data-board-chrome`). Never include fake `FPS`, `BPM`, or `01 / 05` slide-deck counters. Expose non-caption readable text blocks (episode display title & `PAMALI LERENG` slip) via `window.TEXTS(t)` so `dom_lint.py` `readcheck` verifies reading hold times (`>= 0.50s + 0.28s * words`).
+- **Forensic Pause & Tactile `PAMALI LERENG` Field-Note Slip:**
+  - On `II PAUSED`, four crisp `#D93B30` forensic corner brackets (`8px` stroke) snap (`1.24x -> 1.0x`, `0.26s expo.out`) onto the 3D anomaly's screen-projected bounding box (`worldPos.project(camera)`), accompanied by a damped tape-stop jolt.
+  - A self-drawing leader line grows from the bracket into a compact, non-blocking notched archival micro-slip (`#101611` at `84%` opacity, `9px` amber left spine tab, notched top-right corner, `<= 500 x 160px`, tucked cleanly in the lower-right safe zone above `y = 1320px` with 1–2 ultra-short lines `<= 8` words so it never covers the hero face or silhouette).
+  - **No `scale(0)` pops:** Enters via vertical clip-reveal + subtle settle (`1.03x -> 1.0x`) and holds dead still while read.
 
-## 4. Shot grammar & motion personality (*Atmospheric / Uncanny Camcorder*)
+## 4. Shot grammar & motion personality (*Atmospheric / Uncanny PS1 Camcorder*)
 
-Rotate shot scales across every episode (`max_same_shot_run <= 2`, `max_push_streak <= 2`):
-1. **Basecamp Amber Medium Shot:** Local resident / *juru kunci* beneath swaying tungsten porch bulb delivering the taboo.
-2. **Over-the-Shoulder Trail POV:** Camera follows behind a hiker's hatched carrier pack as the headlamp cone sweeps narrow forest pines and trail markers.
-3. **Close-Up Direct-Flash Reaction:** Tight framing on a hiker turning sharply toward the lens—wide eyes, drifting cold breath vapor, subtle uncanny silhouette at the margin of IR light.
-4. **Wide Ridge / Camp / Dawn Silhouette:** Small hikers or glowing tent walls in vast dark pines/savanna conveying scale, isolation, and cold morning aftermath.
-5. **Forensic `II PAUSED` Optical Zoom:** `1.16×–1.26×` caption-safe logarithmic push (`MotionKit.createCamera2D`) onto the frozen anomaly with red brackets and the `PAMALI LERENG` field-note slip.
-
-### Measured 30fps motion curves (`MotionKit`)
-
-| Role | Curve & Duration (30 fps) | Implementation Rule |
-| --- | --- | --- |
-| **Arrive (decelerate)** | `expo.out` / `power4.out`, `8–12 frames` (`0.26–0.40 s`) | Arrive from oversize (`1.08×–1.24× -> 1.0×`) or clip/edge momentum; **never `scale(0)`**. |
-| **Leave (accelerate)** | `power3.in` / `expo.in`, `6–8 frames` (`0.20–0.27 s`) | `40–50%` shorter than arrival; cut at peak speed or hand off via `MotionKit.velocityHandoff`. |
-| **Handheld & Camera2D** | `MotionKit.createCamera2D` (`power2.inOut`, `0.8–2.2 s`) + deterministic low-frequency breathe (`±6–9px`, `±0.35°`) | Enforce `focusBottomY` `>= 60px` above `y = 1460` caption top; 3-plane parallax `1.0 : 1.08 : 1.16`; never 3 consecutive push-ins. |
-| **Tape-Stop Freeze & Shock** | `MotionKit.impulseTrain` (`zeta = 0.72–0.82`, `omega = 26`) + 3-frame Hi8 tracking tear | Tactile mechanical jolt on `II PAUSED` lock or sudden head-snap; zero bounce on optical zoom (`zeta = 1.0`). |
-| **Reactive Atmosphere** | `MotionKit.track(...).derive(...)` + `laggedFollowThrough` | Lock IR spill intensity, mist drift, hanging bulb swing, breath puffs, and OKLCH color shifts to deterministic seek time `t`. |
-
-First visible motion lands within `0.6s`; no static hold exceeds `2.5s` (outside the final 3 seconds); trailing end hold `<= 3.5s`.
+Rotate shot scales across every episode (`max_same_shot_run <= 2`, `max_push_streak <= 2`, `first_motion <= 0.6 s`, `longest_static <= 2.5 s`):
+1. **Direct-Flash NightShot Close-Up (Hook):** Tight low-poly framing on a hiker turning sharply toward the camcorder's IR flash while a motionless 6th figure stands deep in the fog behind them.
+2. **Basecamp Amber Medium Shot:** *Juru kunci* seated at the warm wooden porch table beneath a swaying tungsten bulb delivering the local taboo.
+3. **Over-the-Shoulder Trail POV:** Camera tracks behind the hiker's carrier pack as their headlamp sweeps dark pine trunks and a fluttering red boundary cloth (*kain merah*).
+4. **Wide Ridge / Camp / Dawn Silhouette:** Distant hikers or glowing tent walls in heavy PS1 fog conveying isolation and cold morning aftermath.
+5. **Forensic `II PAUSED` Optical Zoom:** Smooth deterministic `fov` / dolly tighten onto the frozen 3D anomaly with projected red brackets and the `PAMALI LERENG` field-note slip.
 
 ## 5. Analog transition vocabulary (`T01`–`T08`) & anti-bias rules
 
-Cross-composite scene boundaries deterministically (`renderTransition` in `assets/kit.js`) across **four analog families (8 mechanics)** with zero unintended blank frames (`max_empty_frame_run <= 3`):
-- **Family A — Tape Transport:** `T01` *Hi8 Tracking-Tear Cut* (3–4 frame horizontal phosphor/red tear bars + brief 40% dip), `T02` *Tape-Stop Dip & Rewind Jolt* (vertical tape-slip jitter + quick mechanical lock into prior/next timestamp).
-- **Family B — Light & Optics:** `T03` *Headlamp / IR Flash-Wash Wipe* (sweeping bright phosphor light cone bridges outgoing and incoming trail shots), `T04` *NightShot Shutter / Iris Snap* (rapid circular optical aperture blink on tense turns).
-- **Family C — Camera Momentum:** `T05` *Velocity-Handoff Trail Whip-Pan* (`MotionKit.velocityHandoff` directional whip-pan carrying horizontal motion blur into the next angle), `T06` *Foreground Pine / Mist Wipe-By* (dark hatched tree trunk or thick fog bank sweeps across `y = 0..1460`).
-- **Family D — Forensic & Tone Shift:** `T07` *Warm-Amber ↔ NightShot OKLCH Cut* (clean perceptual tonal flip anchored by a 2-frame tape click seam), `T08` *Forensic `II PAUSED` Freeze-Lock Push* (live handheld motion halts abruptly with `impulseTrain` jolt into `1.22×` optical zoom + red brackets).
-
-**Anti-bias transition rules:**
-1. Never use the exact same transition ID (`T01`–`T08`) twice consecutively.
-2. Cap any single transition ID at most **3 uses** per episode (keeping `T01` purposeful rather than default wallpaper).
-3. Every episode of `>= 10` scenes must draw from at least **3 of the 4 families**.
+Episodes use at least 3 of 4 transition families (no back-to-back ID repeats, max 3 uses per ID, zero unintended blank frames):
+- **Tape Transport (`T01` Hi8 tracking-tear horizontal band shift, `T02` VHS static snow burst)** — scene/time jumps between trail and basecamp.
+- **Spatial / Occluder (`T05` headlamp flare wash, `T06` passing 3D foreground pine/mist wipe-by)** — continuous trail progression.
+- **Forensic Lock (`T07` IR exposure dip & snap, `T08` tape-stop jolt into `II PAUSED` freeze-lock)** — climax reveal.
+- **Atmospheric Dissolve (`T03` phosphor-to-amber color crossfade, `T04` fog-bank luminance dissolve)** — dawn aftermath and eerie pauses.
 
 ## 6. Typography, captions & audio discipline
 
-- **Display (`Oswald` 700, bundled in HyperFrames):** Punchy uppercase episode/tape titles (`72–84px`, `-0.01em`, `#DCF0DA` with dark shadow + progressive `#D93B30` underline). Lands cleanly and holds dead still while read.
-- **Timecode / HUD (`IBM Plex Mono` 600, bundled in HyperFrames):** Minimum `28–30px` at 1080p for crisp mobile legibility.
-- **Captions (`Plus Jakarta Sans` 600–700, bundled at `assets/fonts/PlusJakartaSans-Variable.ttf`):**
-  - Fixed lower band `[64, 1460, 952, 230]` over grounded `#050906` (`95%`) scrim, keeping all faces, scrubber, and pamali slips above `y = 1420px`.
-  - Short 1–2 line centered Indonesian spoken clauses (`48px`, `line-height: 1.28`), `#EEF6EE` base fill with key dramatic clauses highlighted in `#E2AA59` (pamali/basecamp) or `#EF7A70` (anomaly/warning). Never animate caption position while read.
-  - **Optional closing handle cue (~final 2 s):** When `ACCOUNTS.json` is non-empty, softly fade in the configured destination handle (`IBM Plex Mono 600`, `22px`, `#A6C2A7`, `y = 1716`) cleanly below the final caption line.
-- **Audio (`narration: "use"`, `bgm: "use"`, `sfx: "use"`):**
-  - Calm, low-voiced Indonesian male storyteller (`eleven_v4`, inheriting root `.env` default `CwhRBWXzGAHq8TQ4Fs17` via `AUDIO.json` `voice_id: null` until a dedicated board voice is chosen), conversational campfire pacing (`~2.0–2.4 words/sec`) with `0.3–0.6s` dread pauses before the `II PAUSED` turn.
-  - Integrated loudness `-15.5` to `-12.5 LUFS`, true peak `<= -0.5 dBTP`.
-  - Mix every SFX cue (tape transport click, Hi8 tracking glitch, low bass emphasis, mountain wind/crickets/footsteps) and ultra-restrained dark nocturnal bed (`-18` to `-28 dB` below voice, dipping right before the pause click) via `sound_design.json`; verify quiet scene cuts with `audio_boundaries.py` and `librosa` vocal-band SNR (`>= 3.0 dB`, severe `<-3 dB` masking `< 0.30 s`) via `sound_design.py --export`. Zero screaming jumpscares.
+- **Fonts:** `Oswald 700` (display hook title & thumbnail headline), `IBM Plex Mono 600` (HUD timecode, `II PAUSED`, `PAMALI LERENG` header), `Plus Jakarta Sans 500/600` (field-note body & captions), plus `Bitmap5x7` pixel font for diegetic 3D world signs.
+- **Captions:** Fixed lower band `[64, 1460, 952, 230]`, 1–2 short lines (`Plus Jakarta Sans 600`, `48px`, auto-fit within `952px`), `#EEF6EE` base with `#E2AA59` amber or `#EF7A70` red emphasis on key phrases, backed by `rgba(5, 9, 6, 0.95)` scrim.
+- **Audio:** Calm Indonesian storyteller narration (`AUDIO.json`, `-15.5..-12.5 LUFS`, `<= -0.5 dBTP`), frame-aligned tape/glitch/footstep/bass SFX from `media-use`, and ultra-restrained nocturnal mountain wind/tape-hum bed with pre-pause dip.
 
 ## 7. Episode thumbnail & Google Drive deliverable (Option A — Forensic NightShot Tape Frame)
 
-Every episode built on `Kaset Pendaki` MUST author a **fresh, standalone** `1080 × 1920` PNG thumbnail at `productions/<slug>/exports/thumbnail.png` (from an editable `productions/<slug>/video/thumbnail.html` source exported via [export-thumbnail.py](export-thumbnail.py) using [assets/thumbnail-kit.js](assets/thumbnail-kit.js)) and upload it to Google Drive under `<Root>/kaset-pendaki/<slug>/thumbnail.png` alongside `<slug>.mp4` and `CONTENT_PACKAGE.md` via `gdrive.py sync <slug> --graceful`. **Never extract or reuse a raw timestamp frame from the video.**
-
-**Canonical Option A Architecture (*Forensic NightShot Tape Frame*):**
-- **Noir NightShot Forest Stage (`#050906` → `#0B140D`):** Hatched dark pine silhouettes, layered mist, directional IR flash cone, subtle CRT scanlines, and soft vignette.
-- **Hero Close-Up + Locked Anomaly (`y = 660..1460`):** Tight high-contrast NightShot close-up of the anxious hiker hit by direct IR flash on the left/foreground, paired with one subtle uncanny detail or figure at the shadow edge on the right locked inside crisp `#D93B30` forensic brackets.
-- **Central `1:1` Safe Headline Stack (`y = 440..710`, strictly inside `y = 420..1500`):**
-  - Compact top-left `II PAUSED` red-bordered tape pill + `ZOOM 2X` mono cue anchored inside the top of the `1:1` crop.
-  - Bold 2-line `Oswald 700` uppercase headline (`88–104 px`, `#DCF0DA` with deep `#0A100B` contour/shadow) + one small tilted `#E2AA59` `PAMALI` archival stamp badge (`IBM Plex Mono 600` / `Oswald 700`, `#0A100B` text).
-- **9:16 Bottom Tape Teaser Strip (`y = 1560`, optional):** Thin dark-phosphor tape label strip with 2–4 word mountain/pos context (e.g., `KASET 04 · POS 3`), zero burned-in spoken subtitles, zero handle watermarks, and zero paragraph text.
-
-## 8. Assets & provenance
-
-- **Procedural kits (vendored locally):** [assets/procedural-kit/mark-making.js](assets/procedural-kit/mark-making.js) (`MarkKit`) and [assets/procedural-kit/motion-kit.js](assets/procedural-kit/motion-kit.js) (`MotionKit`).
-- **Reusable board kits:** [assets/kit.js](assets/kit.js), [assets/scenes.js](assets/scenes.js), [assets/thumbnail-kit.js](assets/thumbnail-kit.js), [assets/type.css](assets/type.css), [export-board.py](export-board.py), [export-thumbnail.py](export-thumbnail.py).
-- **Local font:** `assets/fonts/PlusJakartaSans-Variable.ttf` (SIL OFL 1.1, license at `assets/fonts/PlusJakartaSans-OFL.txt`).
-- **HyperFrames bundled fonts:** `Oswald` (700) and `IBM Plex Mono` (500, 600).
-- **Motion preview audio:** Reused single `eleven_v4` narration take (`motion-preview/.media/audio/voice/narration-4904379c627e0d16c866.mp3`) mixed deterministically via `motion-preview/audio/mix.py` with workspace bundled `.agents/skills/media-use/audio/assets/sfx/` (`click.mp3`, `glitch-1.mp3`, `glitch-3.mp3`, `impact-bass-1.mp3`) and synthesized nocturnal mountain wind/tape-hum bed (`motion-preview/sound_design.json`).
+Every episode authors a fresh, standalone `1080 x 1920` Option A **Forensic NightShot Tape Frame** thumbnail (`video/thumbnail.html` -> `exports/thumbnail.png`, never a raw video-frame grab):
+- Dedicated PS1 3D NightShot close-up render of the hiker + subtle background anomaly locked in `#D93B30` forensic brackets,
+- Top `II PAUSED` + `ZOOM 2X` camcorder HUD,
+- 2-line `Oswald 700` headline + tilted amber `PAMALI` archival stamp inside the central `1:1` safe zone (`y = 420..1500`),
+- Zero subtitles/captions.
