@@ -548,12 +548,21 @@
       "status": "complete",
       "path": "productions/lubang-kompos-biopori-halaman"
     },
+    {
       "slug": "kolam-lobster-di-halaman",
       "topic": "Backyard redclaw crayfish (Cherax quadricarinatus) framed tarpaulin pond (Editorial v10 / Visual v6 reproduction of kolam-lobster-air-tawar): bare-yard build, inward rim escape barrier, paranet midday shade, stacked PVC molting shelters, screened rain overflow, overhead-suspended aeration, screened bottom drain flush, nighttime predator net lid, and first weighed 3 kg harvest",
       "board": "budidaya-di-halaman",
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-lobster-di-halaman"
+    },
+    {
+      "slug": "rak-cacing-sutra-halaman",
+      "topic": "Backyard tiered shallow-tray thin-flow Tubifex (cacing sutra) recirculating culture rack: bare-yard build, continuous trickle circulation, anti-washout mesh baffles, paranet shade, rain overhang and overflow, fermented organic substrate replenishment, fine-mesh predator/debris screen, clean clump harvest and first measured harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/rak-cacing-sutra-halaman"
     }
   ]
 }
