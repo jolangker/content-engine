@@ -636,6 +636,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-ikan-gabus-di-halaman"
+    },
+    {
+      "slug": "rak-ulat-hongkong-halaman",
+      "topic": "Backyard 3-tier yellow mealworm (Tenebrio molitor) rearing rack (Feed and harvest pillar): bare-yard bran tray build, dry wheat-bran and chayote-slice hydration swap, sloped wide-eave shade roof, four-leg water ant moats, framed wire-mesh anti-gecko/mouse door, mesh-bottom beetle egg-drop separator box, 6-tray thinning, wire-mesh sieve frass-vs-mealworm harvest and first weighed 3 kg harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/rak-ulat-hongkong-halaman"
     }
   ]
 }
