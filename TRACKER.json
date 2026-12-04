@@ -595,6 +595,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/karung-lipat-jahe-merah"
+    },
+    {
+      "slug": "kandang-kelinci-pisah-urin",
+      "topic": "Backyard elevated bamboo-slat rabbit hutch (Oryctolagus cuniculus) with urine-manure separation: bare-yard build, spaced smooth bamboo floor slats, sloped urine-diverting under-tray to closed jerrycan, wall V-hay rack, hanging nipple drinker, shade roof and cool ceramic tile, wooden kindling nest box and rat wire, through to first weaned kit and bio-urine harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kandang-kelinci-pisah-urin"
     }
   ]
 }
