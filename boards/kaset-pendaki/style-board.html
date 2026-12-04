@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kaset Pendaki — Style Board v2</title>
+  <title>Kaset Pendaki — Style Board v3 (Low-Poly PS1 3D)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,6 @@
       --phosphor-wash: #445E48;
       --phosphor-lit: #A6C2A7;
       --flash-pale: #DCF0DA;
-      --ink-line: #0A100B;
       --alert-red: #D93B30;
       --alert-soft: #EF7A70;
       --pamali-amber: #E2AA59;
@@ -24,9 +23,7 @@
       --basecamp-warm: #5A3B27;
       --note-bg: #101611;
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       background: #060A07;
       color: #E7F2E7;
@@ -34,12 +31,7 @@
       padding: 40px 44px 48px;
       line-height: 1.45;
     }
-
-    .board {
-      max-width: 1600px;
-      margin: 0 auto;
-    }
-
+    .board { max-width: 1600px; margin: 0 auto; }
     .header {
       display: flex;
       justify-content: space-between;
@@ -48,7 +40,6 @@
       border-bottom: 1px solid rgba(166, 194, 167, 0.22);
       margin-bottom: 28px;
     }
-
     .kicker {
       font-family: "IBM Plex Mono", monospace;
       font-size: 13px;
@@ -57,7 +48,6 @@
       text-transform: uppercase;
       margin-bottom: 8px;
     }
-
     .title {
       font-family: "Oswald", sans-serif;
       font-size: 56px;
@@ -67,14 +57,12 @@
       color: var(--flash-pale);
       text-transform: uppercase;
     }
-
     .subtitle {
       margin-top: 8px;
       font-size: 16px;
       color: #B9CEBA;
-      max-width: 780px;
+      max-width: 840px;
     }
-
     .meta-right {
       text-align: right;
       font-family: "IBM Plex Mono", monospace;
@@ -85,7 +73,6 @@
       gap: 6px;
       align-items: flex-end;
     }
-
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -98,14 +85,13 @@
       font-weight: 600;
       letter-spacing: 0.06em;
     }
-
+    .section { margin-bottom: 30px; }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       margin-bottom: 14px;
     }
-
     .section-label {
       font-family: "IBM Plex Mono", monospace;
       font-size: 13px;
@@ -114,426 +100,280 @@
       text-transform: uppercase;
       color: var(--pamali-amber);
     }
+    .section-note { font-size: 13px; color: #93AB95; }
 
-    .section-note {
-      font-size: 13px;
-      color: #93AB95;
-    }
-
+    /* 5 Studies Grid */
     .studies-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 18px;
-      margin-bottom: 28px;
     }
-
     .study-card {
-      background: #0B120C;
-      border: 1px solid rgba(166, 194, 167, 0.2);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .study-card.thumb-card {
-      border-color: rgba(226, 170, 89, 0.45);
-      background: #10130E;
-    }
-
-    .study-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      color: var(--phosphor-lit);
-    }
-
-    .study-tag {
-      padding: 2px 7px;
-      border-radius: 4px;
-      background: rgba(68, 94, 72, 0.3);
-      color: var(--flash-pale);
-      font-weight: 600;
-    }
-
-    .study-tag.amber {
-      background: rgba(226, 170, 89, 0.2);
-      color: var(--pamali-amber);
-    }
-
-    .study-tag.red {
-      background: rgba(217, 59, 48, 0.22);
-      color: var(--alert-soft);
-    }
-
-    .phone-frame {
-      width: 100%;
-      aspect-ratio: 9 / 16;
+      background: #0C130E;
+      border: 1px solid rgba(166, 194, 167, 0.22);
       border-radius: 8px;
       overflow: hidden;
-      border: 1px solid rgba(220, 240, 218, 0.15);
+      display: flex;
+      flex-direction: column;
+    }
+    .study-card img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+      image-rendering: pixelated;
       background: #050906;
     }
-
-    .phone-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
+    .study-meta {
+      padding: 12px 14px 14px;
+      border-top: 1px solid rgba(166, 194, 167, 0.14);
     }
-
-    .study-desc {
-      font-size: 12.5px;
-      color: #B9CEBA;
-      line-height: 1.42;
-    }
-
-    .study-desc strong {
-      color: #EEF6EE;
-    }
-
-    .spec-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 1.05fr 1.25fr;
-      gap: 18px;
-      margin-bottom: 18px;
-    }
-
-    .panel {
-      background: #0B120C;
-      border: 1px solid rgba(166, 194, 167, 0.2);
-      border-radius: 12px;
-      padding: 18px 20px;
-    }
-
-    .panel-title {
+    .study-tag {
       font-family: "IBM Plex Mono", monospace;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-size: 11px;
       color: var(--pamali-amber);
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .swatches {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px 14px;
-    }
-
-    .swatch {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .chip {
-      width: 34px;
-      height: 34px;
-      border-radius: 7px;
-      border: 1px solid rgba(220, 240, 218, 0.24);
-      flex-shrink: 0;
-    }
-
-    .sw-name {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #EEF6EE;
-    }
-
-    .sw-hex {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: #93AB95;
-    }
-
-    .type-row {
-      padding-bottom: 11px;
-      margin-bottom: 11px;
-      border-bottom: 1px solid rgba(166, 194, 167, 0.14);
-    }
-
-    .type-row:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      border-bottom: none;
-    }
-
-    .type-meta {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      color: #93AB95;
       margin-bottom: 4px;
     }
-
-    .sample-display {
-      font-family: "Oswald", sans-serif;
-      font-size: 32px;
+    .study-title {
       font-weight: 700;
+      font-size: 15px;
       color: var(--flash-pale);
-      letter-spacing: 0.01em;
-      line-height: 1.08;
-    }
-
-    .sample-mono {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--pamali-amber);
-    }
-
-    .sample-caption {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: #EEF6EE;
-    }
-
-    .hand-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .mini-box {
-      background: rgba(16, 22, 17, 0.85);
-      border: 1px solid rgba(166, 194, 167, 0.16);
-      border-radius: 8px;
-      padding: 10px 12px;
-    }
-
-    .mini-head {
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--alert-soft);
       margin-bottom: 4px;
-      text-transform: uppercase;
     }
-
-    .mini-head.amber {
-      color: var(--pamali-amber);
-    }
-
-    .mini-body {
+    .study-desc {
       font-size: 12px;
-      color: #BFD3C0;
+      color: #A5BBA7;
       line-height: 1.4;
     }
 
-    .trans-strip {
+    /* Two-column specs */
+    .spec-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
     }
-
-    .trans-card {
-      background: #0B120C;
-      border: 1px solid rgba(166, 194, 167, 0.18);
-      border-radius: 10px;
-      padding: 12px 14px;
+    .panel {
+      background: #0C130E;
+      border: 1px solid rgba(166, 194, 167, 0.2);
+      border-radius: 8px;
+      padding: 18px 20px;
     }
-
-    .trans-fam {
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+    .swatch {
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #080E0A;
+    }
+    .swatch-color { height: 50px; }
+    .swatch-info { padding: 7px 8px; }
+    .swatch-name { font-size: 11px; font-weight: 600; color: #E4F1E5; }
+    .swatch-hex {
       font-family: "IBM Plex Mono", monospace;
       font-size: 11px;
-      color: var(--pamali-amber);
-      font-weight: 600;
-      margin-bottom: 4px;
+      color: #8CA68E;
     }
 
-    .trans-items {
-      font-size: 12px;
-      color: #C7D9C8;
-      line-height: 1.42;
-    }
-
-    .footer {
+    .type-row {
       display: flex;
       justify-content: space-between;
-      padding-top: 14px;
-      border-top: 1px solid rgba(166, 194, 167, 0.16);
-      font-family: "IBM Plex Mono", monospace;
-      font-size: 11.5px;
-      color: #829B84;
+      align-items: baseline;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(166, 194, 167, 0.14);
     }
+    .type-row:last-child { border-bottom: none; }
+    .type-sample-display {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: var(--flash-pale);
+      letter-spacing: -0.01em;
+    }
+    .type-sample-mono {
+      font-family: "IBM Plex Mono", monospace;
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--pamali-amber);
+    }
+    .type-sample-body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: #EEF6EE;
+    }
+    .type-meta {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: #8CA68E;
+      text-align: right;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .rule-card {
+      background: #0C130E;
+      border: 1px solid rgba(166, 194, 167, 0.18);
+      border-left: 3px solid var(--pamali-amber);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+    .rule-head {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--pamali-amber);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .rule-body { font-size: 13px; color: #C2D5C3; line-height: 1.42; }
   </style>
 </head>
 <body>
   <div class="board">
-    <header class="header">
+    <div class="header">
       <div>
-        <div class="kicker">CREATIVE BOARD · EDITORIAL V2 &amp; VISUAL V2 · MARKKIT + MOTIONKIT</div>
-        <h1 class="title">KASET PENDAKI</h1>
-        <p class="subtitle">Fiksi horor pendakian gunung Nusantara · Chiaroscuro Noir Ink-Wash &amp; 2000s NightShot Hi8 · Kontras Basecamp Amber · Mekanik Forensic II PAUSED &amp; Catatan Lapangan Pamali</p>
+        <div class="kicker">SHORTFORM BOARD · REVAMP V3 · TEMPLATE SEED: LOW-POLY (PS1 3D)</div>
+        <div class="title">KASET PENDAKI</div>
+        <div class="subtitle">
+          Horor pendakian fiktif berbasis pamali Nusantara dalam render 3D PS1/N64 low-poly (360×640 3× pixel upscale, vertex-snap wobble, 15-bit Bayer dither) yang di-adapt ke palet NightShot Hi8 + Basecamp Amber &amp; kartu forensik PAMALI LERENG.
+        </div>
       </div>
       <div class="meta-right">
-        <div class="status-pill" style="border-color: var(--phosphor-lit); background: rgba(166, 194, 167, 0.14); color: var(--flash-pale);">APPROVED · EDITORIAL V2 &amp; VISUAL V2</div>
-        <div>Format: 1080×1920 (9:16) · 30 fps · Speed 1.0x</div>
-        <div>Durasi: 60–90 dtk (Kontrak 60–95) · 10–18 adegan</div>
-        <div>Gate: DOM Lint + Jury &gt;= 7.0 + Drive Archive</div>
+        <div class="status-pill">APPROVED · V3</div>
+        <div>1080×1920 (360×640 × 3) · 30 FPS · THREE.JS</div>
+        <div>boards/kaset-pendaki</div>
       </div>
-    </header>
-
-    <div class="section-head">
-      <div class="section-label">5 STUDI KOMPOSISI INDEPENDEN (1080×1920 RENDER ASLI DARI KIT V2)</div>
-      <div class="section-note">Bukan urutan episode tetap — menampilkan rentang pencahayaan, kedalaman 5-lapis, fisik MarkKit/MotionKit, &amp; standar Thumbnail Opsi A</div>
     </div>
 
-    <section class="studies-grid">
-      <article class="study-card">
-        <div class="study-top">
-          <span>STUDI A · HOOK REAKSI</span>
-          <span class="study-tag">NightShot REC</span>
+    <div class="section">
+      <div class="section-head">
+        <div class="section-label">01 · FIVE INDEPENDENT 1080×1920 3D PS1 STUDIES (ILLUSTRATIVE COPY)</div>
+        <div class="section-note">Actual Three.js WebGL renders with ps1() shader, 16–64px NearestFilter textures &amp; 2D Hi8 HUD overlay</div>
+      </div>
+      <div class="studies-grid">
+        <div class="study-card">
+          <img src="studies/hook.png" alt="Hook NightShot" />
+          <div class="study-meta">
+            <div class="study-tag">Study 01 · Hook</div>
+            <div class="study-title">Direct-Flash NightShot</div>
+            <div class="study-desc">Hiker close-up + POS 3 bitmap sign + 6th silhouette half-hidden in PS1 fog.</div>
+          </div>
         </div>
-        <div class="phone-frame"><img src="studies/hook.png" alt="Studi A Hook Reaksi" /></div>
-        <p class="study-desc"><strong>Hook 0–4,8 dtk.</strong> Pendaki diterpa flash IR + <em>cross-hatching</em> jaket, tangan 2-bone IK mencengkeram tali carrier, &amp; sosok samar di tepi kabut.</p>
-      </article>
-
-      <article class="study-card">
-        <div class="study-top">
-          <span>STUDI B · BASECAMP</span>
-          <span class="study-tag amber">Amber Contrast</span>
+        <div class="study-card">
+          <img src="studies/basecamp.png" alt="Basecamp Amber" />
+          <div class="study-meta">
+            <div class="study-tag">Study 02 · Context</div>
+            <div class="study-title">Basecamp Amber Porch</div>
+            <div class="study-desc">Mbah Juru Kunci (peci &amp; sarong) under swaying tungsten bulb, thermos &amp; coffee.</div>
+          </div>
         </div>
-        <div class="phone-frame"><img src="studies/basecamp.png" alt="Studi B Basecamp Amber" /></div>
-        <p class="study-desc"><strong>Kontras dunia aman.</strong> Mbah penjaga pos di bawah bohlam ayun (<em>laggedFollowThrough</em>), meja termos-kopi beruap, &amp; jendela hutan malam.</p>
-      </article>
-
-      <article class="study-card">
-        <div class="study-top">
-          <span>STUDI C · POV JALUR</span>
-          <span class="study-tag">2.640 MDPL</span>
+        <div class="study-card">
+          <img src="studies/trail-pov.png" alt="Trail POV" />
+          <div class="study-meta">
+            <div class="study-tag">Study 03 · Trail POV</div>
+            <div class="study-title">OTS Carrier &amp; Kain Merah</div>
+            <div class="study-desc">Over-the-shoulder headlamp cone illuminating red boundary cloth in fog.</div>
+          </div>
         </div>
-        <div class="phone-frame"><img src="studies/trail-pov.png" alt="Studi C POV Jalur" /></div>
-        <p class="study-desc"><strong>Variasi skala shot.</strong> POV belakang carrier 60L, lengan IK tongkat trekking, sorot headlamp, &amp; kain merah penanda batas berkibar di dahan.</p>
-      </article>
-
-      <article class="study-card">
-        <div class="study-top">
-          <span>STUDI D · KLIMAKS</span>
-          <span class="study-tag red">II PAUSED</span>
+        <div class="study-card">
+          <img src="studies/pause-pamali.png" alt="II PAUSED Pamali" />
+          <div class="study-meta">
+            <div class="study-tag">Study 04 · Climax</div>
+            <div class="study-title">II PAUSED &amp; PAMALI Slip</div>
+            <div class="study-desc">3D-projected red brackets on exterior tent shadow + notched field-note slip.</div>
+          </div>
         </div>
-        <div class="phone-frame"><img src="studies/pause-pamali.png" alt="Studi D Klimaks Pause Pamali" /></div>
-        <p class="study-desc"><strong>Forensic lock + Pamali slip.</strong> Bayangan tembus flysheet tenda terkunci kurung merah, leader spline bertaper, &amp; catatan lapangan bersudut potong.</p>
-      </article>
-
-      <article class="study-card thumb-card">
-        <div class="study-top">
-          <span>THUMBNAIL · OPSI A</span>
-          <span class="study-tag amber">Cover 1080×1920</span>
+        <div class="study-card">
+          <img src="studies/thumbnail.png" alt="Option A Thumbnail" />
+          <div class="study-meta">
+            <div class="study-tag">Study 05 · Option A</div>
+            <div class="study-title">Forensic Tape Thumbnail</div>
+            <div class="study-desc">Standalone 1:1 safe-zone Oswald headline, PAMALI stamp, zero subtitles.</div>
+          </div>
         </div>
-        <div class="phone-frame"><img src="studies/thumbnail.png" alt="Thumbnail Opsi A Forensic NightShot" /></div>
-        <p class="study-desc"><strong>Fresh episode cover.</strong> Frame khusus (bukan raw grab): close-up flash + anomali terkurung merah, judul 2 baris di area aman 1:1, tanpa subtitle.</p>
-      </article>
-    </section>
+      </div>
+    </div>
 
-    <section class="spec-grid">
+    <div class="section spec-grid">
       <div class="panel">
-        <div class="panel-title">01 · PALET WARNA &amp; PERAN (OKLCH SHIFT)</div>
+        <div class="section-head">
+          <div class="section-label">02 · COLOR ROLES (NIGHTSHOT + BASECAMP AMBER)</div>
+          <div class="section-note">Quantized via 15-bit Bayer dither in WebGL</div>
+        </div>
         <div class="swatches">
-          <div class="swatch"><div class="chip" style="background:#050906"></div><div><div class="sw-name">Night Void</div><div class="sw-hex">#050906 · Gelap hutan</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#0B140D"></div><div><div class="sw-name">Phosphor Deep</div><div class="sw-hex">#0B140D · Alas NightShot</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#1E3022"></div><div><div class="sw-name">Phosphor Mid</div><div class="sw-hex">#1E3022 · Bayangan &amp; flysheet</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#445E48"></div><div><div class="sw-name">Phosphor Wash</div><div class="sw-hex">#445E48 · Jaket &amp; carrier</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#A6C2A7"></div><div><div class="sw-name">Phosphor Lit</div><div class="sw-hex">#A6C2A7 · Kabut &amp; HUD</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#DCF0DA"></div><div><div class="sw-name">Flash Pale</div><div class="sw-hex">#DCF0DA · Sorot wajah IR</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#D93B30"></div><div><div class="sw-name">Alert Red</div><div class="sw-hex">#D93B30 · REC, PAUSE, kain</div></div></div>
-          <div class="swatch"><div class="chip" style="background:#E2AA59"></div><div><div class="sw-name">Pamali Amber</div><div class="sw-hex">#E2AA59 · Basecamp &amp; slip</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#050906"></div><div class="swatch-info"><div class="swatch-name">Night Void</div><div class="swatch-hex">#050906</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#0B140D"></div><div class="swatch-info"><div class="swatch-name">Phosphor Deep</div><div class="swatch-hex">#0B140D</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#445E48"></div><div class="swatch-info"><div class="swatch-name">Phosphor Wash</div><div class="swatch-hex">#445E48</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#A6C2A7"></div><div class="swatch-info"><div class="swatch-name">Phosphor Lit</div><div class="swatch-hex">#A6C2A7</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#DCF0DA"></div><div class="swatch-info"><div class="swatch-name">Flash Pale</div><div class="swatch-hex">#DCF0DA</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#12100D"></div><div class="swatch-info"><div class="swatch-name">Basecamp Bg</div><div class="swatch-hex">#12100D</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#5A3B27"></div><div class="swatch-info"><div class="swatch-name">Timber Warm</div><div class="swatch-hex">#5A3B27</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E2AA59"></div><div class="swatch-info"><div class="swatch-name">Pamali Amber</div><div class="swatch-hex">#E2AA59</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#D93B30"></div><div class="swatch-info"><div class="swatch-name">Alert Red</div><div class="swatch-hex">#D93B30</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#101611"></div><div class="swatch-info"><div class="swatch-name">Note Card</div><div class="swatch-hex">#101611</div></div></div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">02 · TIPOGRAFI &amp; SKALA (1080×1920)</div>
-        <div class="type-row">
-          <div class="type-meta">Display · Oswald 700 · 72–84px (Bundled HyperFrames)</div>
-          <div class="sample-display">ORANG KEENAM DI POS 3</div>
+        <div class="section-head">
+          <div class="section-label">03 · TYPOGRAPHY STACK</div>
+          <div class="section-note">Local WOFF2 + Bitmap5x7</div>
         </div>
         <div class="type-row">
-          <div class="type-meta">Diegetic HUD &amp; Pamali Header · IBM Plex Mono 600 · 28–30px</div>
-          <div class="sample-mono">II PAUSED · 02:18:44 · PAMALI LERENG</div>
+          <div class="type-sample-display">ORANG KEENAM DI POS 3</div>
+          <div class="type-meta">Oswald 700 · 76px<br/>Hook &amp; Thumbnail</div>
         </div>
         <div class="type-row">
-          <div class="type-meta">Captions &amp; Slip Body · Plus Jakarta Sans 500–700 · 33–48px (OFL Local)</div>
-          <div class="sample-caption">“Begitu rekaman dijeda, bayangan di luar tenda itu tak pernah bergerak.”</div>
+          <div class="type-sample-mono">II PAUSED · PAMALI LERENG</div>
+          <div class="type-meta">IBM Plex Mono 600<br/>HUD &amp; Card Header</div>
+        </div>
+        <div class="type-row">
+          <div class="type-sample-body">Rombongan mereka cuma berlima.</div>
+          <div class="type-meta">Plus Jakarta Sans 600<br/>Captions [64,1460,952,230]</div>
         </div>
       </div>
-
-      <div class="panel">
-        <div class="panel-title">03 · PHYSICAL HAND (MARKKIT) &amp; GERAK (MOTIONKIT)</div>
-        <div class="hand-grid">
-          <div class="mini-box">
-            <div class="mini-head amber">Ink-Wash &amp; Hatch</div>
-            <div class="mini-body">Kontur bertaper (<em>drawTaperedStroke</em>) + <em>buildAnchoredHatchLines</em> per bagian agar tekstur ikut bergerak tanpa boil.</div>
-          </div>
-          <div class="mini-box">
-            <div class="mini-head amber">Caption-Safe Camera2D</div>
-            <div class="mini-body"><em>createCamera2D</em> mengunci <code>focusBottomY</code> &gt;= 60px di atas caption + paralaks 3 lapis (1.0 : 1.08 : 1.16).</div>
-          </div>
-          <div class="mini-box">
-            <div class="mini-head">Fisika &amp; Reveal</div>
-            <div class="mini-body"><em>impulseTrain</em> saat freeze lock, <em>solveIK2Bone</em> lengan, <em>laggedFollowThrough</em> kain/bohlam, nol <code>scale(0)</code>.</div>
-          </div>
-          <div class="mini-box">
-            <div class="mini-head">Audio &amp; Quality Gate</div>
-            <div class="mini-body">Narator <code>eleven_v4</code> tenang (-15,5..-12,5 LUFS), SFX kaset/hutan + SNR &gt;= 3 dB, <code>dom_lint</code> + <code>window.TEXTS</code>.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="section-head">
-      <div class="section-label">04 · KOSAKATA TRANSISI ANALOG (T01–T08 · ANTI-BIAS: MIN 3 KELUARGA, TANPA ULANG BERUNTUN)</div>
-      <div class="section-note">Cross-composited via <code>renderTransition</code> (nol blank frame, maks 2 push-in berturut-turut)</div>
     </div>
 
-    <section class="trans-strip">
-      <div class="trans-card">
-        <div class="trans-fam">FAMILY A · TAPE TRANSPORT</div>
-        <div class="trans-items"><strong>T01</strong> Hi8 Tracking-Tear Cut<br /><strong>T02</strong> Tape-Stop Dip &amp; Rewind Jolt</div>
+    <div class="section">
+      <div class="section-head">
+        <div class="section-label">04 · REUSABLE PS1 3D CRAFT &amp; MOTION CONTRACT</div>
+        <div class="section-note">Inherited by all episodes via frame.md &amp; CONTRACT.json</div>
       </div>
-      <div class="trans-card">
-        <div class="trans-fam">FAMILY B · LIGHT &amp; OPTICS</div>
-        <div class="trans-items"><strong>T03</strong> Headlamp / IR Flash-Wash Wipe<br /><strong>T04</strong> NightShot Shutter / Iris Snap</div>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-head">PS1 Shader &amp; Scale</div>
+          <div class="rule-body">Internal WebGL 360×640 (antialias: false, pixelRatio: 1) scaled 3× nearest-neighbor. Vertex snap to (180, 320) + 4×4 Bayer 15-bit dither.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">16–64px Textures</div>
+          <div class="rule-body">Procedural NearestFilter pixel textures (bark, pine, soil, timber, bamboo, sarong, ripstop tent, bitmap POS 3 sign). Zero PBR gloss or bloom.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">Deterministic Clock</div>
+          <div class="rule-body">Pure renderAt(t) bound to HyperFrames hf-seek. Tight linear fog hides distance; 3D worldPos.project(camera) locks red brackets to anomalies.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-head">Transitions &amp; Gate</div>
+          <div class="rule-body">T01 tracking tear, T06 foreground pine wipe-by, T08 freeze-jolt II PAUSED. Passes dom_lint, 7.0+ rubric, -15.5..-12.5 LUFS, Option A thumb.</div>
+        </div>
       </div>
-      <div class="trans-card">
-        <div class="trans-fam">FAMILY C · CAMERA MOMENTUM</div>
-        <div class="trans-items"><strong>T05</strong> Velocity-Handoff Trail Whip-Pan<br /><strong>T06</strong> Foreground Pine &amp; Mist Wipe-By</div>
-      </div>
-      <div class="trans-card">
-        <div class="trans-fam">FAMILY D · FORENSIC &amp; TONE</div>
-        <div class="trans-items"><strong>T07</strong> Amber ↔ NightShot OKLCH Cut<br /><strong>T08</strong> Forensic II PAUSED Freeze-Lock</div>
-      </div>
-    </section>
-
-    <footer class="footer">
-      <span>boards/kaset-pendaki · Revision: editorial v2 / visual v2 · Deliverables: MP4 + Option A Thumbnail + CONTENT_PACKAGE.md → Google Drive</span>
-      <span>Catatan: Seluruh nama pos, tanggal kaset, dan kutipan pada board bersifat fiktif-ilustratif.</span>
-    </footer>
+    </div>
   </div>
-
   <script>
-    (async () => {
-      await document.fonts.ready;
-      const imgs = Array.from(document.querySelectorAll("img"));
-      await Promise.all(
-        imgs.map((img) =>
-          img.complete
-            ? Promise.resolve()
-            : new Promise((res, rej) => {
-                img.onload = res;
-                img.onerror = rej;
-              })
-        )
-      );
-      window.__boardReady = true;
-    })();
+    Promise.all([
+      document.fonts.ready,
+      ...Array.from(document.images).map((img) =>
+        img.complete ? Promise.resolve() : new Promise((r) => { img.onload = r; img.onerror = r; })
+      ),
+    ]).then(() => { window.__boardReady = true; });
   </script>
 </body>
 </html>

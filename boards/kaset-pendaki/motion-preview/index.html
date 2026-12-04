@@ -28,17 +28,30 @@
         position: relative;
         width: 1080px;
         height: 1920px;
+        overflow: hidden;
       }
       .hf-font-display { font-family: "Oswald", sans-serif; font-weight: 700; }
       .hf-font-mono { font-family: "IBM Plex Mono", monospace; font-weight: 600; }
-      canvas#c {
-        display: block;
+      canvas#gl {
+        position: absolute;
+        left: 0;
+        top: 0;
         width: 1080px;
         height: 1920px;
+        display: block;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+      }
+      canvas#hud {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+        pointer-events: none;
       }
     </style>
-    <script src="assets/procedural-kit/mark-making.js"></script>
-    <script src="assets/procedural-kit/motion-kit.js"></script>
   </head>
   <body>
     <div
@@ -51,13 +64,24 @@
       data-height="1920"
     >
       <canvas
-        id="c"
+        id="gl"
+        class="clip"
+        width="360"
+        height="640"
+        data-start="0"
+        data-duration="19"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-layout-allow-overflow
+      ></canvas>
+      <canvas
+        id="hud"
         class="clip"
         width="1080"
         height="1920"
         data-start="0"
         data-duration="19"
-        data-track-index="0"
+        data-track-index="1"
         data-track-kind="graphics"
         data-layout-allow-overflow
       ></canvas>
@@ -66,36 +90,38 @@
         src="audio/pilot-mix.wav"
         data-start="0"
         data-duration="19"
-        data-track-index="1"
+        data-track-index="2"
         data-volume="1"
       ></audio>
     </div>
 
     <script type="module">
-      import { renderPilot, getPilotTexts } from "./assets/scenes.js";
+      import { createKasetEngine, getPilotTexts } from "./assets/ps1-scenes.js";
 
-      const canvas = document.getElementById("c");
-      const ctx = canvas.getContext("2d");
+      const glCanvas = document.getElementById("gl");
+      const hudCanvas = document.getElementById("hud");
+      let engine = null;
 
       window.__currentSeekT = 0;
       window.TEXTS = (t) => getPilotTexts(t);
 
       function renderAt(t) {
         window.__currentSeekT = Number(t) || 0;
-        renderPilot(ctx, window.__currentSeekT);
+        if (engine) engine.renderPilot(window.__currentSeekT);
       }
 
       window.__hf = window.__hf || {};
       window.__hf.buildReady = window.__hf.buildReady || {};
       window.__hf.buildReady.scene = (async () => {
         await Promise.all([
-          document.fonts.load('700 78px "Oswald"'),
+          document.fonts.load('700 76px "Oswald"'),
           document.fonts.load('600 30px "IBM Plex Mono"'),
+          document.fonts.load('500 32px "Plus Jakarta Sans"'),
           document.fonts.load('600 48px "Plus Jakarta Sans"'),
           document.fonts.load('700 48px "Plus Jakarta Sans"'),
-          document.fonts.load('500 33px "Plus Jakarta Sans"'),
         ]);
         await document.fonts.ready;
+        engine = createKasetEngine(glCanvas, hudCanvas);
         renderAt(0);
       })();
 
