@@ -548,12 +548,21 @@
       "status": "complete",
       "path": "productions/lubang-kompos-biopori-halaman"
     },
+    {
       "slug": "kolam-lobster-di-halaman",
       "topic": "Backyard redclaw crayfish (Cherax quadricarinatus) framed tarpaulin pond (Editorial v10 / Visual v6 reproduction of kolam-lobster-air-tawar): bare-yard build, inward rim escape barrier, paranet midday shade, stacked PVC molting shelters, screened rain overflow, overhead-suspended aeration, screened bottom drain flush, nighttime predator net lid, and first weighed 3 kg harvest",
       "board": "budidaya-di-halaman",
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-lobster-di-halaman"
+    },
+    {
+      "slug": "kandang-kelinci-pisah-urin",
+      "topic": "Backyard elevated bamboo-slat rabbit hutch (Oryctolagus cuniculus) with urine-manure separation: bare-yard build, spaced smooth bamboo floor slats, sloped urine-diverting under-tray to closed jerrycan, wall V-hay rack, hanging nipple drinker, shade roof and cool ceramic tile, wooden kindling nest box and rat wire, through to first weaned kit and bio-urine harvest",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/kandang-kelinci-pisah-urin"
     }
   ]
 }
