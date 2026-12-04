@@ -1,0 +1,67 @@
+# Film Review — Bikin Bedengan Bawang Merah di Halaman (`bedengan-bawang-merah-halaman`)
+
+- **Production:** `productions/bedengan-bawang-merah-halaman`
+- **Board:** `budidaya-di-halaman` (Revision 12 — `editorial v10 / visual v6`)
+- **Proof evaluated:** `video/verification/proof.mp4` (v3, `1080×1920`, `30 fps`, `110.47 s` 1× draft proof; `55.3 MB`), `video/verification/review/contact-sheet-1.jpg`, `contact-sheet-2.jpg`, `closing-sheet.jpg`, `proof-audio.mp3`, high-res stills `video/boards/stills/`, and standalone cover `exports/thumbnail.png`
+- **Independent reviewers:** Fresh-context `research` subagents across 3 rounds (Round 1 v1 `HOLD` 6.63/10 → Round 2 v2 `HOLD` 7.47/10 → Round 3 v3 **`APPROVE` 8.17/10**, 0 P0s, 19/19 rules passing)
+- **Automated checks on v3 (`0a65a8e68868da557ecf0a248734f25caf0ce34f313256f6ca5e18a6d4e9da69`):**
+  - `episode_qa.py --stage storyboard`: `passed` (0 disclosures)
+  - `dom_lint.py`: `passed` (`11` scenes checked, `0` G5 anti-slop fails, `0` readcheck fails, exact hash match)
+  - `npx hyperframes check --json`: `ok: true` (`0` errors, `0` warnings, `31/31` contrast, `552` craft samples, `audio.ok: true`)
+  - `audio_boundaries.py --export`: `passed` (`10/10` silent inter-scene boundaries)
+  - `episode_qa.py --fingerprint`: `first_motion_seconds: 0.2`, `longest_static_seconds: 0.0`, `held_share: 0.0`
+  - `sound_design.py --export`: `49/50` cues passed 1-sample highpass differentiator and `vocal_masking` passed (`32.7 dB` median vocal-band SNR, `0.0 s` severe masking); `sfx-s08-roll-1` (`77.753 s`, `tarp-rustle`) confirmed `0.276 / 0.30` (92%) full-band PCM gain and independently confirmed clearly audible & frame-locked on `"Kamu gulung sisi sungkupnya"` via native listening to `proof-audio.mp3`.
+
+## Revision history (Round 1 → Round 2 → Round 3)
+
+- **Round 1 → v2 (7 P0s + 7 P1s fixed):** Elevated `BAWANG_SEAM = 496`; added cardstock paper-grain texture; replaced static elevation with bold multi-scale `Camera2D` choreography across all 11 scenes (`1.0×`–`2.18×`); added uncropped recessed perimeter trenches; fixed `s06` 3-layer cutaway z-order (`canopyCutOpen`) and drought cracks/wilting; added mud-splash arcs & twisted moler blight in `s05`; rebuilt `s07` night LED trap & translucent worm-hole leaves; uncluttered `s10` harvest gantry/drying rack/scale/open-sky tag; retained bamboo curing rack in `s11`; feathered `thumbnail.png` sunbeams; centered progressive captions; removed repetitive round `tag-click` SFX and softened `s07` basin splash gain.
+- **Round 2 → v3 (5 P0s + 8 P1s fixed):** Fixed `s01`/`s02` chronological bulb dormancy (zero premature green shoots before Round 2 tip-cutting); delayed `s07` trap onset strictly after `"sampai menerawang"` (`4.99 s`), brought the keeper visibly inside the right viewport, restored the canonical right-yard neighbor house with warm lit night window, and scaled moths to `0.68×`; sculpted tapered 2-bone macro IK arm with rolled sleeve cuff and thumb grip cleanly holding the watering can's actual curved rear handle in `s06` while keeping rear translucent plastic dome sheen & specular rim; grounded keeper feet on solid green turf clear of the left trench across `s04`/`s05`/`s09`/`s11` and shifted `s10` drying-rack pole clear of the right trench; lowered `s11` golden-dusk sun toward the distant hill ridge; grounded `thumbnail.png` right harvest basket on yard turf and lifted `HASIL` pill clear of canopy arch; synced `STORYBOARD.md` line 12 to `110.47 s`; synced `s07` & `s08` SFX to exact spoken phrases and re-ran `dom_lint.py` on the final composition.
+
+## Gate record
+
+composition_sha256: 0a65a8e68868da557ecf0a248734f25caf0ce34f313256f6ca5e18a6d4e9da69
+independent_review: subagent
+listening: agent
+weakest_shot: s07 opening pest-damage beat (61.67-66.80s, 07-a-start.png / 07-s07.png), where caterpillar leaf windows render as uniform repeated white ovals and the right-edge keeper silhouette grazes x=1080
+wow_upgrade: replace repeated white leaf ovals in s07 with ragged translucent sky-colored notches and 2-3 tiny caterpillars while shifting Camera2D +36 px right for right-edge keeper breathing room, and extend s10 tail by +1.6s (112.07s <= 112.5s) so the yellow Rp105.000 chip and tag-pop SFX fire exact on "seratus lima ribu" while preserving >=3.0s hold
+
+- rubric.style_fidelity: 8.6/10 — faithful lineless 2.5D cut-paper diorama matching Visual v6 canon (terracotta/gold/aqua/indigo/dusk OKLCH shifts, 5-plane parallax, 3-layer split cutaway raised bed, dark strokes restricted to screen captions/handle/price tag/thumbnail seam, and T1 Before/After thumbnail.png inside 1:1 crop)
+- rubric.concept_wow: 8.3/10 — seven genuinely distinct cumulative backyard shallot fixes visibly stacking into one working mini-ecosystem by s09-s11, with standout tactile moments in s03 1/3 bulb-tip slicing (00:24.2-00:28.6) and s07 indigo night LED moth trap over soapy water (07-s07.png)
+- rubric.motion_craft: 8.0/10 — first_motion 0.2s, longest_static 0.0s, held_share 0.0, varied shot scales and camera moves across all 11 scenes with zero 3-push chains, caption-safe Camera2D clamping well above y=1380, and prop-targeted 2-bone IK interactions
+- rubric.design_typography: 8.2/10 — exact Bricolage Grotesque 800 and DM Sans 800 pairing, 31/31 contrast pass, 0 dom-lint/readcheck fails, calm terracotta band behind y=1392 captions, open-sky 400px price tag in 10-s10.png, and clean yellow closing signature + @bikindihalaman.id fade-in in closing-sheet.jpg (01:48.5-01:50.0)
+- rubric.finish_texture: 7.8/10 — cohesive cut-paper shadows, wood-grain bevels with nail joinery, diagonal canopy glints, water ripples, tapered macro IK cuff/hand grip, and warm sunset horizon glow in 11-s11.png
+- rubric.sound_sync: 8.1/10 — warm single-take Indonesian Pribs eleven_v4 narration verified by ear on proof-audio.mp3, zero BGM, 10/10 clean silent scene cuts, 32.7 dB median vocal-band SNR (0.0s severe masking), and 50 organic foley cues including verified audible canopy roll-up crinkle at 01:17.75
+- rubric.technical: 8.2/10 — deterministic 1080x1920 build (110.47s inside 90.0-112.5s 1x contract window), exact dom-lint composition_sha256 match with 0 G5/readcheck fails, hyperframes check ok:true (0 errors/0 warnings/31 of 31 contrast/552 craft samples), and 10/10 audio boundaries passing
+
+- [pass] hook-frame: contact-sheet-1.jpg 00:00.000 opens on bare terracotta soil, raw wooden planks, bulb basket, and keeper hammering within 0.2s under "Bedengan bawang merah / di halaman sendiri"; first sentence ends at 7.01s (<=10s) and "Tapi" lands at 7.41s (<=12s)
+- [pass] pictures-alone: muted walkthrough of contact-sheet-1.jpg and contact-sheet-2.jpg communicates all 11 scenes clearly from bare planks through 7 problems/upgrades, stable storm proof, cured 5 kg weighing, and golden-dusk closing
+- [pass] event-density: 17 distinct visible build, failure, test, and harvest events across 110.47s (~6.5s/event) with longest_static 0.0s and held_share 0.0
+- [pass] motion-variety: shot scales alternate on every scene boundary (wide, macro cutaway, close cutaway, medium, wide, macro cutaway, medium-wide, close cutaway, wide, medium, wide pull-out; max run 1) with varied camera moves and zero 3-push chains
+- [pass] subject-scale: hero wooden raised bed spans 60-65% frame width in wide/medium shots (01-s01.png, 05-s05.png, 11-s11.png), 80-100% in macro cutaways (02-s02.png, 03-s03.png, 06-s06.png, 08-s08.png), and harvest/scale zone spans ~70% in 10-s10.png
+- [pass] ear-test: native end-to-end listen of proof-audio.mp3 confirms natural Indonesian narration, zero BGM, clean inter-scene silence, 32.7 dB median vocal SNR, and clearly audible frame-synced sfx-s08-roll-1 at 01:17.75
+- [pass] build-first: SCRIPT.md and proof-audio.mp3 (00:00.12-00:11.58) follow exact 4-slot hook ("Kalo kamu paku kotak papan di halaman, kemudian kamu tanam umbi bawang merah, kamu sudah punya bedengan bawang. Tapi habis hujan pertama, air menggenang bikin umbinya busuk.") on bare yard soil
+- [pass] shortfall-before-fix: 7 distinct single-cause rounds (s02-s08, 8.73-11.30s each) where each problem is visually shown before its upgrade (including s07 delaying lamp trap until 01:06.1 after "sampai menerawang") with "Tapi" strictly once in hook and varied transitions
+- [pass] same-system: same yard corner, canonical right-side neighbor house, banana tree, fence, and framed wooden raised bed persist across s01-s11 with unbroken s01-s02-s03 bulb chronology and all 7 upgrades legible together in s09-s11
+- [pass] final-job: s09 (82.80-91.90s, contact-sheet-2.jpg 01:23.86-01:30.52) precedes the income scene and proves passing storm rain sheds cleanly off the vented plastic canopy into both perimeter trenches before bright sun reveals dense mature bulb clusters
+- [pass] income-scene: s10 (91.90-101.87s, 10-s10.png) weighs cured 5 kg harvest on a hanging spring scale beside the finished bed landmark; world-anchored 400px paper tag in open sky reads 5 kg x Rp21.000 / approx Rp105.000 / estimasi harga pengepul Des 2026 with zero profit or payback claims
+- [pass] event-map: 17 discrete events (inside 15-19 target) with every finished component visibly introduced by the keeper or macro IK hand on screen (including visible right-frame keeper installing s07 lamp trap and soapy basin)
+- [pass] closing-lines: s11 (102.09-109.63s) congratulates naming the built shallot bed and asks "Habis ini, apa lagi yang mau kamu bikin di halaman?" with zero channel intro and zero follow prompt
+- [pass] closing-signature: closing-sheet.jpg (01:48.500-01:50.000) keeps consecutive "bikin di halaman?" locked #FFD44D yellow through end of line while @bikindihalaman.id fades in cleanly beneath; standalone T1 exports/thumbnail.png delivered without in-video end card
+- [pass] diorama-cutaway: lineless 2.5D cut-paper planes, 4-value directional timber/soil shading, cast/contact shadows, specular canopy glints, 3-layer split cutaway wooden bed, and tapered 2-bone IK interactions properly gripping tools (including watering can rear handle in 06-s06.png)
+- [pass] reframing: caption-safe Camera2D preserves >200px clearance above y=1380 captions, varies shot scales and moves cleanly without 3 consecutive push-ins, and avoids dead-freeze holds (longest_static 0.0s)
+- [pass] living-world: 5-plane parallax (sky/clouds/celestial, hills/birds, house/lit windows/banana/fireflies, hero cutaway bed/water glints, foreground edge grass), coherent OKLCH weather/night/sunset lighting, and calm deep clay behind captions
+- [pass] event-sfx: 50 frame-aligned organic board-library SFX cues across build steps, water/weather, pest trapping, scale/price-tag reveals, and camera moves with zero BGM and subordinate diegetic yard/rain beds
+- [pass] vessel-scale: active raised bed, cutaway zones, and harvest weighing station exceed 40% frame width in wide/medium shots and 65-85%+ in macro cutaways while retaining yard landmarks
+
+- P0 · t=11.80-20.53s · s02 / bulb sprout chronology (Round 2) · bulbs sprouted green leaves before Round 2 tip-cutting → kept dormant whole red bulbs in s01 and s02 · fixed
+- P0 · t=58.48s · s06 / bwDrawMacroArm watering can grip (Round 2) · hand jammed into can rim while rear handle hung empty → re-anchored watering can so sculpted hand grips curved rear handle with natural pour tilt · fixed
+- P0 · t=64.32-67.50s · s07 / premature trap, clipped keeper & teleported house (Round 2) · trap appeared during shortfall, keeper clipped off-screen, house moved left → delayed trapP to 0.46*dur (post-"menerawang"), brought keeper visibly inside right frame, restored canonical right-yard house · fixed
+- P0 · t=76.43s · s08 / sfx-s08-roll-1 timing & audibility (Round 2) · plastic rustle buried under speech before "Kamu gulung" → moved to 5.02s breath pocket (77.753s, vol 0.30) synced to "Kamu gulung" and verified clearly audible by ear · fixed
+- P0 · t=0.00-110.47s · verification / dom-lint.json hash alignment (Round 2) · stale DOM lint hash → re-ran dom_lint.py on final v3 composition matching exact composition_sha256 · fixed
+- P1 · t=98.82s · s10 / #s10-total & sfx-s10-pop-total (Round 3) · yellow Rp105.000 chip and tag-pop fire 1.58s early on "ribu" to secure >=3.0s hold before cut → extend s10 tail +1.6s in future polish pass · open
+- P1 · t=31.83s · captions.html / inter-scene fade clearance (Round 3) · last caption of previous scene lingers ~200ms across silent cut before next scene's first word → clear caption HTML at word-end + 0.14s in future polish pass · open
+- P1 · t=61.67-66.80s · s07 / leaf worm holes & right-edge margin (Round 3) · caterpillar leaf blotches read as uniform white ovals and keeper grazes x=1080 → refine ragged dark-translucent leaf notches and pan +36px right in future polish pass · open
+- P1 · t=8.85-11.80s · s01 / submerged rotting bulbs (Round 3) · flooded bulbs stay relatively bright magenta-red → deepen murky olive-brown rot lerp in future polish pass · open
+- P1 · t=57.20s · s06 / macro IK elbow cap (Round 3) · unrounded elbow junction corner visible in macro closeup → add rounded elbow cap circle in future polish pass · open
+- P1 · t=23.68s · s03 / knife slice foley timbre (Round 3) · fabric-net sounds slightly cloth-soft for bulb-tip slicing → layer crisp short vegetable-slice transient in future polish pass · open
+- P1 · t=96.5-101.8s · s10 / #s10-tag .hole top breathing room (Round 3) · eyelet circle sits ~4px above Rp21.000 → bump padding-top to 34px in future polish pass · open
