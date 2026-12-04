@@ -34,7 +34,7 @@ Write valid UTF-8 JSON with two-space indentation. Make the narrow entry update,
 
 ## Production folder
 
-Use lowercase letters, numbers, and hyphens for the slug. Keep it stable if the display title changes. Inspect both the tracker and filesystem before assigning it: reuse the existing production for continuation, or choose a distinguishing suffix for a genuinely new production. Resolve target paths within the project root and keep writes inside the intended production folder.
+Use lowercase letters, numbers, and hyphens for the slug. Keep it stable if the display title changes. Inspect the local tracker, local filesystem, `origin/main`, and open PRs (via `python .agents/skills/shortform-production/scripts/topic_inventory.py`) before assigning a new slug: reuse the existing production for continuation, or choose a distinguishing suffix for a genuinely new production so concurrent PRs do not collide. Resolve target paths within the project root and keep writes inside the intended production folder.
 
 Create only files needed by the requested stage:
 
