@@ -611,6 +611,14 @@
       "stage": "drive_upload",
       "status": "complete",
       "path": "productions/kolam-patin-di-halaman"
+    },
+    {
+      "slug": "bak-kultur-kutu-air-halaman",
+      "topic": "Backyard twin-tub green-water Moina/Daphnia (kutu air) live-feed culture (Feed and harvest pillar): bare-yard build, sunlit fermented quail-manure green-water reactor bucket, paranet culture shade, slow-valve gentle aeration, sloped clear rain roof and fine-mesh overflow, mosquito-screen lid frame, corner sludge siphon, flashlight phototaxis and plankton-net harvest into 4 counted plastic cups",
+      "board": "budidaya-di-halaman",
+      "stage": "drive_upload",
+      "status": "complete",
+      "path": "productions/bak-kultur-kutu-air-halaman"
     }
   ]
 }
