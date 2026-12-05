@@ -1,40 +1,53 @@
 # Storage and state
 
-## Root tracker
+## Shared tracker database (Turso)
 
-`TRACKER.json` contains only two registries:
+The shared Turso (libSQL) database replaces `TRACKER.json` as the single source of truth for `boards` and `productions`, accessed via [tracker_db.py](../scripts/tracker_db.py) (zero pip dependencies; credentials load via `env_loader.py` from Doppler/`.env` using `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`).
 
-```json
-{
-  "boards": [],
-  "productions": []
-}
+Common commands:
+
+```bash
+python .agents/skills/shortform-production/scripts/tracker_db.py check
+python .agents/skills/shortform-production/scripts/tracker_db.py boards list
+python .agents/skills/shortform-production/scripts/tracker_db.py productions list --board <slug>
+python .agents/skills/shortform-production/scripts/tracker_db.py claim <slug> --owner <run-id> --board <board> --topic "<topic>"
+python .agents/skills/shortform-production/scripts/tracker_db.py claim <slug> --owner <run-id> --resume
+python .agents/skills/shortform-production/scripts/tracker_db.py heartbeat <slug> --owner <run-id>
+python .agents/skills/shortform-production/scripts/tracker_db.py productions update <slug> --stage <stage> --status <status> --owner <run-id>
+python .agents/skills/shortform-production/scripts/tracker_db.py release <slug> --owner <run-id>
 ```
 
-Read an existing file before editing it. Preserve other board and production entries and any user-maintained fields. Create this minimal shape if the tracker is missing and production work is requested. A parse error needs repair or clarification; do not replace an unreadable tracker with empty data.
+A board row contains `slug`, `status` (`draft`, `awaiting_review`, `approved`, `archived`), root-relative `path`, and `created_at`/`updated_at`. Existing approved boards are input data; production work does not mark a new board approved.
 
-A board entry contains `slug`, `status`, and root-relative `path`. Existing approved boards are input data; production work does not mark a new board approved.
-
-Each production uses one row with these fields:
+Each production row uses these fields:
 
 | Field | Meaning |
 | --- | --- |
-| `slug` | Stable folder identifier. |
+| `slug` | Primary key and stable folder identifier. |
 | `topic` | Human-readable topic; lets the next agent detect what has already been covered. |
-| `board` | Selected board slug, or `null` for sufficient direct creative guidance. |
+| `board` | Selected registered board slug, or `NULL` for sufficient direct creative guidance. |
 | `stage` | Actual stage: `brief`, `research`, `script`, `storyboard`, `audio`, `production`, `verification`, `preview`, `export`, `content_package`, or `drive_upload`. *(Legacy rows may retain historical `stage: "publishing"` untouched.)* |
 | `status` | Condition of that stage: `in_progress`, `awaiting_review`, `needs_revision`, `complete`, or `blocked`. |
 | `path` | Root-relative `productions/<slug>` path. |
+| `claimed_by` | Active agent/run/branch owner holding the execution lock (or `NULL` when unlocked). |
+| `claimed_at` | UTC ISO-8601 timestamp when the current claim started. |
+| `claim_expires_at` | UTC ISO-8601 lease expiry (default 180 minutes); expired leases can be taken over atomically via `claim --resume`. |
+| `created_at` / `updated_at` | UTC ISO-8601 audit timestamps. |
+
+### Topic claim and concurrency rules
+
+- **New production:** after topic selection and overlap check via `topic_inventory.py`, atomically claim the slug with `tracker_db.py claim <slug> --owner <agent-or-branch-id> --board <board> --topic "<topic>"`. Exit code `2` (`claim_conflict`) means another agent already created or claimed that slug — choose a distinct topic/slug instead of overwriting.
+- **Continuation:** lock the existing production with `tracker_db.py claim <slug> --owner <agent-or-branch-id> --resume`. If another agent holds an unexpired claim, stop and report the conflict unless the user explicitly authorizes `--force`.
+- **Long runs:** call `tracker_db.py heartbeat <slug> --owner <id>` (or pass `--owner` to `productions update`) to refresh the TTL.
+- **Automatic release:** updating `status` to `complete`, `awaiting_review`, or `blocked` automatically clears the execution lock unless `--keep-claim` is passed. Call `tracker_db.py release <slug> --owner <id>` if stopping early on an `in_progress` stage.
 
 `complete` describes the recorded stage. `stage: export` with `status: complete` denotes a verified final video export; `stage: content_package` with `status: complete` denotes that export plus its finished local content package; `stage: drive_upload` with `status: complete` denotes that all verified deliverables (`exports/*` + `CONTENT_PACKAGE.md`) were uploaded to Google Drive. Full productions finish at `drive_upload` by default; an export-only or `--until=content_package` request stops at its requested stage. A script-only request can end at `stage: script`, `status: complete`; the requested endpoint and any future work are recorded in the episode brief. A blocker (such as missing Google Drive credentials or a Drive upload failure) marks `status: blocked` and names the concrete cause and retry step in `EPISODE.md`; it does not erase valid local work.
 
-Keep pipeline rules in the skill and creative details in the board or production. Add no decisions, discussions, conventions, approval histories, or project configuration objects to the tracker.
-
-Write valid UTF-8 JSON with two-space indentation. Make the narrow entry update, preserve other entries, and verify JSON parsing and referenced folder existence afterward. If the file changed since it was read, reread and merge instead of overwriting the intervening update.
+Keep pipeline rules in the skill and creative details in the board or production. Add no decisions, discussions, conventions, approval histories, or project configuration objects to the tracker database.
 
 ## Production folder
 
-Use lowercase letters, numbers, and hyphens for the slug. Keep it stable if the display title changes. Inspect the local tracker, local filesystem, `origin/main`, and open PRs (via `python .agents/skills/shortform-production/scripts/topic_inventory.py`) before assigning a new slug: reuse the existing production for continuation, or choose a distinguishing suffix for a genuinely new production so concurrent PRs do not collide. Resolve target paths within the project root and keep writes inside the intended production folder.
+Use lowercase letters, numbers, and hyphens for the slug. Keep it stable if the display title changes. Inspect the shared tracker DB (including active topic claims), local filesystem, `origin/main`, and open PRs via `python .agents/skills/shortform-production/scripts/topic_inventory.py` before assigning a new slug, then claim it atomically with `tracker_db.py claim` so concurrent runs cannot collide. Reuse the existing production for continuation, or choose a distinguishing suffix for a genuinely new production. Resolve target paths within the project root and keep writes inside the intended production folder.
 
 Create only files needed by the requested stage:
 
@@ -74,4 +87,4 @@ When committing production work, include these records at their existing paths w
 - `video/STORYBOARD.md` and `video/REVIEW.md`.
 - `video/boards/storyboard.png`, the current composite image of the complete storyboard. Keep just this composite for new runs. Restored historical storyboard PNGs retain their original paths and stages.
 
-In `EPISODE.md`, keep the rationale for the selected hook, the feedback that led to material revisions, and the concise [Google Drive upload](drive-archive.md) summary (folder URL, folder ID, synced files/MD5, or blocker status) when synced. Drive upload adds no separate local JSON receipt and does not add extra fields to `TRACKER.json`. A fresh clone provides editorial context for planning and text revisions. Before continuing work that needs playback or rendering, verify the original composition and its assets are present and restore the full workspace from its saved copy if needed. Keep composition sources, individual storyboard stills, revision captures, audio, exports, and caches outside Git.
+In `EPISODE.md`, keep the rationale for the selected hook, the feedback that led to material revisions, and the concise [Google Drive upload](drive-archive.md) summary (folder URL, folder ID, synced files/MD5, or blocker status) when synced. Drive upload adds no separate local JSON receipt and does not add extra columns to the tracker DB. A fresh clone provides editorial context for planning and text revisions. Before continuing work that needs playback or rendering, verify the original composition and its assets are present and restore the full workspace from its saved copy if needed. Keep composition sources, individual storyboard stills, revision captures, audio, exports, and caches outside Git.

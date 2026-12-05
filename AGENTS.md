@@ -9,7 +9,7 @@ This workspace manages short-form content production. Communicate in natural Ind
 - [shortform-production](.agents/skills/shortform-production/SKILL.md) owns episode intake, stages, revisions, reviews, packaging, and Google Drive upload. Read [invocation](.agents/skills/shortform-production/references/invocation.md) for options, topic delegation, automation, stage caps, post-completion Git/PR handoff, or saved execution policies.
 - The project-local [hyperframes](.agents/skills/hyperframes/SKILL.md) consolidated contract owns video authoring, including kinetic type, data, maps, and overlays. Its task references and local `hyperframes-cli`, `hyperframes-registry`, and `media-use` skills own technical execution. Load references for the current operation.
 - Verified deliverables (`exports/*` + `CONTENT_PACKAGE.md`) are uploaded in the terminal `drive_upload` stage to Google Drive under `<Root>/<board-slug>/<production-slug>/` via `gdrive.py` ([Google Drive upload](.agents/skills/shortform-production/references/drive-archive.md)); publishing to social platforms is manual from those uploaded deliverables.
-- API scripts (`narration.py`, `gdrive.py`, `colab_runner.py`) load credentials via [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py): **Doppler REST API first** (`DOPPLER_TOKEN`, in-memory) with **per-key fallback to project root `.env`**.
+- API scripts (`tracker_db.py`, `narration.py`, `gdrive.py`, `colab_runner.py`) load credentials via [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py): **Doppler REST API first** (`DOPPLER_TOKEN`, in-memory) with **per-key fallback to project root `.env`**.
 - Project-specific skills belong in `.agents/skills/`.
 
 Keep installed HyperFrames skills (`hyperframes`, `hyperframes-cli`, `hyperframes-registry`, and `media-use`) unchanged so upstream updates can replace them safely. Put project-specific workflow, review, and presentation adaptations in `shortform-production` and its references, and pass them as run context when using HyperFrames.
@@ -22,7 +22,7 @@ Heavy compute workloads (HyperFrames render/snapshot/WebGL, Blender 5.2 LTS, `re
 
 ## State and storage
 
-Read [TRACKER.json](TRACKER.json), then the relevant board or production documents and latest feedback. Verify the files support their recorded state. The tracker contains only `boards` and `productions`; update the relevant entry after a stage transition or review. Detailed choices, feedback, and next actions belong in `DIRECTION.md` or `EPISODE.md`.
+Query the shared Turso tracker database via [tracker_db.py](.agents/skills/shortform-production/scripts/tracker_db.py) (`boards list`, `productions list`, `claim`, `heartbeat`, `release`, `productions update`), then read the relevant board or production documents and latest feedback. Verify the files support their recorded state. The database stores only the `boards` and `productions` registries (plus atomic topic claim/lock fields `claimed_by`, `claimed_at`, `claim_expires_at` so concurrent agents do not collide on the same slug or topic); update the relevant row after a stage transition or review. Detailed choices, feedback, and next actions belong in `DIRECTION.md` or `EPISODE.md`.
 
 Discussion and context-free invocation stay in conversation until a concrete board direction or production is requested. The production skill owns bare-invocation intake and overlap checks.
 

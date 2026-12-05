@@ -2,7 +2,7 @@
 
 Skill-driven workspace for short-form video production. Reusable creative boards define editorial, visual, motion, audio, and quality-gate contracts; episodes run from brief and research through [HyperFrames](.agents/skills/hyperframes/SKILL.md) rendering, automated verification, content packaging, and Google Drive upload for manual publishing on each platform.
 
-See [`AGENTS.md`](AGENTS.md) for the authoritative agent operating rules, and [`TRACKER.json`](TRACKER.json) for the live registry of boards and productions.
+See [`AGENTS.md`](AGENTS.md) for the authoritative agent operating rules, and [`tracker_db.py`](.agents/skills/shortform-production/scripts/tracker_db.py) for the shared Turso registry of boards, productions, and active topic claims.
 
 ## Workflows
 
@@ -18,18 +18,17 @@ Upstream craft and media skills (`hyperframes*`, `media-use`, `threejs-*`, `scen
 ## Workspace Layout
 
 ```text
-TRACKER.json          Shared registry of boards and productions (slug, status, stage, path only)
 AGENTS.md             Agent operating rules, review gates, and tool routing
 boards/<slug>/        Tracked reusable creative systems (DIRECTION.md, frame.md, EDITORIAL.md,
                       CONTRACT.json, ACCOUNTS.json, AUDIO.json, style-board.*, motion-preview.*)
 productions/<slug>/   Episode workspaces with tracked editorial records and a composite storyboard PNG
 references/           Local reference clips and _analysis/ outputs (gitignored)
-.agents/skills/       Project-owned and upstream skills plus Python QA/audio/board scripts
+.agents/skills/       Project-owned and upstream skills plus Python QA/audio/board/tracker scripts
 ```
 
 Storage conventions that matter across runs:
 
-- **`TRACKER.json` stays minimal.** Detailed choices, approvals, review notes, and next actions live inside `boards/<slug>/DIRECTION.md` or `productions/<slug>/EPISODE.md`.
+- **The shared Turso tracker stays minimal.** [`tracker_db.py`](.agents/skills/shortform-production/scripts/tracker_db.py) stores `boards`, `productions`, and atomic topic claim locks (`claimed_by`, `claimed_at`, `claim_expires_at`). Detailed choices, approvals, review notes, and next actions live inside `boards/<slug>/DIRECTION.md` or `productions/<slug>/EPISODE.md`.
 - **Git keeps a lightweight episode archive.** The [production storage guide](.agents/skills/shortform-production/references/storage.md#git-archive) lists the tracked records and storyboard PNG. Composition files, individual stills, audio, exports, and reference clips stay outside Git.
 - **HyperFrames initializes inside `productions/<slug>/video/`.** Keep `video/` empty before scaffolding and pass `--skip-skills` so the installed skill set stays intact. See [board files](.agents/skills/shortform-board/references/board-files.md) and [production storage](.agents/skills/shortform-production/references/storage.md).
 
@@ -57,7 +56,8 @@ Every episode snapshots its board's `CONTRACT.json` at `brief` and passes the [q
 
 ## Setup
 
-1. **Environment variables (Doppler primary → `.env` fallback):** All API scripts (`narration.py`, `gdrive.py`, `colab_runner.py`) read secrets through [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py), fetching from the **Doppler REST API** in memory whenever `DOPPLER_TOKEN` is set (plus optional `DOPPLER_PROJECT` and `DOPPLER_CONFIG` for non-service tokens) and falling back per key to the project root `.env`. To work offline or materialize `.env`, copy [`.env.example`](.env.example) to `.env` or run `DOPPLER_TOKEN=<service-token> python .agents/skills/shortform-production/scripts/fetch_env.py --check`. Populate:
+1. **Environment variables (Doppler primary → `.env` fallback):** All API scripts (`tracker_db.py`, `narration.py`, `gdrive.py`, `colab_runner.py`) read secrets through [env_loader.py](.agents/skills/shortform-production/scripts/env_loader.py), fetching from the **Doppler REST API** in memory whenever `DOPPLER_TOKEN` is set (plus optional `DOPPLER_PROJECT` and `DOPPLER_CONFIG` for non-service tokens) and falling back per key to the project root `.env`. To work offline or materialize `.env`, copy [`.env.example`](.env.example) to `.env` or run `DOPPLER_TOKEN=<service-token> python .agents/skills/shortform-production/scripts/fetch_env.py --check`. Populate:
+   - `TURSO_DATABASE_URL`, `TURSO_AUTH_TOKEN` — shared Turso (libSQL) tracker database for `boards`, `productions`, and atomic topic claims (verify with `python .agents/skills/shortform-production/scripts/tracker_db.py check`).
    - `ELEVENLABS_API_KEY` — default ElevenLabs REST API transport for narration (`eleven_v4` with timestamps), optional SFX, and music (transport priority: API key → CLI → MCP; see [audio transport choice](.agents/skills/shortform-production/references/audio.md#choose-the-elevenlabs-transport)).
    - `ELEVENLABS_VOICE_ID` — workspace fallback voice ID. Voice resolution runs in order: episode override → `boards/<slug>/AUDIO.json` → Doppler/`.env`.
    - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN`, `GOOGLE_DRIVE_ROOT_FOLDER_ID` — Google OAuth 2.0 credentials plus the personal My Drive root folder for the terminal `drive_upload` stage (`gdrive.py`; see [Google Drive upload](.agents/skills/shortform-production/references/drive-archive.md) for one-time `gdrive.py auth` setup and `sync-all` backfill).

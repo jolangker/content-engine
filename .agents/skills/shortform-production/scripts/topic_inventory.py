@@ -1,4 +1,4 @@
-"""Collect known shortform productions across local checkout, origin/main, and open PRs."""
+"""Collect known shortform productions across the shared Turso tracker DB, local folders, origin/main, and open PRs."""
 from __future__ import annotations
 
 import argparse
@@ -9,6 +9,12 @@ import re
 import subprocess
 import sys
 from typing import Any, Callable
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+import env_loader
+import tracker_db
 
 
 PRODUCTION_PATH_RE = re.compile(r"^productions/([^/]+)/")
@@ -28,6 +34,9 @@ class InventoryEntry:
     status: str | None
     source: str
     path: str
+    claimed_by: str | None = None
+    claim_expires_at: str | None = None
+    claim_active: bool = False
     pr_number: int | None = None
     pr_title: str | None = None
     pr_url: str | None = None
@@ -68,21 +77,7 @@ def _default_runner(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[st
 
 
 def find_project_root(start: Path) -> Path:
-    resolved = start.resolve()
-    for candidate in (resolved, *resolved.parents):
-        if (candidate / "TRACKER.json").is_file():
-            return candidate
-    return resolved
-
-
-def parse_tracker_text(raw: str) -> dict[str, Any]:
-    data = json.loads(raw.lstrip("\ufeff"))
-    if not isinstance(data, dict):
-        raise ValueError("TRACKER.json root must be a JSON object")
-    productions = data.get("productions", [])
-    if not isinstance(productions, list):
-        raise ValueError("TRACKER.json 'productions' must be a list")
-    return data
+    return env_loader.find_project_root(start)
 
 
 def extract_topic_hint(episode_markdown: str | None, fallback: str = "") -> str:
@@ -100,15 +95,7 @@ def extract_topic_hint(episode_markdown: str | None, fallback: str = "") -> str:
     return heading or fallback
 
 
-def _entry_from_tracker_row(
-    row: dict[str, Any],
-    *,
-    source: str,
-    pr_number: int | None = None,
-    pr_title: str | None = None,
-    pr_url: str | None = None,
-    head_branch: str | None = None,
-) -> InventoryEntry | None:
+def _entry_from_db_row(row: dict[str, Any], *, source: str = "tracker_db") -> InventoryEntry | None:
     slug = str(row.get("slug") or "").strip()
     if not slug:
         return None
@@ -122,10 +109,9 @@ def _entry_from_tracker_row(
         status=str(row.get("status") or "").strip() or None,
         source=source,
         path=str(row.get("path") or f"productions/{slug}").strip(),
-        pr_number=pr_number,
-        pr_title=pr_title,
-        pr_url=pr_url,
-        head_branch=head_branch,
+        claimed_by=str(row.get("claimed_by") or "").strip() or None,
+        claim_expires_at=str(row.get("claim_expires_at") or "").strip() or None,
+        claim_active=bool(row.get("claim_active")),
     )
 
 
@@ -143,29 +129,32 @@ def _git_commit_exists(root: Path, oid: str, runner: CommandRunner) -> bool:
     return proc.returncode == 0
 
 
-def _collect_local(root: Path, warnings: list[str]) -> tuple[list[InventoryEntry], dict[str, dict[str, Any]]]:
+def _collect_tracker_db(
+    root: Path,
+    warnings: list[str],
+    *,
+    db_url: str | None = None,
+) -> tuple[list[InventoryEntry], dict[str, dict[str, Any]]]:
     entries: list[InventoryEntry] = []
-    tracker_rows: dict[str, dict[str, Any]] = {}
-    tracker_path = root / "TRACKER.json"
-    if tracker_path.is_file():
-        try:
-            data = parse_tracker_text(tracker_path.read_text(encoding="utf-8-sig"))
-            for row in data.get("productions", []):
-                if not isinstance(row, dict):
-                    continue
-                entry = _entry_from_tracker_row(row, source="local_tracker")
+    db_rows: dict[str, dict[str, Any]] = {}
+    try:
+        with tracker_db.open_tracker(root, db_url=db_url) as db:
+            for row in db.list_productions():
+                entry = _entry_from_db_row(row, source="tracker_db")
                 if entry:
                     entries.append(entry)
-                    tracker_rows[entry.slug] = row
-        except (OSError, ValueError, json.JSONDecodeError) as exc:
-            warnings.append(f"failed to parse local TRACKER.json: {exc}")
-    else:
-        warnings.append(f"local TRACKER.json not found at {tracker_path}")
+                    db_rows[entry.slug] = row
+    except tracker_db.TrackerDBError as exc:
+        warnings.append(f"tracker DB unavailable: {exc}")
+    return entries, db_rows
 
+
+def _collect_local_untracked(root: Path, known_slugs: set[str]) -> list[InventoryEntry]:
+    entries: list[InventoryEntry] = []
     prod_root = root / "productions"
     if prod_root.is_dir():
         for child in sorted(prod_root.iterdir(), key=lambda p: p.name):
-            if not child.is_dir() or child.name in tracker_rows:
+            if not child.is_dir() or child.name in known_slugs:
                 continue
             episode_path = child / "EPISODE.md"
             episode_text = episode_path.read_text(encoding="utf-8-sig", errors="replace") if episode_path.is_file() else None
@@ -180,68 +169,45 @@ def _collect_local(root: Path, warnings: list[str]) -> tuple[list[InventoryEntry
                     path=f"productions/{child.name}",
                 )
             )
-    return entries, tracker_rows
+    return entries
 
 
-def _collect_origin_main(
+def _collect_origin_main_untracked(
     root: Path,
-    local_rows: dict[str, dict[str, Any]],
+    known_slugs: set[str],
     *,
     allow_fetch: bool,
     runner: CommandRunner,
     warnings: list[str],
-) -> tuple[list[InventoryEntry], dict[str, dict[str, Any]]]:
+) -> list[InventoryEntry]:
     entries: list[InventoryEntry] = []
-    origin_rows: dict[str, dict[str, Any]] = {}
-
     if allow_fetch:
         fetch_proc = runner(["git", "fetch", "--quiet", "origin", "main"], root)
         if fetch_proc.returncode != 0:
             err = (fetch_proc.stderr or fetch_proc.stdout or "git fetch origin main failed").strip()
             warnings.append(f"origin/main fetch skipped or failed ({err}); using cached ref if present")
 
-    raw_tracker = _git_show_text(root, "origin/main:TRACKER.json", runner)
-    if raw_tracker is None:
-        warnings.append("origin/main:TRACKER.json unavailable; skipped remote main comparison")
-        return entries, origin_rows
-
-    try:
-        data = parse_tracker_text(raw_tracker)
-    except (ValueError, json.JSONDecodeError) as exc:
-        warnings.append(f"failed to parse origin/main:TRACKER.json: {exc}")
-        return entries, origin_rows
-
-    for row in data.get("productions", []):
-        if not isinstance(row, dict):
-            continue
-        slug = str(row.get("slug") or "").strip()
-        if not slug:
-            continue
-        origin_rows[slug] = row
-        local_row = local_rows.get(slug)
-        if local_row != row:
-            entry = _entry_from_tracker_row(row, source="origin_main")
-            if entry:
-                entries.append(entry)
-
     tree_proc = runner(["git", "ls-tree", "-d", "--name-only", "origin/main:productions"], root)
-    if tree_proc.returncode == 0:
-        for folder in sorted(line.strip() for line in tree_proc.stdout.splitlines() if line.strip()):
-            if folder in origin_rows or folder in local_rows:
-                continue
-            ep_text = _git_show_text(root, f"origin/main:productions/{folder}/EPISODE.md", runner)
-            entries.append(
-                InventoryEntry(
-                    slug=folder,
-                    topic=extract_topic_hint(ep_text, fallback="(untracked production folder on origin/main)"),
-                    board=None,
-                    stage=None,
-                    status="untracked",
-                    source="origin_main_untracked",
-                    path=f"productions/{folder}",
-                )
+    if tree_proc.returncode != 0:
+        warnings.append("origin/main:productions unavailable; skipped remote folder scan")
+        return entries
+
+    for folder in sorted(line.strip() for line in tree_proc.stdout.splitlines() if line.strip()):
+        if folder in known_slugs:
+            continue
+        ep_text = _git_show_text(root, f"origin/main:productions/{folder}/EPISODE.md", runner)
+        entries.append(
+            InventoryEntry(
+                slug=folder,
+                topic=extract_topic_hint(ep_text, fallback="(untracked production folder on origin/main)"),
+                board=None,
+                stage=None,
+                status="untracked",
+                source="origin_main_untracked",
+                path=f"productions/{folder}",
             )
-    return entries, origin_rows
+        )
+    return entries
 
 
 def _touched_production_slugs(files: list[dict[str, Any]]) -> list[str]:
@@ -280,7 +246,7 @@ def _resolve_pr_ref(
 
 def _collect_open_prs(
     root: Path,
-    baseline_rows: dict[str, dict[str, Any]],
+    known_slugs: set[str],
     *,
     allow_fetch: bool,
     runner: CommandRunner,
@@ -327,43 +293,13 @@ def _collect_open_prs(
         head_oid = str(pr.get("headRefOid") or "").strip()
         files = pr.get("files") if isinstance(pr.get("files"), list) else []
 
-        touched_tracker = any(isinstance(f, dict) and f.get("path") == "TRACKER.json" for f in files)
         touched_slugs = _touched_production_slugs(files)
-        if not touched_tracker and not touched_slugs:
+        unregistered_slugs = [slug for slug in touched_slugs if slug not in known_slugs]
+        if not unregistered_slugs:
             continue
 
         pr_ref = _resolve_pr_ref(root, pr_number, head_oid, allow_fetch=allow_fetch, runner=runner)
-        added_slugs_in_pr: set[str] = set()
-
-        if pr_ref and touched_tracker:
-            raw_tracker = _git_show_text(root, f"{pr_ref}:TRACKER.json", runner)
-            if raw_tracker is not None:
-                try:
-                    data = parse_tracker_text(raw_tracker)
-                    for row in data.get("productions", []):
-                        if not isinstance(row, dict):
-                            continue
-                        slug = str(row.get("slug") or "").strip()
-                        if not slug:
-                            continue
-                        if slug not in baseline_rows or (slug in touched_slugs and baseline_rows.get(slug) != row):
-                            entry = _entry_from_tracker_row(
-                                row,
-                                source="open_pr",
-                                pr_number=pr_number,
-                                pr_title=pr_title,
-                                pr_url=pr_url,
-                                head_branch=head_branch,
-                            )
-                            if entry:
-                                entries.append(entry)
-                                added_slugs_in_pr.add(slug)
-                except (ValueError, json.JSONDecodeError) as exc:
-                    warnings.append(f"PR #{pr_number} TRACKER.json parse failed: {exc}")
-
-        for slug in touched_slugs:
-            if slug in added_slugs_in_pr:
-                continue
+        for slug in unregistered_slugs:
             ep_text = _git_show_text(root, f"{pr_ref}:productions/{slug}/EPISODE.md", runner) if pr_ref else None
             topic_hint = extract_topic_hint(ep_text, fallback=pr_title or f"(touched in PR #{pr_number})")
             entries.append(
@@ -395,31 +331,36 @@ def collect_inventory(
     root: Path,
     *,
     board: str | None = None,
+    db_url: str | None = None,
     allow_fetch: bool = True,
     offline: bool = False,
     runner: CommandRunner | None = None,
 ) -> InventoryResult:
     active_runner = runner or _default_runner
     warnings: list[str] = []
-    local_entries, local_rows = _collect_local(root, warnings)
 
-    all_entries = list(local_entries)
-    baseline_rows = dict(local_rows)
+    db_entries, db_rows = _collect_tracker_db(root, warnings, db_url=db_url)
+    known_slugs = set(db_rows.keys())
+
+    all_entries = list(db_entries)
+    local_untracked = _collect_local_untracked(root, known_slugs)
+    all_entries.extend(local_untracked)
+    known_slugs.update(entry.slug for entry in local_untracked)
 
     if not offline:
-        origin_entries, origin_rows = _collect_origin_main(
+        origin_untracked = _collect_origin_main_untracked(
             root,
-            local_rows,
+            known_slugs,
             allow_fetch=allow_fetch,
             runner=active_runner,
             warnings=warnings,
         )
-        all_entries.extend(origin_entries)
-        baseline_rows.update(origin_rows)
+        all_entries.extend(origin_untracked)
+        known_slugs.update(entry.slug for entry in origin_untracked)
 
         pr_entries = _collect_open_prs(
             root,
-            baseline_rows,
+            set(db_rows.keys()),
             allow_fetch=allow_fetch,
             runner=active_runner,
             warnings=warnings,
@@ -477,15 +418,21 @@ def format_text_report(result: InventoryResult, *, check_query: str | None = Non
         for entry in matches:
             lines.append(_format_entry_line(entry))
 
-    remote_or_pr = [e for e in result.entries if e.source != "local_tracker"]
-    if remote_or_pr:
-        lines.append(f"Additional entries outside local TRACKER.json ({len(remote_or_pr)}):")
-        for entry in remote_or_pr:
+    active_claims = [e for e in result.entries if e.claim_active]
+    if active_claims:
+        lines.append(f"Active topic claims ({len(active_claims)}):")
+        for entry in active_claims:
             lines.append(_format_entry_line(entry))
 
-    local_entries = [e for e in result.entries if e.source == "local_tracker"]
-    lines.append(f"Local TRACKER.json entries ({len(local_entries)}):")
-    for entry in local_entries:
+    extra = [e for e in result.entries if e.source != "tracker_db"]
+    if extra:
+        lines.append(f"Additional untracked entries outside tracker DB ({len(extra)}):")
+        for entry in extra:
+            lines.append(_format_entry_line(entry))
+
+    db_entries = [e for e in result.entries if e.source == "tracker_db"]
+    lines.append(f"Tracker DB entries ({len(db_entries)}):")
+    for entry in db_entries:
         lines.append(_format_entry_line(entry))
 
     return "\n".join(lines)
@@ -494,20 +441,26 @@ def format_text_report(result: InventoryResult, *, check_query: str | None = Non
 def _format_entry_line(entry: InventoryEntry) -> str:
     board_label = entry.board or "unknown-board"
     state = f"{entry.stage or '-'}:{entry.status or '-'}"
+    claim_note = (
+        f" [CLAIMED by {entry.claimed_by} until {entry.claim_expires_at}]"
+        if entry.claim_active
+        else ""
+    )
     pr_note = f" [PR #{entry.pr_number} {entry.head_branch or ''} {entry.pr_url or ''}]".strip() if entry.pr_number else ""
-    suffix = f" {pr_note}" if pr_note else ""
-    return f"  - [{entry.source}] {entry.slug} ({board_label}, {state}) — {entry.topic}{suffix}"
+    suffix = f"{claim_note}{' ' + pr_note if pr_note else ''}"
+    return f"  - [{entry.source}] {entry.slug} ({board_label}, {state}){suffix} — {entry.topic}"
 
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="List known production topics across local checkout, origin/main, and open PRs."
+        description="List known production topics across the shared Turso tracker DB, local folders, origin/main, and open PRs."
     )
     parser.add_argument("--root", type=Path, default=Path("."), help="Workspace path (defaults to current directory).")
     parser.add_argument("--board", default=None, help="Optional board slug filter.")
+    parser.add_argument("--db-url", default=None, help="Optional override for TURSO_DATABASE_URL.")
     parser.add_argument("--check", default=None, help="Optional topic or slug keyword query to highlight potential overlaps.")
     parser.add_argument("--no-fetch", action="store_true", help="Skip git fetch commands and use cached refs only.")
-    parser.add_argument("--offline", action="store_true", help="Skip both git fetch and GitHub PR queries.")
+    parser.add_argument("--offline", action="store_true", help="Skip git fetch and GitHub PR queries (still reads tracker DB).")
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON.")
     return parser
 
@@ -518,6 +471,7 @@ def main(argv: list[str] | None = None) -> int:
     result = collect_inventory(
         root,
         board=args.board,
+        db_url=args.db_url,
         allow_fetch=not args.no_fetch,
         offline=args.offline,
     )

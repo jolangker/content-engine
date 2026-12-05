@@ -13,6 +13,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 import env_loader
+import tracker_db
 from voiceover_adapters import (
     DEFAULT_PROVIDER,
     atomic_write,
@@ -42,11 +43,10 @@ def read_env(root: Path) -> dict[str, str]:
 
 
 def board_audio_path(root: Path, board: str) -> Path:
-    tracker = json.loads((root / 'TRACKER.json').read_text(encoding='utf-8-sig'))
-    matches = [entry for entry in tracker['boards'] if entry['slug'] == board]
-    if len(matches) != 1:
+    entry = tracker_db.get_board(root, board)
+    if entry is None:
         raise ValueError(f'Expected one registered board for {board!r}')
-    folder = (root / matches[0]['path']).resolve()
+    folder = (root / entry['path']).resolve()
     if not folder.is_relative_to(root.resolve()) or not folder.is_dir():
         raise ValueError(f'Invalid registered board path for {board!r}')
     return folder / 'AUDIO.json'
@@ -80,10 +80,10 @@ def load_board_audio_config(root: Path, board: str) -> tuple[Path, dict | None]:
 
 
 def production_board(video: Path, root: Path) -> str | None:
-    tracker_path = root / 'TRACKER.json'
-    if not tracker_path.exists():
+    try:
+        tracker = tracker_db.load_registry(root)
+    except tracker_db.TrackerConfigError:
         return None
-    tracker = json.loads(tracker_path.read_text(encoding='utf-8-sig'))
     matches = [entry for entry in tracker['productions']
                if (root / entry['path'] / 'video').resolve() == video.resolve()]
     if len(matches) > 1:

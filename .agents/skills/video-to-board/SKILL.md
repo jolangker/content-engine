@@ -9,7 +9,7 @@ Translate a reference video's creative grammar into a reusable board. Follow the
 
 ## Establish the reference
 
-Read project instructions, `TRACKER.json`, and shortform-board. Discussion stays in conversation. Identify the supplied reference folders, video files, or URLs and any user direction already given. Request a missing or inaccessible reference before claiming an analysis. A bare invocation does not select an existing board or start production.
+Read project instructions, query the shared tracker DB (`python .agents/skills/shortform-production/scripts/tracker_db.py boards list`), and read shortform-board. Discussion stays in conversation. Identify the supplied reference folders, video files, or URLs and any user direction already given. Request a missing or inaccessible reference before claiming an analysis. A bare invocation does not select an existing board or start production.
 
 Load [rea-video](../rea-video/SKILL.md) to decompose and review each supplied clip. When `COLAB_REFRESH_TOKEN` is configured, offload `rea-video` execution onto a GPU Colab runtime via `python3 .agents/scripts/colab_runner.py rea-video <target>` ([Google Colab offload](../shortform-production/references/colab-offload.md)) instead of running OCR/ASR on a low-RAM CPU VM. Follow [video analysis](references/video-analysis.md) for clip discovery, native audio review routing, and timestamped evidence. For a local reference folder, persist the analysis in its `_analysis/` subfolder before presenting the proposal. Keep the proposal and its revisions in conversation and defer board files and tracker changes until the build step.
 

@@ -50,15 +50,15 @@ Handle the outcome as a blocking terminal stage:
 
 - **Success (exit code 0, `status: "ok"`):**
   - Record a concise **Google Drive upload** summary in `EPISODE.md` (folder URL, folder ID, `remote_path`, synced timestamp, and synced file names with MD5/action).
-  - Update `TRACKER.json` to `stage: drive_upload`, `status: complete`.
+  - Update the tracker DB (`python .agents/skills/shortform-production/scripts/tracker_db.py productions update <slug> --stage drive_upload --status complete`) — this also auto-releases the active claim.
   - Include the clickable Google Drive folder URL, recommended title, and local deliverable links in the user handoff.
   - When this is a full active `--automation` run without `--until`, proceed to [Git commit and PR handoff](invocation.md#git-commit-and-pr-handoff) once all quality gates and independent review have passed.
 - **Missing configuration or upload error (non-zero exit code, `not_configured`, or API/network error):**
   - Preserve the valid local export and `CONTENT_PACKAGE.md` untouched.
-  - Record `stage: drive_upload`, `status: blocked` in `TRACKER.json`, and record the exact blocker cause plus the one-line retry command (`python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>`) in `EPISODE.md`.
+  - Record `stage: drive_upload`, `status: blocked` in the tracker DB (`tracker_db.py productions update <slug> --stage drive_upload --status blocked`), and record the exact blocker cause plus the one-line retry command (`python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>`) in `EPISODE.md`.
   - Report the blocker and retry command clearly in chat, and **do not** mark the production complete or run Git commit/PR handoff until `drive_upload` succeeds.
 
-Do not create a separate local JSON receipt file and do not add extra fields to `TRACKER.json` for Drive upload state.
+Do not create a separate local JSON receipt file and do not add extra columns to the tracker DB for Drive upload state.
 
 ## CLI commands and backfill
 
@@ -72,12 +72,12 @@ python .agents/skills/shortform-production/scripts/gdrive.py check
 # 3. Sync one production (add --dry-run to preview without writing)
 python .agents/skills/shortform-production/scripts/gdrive.py sync <slug>
 
-# 4. Backfill all TRACKER.json productions that still have local exports/
+# 4. Backfill all tracker DB productions that still have local exports/
 python .agents/skills/shortform-production/scripts/gdrive.py sync-all --dry-run
 python .agents/skills/shortform-production/scripts/gdrive.py sync-all
 ```
 
-`sync-all` checks all `TRACKER.json` productions plus any untracked `productions/*/exports` folders on disk, automatically skipping productions without local files in `exports/` and skipping files whose MD5 already matches Drive. Use `--board <slug>` to scope a backfill to one board, or `--tracker <path>` to resolve board slugs from another worktree's `TRACKER.json`.
+`sync-all` checks all tracker DB productions plus any untracked `productions/*/exports` folders on disk, automatically skipping productions without local files in `exports/` and skipping files whose MD5 already matches Drive. Use `--board <slug>` to scope a backfill to one board, `--db-url <url>` for an alternate database, or `--tracker <path>` to resolve board slugs from an exported JSON snapshot.
 
 ## One-time OAuth 2.0 setup (personal Gmail / My Drive)
 

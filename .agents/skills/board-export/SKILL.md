@@ -11,7 +11,7 @@ Turn a board into a portable creative-direction package that another agent or de
 
 For discussion, explain the proposed extraction in conversation. Create files when the user requests a board export. Identify the board, revision, requested scope, and output location from the request and available context. Resolve an ambiguous board selection before extracting it.
 
-In this workspace, read `TRACKER.json` and the selected board's `DIRECTION.md` to locate its active package and latest decisions. Other workspaces may supply a board folder, images, or documents directly; the local filenames are discovery hints, not requirements for using this skill.
+In this workspace, query the shared tracker DB (`python .agents/skills/shortform-production/scripts/tracker_db.py boards list`) and read the selected board's `DIRECTION.md` to locate its active package and latest decisions. Other workspaces may supply a board folder, images, or documents directly; the local filenames are discovery hints, not requirements for using this skill.
 
 Export to `exports/<board-slug>-creative-direction/` unless the user specifies another destination. Keep source boards and their approval state unchanged. Updating an existing package requires inspecting its contents and preserving unrelated user edits.
 

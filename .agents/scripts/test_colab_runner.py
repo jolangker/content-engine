@@ -129,7 +129,7 @@ class ColabRunnerTests(unittest.TestCase):
         env_loader.clear_cache()
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
-        (self.root / 'TRACKER.json').write_text('{"boards": [], "productions": []}\n', encoding='utf-8')
+        (self.root / 'AGENTS.md').write_text('# test root\n', encoding='utf-8')
         self.state_dir = self.root / '.test_state'
         self._orig_env = dict(os.environ)
         for key in (

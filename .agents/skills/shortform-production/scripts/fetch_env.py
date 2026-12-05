@@ -29,6 +29,8 @@ EXPECTED_KEYS = (
     'GOOGLE_CLIENT_SECRET',
     'GOOGLE_REFRESH_TOKEN',
     'GOOGLE_DRIVE_ROOT_FOLDER_ID',
+    'TURSO_DATABASE_URL',
+    'TURSO_AUTH_TOKEN',
 )
 GDRIVE_KEYS = (
     'GOOGLE_CLIENT_ID',
@@ -36,12 +38,21 @@ GDRIVE_KEYS = (
     'GOOGLE_REFRESH_TOKEN',
     'GOOGLE_DRIVE_ROOT_FOLDER_ID',
 )
+TURSO_KEYS = (
+    'TURSO_DATABASE_URL',
+    'TURSO_AUTH_TOKEN',
+)
 
 
 def find_project_root(start: Path | None = None) -> Path:
     current = (start or Path.cwd()).resolve()
     for candidate in (current, *current.parents):
-        if (candidate / 'TRACKER.json').exists() or (candidate / '.env.example').exists():
+        if (
+            (candidate / 'AGENTS.md').is_file()
+            or (candidate / '.env.example').is_file()
+            or (candidate / '.agents').is_dir()
+            or (candidate / 'TRACKER.json').is_file()
+        ):
             return candidate
     return current
 
@@ -163,6 +174,17 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
         results['gdrive'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
     else:
         results['gdrive'] = 'skipped (Google Drive keys not all configured)'
+
+    if 'TURSO_DATABASE_URL' in keys:
+        proc = subprocess.run(
+            [sys.executable, str(scripts_dir / 'tracker_db.py'), '--root', str(root), 'check'],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        results['turso'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
+    else:
+        results['turso'] = 'skipped (TURSO_DATABASE_URL not in .env)'
 
     return results
 

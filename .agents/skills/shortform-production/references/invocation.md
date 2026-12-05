@@ -4,7 +4,7 @@ These are arguments in a skill prompt, not an installed shell command or HyperFr
 
 | Option | Meaning |
 | --- | --- |
-| `--board=<name>` | Select a board registered in `TRACKER.json`; prefer its exact slug. An exact, unique display name from the registered board's documents also resolves to that slug. |
+| `--board=<name>` | Select a board registered in the tracker DB (`tracker_db.py boards list`); prefer its exact slug. An exact, unique display name from the registered board's documents also resolves to that slug. |
 | `--topic=auto` | Prepare a lightweight editorial shortlist of 10 topics using [topic discovery and selection](topic-selection.md), record the shortlist and delegated pick, summarize the selected topic, then research that topic and continue through the requested endpoint. |
 | `--affiliate` / `--affiliate=auto` | Opt into Shopee affiliate product references under [affiliate](affiliate.md): target **1 unexpectedly useful hero item by default** (up to 3 when explicitly requested) from active entries in `boards/<slug>/AFFILIATE.json` or user-supplied ad-hoc product details (strict valid links only; stops as blocked if zero valid-link items match). During topic discovery / topic listing, bare `--affiliate` **automatically includes 1 proposed unexpectedly useful hero product and concrete Shopee search keywords for every listed topic** (no separate prompt needed). |
 | `--affiliate=<product-id>` | Opt into Shopee affiliate mode pinned to a specific active product ID from `boards/<slug>/AFFILIATE.json` (repeatable up to 3 items). Enables product-first topic discovery when no topic is supplied, or attaches the item(s) to a supplied topic. Ad-hoc product details (pasted text or screenshot) + valid Shopee URL in the prompt also activate affiliate mode. |
@@ -110,20 +110,20 @@ When an active `--automation` run (bare `--automation`, or delayed `--automation
 
 Run the Git/PR handoff only when all of the following hold:
 
-1. The full endpoint is recorded in `TRACKER.json` as `stage: drive_upload`, `status: complete`. Keep `TRACKER.json` `status` as `complete`.
+1. The full endpoint is recorded in the tracker DB (`tracker_db.py productions update <slug> --stage drive_upload --status complete`) as `stage: drive_upload`, `status: complete` (which also auto-releases any active claim). Keep tracker `status` as `complete`.
 2. Every applicable quality gate (`storyboard`, `verification`, `export`) and the independent film review passed, with no unresolved blocker, no open P0, and no `needs_human_review`.
-3. `EPISODE.md` already records the final gate results and the successful Google Drive upload summary (folder URL, folder ID, synced files/MD5), and `TRACKER.json` parses as valid JSON.
+3. `EPISODE.md` already records the final gate results and the successful Google Drive upload summary (folder URL, folder ID, synced files/MD5).
 
 Skip commit and PR whenever the run stops early (`--until` or a narrow revision), pauses at `awaiting_review` / `needs_human_review`, fails a gate, or stops `blocked` (including a blocked Google Drive upload).
 
 ### Procedure
 
 1. **Resolve branch:** Stay on the current branch when it is not `main` (for example, an Orca worktree or feature branch). When on `main` or a detached HEAD, create and switch to `feat/<slug>` first.
-2. **Stage narrowly:** Stage only `TRACKER.json` and this production's tracked files under `productions/<slug>/` defined in [Git archive](storage.md#git-archive). Leave unrelated workspace changes, ignored heavy exports/media/caches, and secrets unstaged.
+2. **Stage narrowly:** Stage only this production's tracked files under `productions/<slug>/` defined in [Git archive](storage.md#git-archive). Leave unrelated workspace changes, ignored heavy exports/media/caches, and secrets unstaged.
 3. **Commit:** Create a conventional commit such as `feat(<board>): deliver <slug> episode` (or `feat(production): deliver <slug> episode` when `board: null`). Skip creating an empty commit if the staged paths have no diff.
 4. **Push and open/update PR to `main`:** Push the branch (`git push -u origin <branch>`), then open a PR targeting `main` via `gh pr create --base main`. If an open PR from the current branch to `main` already exists, push the commit to update it and reuse that PR URL. Summarize the episode, board/contract revision, quality gate and independent review verdicts, and Google Drive folder link in the PR body.
 
-If `git push` or `gh pr create` fails (missing remote auth, offline network, unavailable `gh`, or conflict), preserve the completed production, `TRACKER.json` `status: complete`, and local commit (when created); report the exact error and retry command in chat without fabricating a PR URL.
+If `git push` or `gh pr create` fails (missing remote auth, offline network, unavailable `gh`, or conflict), preserve the completed production, tracker DB `status: complete`, and local commit (when created); report the exact error and retry command in chat without fabricating a PR URL.
 
 ## Examples
 
@@ -187,7 +187,7 @@ Reuse valid artifacts and verify the composition preview without review pauses. 
 $shortform-production topik: limerence --board=ruang-di-antara --automation
 ```
 
-New production through `content_package` and `drive_upload`, with no review pauses. Create and agent-verify the complete visual storyboard, including `storyboard.png`, before audio and animation. Inspect existing topics for overlap before creating a new production. Because there is no `--until` cap, finish by committing the production's Git archive plus `TRACKER.json` and opening a PR to `main` once all gates and Drive upload pass.
+New production through `content_package` and `drive_upload`, with no review pauses. Create and agent-verify the complete visual storyboard, including `storyboard.png`, before audio and animation. Inspect existing topics and active claims for overlap before claiming a new production in the tracker DB. Because there is no `--until` cap, finish by committing the production's Git archive and opening a PR to `main` once all gates and Drive upload pass.
 
 ```text
 $shortform-production topik: limerence --board=ruang-di-antara --until=content_package

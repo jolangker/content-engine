@@ -93,7 +93,7 @@ Fish Audio example:
 
 Prepare `voice` and `voice_resolution` together with `resolve_voice(root, board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. For a configured board voice, the returned resolution is `{"source": "board_config", "board": "<SELECTED_BOARD_SLUG>", "path": "boards/<SELECTED_BOARD_SLUG>/AUDIO.json", "key": "voice_id"}`; root fallback uses the `project_env` resolution shown above. Pass the selected board even when it currently inherits the root default. Omit `board` only for a production with no board.
 
-For an explicit episode voice use `resolve_voice(root, override="<VOICE_ID>", reason="<USER_AUTHORIZED_REASON>", board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. Its resolution source is `episode_override`. The helper checks the request against the production's registered board in `TRACKER.json` and the current voice configuration. Rebuild a stale request from its selected source before synthesis.
+For an explicit episode voice use `resolve_voice(root, override="<VOICE_ID>", reason="<USER_AUTHORIZED_REASON>", board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. Its resolution source is `episode_override`. The helper checks the request against the production's registered board in the tracker DB (`tracker_db.py`) and the current voice configuration. Rebuild a stale request from its selected source before synthesis.
 
 From the project root:
 
