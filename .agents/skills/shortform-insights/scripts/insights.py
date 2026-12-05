@@ -1,0 +1,1514 @@
+#!/usr/bin/env python3
+"""Platform insights fetcher, Turso store, episode matcher, and performance brief generator.
+
+Fetches official analytics directly from:
+  - Instagram Reels & Facebook Page Reels via Meta Graph API (one Business Portfolio System User token)
+  - YouTube Shorts & Videos via YouTube Data API v3 + YouTube Analytics API v2 (supports per-account refresh tokens)
+
+Uses only the Python standard library, loads credentials via ``env_loader.py`` (Doppler primary,
+root ``.env`` fallback), stores normalized snapshots in the shared Turso/SQLite tracker database
+via ``tracker_db.py``, keeps ``boards/*/ACCOUNTS.json`` provider-free, and produces board-level
+performance digests for topic discovery and hook writing.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from difflib import SequenceMatcher
+import json
+from pathlib import Path
+import re
+import statistics
+import sys
+from typing import Any
+import urllib.parse
+
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+_PROD_SCRIPTS_DIR = _SCRIPTS_DIR.parents[1] / 'shortform-production' / 'scripts'
+for _dir in (_SCRIPTS_DIR, _PROD_SCRIPTS_DIR):
+    _dir_str = str(_dir)
+    if _dir_str not in sys.path:
+        sys.path.insert(0, _dir_str)
+
+import env_loader
+from insight_adapters import (
+    ChannelInfo,
+    InsightsAdapterError,
+    MetaInsightsAdapter,
+    PostRecord,
+    YouTubeInsightsAdapter,
+    normalize_env_suffix,
+    normalize_handle,
+)
+import tracker_db
+from tracker_db import TrackerDB, format_iso_utc, now_utc
+
+
+VALID_PLATFORMS = ('instagram', 'youtube', 'facebook')
+
+INSIGHTS_SCHEMA_STATEMENTS: tuple[str, ...] = (
+    """
+    CREATE TABLE IF NOT EXISTS social_channels (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        board TEXT REFERENCES boards(slug) ON UPDATE CASCADE ON DELETE SET NULL,
+        platform TEXT NOT NULL CHECK (platform IN ('instagram', 'youtube', 'facebook')),
+        handle TEXT NOT NULL,
+        external_id TEXT NOT NULL,
+        display_name TEXT,
+        token_env_key TEXT,
+        extra_json TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(platform, external_id)
+    )
+    """.strip(),
+    """
+    CREATE TABLE IF NOT EXISTS published_posts (
+        post_key TEXT PRIMARY KEY,
+        channel_id INTEGER REFERENCES social_channels(id) ON DELETE SET NULL,
+        board TEXT REFERENCES boards(slug) ON UPDATE CASCADE ON DELETE SET NULL,
+        production_slug TEXT REFERENCES productions(slug) ON UPDATE CASCADE ON DELETE SET NULL,
+        platform TEXT NOT NULL CHECK (platform IN ('instagram', 'youtube', 'facebook')),
+        external_post_id TEXT NOT NULL,
+        handle TEXT NOT NULL,
+        title TEXT,
+        caption TEXT,
+        permalink TEXT,
+        published_at TEXT,
+        duration_sec REAL,
+        match_method TEXT,
+        match_score REAL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(platform, external_post_id)
+    )
+    """.strip(),
+    """
+    CREATE TABLE IF NOT EXISTS post_metrics (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        post_key TEXT NOT NULL REFERENCES published_posts(post_key) ON DELETE CASCADE,
+        captured_at TEXT NOT NULL,
+        views INTEGER,
+        reach INTEGER,
+        likes INTEGER,
+        comments INTEGER,
+        shares INTEGER,
+        saves INTEGER,
+        replays INTEGER,
+        avg_watch_sec REAL,
+        avg_view_pct REAL,
+        total_watch_sec REAL,
+        skip_rate_3s REAL,
+        subs_gained INTEGER,
+        raw_json TEXT
+    )
+    """.strip(),
+    'CREATE INDEX IF NOT EXISTS idx_social_channels_board ON social_channels(board, platform)',
+    'CREATE INDEX IF NOT EXISTS idx_published_posts_board ON published_posts(board, published_at)',
+    'CREATE INDEX IF NOT EXISTS idx_published_posts_slug ON published_posts(production_slug)',
+    'CREATE INDEX IF NOT EXISTS idx_post_metrics_post_captured ON post_metrics(post_key, captured_at)',
+)
+
+STOPWORDS = {
+    'di', 'ke', 'dari', 'dan', 'yang', 'untuk', 'buat', 'biar', 'agar', 'ini', 'itu',
+    'dengan', 'pada', 'bisa', 'kamu', 'kita', 'jadi', 'cara', 'bikin', 'halaman',
+    'rumah', 'pojok', 'sudut', 'pakai', 'modal', 'cuma', 'dalam', 'the', 'and', 'for',
+    'how', 'to', 'of', 'in', 'on', 'with', 'from', 'a', 'an', 'is', 'are',
+}
+
+
+def ensure_insights_schema(db: TrackerDB) -> dict[str, Any]:
+    """Ensure core tracker tables and insights tables exist in the database."""
+    db.init_schema()
+    db.batch([(stmt, ()) for stmt in INSIGHTS_SCHEMA_STATEMENTS], transactional=False)
+    return {
+        'status': 'ok',
+        'backend': db.backend_kind,
+        'config_source': db.config_source,
+        'tables': ['social_channels', 'published_posts', 'post_metrics'],
+    }
+
+
+def load_board_accounts(root: Path, *, board_filter: str | None = None) -> list[dict[str, str]]:
+    """Read provider-free destination accounts from ``boards/*/ACCOUNTS.json``."""
+    boards_dir = root / 'boards'
+    if not boards_dir.is_dir():
+        return []
+    records: list[dict[str, str]] = []
+    for board_dir in sorted(boards_dir.iterdir()):
+        if not board_dir.is_dir():
+            continue
+        board_slug = board_dir.name
+        if board_filter and board_slug != board_filter:
+            continue
+        accounts_file = board_dir / 'ACCOUNTS.json'
+        if not accounts_file.is_file():
+            continue
+        try:
+            payload = json.loads(accounts_file.read_text(encoding='utf-8'))
+        except (OSError, json.JSONDecodeError):
+            continue
+        accounts = payload.get('accounts')
+        if not isinstance(accounts, list):
+            continue
+        for item in accounts:
+            if not isinstance(item, dict):
+                continue
+            platform = str(item.get('platform') or item.get('service') or '').strip().lower()
+            handle = str(item.get('handle') or '').strip()
+            if platform in VALID_PLATFORMS and handle:
+                records.append(
+                    {
+                        'board': board_slug,
+                        'platform': platform,
+                        'handle': handle,
+                        'normalized_handle': normalize_handle(handle),
+                    }
+                )
+    return records
+
+
+def upsert_channel(
+    db: TrackerDB,
+    *,
+    board: str | None,
+    platform: str,
+    handle: str,
+    external_id: str,
+    display_name: str | None = None,
+    token_env_key: str | None = None,
+    extra: dict[str, Any] | None = None,
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    if platform not in VALID_PLATFORMS:
+        raise ValueError(f'Unsupported platform {platform!r}; expected one of {", ".join(VALID_PLATFORMS)}')
+    ts = format_iso_utc(now or now_utc())
+    extra_json = json.dumps(extra or {}, ensure_ascii=False, sort_keys=True)
+
+    # Ensure board row exists if a board slug was supplied and is missing in a fresh DB.
+    if board:
+        existing_board = db.get_board(board)
+        if existing_board is None:
+            board = None
+
+    db.query(
+        """
+        INSERT INTO social_channels (
+            board, platform, handle, external_id, display_name, token_env_key, extra_json, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(platform, external_id) DO UPDATE SET
+            board = COALESCE(excluded.board, social_channels.board),
+            handle = excluded.handle,
+            display_name = COALESCE(excluded.display_name, social_channels.display_name),
+            token_env_key = COALESCE(excluded.token_env_key, social_channels.token_env_key),
+            extra_json = excluded.extra_json,
+            updated_at = excluded.updated_at
+        """,
+        (board, platform, handle, external_id, display_name, token_env_key, extra_json, ts, ts),
+    )
+    res = db.query(
+        'SELECT * FROM social_channels WHERE platform = ? AND external_id = ?',
+        (platform, external_id),
+    )
+    return res.rows[0]
+
+
+def list_channels(
+    db: TrackerDB,
+    *,
+    board: str | None = None,
+    platform: str | None = None,
+) -> list[dict[str, Any]]:
+    clauses: list[str] = []
+    params: list[Any] = []
+    if board:
+        clauses.append('board = ?')
+        params.append(board)
+    if platform and platform != 'all':
+        clauses.append('platform = ?')
+        params.append(platform)
+    where = f'WHERE {" AND ".join(clauses)}' if clauses else ''
+    res = db.query(
+        f'SELECT * FROM social_channels {where} ORDER BY board ASC, platform ASC, handle ASC',
+        params,
+    )
+    return res.rows
+
+
+def _match_discovered_channel_to_board(
+    channel: ChannelInfo,
+    board_accounts: list[dict[str, str]],
+    *,
+    fallback_board: str | None = None,
+) -> tuple[str | None, str]:
+    """Return ``(board_slug, canonical_handle)`` by matching against ``ACCOUNTS.json``."""
+    candidates = [
+        normalize_handle(channel.handle),
+        normalize_handle(channel.display_name),
+    ]
+    for acc in board_accounts:
+        if acc['platform'] != channel.platform:
+            continue
+        if acc['normalized_handle'] in candidates:
+            return acc['board'], acc['handle']
+    # Secondary loose match (ignore punctuation/underscores/dots/spaces)
+    compact_candidates = {re.sub(r'[^a-z0-9]+', '', c) for c in candidates if c}
+    for acc in board_accounts:
+        if acc['platform'] != channel.platform:
+            continue
+        compact_acc = re.sub(r'[^a-z0-9]+', '', acc['normalized_handle'])
+        if compact_acc and compact_acc in compact_candidates:
+            return acc['board'], acc['handle']
+    return fallback_board, channel.handle
+
+
+def discover_and_register_channels(
+    db: TrackerDB,
+    root: Path,
+    env: dict[str, str],
+    *,
+    board: str | None = None,
+    platform: str = 'all',
+    youtube_alias: str | None = None,
+    meta_alias: str | None = None,
+    timeout: int = 30,
+    opener=None,
+) -> dict[str, Any]:
+    ensure_insights_schema(db)
+    board_accounts = load_board_accounts(root, board_filter=board)
+
+    # Auto-register board rows from disk if needed so FK constraints succeed cleanly.
+    if board and (root / 'boards' / board).is_dir() and db.get_board(board) is None:
+        db.upsert_board(board, status='approved')
+    for acc in board_accounts:
+        if db.get_board(acc['board']) is None and (root / 'boards' / acc['board']).is_dir():
+            db.upsert_board(acc['board'], status='approved')
+
+    discovered: list[dict[str, Any]] = []
+    errors: list[dict[str, str]] = []
+
+    if platform in ('all', 'meta', 'instagram', 'facebook'):
+        meta_adapter = MetaInsightsAdapter(env, timeout=timeout, opener=opener)
+        meta_aliases = tuple(x for x in (meta_alias, board) if x)
+        try:
+            meta_channels = meta_adapter.discover_channels(aliases=meta_aliases)
+            for ch in meta_channels:
+                if platform in ('instagram', 'facebook') and ch.platform != platform:
+                    continue
+                matched_board, canonical_handle = _match_discovered_channel_to_board(
+                    ch,
+                    board_accounts,
+                    fallback_board=None,
+                )
+                if board and matched_board != board:
+                    continue
+                row = upsert_channel(
+                    db,
+                    board=matched_board,
+                    platform=ch.platform,
+                    handle=canonical_handle,
+                    external_id=ch.external_id,
+                    display_name=ch.display_name,
+                    token_env_key=ch.token_env_key,
+                    extra=ch.extra,
+                )
+                discovered.append(
+                    {
+                        'id': row['id'],
+                        'board': row['board'],
+                        'platform': row['platform'],
+                        'handle': row['handle'],
+                        'external_id': row['external_id'],
+                        'display_name': row['display_name'],
+                        'token_env_key': row['token_env_key'],
+                        'matched_from_accounts_json': matched_board is not None,
+                    }
+                )
+        except InsightsAdapterError as exc:
+            errors.append({'platform': 'meta', 'message': str(exc)})
+
+    if platform in ('all', 'youtube'):
+        yt_adapter = YouTubeInsightsAdapter(env, timeout=timeout, opener=opener)
+        yt_handles = [acc['handle'] for acc in board_accounts if acc['platform'] == 'youtube']
+        token_keys_to_scan: list[str] = []
+        if youtube_alias:
+            suffix = normalize_env_suffix(youtube_alias)
+            token_keys_to_scan.append(f'YOUTUBE_REFRESH_TOKEN_{suffix}' if suffix else 'YOUTUBE_REFRESH_TOKEN')
+        else:
+            # Scan all configured YOUTUBE_REFRESH_TOKEN and YOUTUBE_REFRESH_TOKEN_* keys
+            # (each YouTube Brand Account has its own OAuth refresh token under the same Google login).
+            configured_yt_keys = sorted(
+                k
+                for k, v in env.items()
+                if (k == 'YOUTUBE_REFRESH_TOKEN' or k.startswith('YOUTUBE_REFRESH_TOKEN_'))
+                and v.strip()
+                and not v.strip().lower().startswith(('your-', 'replace-with-', '<'))
+            )
+            if configured_yt_keys:
+                token_keys_to_scan.extend(configured_yt_keys)
+            else:
+                token_keys_to_scan.append('YOUTUBE_REFRESH_TOKEN')
+
+        yt_aliases = tuple(
+            dict.fromkeys(
+                x
+                for x in (
+                    youtube_alias,
+                    *(yt_handles),
+                    *(re.sub(r'_id$', '', h, flags=re.IGNORECASE) for h in yt_handles),
+                    board,
+                )
+                if x
+            )
+        )
+        for token_key in token_keys_to_scan:
+            try:
+                yt_channels = yt_adapter.discover_channels(
+                    token_env_key=token_key,
+                    aliases=yt_aliases if youtube_alias else (),
+                )
+                for ch in yt_channels:
+                    matched_board, canonical_handle = _match_discovered_channel_to_board(
+                        ch,
+                        board_accounts,
+                        fallback_board=board if len(yt_channels) == 1 and board and len(token_keys_to_scan) == 1 else None,
+                    )
+                    if board and matched_board != board:
+                        continue
+                    row = upsert_channel(
+                        db,
+                        board=matched_board,
+                        platform=ch.platform,
+                        handle=canonical_handle,
+                        external_id=ch.external_id,
+                        display_name=ch.display_name,
+                        token_env_key=ch.token_env_key,
+                        extra=ch.extra,
+                    )
+                    discovered.append(
+                        {
+                            'id': row['id'],
+                            'board': row['board'],
+                            'platform': row['platform'],
+                            'handle': row['handle'],
+                            'external_id': row['external_id'],
+                            'display_name': row['display_name'],
+                            'token_env_key': row['token_env_key'],
+                            'matched_from_accounts_json': matched_board is not None,
+                        }
+                    )
+            except InsightsAdapterError as exc:
+                errors.append({'platform': 'youtube', 'token_env_key': token_key, 'message': str(exc)})
+
+    status = 'ok' if discovered or not errors else 'error'
+    return {
+        'status': status,
+        'board_filter': board,
+        'discovered_count': len(discovered),
+        'channels': discovered,
+        'errors': errors,
+    }
+
+
+# -- Production metadata & auto-matching --
+
+def _normalize_text(text: str) -> str:
+    lowered = (text or '').lower()
+    lowered = re.sub(r'#\w+', ' ', lowered)
+    lowered = re.sub(r'[^a-z0-9\s]+', ' ', lowered)
+    return re.sub(r'\s+', ' ', lowered).strip()
+
+
+def _extract_tokens(text: str) -> set[str]:
+    return {tok for tok in _normalize_text(text).split() if len(tok) >= 3 and tok not in STOPWORDS}
+
+
+def _extract_hashtags(text: str) -> set[str]:
+    return {tag.lower() for tag in re.findall(r'#[A-Za-z0-9_]+', text or '')}
+
+
+def _parse_content_package(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        return {}
+    text = path.read_text(encoding='utf-8', errors='replace')
+    titles: list[str] = []
+    heading_match = re.search(r'^#\s+(?:Content package:\s*)?(.+)$', text, re.MULTILINE)
+    if heading_match:
+        titles.append(heading_match.group(1).strip())
+
+    for match in re.finditer(r'^\s*-\s+\*\*(?:Recommended|Alternative\s*\d+)[^*]*:\*\*\s*(.+)$', text, re.MULTILINE):
+        candidate = match.group(1).strip()
+        if candidate and candidate not in titles:
+            titles.append(candidate)
+
+    caption_block = ''
+    cap_match = re.search(r'##\s+Shared caption[^\n]*\n+```(?:text)?\n(.*?)\n```', text, re.DOTALL | re.IGNORECASE)
+    if cap_match:
+        caption_block = cap_match.group(1).strip()
+    else:
+        any_code = re.search(r'```(?:text)?\n(.*?)\n```', text, re.DOTALL)
+        if any_code:
+            caption_block = any_code.group(1).strip()
+
+    board_match = re.search(r'Production slug / board\s*\|\s*`([^`]+)`\s*/\s*`([^`]+)`', text)
+    board_from_pkg = board_match.group(2).strip() if board_match else None
+
+    return {
+        'titles': titles,
+        'caption': caption_block,
+        'hashtags': _extract_hashtags(text),
+        'board': board_from_pkg,
+    }
+
+
+def _extract_episode_context(root: Path, slug: str) -> dict[str, Any]:
+    prod_dir = root / 'productions' / slug
+    episode_path = prod_dir / 'EPISODE.md'
+    context: dict[str, Any] = {
+        'slug': slug,
+        'title': slug.replace('-', ' '),
+        'board': None,
+        'hook_option': None,
+        'hook_mechanism': None,
+        'hook_line': None,
+    }
+    if not episode_path.is_file():
+        return context
+
+    text = episode_path.read_text(encoding='utf-8', errors='replace')
+    h1 = re.search(r'^#\s+(.+)$', text, re.MULTILINE)
+    if h1:
+        context['title'] = h1.group(1).strip()
+
+    board_m = re.search(r'\*\*Board:\*\*\s*`([^`]+)`', text)
+    if board_m:
+        context['board'] = board_m.group(1).strip()
+
+    # Detect selected option number (e.g. "selected **Option 2**", "Selected hook: Option 1", "Option 2")
+    selected_opt: str | None = None
+    sel_patterns = (
+        r'selected\s+\*\*Option\s+(\d+)\*\*',
+        r'selected\s+Option\s+(\d+)',
+        r'Selected hook[^:\n]*\(Option\s+(\d+)\)',
+        r'built around Option\s+(\d+)',
+        r'\*\*Recommendation:\*\*\s*Option\s+(\d+)',
+    )
+    for pat in sel_patterns:
+        m = re.search(pat, text, re.IGNORECASE)
+        if m:
+            selected_opt = m.group(1)
+            break
+    context['hook_option'] = f'Option {selected_opt}' if selected_opt else None
+
+    if selected_opt:
+        opt_section = re.search(
+            rf'###\s+Option\s+{selected_opt}\b[^\n]*\n(.*?)(?=\n###\s+Option\s+|\n\*\*Recommendation:|\n##\s+|\Z)',
+            text,
+            re.DOTALL | re.IGNORECASE,
+        )
+        opt_heading = re.search(rf'###\s+Option\s+{selected_opt}\b(?:\s*\([^)]*\))?\s*[—:-]\s*(.+)$', text, re.MULTILINE)
+        if opt_section:
+            body = opt_section.group(1)
+            mech = re.search(r'\*\*Mechanism:\*\*\s*(.+)', body)
+            if mech:
+                context['hook_mechanism'] = mech.group(1).strip()
+            elif opt_heading:
+                context['hook_mechanism'] = opt_heading.group(1).strip()
+            quote = re.search(r'^>\s*[“"]?(.+?)[”"]?\s*$', body, re.MULTILINE)
+            if quote:
+                context['hook_line'] = quote.group(1).strip()
+        elif opt_heading:
+            context['hook_mechanism'] = opt_heading.group(1).strip()
+
+    if not context['hook_line']:
+        spoken_m = re.search(r'\*Spoken line:\*\s*[“"]?(.+?)[”"]?$', text, re.MULTILINE)
+        if spoken_m:
+            context['hook_line'] = spoken_m.group(1).strip()
+
+    return context
+
+
+def collect_local_productions(
+    root: Path,
+    db: TrackerDB | None = None,
+    *,
+    board_filter: str | None = None,
+) -> list[dict[str, Any]]:
+    """Build candidate production index from tracker DB + local ``productions/*`` folders."""
+    by_slug: dict[str, dict[str, Any]] = {}
+    if db is not None:
+        try:
+            for row in db.list_productions(board=board_filter):
+                by_slug[row['slug']] = {
+                    'slug': row['slug'],
+                    'topic': row['topic'],
+                    'board': row['board'],
+                    'titles': [row['topic']] if row.get('topic') else [],
+                    'caption': '',
+                    'hashtags': set(),
+                }
+        except Exception:
+            pass
+
+    prods_dir = root / 'productions'
+    if prods_dir.is_dir():
+        for prod_dir in sorted(prods_dir.iterdir()):
+            if not prod_dir.is_dir():
+                continue
+            slug = prod_dir.name
+            ep_ctx = _extract_episode_context(root, slug)
+            pkg = _parse_content_package(prod_dir / 'CONTENT_PACKAGE.md')
+            resolved_board = (
+                (by_slug.get(slug) or {}).get('board')
+                or pkg.get('board')
+                or ep_ctx.get('board')
+            )
+            if board_filter and resolved_board and resolved_board != board_filter:
+                continue
+            if board_filter and not resolved_board and slug not in by_slug:
+                continue
+
+            entry = by_slug.setdefault(
+                slug,
+                {
+                    'slug': slug,
+                    'topic': ep_ctx.get('title') or slug.replace('-', ' '),
+                    'board': resolved_board,
+                    'titles': [],
+                    'caption': '',
+                    'hashtags': set(),
+                },
+            )
+            if resolved_board and not entry.get('board'):
+                entry['board'] = resolved_board
+            for title in [ep_ctx.get('title'), *(pkg.get('titles') or [])]:
+                if title and title not in entry['titles']:
+                    entry['titles'].append(title)
+            if pkg.get('caption'):
+                entry['caption'] = pkg['caption']
+            if pkg.get('hashtags'):
+                entry['hashtags'] = set(entry['hashtags']) | set(pkg['hashtags'])
+
+    return list(by_slug.values())
+
+
+def score_post_against_production(post_title: str, post_caption: str, prod: dict[str, Any]) -> float:
+    """Compute a 0..1 similarity score between a platform post and a local production."""
+    norm_post_title = _normalize_text(post_title)
+    first_caption_line = ''
+    for line in (post_caption or '').splitlines():
+        if line.strip():
+            first_caption_line = _normalize_text(line)
+            break
+    post_headline = norm_post_title or first_caption_line
+    post_full_tokens = _extract_tokens(f'{post_title} {post_caption[:400]}')
+    post_hashtags = _extract_hashtags(f'{post_title} {post_caption}')
+
+    best_title_sim = 0.0
+    for candidate_title in prod.get('titles') or []:
+        norm_cand = _normalize_text(candidate_title)
+        if not norm_cand:
+            continue
+        if post_headline and (norm_cand == post_headline or norm_cand in post_headline or post_headline in norm_cand):
+            min_len = min(len(norm_cand), len(post_headline))
+            if min_len >= 12:
+                best_title_sim = max(best_title_sim, 0.96 if norm_cand == post_headline else 0.88)
+        if post_headline:
+            ratio = SequenceMatcher(None, post_headline, norm_cand).ratio()
+            best_title_sim = max(best_title_sim, ratio)
+
+    # Token Jaccard overlap against slug + titles
+    slug_phrase = prod['slug'].replace('-', ' ')
+    prod_tokens = _extract_tokens(' '.join([slug_phrase, *(prod.get('titles') or [])]))
+    token_overlap = 0.0
+    if prod_tokens and post_full_tokens:
+        inter = len(prod_tokens & post_full_tokens)
+        union = len(prod_tokens | post_full_tokens)
+        # Recall against production keywords matters more because captions contain extra boilerplate
+        recall = inter / len(prod_tokens)
+        jaccard = inter / union
+        token_overlap = 0.65 * recall + 0.35 * jaccard
+
+    # Caption opening similarity
+    caption_sim = 0.0
+    prod_caption = _normalize_text(prod.get('caption') or '')
+    post_caption_norm = _normalize_text(post_caption or '')
+    if prod_caption and post_caption_norm:
+        caption_sim = SequenceMatcher(None, prod_caption[:260], post_caption_norm[:260]).ratio()
+
+    # Hashtag bonus (specific tags excluding generic board tag like #bikindihalaman)
+    prod_tags = {t for t in (prod.get('hashtags') or set()) if t not in {'#bikindihalaman', '#shorts', '#reels'}}
+    tag_bonus = 0.0
+    if prod_tags and post_hashtags:
+        shared_tags = len(prod_tags & post_hashtags)
+        tag_bonus = min(0.15, (shared_tags / len(prod_tags)) * 0.15)
+
+    combined = max(best_title_sim, 0.55 * best_title_sim + 0.35 * token_overlap + 0.25 * caption_sim) + tag_bonus
+    return round(min(1.0, combined), 4)
+
+
+def match_post_to_productions(
+    post_title: str,
+    post_caption: str,
+    productions: list[dict[str, Any]],
+    *,
+    min_score: float = 0.62,
+    min_gap: float = 0.08,
+) -> tuple[str | None, float]:
+    if not productions:
+        return None, 0.0
+    scored: list[tuple[float, str]] = []
+    for prod in productions:
+        sc = score_post_against_production(post_title, post_caption, prod)
+        scored.append((sc, prod['slug']))
+    scored.sort(reverse=True)
+    best_score, best_slug = scored[0]
+    second_score = scored[1][0] if len(scored) > 1 else 0.0
+    if best_score >= min_score and (best_score - second_score >= min_gap or best_score >= 0.90):
+        return best_slug, best_score
+    return None, best_score
+
+
+def store_post_and_snapshot(
+    db: TrackerDB,
+    post: PostRecord,
+    *,
+    channel_id: int | None,
+    board: str | None,
+    production_slug: str | None = None,
+    match_method: str | None = None,
+    match_score: float | None = None,
+    captured_at: datetime | None = None,
+) -> dict[str, Any]:
+    ts = format_iso_utc(captured_at or now_utc())
+
+    # Preserve existing manual link if post already exists.
+    existing = db.query(
+        'SELECT production_slug, match_method, match_score FROM published_posts WHERE post_key = ?',
+        (post.post_key,),
+    ).rows
+    if existing and existing[0].get('match_method') == 'manual':
+        production_slug = existing[0]['production_slug']
+        match_method = 'manual'
+        match_score = existing[0]['match_score']
+
+    # Verify production_slug exists in productions table before storing FK; if local-only, keep NULL until registered.
+    resolved_slug = production_slug
+    if resolved_slug:
+        if db.get_production(resolved_slug) is None:
+            resolved_slug = None
+            if match_method == 'auto':
+                match_method = 'unregistered_local_match'
+
+    db.query(
+        """
+        INSERT INTO published_posts (
+            post_key, channel_id, board, production_slug, platform, external_post_id,
+            handle, title, caption, permalink, published_at, duration_sec,
+            match_method, match_score, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(post_key) DO UPDATE SET
+            channel_id = COALESCE(excluded.channel_id, published_posts.channel_id),
+            board = COALESCE(excluded.board, published_posts.board),
+            production_slug = CASE
+                WHEN published_posts.match_method = 'manual' THEN published_posts.production_slug
+                ELSE COALESCE(excluded.production_slug, published_posts.production_slug)
+            END,
+            handle = excluded.handle,
+            title = CASE WHEN excluded.title != '' THEN excluded.title ELSE published_posts.title END,
+            caption = CASE WHEN excluded.caption != '' THEN excluded.caption ELSE published_posts.caption END,
+            permalink = CASE WHEN excluded.permalink != '' THEN excluded.permalink ELSE published_posts.permalink END,
+            published_at = COALESCE(excluded.published_at, published_posts.published_at),
+            duration_sec = COALESCE(excluded.duration_sec, published_posts.duration_sec),
+            match_method = CASE
+                WHEN published_posts.match_method = 'manual' THEN 'manual'
+                ELSE COALESCE(excluded.match_method, published_posts.match_method)
+            END,
+            match_score = CASE
+                WHEN published_posts.match_method = 'manual' THEN published_posts.match_score
+                ELSE COALESCE(excluded.match_score, published_posts.match_score)
+            END,
+            updated_at = excluded.updated_at
+        """,
+        (
+            post.post_key,
+            channel_id,
+            board,
+            resolved_slug,
+            post.platform,
+            post.external_post_id,
+            post.handle,
+            post.title,
+            post.caption,
+            post.permalink,
+            post.published_at,
+            post.duration_sec,
+            match_method,
+            match_score,
+            ts,
+            ts,
+        ),
+    )
+
+    m = post.metrics
+    raw_json = json.dumps(m.raw, ensure_ascii=False, sort_keys=True)
+    db.query(
+        """
+        INSERT INTO post_metrics (
+            post_key, captured_at, views, reach, likes, comments, shares, saves, replays,
+            avg_watch_sec, avg_view_pct, total_watch_sec, skip_rate_3s, subs_gained, raw_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            post.post_key,
+            ts,
+            m.views,
+            m.reach,
+            m.likes,
+            m.comments,
+            m.shares,
+            m.saves,
+            m.replays,
+            m.avg_watch_sec,
+            m.avg_view_pct,
+            m.total_watch_sec,
+            m.skip_rate_3s,
+            m.subs_gained,
+            raw_json,
+        ),
+    )
+    return {
+        'post_key': post.post_key,
+        'platform': post.platform,
+        'production_slug': resolved_slug,
+        'match_method': match_method,
+        'match_score': match_score,
+        'views': m.views,
+    }
+
+
+def sync_channels(
+    db: TrackerDB,
+    root: Path,
+    env: dict[str, str],
+    *,
+    board: str | None = None,
+    platform: str = 'all',
+    limit: int = 25,
+    since_days: int = 90,
+    auto_match: bool = True,
+    timeout: int = 30,
+    opener=None,
+) -> dict[str, Any]:
+    ensure_insights_schema(db)
+    channels = list_channels(db, board=board, platform=platform)
+    if not channels:
+        return {
+            'status': 'no_channels',
+            'board_filter': board,
+            'platform_filter': platform,
+            'message': 'No registered social channels found. Run `insights.py discover` first.',
+            'synced_posts': 0,
+            'channel_results': [],
+        }
+
+    meta_adapter = MetaInsightsAdapter(env, timeout=timeout, opener=opener)
+    yt_adapter = YouTubeInsightsAdapter(env, timeout=timeout, opener=opener)
+
+    prods_cache: dict[str | None, list[dict[str, Any]]] = {}
+
+    def _get_prods(b: str | None) -> list[dict[str, Any]]:
+        if b not in prods_cache:
+            prods_cache[b] = collect_local_productions(root, db, board_filter=b)
+        return prods_cache[b]
+
+    channel_results: list[dict[str, Any]] = []
+    total_posts = 0
+    total_matched = 0
+    errors = 0
+
+    for ch in channels:
+        ch_platform = ch['platform']
+        ch_board = ch.get('board')
+        ch_handle = ch['handle']
+        ch_ext_id = ch['external_id']
+        token_key = ch.get('token_env_key')
+        extra = {}
+        try:
+            extra = json.loads(ch.get('extra_json') or '{}')
+        except json.JSONDecodeError:
+            extra = {}
+
+        aliases = tuple(
+            x
+            for x in (
+                ch_handle,
+                re.sub(r'_id$', '', ch_handle, flags=re.IGNORECASE),
+                ch_board,
+            )
+            if x
+        )
+        try:
+            if ch_platform == 'instagram':
+                posts = meta_adapter.fetch_instagram_posts(
+                    ch_ext_id,
+                    handle=ch_handle,
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    limit=limit,
+                    since_days=since_days,
+                )
+            elif ch_platform == 'facebook':
+                posts = meta_adapter.fetch_facebook_posts(
+                    ch_ext_id,
+                    handle=ch_handle,
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    limit=limit,
+                    since_days=since_days,
+                )
+            elif ch_platform == 'youtube':
+                posts = yt_adapter.fetch_youtube_posts(
+                    ch_ext_id,
+                    handle=ch_handle,
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    uploads_playlist_id=extra.get('uploads_playlist_id'),
+                    limit=limit,
+                    since_days=since_days,
+                )
+            else:
+                continue
+
+            prods = _get_prods(ch_board) if auto_match else []
+            matched_in_ch = 0
+            for post in posts:
+                slug = None
+                method = None
+                score = None
+                if auto_match and prods:
+                    slug, score = match_post_to_productions(post.title, post.caption, prods)
+                    if slug:
+                        method = 'auto'
+                        matched_in_ch += 1
+                store_post_and_snapshot(
+                    db,
+                    post,
+                    channel_id=ch['id'],
+                    board=ch_board,
+                    production_slug=slug,
+                    match_method=method,
+                    match_score=score,
+                )
+
+            total_posts += len(posts)
+            total_matched += matched_in_ch
+            channel_results.append(
+                {
+                    'status': 'ok',
+                    'board': ch_board,
+                    'platform': ch_platform,
+                    'handle': ch_handle,
+                    'posts_synced': len(posts),
+                    'auto_matched': matched_in_ch,
+                }
+            )
+        except InsightsAdapterError as exc:
+            errors += 1
+            channel_results.append(
+                {
+                    'status': 'error',
+                    'board': ch_board,
+                    'platform': ch_platform,
+                    'handle': ch_handle,
+                    'message': str(exc),
+                }
+            )
+
+    return {
+        'status': 'ok' if errors == 0 else ('partial' if total_posts > 0 else 'error'),
+        'board_filter': board,
+        'platform_filter': platform,
+        'synced_posts': total_posts,
+        'auto_matched': total_matched,
+        'error_count': errors,
+        'channel_results': channel_results,
+    }
+
+
+def _extract_post_identifier(raw_ref: str) -> tuple[str | None, str]:
+    """Parse a post_key (``youtube:abc``) or platform URL into ``(platform_or_None, id_or_url)``."""
+    ref = raw_ref.strip()
+    if ':' in ref and ref.split(':', 1)[0] in VALID_PLATFORMS and not ref.startswith('http'):
+        plat, ext_id = ref.split(':', 1)
+        return plat, ext_id.strip()
+
+    parsed = urllib.parse.urlparse(ref)
+    host = parsed.netloc.lower()
+    if 'youtube.com' in host or 'youtu.be' in host:
+        if 'youtu.be' in host:
+            vid = parsed.path.strip('/').split('/')[0]
+            if vid:
+                return 'youtube', vid
+        if '/shorts/' in parsed.path:
+            vid = parsed.path.split('/shorts/', 1)[1].strip('/').split('/')[0]
+            if vid:
+                return 'youtube', vid
+        qs = urllib.parse.parse_qs(parsed.query)
+        if qs.get('v'):
+            return 'youtube', qs['v'][0]
+    return None, ref
+
+
+def link_post_to_production(
+    db: TrackerDB,
+    production_slug: str,
+    post_ref: str,
+) -> dict[str, Any]:
+    ensure_insights_schema(db)
+    prod = db.get_production(production_slug)
+    if prod is None:
+        raise ValueError(f'Production slug {production_slug!r} does not exist in tracker DB.')
+
+    plat, ident = _extract_post_identifier(post_ref)
+    row = None
+    if plat and ident:
+        res = db.query('SELECT * FROM published_posts WHERE post_key = ?', (f'{plat}:{ident}',))
+        row = res.rows[0] if res.rows else None
+    if row is None:
+        res = db.query(
+            'SELECT * FROM published_posts WHERE permalink = ? OR external_post_id = ? OR post_key = ? LIMIT 1',
+            (post_ref.strip(), ident, post_ref.strip()),
+        )
+        row = res.rows[0] if res.rows else None
+
+    if row is None:
+        raise ValueError(
+            f'No synced post found matching {post_ref!r}. Run `insights.py sync` first or pass the exact post_key/permalink.'
+        )
+
+    ts = format_iso_utc(now_utc())
+    db.query(
+        """
+        UPDATE published_posts
+        SET production_slug = ?, board = COALESCE(?, board), match_method = 'manual', match_score = 1.0, updated_at = ?
+        WHERE post_key = ?
+        """,
+        (production_slug, prod.get('board'), ts, row['post_key']),
+    )
+    return {
+        'status': 'ok',
+        'post_key': row['post_key'],
+        'platform': row['platform'],
+        'production_slug': production_slug,
+        'title': row.get('title'),
+        'permalink': row.get('permalink'),
+    }
+
+
+def rematch_unlinked_posts(
+    db: TrackerDB,
+    root: Path,
+    *,
+    board: str | None = None,
+    apply: bool = False,
+) -> dict[str, Any]:
+    ensure_insights_schema(db)
+    where = 'WHERE production_slug IS NULL'
+    params: list[Any] = []
+    if board:
+        where += ' AND board = ?'
+        params.append(board)
+    rows = db.query(f'SELECT * FROM published_posts {where} ORDER BY published_at DESC', params).rows
+    prods = collect_local_productions(root, db, board_filter=board)
+
+    matches: list[dict[str, Any]] = []
+    unmatched: list[dict[str, Any]] = []
+    ts = format_iso_utc(now_utc())
+    for row in rows:
+        slug, score = match_post_to_productions(row.get('title') or '', row.get('caption') or '', prods)
+        if slug:
+            registered = db.get_production(slug) is not None
+            if apply and registered:
+                db.query(
+                    'UPDATE published_posts SET production_slug = ?, match_method = ?, match_score = ?, updated_at = ? WHERE post_key = ?',
+                    (slug, 'auto', score, ts, row['post_key']),
+                )
+            matches.append(
+                {
+                    'post_key': row['post_key'],
+                    'platform': row['platform'],
+                    'title': row.get('title'),
+                    'matched_slug': slug,
+                    'score': score,
+                    'applied': bool(apply and registered),
+                    'in_tracker_db': registered,
+                }
+            )
+        else:
+            unmatched.append(
+                {
+                    'post_key': row['post_key'],
+                    'platform': row['platform'],
+                    'title': row.get('title'),
+                    'best_score': score,
+                }
+            )
+
+    return {
+        'status': 'ok',
+        'applied': apply,
+        'matched_count': len(matches),
+        'unmatched_count': len(unmatched),
+        'matches': matches,
+        'unmatched': unmatched,
+    }
+
+
+# -- Performance Brief / Feedback Loop --
+
+def _median(values: list[float]) -> float | None:
+    clean = [float(v) for v in values if v is not None]
+    if not clean:
+        return None
+    return round(statistics.median(clean), 2)
+
+
+def _rate_pct(numerator: int | None, denominator: int | None) -> float | None:
+    if numerator is None or not denominator or denominator <= 0:
+        return None
+    return round((numerator / denominator) * 100.0, 2)
+
+
+def _fetch_latest_board_posts(
+    db: TrackerDB,
+    board: str,
+    *,
+    days: int = 90,
+) -> list[dict[str, Any]]:
+    cutoff = format_iso_utc(now_utc() - timedelta(days=days)) if days > 0 else '1970-01-01T00:00:00Z'
+    res = db.query(
+        """
+        SELECT
+            p.post_key, p.board, p.production_slug, p.platform, p.external_post_id,
+            p.handle, p.title, p.permalink, p.published_at, p.duration_sec,
+            p.match_method, p.match_score,
+            m.captured_at, m.views, m.reach, m.likes, m.comments, m.shares, m.saves,
+            m.replays, m.avg_watch_sec, m.avg_view_pct, m.total_watch_sec,
+            m.skip_rate_3s, m.subs_gained
+        FROM published_posts p
+        JOIN post_metrics m ON m.id = (
+            SELECT MAX(m2.id) FROM post_metrics m2 WHERE m2.post_key = p.post_key
+        )
+        WHERE p.board = ? AND (p.published_at IS NULL OR p.published_at >= ?)
+        ORDER BY COALESCE(p.published_at, m.captured_at) DESC
+        """,
+        (board, cutoff),
+    )
+    return res.rows
+
+
+def build_board_brief(
+    db: TrackerDB,
+    root: Path,
+    board: str,
+    *,
+    days: int = 90,
+    limit: int = 5,
+) -> dict[str, Any]:
+    ensure_insights_schema(db)
+    channels = list_channels(db, board=board)
+    rows = _fetch_latest_board_posts(db, board, days=days)
+
+    if not rows:
+        return {
+            'status': 'no_data',
+            'board': board,
+            'days': days,
+            'registered_channels': [
+                {'platform': c['platform'], 'handle': c['handle'], 'external_id': c['external_id']}
+                for c in channels
+            ],
+            'message': (
+                f'No synced insights yet for board {board!r}. '
+                f'Run `insights.py discover --board {board}` then `insights.py sync --board {board}`.'
+            ),
+        }
+
+    # 1. Per-platform summary benchmarks (medians resist single-viral skew)
+    platform_groups: dict[str, list[dict[str, Any]]] = {}
+    for r in rows:
+        platform_groups.setdefault(r['platform'], []).append(r)
+
+    platform_summary: dict[str, dict[str, Any]] = {}
+    for plat, items in sorted(platform_groups.items()):
+        views_list = [r['views'] for r in items if r.get('views') is not None]
+        retention_list = [r['avg_view_pct'] for r in items if r.get('avg_view_pct') is not None]
+        watch_sec_list = [r['avg_watch_sec'] for r in items if r.get('avg_watch_sec') is not None]
+        hold_3s_list = [round(100.0 - r['skip_rate_3s'], 2) for r in items if r.get('skip_rate_3s') is not None]
+        save_share_rates = [
+            _rate_pct((r.get('saves') or 0) + (r.get('shares') or 0), r.get('views'))
+            for r in items
+            if r.get('views')
+        ]
+        platform_summary[plat] = {
+            'posts_tracked': len(items),
+            'total_views': sum(views_list) if views_list else 0,
+            'median_views': _median(views_list),
+            'median_avg_watch_sec': _median(watch_sec_list),
+            'median_avg_view_pct': _median(retention_list),
+            'median_hook_hold_3s_pct': _median(hold_3s_list),
+            'median_save_share_rate_pct': _median([v for v in save_share_rates if v is not None]),
+        }
+
+    # 2. Group posts by production_slug (or individual post_key when unlinked)
+    episode_buckets: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        slug = r.get('production_slug')
+        bucket_key = slug or r['post_key']
+        if bucket_key not in episode_buckets:
+            ep_ctx = _extract_episode_context(root, slug) if slug else {}
+            episode_buckets[bucket_key] = {
+                'key': bucket_key,
+                'production_slug': slug,
+                'title': ep_ctx.get('title') or r.get('title') or bucket_key,
+                'hook_option': ep_ctx.get('hook_option'),
+                'hook_mechanism': ep_ctx.get('hook_mechanism'),
+                'hook_line': ep_ctx.get('hook_line'),
+                'published_at': r.get('published_at'),
+                'platforms': {},
+                'total_views': 0,
+            }
+
+        plat = r['platform']
+        views = r.get('views') or 0
+        hold_3s = round(100.0 - r['skip_rate_3s'], 2) if r.get('skip_rate_3s') is not None else None
+        save_share_pct = _rate_pct((r.get('saves') or 0) + (r.get('shares') or 0), r.get('views'))
+        eng_pct = _rate_pct(
+            (r.get('likes') or 0) + (r.get('comments') or 0) + (r.get('shares') or 0) + (r.get('saves') or 0),
+            r.get('views'),
+        )
+
+        # Normalize view ratio against that platform's median so IG/YT/FB are comparable
+        plat_med_views = platform_summary[plat]['median_views'] or 1.0
+        rel_views = round(views / max(plat_med_views, 1.0), 2) if r.get('views') is not None else None
+
+        episode_buckets[bucket_key]['platforms'][plat] = {
+            'post_key': r['post_key'],
+            'permalink': r.get('permalink'),
+            'views': r.get('views'),
+            'relative_views_vs_median': rel_views,
+            'avg_watch_sec': r.get('avg_watch_sec'),
+            'avg_view_pct': r.get('avg_view_pct'),
+            'hook_hold_3s_pct': hold_3s,
+            'skip_rate_3s_pct': r.get('skip_rate_3s'),
+            'likes': r.get('likes'),
+            'comments': r.get('comments'),
+            'shares': r.get('shares'),
+            'saves': r.get('saves'),
+            'save_share_rate_pct': save_share_pct,
+            'engagement_rate_pct': eng_pct,
+            'subs_gained': r.get('subs_gained'),
+        }
+        episode_buckets[bucket_key]['total_views'] += views
+
+    # 3. Compute transparent composite score per episode for ranking
+    episodes: list[dict[str, Any]] = []
+    for ep in episode_buckets.values():
+        rel_views_vals = [
+            p['relative_views_vs_median']
+            for p in ep['platforms'].values()
+            if p.get('relative_views_vs_median') is not None
+        ]
+        retention_vals = [
+            p['avg_view_pct']
+            for p in ep['platforms'].values()
+            if p.get('avg_view_pct') is not None
+        ]
+        hold_vals = [
+            p['hook_hold_3s_pct']
+            for p in ep['platforms'].values()
+            if p.get('hook_hold_3s_pct') is not None
+        ]
+        save_share_vals = [
+            p['save_share_rate_pct']
+            for p in ep['platforms'].values()
+            if p.get('save_share_rate_pct') is not None
+        ]
+
+        # Score emphasizes retention + 3s hook hold + save/share utility + relative reach
+        score_parts: list[tuple[float, float]] = []
+        if rel_views_vals:
+            avg_rel = sum(rel_views_vals) / len(rel_views_vals)
+            score_parts.append((min(avg_rel, 3.0) / 3.0 * 100.0, 0.35))
+        if retention_vals:
+            avg_ret = sum(retention_vals) / len(retention_vals)
+            score_parts.append((min(avg_ret, 100.0), 0.30))
+        if hold_vals:
+            avg_hold = sum(hold_vals) / len(hold_vals)
+            score_parts.append((min(avg_hold, 100.0), 0.20))
+        if save_share_vals:
+            avg_ss = sum(save_share_vals) / len(save_share_vals)
+            score_parts.append((min(avg_ss * 10.0, 100.0), 0.15))
+
+        if score_parts:
+            total_w = sum(w for _, w in score_parts)
+            composite = round(sum(val * w for val, w in score_parts) / total_w, 1)
+        else:
+            composite = 0.0
+
+        ep['performance_score'] = composite
+        episodes.append(ep)
+
+    episodes.sort(key=lambda e: (e['performance_score'], e['total_views']), reverse=True)
+    top_episodes = episodes[:limit]
+    bottom_episodes = list(reversed(episodes[-min(limit, max(0, len(episodes) - len(top_episodes))):])) if len(episodes) > 1 else []
+    if not bottom_episodes and len(episodes) > 1:
+        bottom_episodes = [episodes[-1]]
+
+    caveats: list[str] = []
+    if len(episodes) < 5:
+        caveats.append(
+            f'Sample size is small ({len(episodes)} tracked episodes); treat patterns as directional signals, not hard rules.'
+        )
+    unlinked_count = sum(1 for r in rows if not r.get('production_slug'))
+    if unlinked_count:
+        caveats.append(
+            f'{unlinked_count} post(s) are not yet linked to a production_slug (run `insights.py match --board {board} --apply` or `insights.py link`).'
+        )
+    caveats.append('Meta & YouTube Analytics retention metrics can lag up to 48 hours on newly published posts.')
+
+    return {
+        'status': 'ok',
+        'board': board,
+        'days': days,
+        'episodes_tracked': len(episodes),
+        'posts_tracked': len(rows),
+        'linked_posts': len(rows) - unlinked_count,
+        'platform_summary': platform_summary,
+        'top_episodes': top_episodes,
+        'bottom_episodes': bottom_episodes,
+        'caveats': caveats,
+    }
+
+
+def format_brief_markdown(brief: dict[str, Any]) -> str:
+    if brief.get('status') != 'ok':
+        return f"## Performance Brief: `{brief.get('board')}`\n\n{brief.get('message', 'No data available.')}\n"
+
+    lines: list[str] = [
+        f"## Performance Brief: `{brief['board']}` (last {brief['days']} days)",
+        '',
+        f"- **Tracked:** {brief['episodes_tracked']} episodes across {brief['posts_tracked']} platform posts ({brief['linked_posts']} linked to local productions).",
+        '',
+        '### Platform Benchmarks (Medians)',
+        '',
+        '| Platform | Posts | Total Views | Median Views | Median Avg Watch | Median Retention % | Median 3s Hook Hold % | Median Save+Share % |',
+        '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ]
+
+    def _fmt(val: Any, suffix: str = '') -> str:
+        if val is None:
+            return '—'
+        if isinstance(val, float) and val.is_integer():
+            return f'{int(val):,}{suffix}'
+        if isinstance(val, int):
+            return f'{val:,}{suffix}'
+        return f'{val}{suffix}'
+
+    for plat, stats in brief['platform_summary'].items():
+        lines.append(
+            f"| {plat} | {stats['posts_tracked']} | {_fmt(stats['total_views'])} | "
+            f"{_fmt(stats['median_views'])} | {_fmt(stats['median_avg_watch_sec'], 's')} | "
+            f"{_fmt(stats['median_avg_view_pct'], '%')} | {_fmt(stats['median_hook_hold_3s_pct'], '%')} | "
+            f"{_fmt(stats['median_save_share_rate_pct'], '%')} |"
+        )
+
+    def _render_episode_section(heading: str, items: list[dict[str, Any]]) -> None:
+        if not items:
+            return
+        lines.extend(['', f'### {heading}', ''])
+        for idx, ep in enumerate(items, 1):
+            slug_badge = f" (`{ep['production_slug']}`)" if ep.get('production_slug') else ' *(unlinked)*'
+            lines.append(
+                f"{idx}. **{ep['title']}**{slug_badge} — score `{ep['performance_score']}`, total views `{ep['total_views']:,}`"
+            )
+            if ep.get('hook_mechanism'):
+                lines.append(f"   - *Hook mechanism:* {ep['hook_mechanism']}")
+            if ep.get('hook_line'):
+                lines.append(f"   - *Opening line:* “{ep['hook_line']}”")
+            plat_bits: list[str] = []
+            for plat, pm in sorted(ep['platforms'].items()):
+                parts = [f"views={_fmt(pm.get('views'))}"]
+                if pm.get('avg_view_pct') is not None:
+                    parts.append(f"ret={pm['avg_view_pct']}%")
+                elif pm.get('avg_watch_sec') is not None:
+                    parts.append(f"watch={pm['avg_watch_sec']}s")
+                if pm.get('hook_hold_3s_pct') is not None:
+                    parts.append(f"3s_hold={pm['hook_hold_3s_pct']}%")
+                if pm.get('save_share_rate_pct') is not None:
+                    parts.append(f"save+share={pm['save_share_rate_pct']}%")
+                plat_bits.append(f"{plat}({', '.join(parts)})")
+            lines.append(f"   - *Metrics:* {' · '.join(plat_bits)}")
+
+    _render_episode_section('Top Performers (replicate angle / hook mechanics)', brief['top_episodes'])
+    _render_episode_section('Underperformers (diagnose hook / topic friction)', brief['bottom_episodes'])
+
+    if brief.get('caveats'):
+        lines.extend(['', '### Data Caveats', ''])
+        for note in brief['caveats']:
+            lines.append(f'- {note}')
+
+    return '\n'.join(lines) + '\n'
+
+
+# -- CLI --
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description='Direct official platform insights CLI (Instagram, Facebook, YouTube) backed by Turso DB.'
+    )
+    parser.add_argument('--root', type=Path, default=None, help='Project root directory')
+    parser.add_argument('--db-url', default=None, help='Optional override for TURSO_DATABASE_URL')
+    parser.add_argument('--timeout', type=int, default=30, help='HTTP timeout in seconds')
+    sub = parser.add_subparsers(dest='command', required=True)
+
+    sub.add_parser('init', help='Initialize insights tables (social_channels, published_posts, post_metrics) in Turso/SQLite')
+
+    p_yt = sub.add_parser('youtube', help='YouTube OAuth helper commands')
+    yt_sub = p_yt.add_subparsers(dest='yt_command', required=True)
+    p_yt_auth = yt_sub.add_parser('auth', help='Run browser OAuth 2.0 flow to obtain a YouTube refresh token')
+    p_yt_auth.add_argument('--alias', default=None, help='Account alias suffix (e.g. bikindihalaman -> YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN)')
+    p_yt_auth.add_argument('--client-id', default=None)
+    p_yt_auth.add_argument('--client-secret', default=None)
+    p_yt_auth.add_argument('--port', type=int, default=0)
+    p_yt_auth.add_argument('--no-browser', action='store_true')
+
+    p_disc = sub.add_parser('discover', help='Discover Meta (IG+FB) and YouTube channels via API and register them')
+    p_disc.add_argument('--board', default=None, help='Filter discovery/registration to one board slug')
+    p_disc.add_argument('--platform', default='all', choices=('all', 'meta', 'instagram', 'facebook', 'youtube'))
+    p_disc.add_argument('--youtube-alias', default=None, help='Explicit alias for YOUTUBE_REFRESH_TOKEN_<ALIAS>')
+    p_disc.add_argument('--meta-alias', default=None, help='Explicit alias for META_ACCESS_TOKEN_<ALIAS>')
+
+    p_ch = sub.add_parser('channels', help='List or manually register social channels')
+    ch_sub = p_ch.add_subparsers(dest='ch_command', required=True)
+    p_ch_list = ch_sub.add_parser('list', help='List registered social channels')
+    p_ch_list.add_argument('--board', default=None)
+    p_ch_list.add_argument('--platform', default='all', choices=('all', *VALID_PLATFORMS))
+
+    p_ch_reg = ch_sub.add_parser('register', help='Manually register one social channel')
+    p_ch_reg.add_argument('--board', default=None)
+    p_ch_reg.add_argument('--platform', required=True, choices=VALID_PLATFORMS)
+    p_ch_reg.add_argument('--handle', required=True)
+    p_ch_reg.add_argument('--external-id', required=True)
+    p_ch_reg.add_argument('--display-name', default=None)
+    p_ch_reg.add_argument('--token-env-key', default=None)
+
+    p_sync = sub.add_parser('sync', help='Fetch latest posts & metric snapshots from registered channels')
+    p_sync.add_argument('--board', default=None, help='Filter to one board slug')
+    p_sync.add_argument('--platform', default='all', choices=('all', *VALID_PLATFORMS))
+    p_sync.add_argument('--limit', type=int, default=25, help='Max posts per channel')
+    p_sync.add_argument('--since-days', type=int, default=90, help='Lookback window in days (0 = no cutoff)')
+    p_sync.add_argument('--no-auto-match', action='store_true', help='Skip automatic CONTENT_PACKAGE.md matching')
+
+    p_match = sub.add_parser('match', help='Auto-match unlinked platform posts to local productions')
+    p_match.add_argument('--board', default=None)
+    p_match.add_argument('--apply', action='store_true', help='Persist matched production_slug links to DB')
+
+    p_link = sub.add_parser('link', help='Manually link a synced post URL or post_key to a production slug')
+    p_link.add_argument('production_slug', help='Production slug in tracker DB')
+    p_link.add_argument('post_ref', help='Post permalink URL, post_key (e.g. youtube:abc123), or external_post_id')
+
+    p_brief = sub.add_parser('brief', help='Generate a board performance digest for topic selection and hook writing')
+    p_brief.add_argument('--board', required=True, help='Board slug (e.g. budidaya-di-halaman)')
+    p_brief.add_argument('--days', type=int, default=90, help='Lookback window in days')
+    p_brief.add_argument('--limit', type=int, default=5, help='Max top/bottom episodes to display')
+    p_brief.add_argument('--format', default='markdown', choices=('markdown', 'json'))
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _build_parser().parse_args(argv)
+    root = env_loader.find_project_root(args.root)
+    env, env_meta = env_loader.load_env(root)
+
+    if args.command == 'youtube' and args.yt_command == 'auth':
+        yt = YouTubeInsightsAdapter(env, timeout=args.timeout)
+        return yt.run_interactive_auth(
+            alias=args.alias,
+            client_id=args.client_id,
+            client_secret=args.client_secret,
+            port=args.port,
+            no_browser=args.no_browser,
+        )
+
+    try:
+        with TrackerDB(root=root, db_url=args.db_url, timeout=args.timeout) as db:
+            if args.command == 'init':
+                result = ensure_insights_schema(db)
+            elif args.command == 'discover':
+                result = discover_and_register_channels(
+                    db,
+                    root,
+                    env,
+                    board=args.board,
+                    platform=args.platform,
+                    youtube_alias=args.youtube_alias,
+                    meta_alias=args.meta_alias,
+                    timeout=args.timeout,
+                )
+            elif args.command == 'channels':
+                ensure_insights_schema(db)
+                if args.ch_command == 'list':
+                    channels = list_channels(db, board=args.board, platform=args.platform)
+                    result = {'status': 'ok', 'count': len(channels), 'channels': channels}
+                elif args.ch_command == 'register':
+                    row = upsert_channel(
+                        db,
+                        board=args.board,
+                        platform=args.platform,
+                        handle=args.handle,
+                        external_id=args.external_id,
+                        display_name=args.display_name,
+                        token_env_key=args.token_env_key,
+                    )
+                    result = {'status': 'ok', 'channel': row}
+                else:
+                    raise ValueError(f'Unknown channels subcommand: {args.ch_command}')
+            elif args.command == 'sync':
+                result = sync_channels(
+                    db,
+                    root,
+                    env,
+                    board=args.board,
+                    platform=args.platform,
+                    limit=args.limit,
+                    since_days=args.since_days,
+                    auto_match=not args.no_auto_match,
+                    timeout=args.timeout,
+                )
+            elif args.command == 'match':
+                result = rematch_unlinked_posts(db, root, board=args.board, apply=args.apply)
+            elif args.command == 'link':
+                result = link_post_to_production(db, args.production_slug, args.post_ref)
+            elif args.command == 'brief':
+                brief = build_board_brief(db, root, args.board, days=args.days, limit=args.limit)
+                if args.format == 'markdown':
+                    print(format_brief_markdown(brief), end='')
+                    return 0
+                result = brief
+            else:
+                raise ValueError(f'Unknown command: {args.command}')
+    except Exception as exc:
+        err = {'status': 'error', 'env_source': env_meta.get('source'), 'message': str(exc)}
+        print(json.dumps(err, ensure_ascii=False, indent=2), file=sys.stderr)
+        return 1
+
+    result['env_source'] = env_meta.get('source')
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result.get('status') != 'error' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -551,6 +551,19 @@ class TrackerDB:
     ) -> list[QueryResult]:
         return self._backend.execute_many(statements, transactional=transactional)
 
+    def query(self, sql: str, params: Sequence[Any] = ()) -> QueryResult:
+        """Execute a single SQL statement against the configured Turso/SQLite backend."""
+        return self._query(sql, params)
+
+    def batch(
+        self,
+        statements: Sequence[tuple[str, Sequence[Any]]],
+        *,
+        transactional: bool = False,
+    ) -> list[QueryResult]:
+        """Execute multiple SQL statements in one round-trip."""
+        return self._batch(statements, transactional=transactional)
+
     # -- Schema & health --
 
     def init_schema(self) -> dict[str, Any]:
