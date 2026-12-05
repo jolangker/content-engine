@@ -47,7 +47,12 @@ DEFAULT_MAX_HASHTAGS = 5
 def find_project_root(start: Path | None = None) -> Path:
     cur = (start or Path.cwd()).resolve()
     for candidate in (cur, *cur.parents):
-        if (candidate / 'TRACKER.json').is_file():
+        if (
+            (candidate / 'AGENTS.md').is_file()
+            or (candidate / '.env.example').is_file()
+            or (candidate / '.agents').is_dir()
+            or (candidate / 'TRACKER.json').is_file()
+        ):
             return candidate
     return cur
 
@@ -369,7 +374,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description='Manage board Shopee AFFILIATE.json catalogs and verify affiliate CONTENT_PACKAGE.md.'
     )
-    parser.add_argument('--root', type=Path, default=None, help='Project root containing TRACKER.json')
+    parser.add_argument('--root', type=Path, default=None, help='Project root directory (defaults to auto-detected workspace root)')
     sub = parser.add_subparsers(dest='command', required=True)
 
     p_val = sub.add_parser('validate', help='Validate a board AFFILIATE.json catalog')

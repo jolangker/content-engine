@@ -59,7 +59,7 @@ class AffiliateTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        (self.root / 'TRACKER.json').write_text('{"boards": [], "productions": []}\n', encoding='utf-8')
+        (self.root / 'AGENTS.md').write_text('# test root\n', encoding='utf-8')
         self.board_dir = self.root / 'boards' / 'budidaya-di-halaman'
         self.board_dir.mkdir(parents=True)
         self.catalog_path = self.board_dir / 'AFFILIATE.json'

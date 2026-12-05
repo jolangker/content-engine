@@ -9,7 +9,7 @@ Develop a creative system that can guide multiple productions. A board is the pa
 
 ## Establish context and the requested endpoint
 
-Read project instructions and `TRACKER.json`, then the relevant existing board documents. Distinguish a new direction, continuation, revision, comparison, or discussion. An approved board is context, not a universal template. Reuse its decisions only when the user requests continuity.
+Read project instructions and query the shared tracker DB (`python .agents/skills/shortform-production/scripts/tracker_db.py boards list`), then read the relevant existing board documents. Distinguish a new direction, continuation, revision, comparison, or discussion. An approved board is context, not a universal template. Reuse its decisions only when the user requests continuity.
 
 For a new board derived from supplied reference videos, load [video-to-board](../video-to-board/SKILL.md). It owns reference analysis, vision alignment, and the single approval gate before board creation. After that gate, complete the requested draft package using this skill's artifact and verification guidance without intermediate approval pauses; retain the distinction between approved direction and accepted final artifacts.
 

@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import env_loader
 import gdrive
+import tracker_db
 
 
 class _FakeHeaders(dict):
@@ -221,7 +222,20 @@ class GDriveTests(unittest.TestCase):
                 },
             ],
         }
-        (self.root / 'TRACKER.json').write_text(json.dumps(self.tracker), encoding='utf-8')
+        self.db_url = f'sqlite:///{(self.root / "tracker.sqlite3").as_posix()}'
+        with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
+            db.init_schema()
+            for board in self.tracker['boards']:
+                db.upsert_board(board['slug'], status=board['status'], path=board['path'])
+            for prod in self.tracker['productions']:
+                db.upsert_production(
+                    prod['slug'],
+                    topic=prod['topic'],
+                    board=prod['board'],
+                    stage=prod['stage'],
+                    status=prod['status'],
+                    path=prod['path'],
+                )
 
         p1 = self.root / 'productions/ternak-cupang'
         (p1 / 'exports').mkdir(parents=True)
@@ -244,7 +258,8 @@ class GDriveTests(unittest.TestCase):
             'GOOGLE_CLIENT_ID="cid-123"\n'
             'GOOGLE_CLIENT_SECRET="super-secret-client"\n'
             'GOOGLE_REFRESH_TOKEN="super-secret-refresh"\n'
-            'GOOGLE_DRIVE_ROOT_FOLDER_ID="root-1"\n',
+            'GOOGLE_DRIVE_ROOT_FOLDER_ID="root-1"\n'
+            f'TURSO_DATABASE_URL="{self.db_url}"\n',
             encoding='utf-8',
         )
 
@@ -337,10 +352,16 @@ class GDriveTests(unittest.TestCase):
         (untracked / 'exports').mkdir(parents=True)
         (untracked / 'exports/untracked-ep.mp4').write_bytes(b'UNTRACKED_VIDEO')
 
-        # Move TRACKER.json to an external path and remove local TRACKER.json
+        # Write an external JSON snapshot and remove local tracker DB config
         ext_tracker = self.root / 'external-tracker.json'
-        ext_tracker.write_text((self.root / 'TRACKER.json').read_text(encoding='utf-8'), encoding='utf-8')
-        (self.root / 'TRACKER.json').unlink()
+        ext_tracker.write_text(json.dumps(self.tracker), encoding='utf-8')
+        (self.root / '.env').write_text(
+            'GOOGLE_CLIENT_ID="cid-123"\n'
+            'GOOGLE_CLIENT_SECRET="super-secret-client"\n'
+            'GOOGLE_REFRESH_TOKEN="super-secret-refresh"\n'
+            'GOOGLE_DRIVE_ROOT_FOLDER_ID="root-1"\n',
+            encoding='utf-8',
+        )
 
         server = _FakeDriveServer('root-1')
         cfg, _ = gdrive.resolve_config(self.root)

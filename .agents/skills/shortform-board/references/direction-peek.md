@@ -28,7 +28,7 @@ Produce **one self-contained HTML file under 512 KB** with all CSS, JS, and inli
   ```
 
 - **Outside Orca** (when `ORCA_CHAT_SCRATCH_DIR` is unset or unwritable): save the standalone HTML file to a local temporary/scratch folder **outside the repository** and provide a clickable file link so the user can open it in any browser.
-- **Workspace hygiene:** Never create `boards/<slug>/` or modify `TRACKER.json` for a direction peek. After the user selects a direction, move on to the official board package (`DIRECTION.md`, `frame.md`, `style-board.html`, `motion-preview/`) without archiving the exploratory peek HTML in the repository; record only the chosen direction and rationale in `DIRECTION.md`.
+- **Workspace hygiene:** Never create `boards/<slug>/` or write to the tracker DB (`tracker_db.py`) for a direction peek. After the user selects a direction, move on to the official board package (`DIRECTION.md`, `frame.md`, `style-board.html`, `motion-preview/`) without archiving the exploratory peek HTML in the repository; record only the chosen direction and rationale in `DIRECTION.md`.
 
 ## What each direction card shows
 

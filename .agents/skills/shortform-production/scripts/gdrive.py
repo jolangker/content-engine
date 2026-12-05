@@ -26,6 +26,7 @@ _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 import env_loader
+import tracker_db
 
 
 USER_AGENT = 'content-engine/1.0'
@@ -448,14 +449,21 @@ class GDriveClient:
         return parsed
 
 
-def load_tracker(root: Path, *, tracker_path: Path | None = None) -> dict:
-    path = tracker_path.resolve() if tracker_path else (root / 'TRACKER.json')
-    if not path.exists():
-        return {'boards': [], 'productions': []}
-    data = json.loads(path.read_text(encoding='utf-8-sig'))
-    if not isinstance(data, dict):
-        raise ValueError('TRACKER.json must contain a JSON object')
-    return data
+def load_tracker(
+    root: Path,
+    *,
+    tracker_path: Path | None = None,
+    db_url: str | None = None,
+) -> dict:
+    if tracker_path is not None:
+        path = tracker_path.resolve()
+        if not path.exists():
+            return {'boards': [], 'productions': []}
+        data = json.loads(path.read_text(encoding='utf-8-sig'))
+        if not isinstance(data, dict):
+            raise ValueError('Tracker JSON must contain a JSON object')
+        return data
+    return tracker_db.load_registry(root, db_url=db_url)
 
 
 def resolve_production(
@@ -464,11 +472,17 @@ def resolve_production(
     *,
     board_override: str | None = None,
     tracker_path: Path | None = None,
+    db_url: str | None = None,
 ) -> tuple[str, Path]:
-    tracker = load_tracker(root, tracker_path=tracker_path)
+    try:
+        tracker = load_tracker(root, tracker_path=tracker_path, db_url=db_url)
+    except tracker_db.TrackerConfigError:
+        if board_override is None:
+            raise
+        tracker = {'boards': [], 'productions': []}
     matches = [entry for entry in tracker.get('productions', []) if entry.get('slug') == slug]
     if len(matches) > 1:
-        raise ValueError(f'Multiple productions registered in TRACKER.json for slug {slug!r}')
+        raise ValueError(f'Multiple productions registered in tracker DB for slug {slug!r}')
     if matches:
         entry = matches[0]
         board_name = board_override if board_override is not None else (entry.get('board') or STANDALONE_BOARD_DIR)
@@ -477,7 +491,7 @@ def resolve_production(
         rel_path = f'productions/{slug}'
         candidate = (root / rel_path).resolve()
         if not candidate.is_dir():
-            raise FileNotFoundError(f'Production {slug!r} not found in TRACKER.json or at {rel_path}')
+            raise FileNotFoundError(f'Production {slug!r} not found in tracker DB or at {rel_path}')
         board_name = board_override or STANDALONE_BOARD_DIR
 
     prod_dir = (root / rel_path).resolve()
@@ -520,11 +534,12 @@ def sync_production(
     *,
     board_override: str | None = None,
     tracker_path: Path | None = None,
+    db_url: str | None = None,
     dry_run: bool = False,
     board_folder_cache: dict[str, dict] | None = None,
 ) -> dict:
     board_dir_name, prod_dir = resolve_production(
-        root, slug, board_override=board_override, tracker_path=tracker_path
+        root, slug, board_override=board_override, tracker_path=tracker_path, db_url=db_url
     )
     deliverables = collect_deliverables(prod_dir)
     if not deliverables:
@@ -646,9 +661,10 @@ def sync_all_productions(
     *,
     board_filter: str | None = None,
     tracker_path: Path | None = None,
+    db_url: str | None = None,
     dry_run: bool = False,
 ) -> dict:
-    tracker = load_tracker(root, tracker_path=tracker_path)
+    tracker = load_tracker(root, tracker_path=tracker_path, db_url=db_url)
     board_folder_cache: dict[str, dict] = {}
     synced: list[dict] = []
     skipped_no_exports: list[str] = []
@@ -693,6 +709,7 @@ def sync_all_productions(
                     slug,
                     board_override=entry_board,
                     tracker_path=tracker_path,
+                    db_url=db_url,
                     dry_run=dry_run,
                     board_folder_cache=board_folder_cache,
                 )
@@ -810,7 +827,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description='Google Drive deliverables archiver (Doppler primary -> .env fallback).'
     )
-    parser.add_argument('--root', type=Path, default=None, help='Project root containing TRACKER.json / .env')
+    parser.add_argument('--root', type=Path, default=None, help='Project root directory (defaults to auto-detected workspace root)')
     parser.add_argument('--timeout', type=int, default=DEFAULT_TIMEOUT, help='HTTP timeout in seconds')
     sub = parser.add_subparsers(dest='command', required=True)
 
@@ -824,8 +841,9 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_sync = sub.add_parser('sync', help='Sync one production deliverables folder to Google Drive')
     p_sync.add_argument('slug', help='Production slug')
-    p_sync.add_argument('--board', default=None, help='Override board folder name (defaults to TRACKER.json board)')
-    p_sync.add_argument('--tracker', type=Path, default=None, help='Optional external TRACKER.json path for board lookup')
+    p_sync.add_argument('--board', default=None, help='Override board folder name (defaults to tracker DB board)')
+    p_sync.add_argument('--db-url', default=None, help='Optional override for TURSO_DATABASE_URL')
+    p_sync.add_argument('--tracker', type=Path, default=None, help='Optional external JSON snapshot path for board lookup')
     p_sync.add_argument('--dry-run', action='store_true', help='Plan actions without creating folders or uploading files')
     p_sync.add_argument(
         '--graceful',
@@ -833,9 +851,10 @@ def _build_parser() -> argparse.ArgumentParser:
         help='Exit 0 with status=not_configured when Google Drive keys are unset (used by content_package)',
     )
 
-    p_all = sub.add_parser('sync-all', help='Backfill all productions in TRACKER.json (or disk exports/) that have local exports/')
+    p_all = sub.add_parser('sync-all', help='Backfill all productions in tracker DB (or disk exports/) that have local exports/')
     p_all.add_argument('--board', default=None, help='Filter to one board slug')
-    p_all.add_argument('--tracker', type=Path, default=None, help='Optional external TRACKER.json path for board lookup')
+    p_all.add_argument('--db-url', default=None, help='Optional override for TURSO_DATABASE_URL')
+    p_all.add_argument('--tracker', type=Path, default=None, help='Optional external JSON snapshot path for board lookup')
     p_all.add_argument('--dry-run', action='store_true', help='Plan actions without creating folders or uploading files')
 
     return parser
@@ -888,6 +907,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.slug,
                 board_override=args.board,
                 tracker_path=args.tracker,
+                db_url=args.db_url,
                 dry_run=args.dry_run,
             )
             result['env_source'] = env_meta['source']
@@ -900,6 +920,7 @@ def main(argv: list[str] | None = None) -> int:
                 root,
                 board_filter=args.board,
                 tracker_path=args.tracker,
+                db_url=args.db_url,
                 dry_run=args.dry_run,
             )
             result['env_source'] = env_meta['source']

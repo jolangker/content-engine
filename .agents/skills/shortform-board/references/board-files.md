@@ -1,10 +1,10 @@
 # Board files and state
 
-## Root tracker
+## Shared tracker database
 
-`TRACKER.json` remains the shared registry with only `boards` and `productions`. Read before editing, preserve other entries and user-maintained fields, and update only the board being worked on. If the file is missing and board artifact work is requested, create the minimal structure with both arrays empty. Resolve malformed JSON instead of replacing it with an empty registry.
+The shared Turso database accessed via [tracker_db.py](../../shortform-production/scripts/tracker_db.py) replaces `TRACKER.json` as the shared registry for `boards` and `productions`. Read via `tracker_db.py boards list` / `boards get <slug>` and update only the board being worked on via `tracker_db.py boards upsert <slug> --status <status> [--path boards/<slug>]`.
 
-A board row has only:
+A board row stores:
 
 ```json
 {
@@ -17,8 +17,9 @@ A board row has only:
 - `draft`: development is incomplete or underway.
 - `awaiting_review`: a specific artifact or proposal is ready for feedback; its phase is recorded in the board documents.
 - `approved`: the current board package's editorial and visual direction, including its [motion preview](motion-preview.md), have been accepted by the user.
+- `archived`: retired board kept for historical reference.
 
-Do not add discussion histories, conventions, extra top-level configuration, or production entries for board work. Detail and review context belong in the board folder. Keep UTF-8 JSON with two-space indentation, preserve concurrent updates by rereading before a write, and verify parsing and referenced folder existence afterward.
+Do not add discussion histories, conventions, extra configuration, or production entries for board work. Detail and review context belong in the board folder. Verify the referenced board folder exists on disk after registering or updating a row.
 
 ## Folder and artifacts
 

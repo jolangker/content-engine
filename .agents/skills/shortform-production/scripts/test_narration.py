@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 import urllib.error
 
+import tracker_db
 from narration import (
     api_response, cached_result, check_api_key, file_hash, fingerprint, generation_payload,
     measured_words, merge_supplemental_audio, resolve_api_key, resolve_voice, synthesize,
@@ -24,7 +25,13 @@ class NarrationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        (self.root / '.env').write_text('ELEVENLABS_VOICE_ID="zephlyn-id" # selected voice\n', encoding='utf-8')
+        self.db_url = f'sqlite:///{(self.root / "tracker.sqlite3").as_posix()}'
+        with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
+            db.init_schema()
+        (self.root / '.env').write_text(
+            f'ELEVENLABS_VOICE_ID="zephlyn-id" # selected voice\nTURSO_DATABASE_URL={self.db_url}\n',
+            encoding='utf-8',
+        )
         self.request = {'provider': 'elevenlabs', 'voice': 'zephlyn-id', 'tts_model': 'eleven_v4', 'lang': 'id',
                         'voice_resolution': {'source': 'project_env'}, 'lines': [{'id': 'narration', 'text': '[calm] Halo lo.'}]}
 
@@ -33,14 +40,22 @@ class NarrationTests(unittest.TestCase):
         folder.mkdir(parents=True, exist_ok=True)
         config = folder / 'AUDIO.json'
         config.write_text(json.dumps({'schema_version': 1, 'voice_id': voice}), encoding='utf-8')
-        tracker = {'boards': [{'slug': 'example', 'path': 'boards/example'}],
-                   'productions': [{'path': 'productions/episode', 'board': 'example'}]}
-        (self.root / 'TRACKER.json').write_text(json.dumps(tracker), encoding='utf-8')
+        with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
+            db.init_schema()
+            db.upsert_board('example', status='approved', path='boards/example')
+            db.upsert_production(
+                'episode',
+                topic='Example episode',
+                board='example',
+                stage='audio',
+                status='in_progress',
+                path='productions/episode',
+            )
         return config
 
     def test_board_voice_wins_over_root_and_shell(self):
         self.configure_board(' board-voice ')
-        (self.root / '.env').unlink()
+        (self.root / '.env').write_text(f'TURSO_DATABASE_URL={self.db_url}\n', encoding='utf-8')
         with patch.dict(os.environ, {'ELEVENLABS_VOICE_ID': 'shell-voice'}):
             voice, resolution = resolve_voice(self.root, board='example')
         self.assertEqual(voice, 'board-voice')

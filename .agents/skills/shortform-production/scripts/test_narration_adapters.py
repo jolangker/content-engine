@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 import urllib.error
 
+import tracker_db
 from narration import (
     api_response,
     check_api_key,
@@ -49,10 +50,14 @@ class VoiceoverAdapterTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        self.db_url = f'sqlite:///{(self.root / "tracker.sqlite3").as_posix()}'
+        with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
+            db.init_schema()
         (self.root / '.env').write_text(
             'ELEVENLABS_VOICE_ID=el-default\n'
             'FISH_AUDIO_VOICE_ID=fish-default\n'
-            'FISH_AUDIO_API_KEY=fish-secret-key\n',
+            'FISH_AUDIO_API_KEY=fish-secret-key\n'
+            f'TURSO_DATABASE_URL={self.db_url}\n',
             encoding='utf-8',
         )
         self.fish_request = {
@@ -69,11 +74,17 @@ class VoiceoverAdapterTests(unittest.TestCase):
         folder.mkdir(parents=True, exist_ok=True)
         config = folder / 'AUDIO.json'
         config.write_text(json.dumps(audio_config), encoding='utf-8')
-        tracker = {
-            'boards': [{'slug': 'example', 'path': 'boards/example'}],
-            'productions': [{'path': 'productions/episode', 'board': 'example'}],
-        }
-        (self.root / 'TRACKER.json').write_text(json.dumps(tracker), encoding='utf-8')
+        with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
+            db.init_schema()
+            db.upsert_board('example', status='approved', path='boards/example')
+            db.upsert_production(
+                'episode',
+                topic='Example episode',
+                board='example',
+                stage='audio',
+                status='in_progress',
+                path='productions/episode',
+            )
         return config
 
     def test_registry_lists_elevenlabs_and_fish_audio(self):

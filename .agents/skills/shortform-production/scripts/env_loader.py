@@ -35,9 +35,11 @@ def find_project_root(start: Path | None = None) -> Path:
     current = (start or Path.cwd()).resolve()
     for candidate in (current, *current.parents):
         if (
-            (candidate / 'TRACKER.json').exists()
-            or (candidate / '.env').exists()
-            or (candidate / '.env.example').exists()
+            (candidate / 'AGENTS.md').is_file()
+            or (candidate / '.env.example').is_file()
+            or (candidate / '.env').is_file()
+            or (candidate / '.agents').is_dir()
+            or (candidate / 'TRACKER.json').is_file()
         ):
             return candidate
     return current

@@ -103,6 +103,8 @@ class FetchEnvTests(unittest.TestCase):
             'GOOGLE_CLIENT_SECRET="SUPER_SECRET_GOOGLE"\n'
             'GOOGLE_REFRESH_TOKEN="SUPER_SECRET_REFRESH"\n'
             'GOOGLE_DRIVE_ROOT_FOLDER_ID="folder_xyz"\n'
+            'TURSO_DATABASE_URL="libsql://content-engine-demo.turso.io"\n'
+            'TURSO_AUTH_TOKEN="SUPER_SECRET_TURSO"\n'
         )
         stdout = io.StringIO()
         with (
@@ -117,10 +119,11 @@ class FetchEnvTests(unittest.TestCase):
         self.assertNotIn('SUPER_SECRET_ELEVEN', out)
         self.assertNotIn('SUPER_SECRET_GOOGLE', out)
         self.assertNotIn('SUPER_SECRET_REFRESH', out)
+        self.assertNotIn('SUPER_SECRET_TURSO', out)
         self.assertNotIn('dp.st.prd.token', out)
         parsed = json.loads(out)
         self.assertTrue(parsed['ok'])
-        self.assertEqual(parsed['key_count'], 6)
+        self.assertEqual(parsed['key_count'], 8)
         self.assertEqual(parsed['expected_missing'], [])
         self.assertEqual(len(parsed['gdrive_present']), 4)
         self.assertEqual(parsed['gdrive_missing'], [])
@@ -163,6 +166,26 @@ class FetchEnvTests(unittest.TestCase):
             self.assertIn('--provider', cmd)
             self.assertIn('fish_audio', cmd)
             self.assertIn('--check-api', cmd)
+
+    def test_run_checks_invokes_turso_when_configured(self):
+        from fetch_env import run_checks
+
+        class _Proc:
+            returncode = 0
+            stdout = 'Tracker DB: turso_http'
+            stderr = ''
+
+        with patch('fetch_env.subprocess.run', return_value=_Proc()) as mock_run:
+            skipped = run_checks(self.root, set())
+            self.assertIn('skipped', skipped['turso'])
+            mock_run.assert_not_called()
+
+            checked = run_checks(self.root, {'TURSO_DATABASE_URL', 'TURSO_AUTH_TOKEN'})
+            self.assertEqual(checked['turso'], 'ok')
+            self.assertEqual(mock_run.call_count, 1)
+            cmd = mock_run.call_args[0][0]
+            self.assertTrue(cmd[1].endswith('tracker_db.py'))
+            self.assertEqual(cmd[-1], 'check')
 
 
 if __name__ == '__main__':

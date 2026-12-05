@@ -15,6 +15,7 @@ import numpy as np
 
 import audio_boundaries as acoustic
 import sound_design
+import tracker_db
 
 ROOT = Path(__file__).resolve().parents[4]
 
@@ -287,9 +288,8 @@ audioBoundaryChildren.forEach(x=>{{x.child.duration(x.duration*audioBoundaryScal
         text = brief.read_text(encoding='utf-8')
         if '## Audio boundary revision v2' not in text:
             brief.write_text(text + note, encoding='utf-8')
-    tracker = read(ROOT / 'TRACKER.json')
-    next(e for e in tracker['productions'] if e['slug'] == production.name).update(stage='verification', status='in_progress')
-    dump(ROOT / 'TRACKER.json', tracker)
+    with tracker_db.open_tracker(ROOT) as db:
+        db.update_production(production.name, stage='verification', status='in_progress')
     print(json.dumps({'slug': production.name, 'status': 'prepared', 'boundaries': len(boundaries),
                       'minimum_incoming_quiet_ms': min(b['incoming_quiet_ms'] for b in boundaries),
                       'duration_s': duration, 'caption_groups': len(groups)}), flush=True)
@@ -304,6 +304,10 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if bool(args.production) == bool(args.board):
         parser.error('Select one production or the board')
-    targets = [args.production] if args.production else [ROOT / e['path'] for e in read(ROOT / 'TRACKER.json')['productions'] if e['board'] == args.board]
+    if args.production:
+        targets = [args.production]
+    else:
+        with tracker_db.open_tracker(ROOT) as db:
+            targets = [ROOT / e['path'] for e in db.list_productions(board=args.board)]
     for target in targets:
         repair(target, args.rebuild)
