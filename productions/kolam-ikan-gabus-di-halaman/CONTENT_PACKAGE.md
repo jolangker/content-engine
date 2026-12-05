@@ -68,9 +68,9 @@ Habis ini, apa lagi yang mau kamu bikin di halaman?
 - **Delivered video:** [kolam-ikan-gabus-di-halaman-1.25x.mp4](exports/kolam-ikan-gabus-di-halaman-1.25x.mp4)
   - Format: `1080 × 1920` (9:16 portrait), `30.0 fps` (`2,524` lossless restamped frames), H.264 (`yuv420p`) + AAC `191 kbps` `48 kHz`
   - Delivered duration: `84.142 s` at `1.25×` speed (pitch-kept audio restamped from `105.167 s` / `24 fps` 1× high-quality delivery master)
-  - Loudness: `-14.18 LUFS` integrated, `-2.98 dBTP` true peak (within `-15.0..-13.0 LUFS` & `<= -0.5 dBTP`)
-  - File size: `52,003,410 bytes`
-  - SHA-256: `a8ee6554790821d055aa30d149728632f3c5994c11eb5ad6c71d82e2899de4a4`
+  - Loudness: `-14.03 LUFS` integrated, `-2.98 dBTP` true peak (within `-15.0..-13.0 LUFS` & `<= -0.5 dBTP`; matched stream durations `84.142 s` video / `84.122 s` audio)
+  - File size: `52,197,538 bytes`
+  - SHA-256: `54586e2f9c60618ee9d955ef13329c26ae698ff68827abbab483a147fdd48d0a`
 - **Thumbnail (separate manual cover upload):** [thumbnail.png](exports/thumbnail.png) (`1080 × 1920`, `334,553 bytes`, SHA-256 `3d5d7c31f3dfa1e12716d224b05436b71c0a7c2345ff1b689f1a6dd76d8d1681`)
 - **Sidecar captions (`1.25×` retimed):** [kolam-ikan-gabus-di-halaman-1.25x.srt](exports/kolam-ikan-gabus-di-halaman-1.25x.srt) (`44` non-overlapping cues, `3,015 bytes`, SHA-256 `8b0b45aa2fcc5091ef4034691907c63efbff1b5c997a8c0b3e5f2e55c0496081`)
 - **Caption mode:** Both — progressive word-synced burned-in captions (`DM Sans 800`, `46 px`) + `1.25×` sidecar `.srt` file.

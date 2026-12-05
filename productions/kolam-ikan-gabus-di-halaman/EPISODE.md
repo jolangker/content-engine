@@ -135,23 +135,23 @@ Rotated opening verb and connector away from recent board episodes (`kolam-patin
 ## Delivery Export & Content Package
 
 - **1× Delivery Master:** `video/verification/master-24fps.mp4` (`24 fps`, high quality, `2,524` frames, `50.2 MB`; `audio_boundaries.py` & `sound_design.py` passed).
-- **Delivered `1.25×` Video:** `exports/kolam-ikan-gabus-di-halaman-1.25x.mp4` (`1080 × 1920`, `30.0 fps`, `2,524` lossless restamped frames, `84.142 s`, H.264 + AAC `191 kbps` `48 kHz` pitch-kept `atempo=1.25`, **`-14.18 LUFS`**, **`-2.98 dBTP`**, `52,003,410 bytes`, SHA-256 `a8ee6554790821d055aa30d149728632f3c5994c11eb5ad6c71d82e2899de4a4`).
+- **Delivered `1.25×` Video:** `exports/kolam-ikan-gabus-di-halaman-1.25x.mp4` (`1080 × 1920`, `30.0 fps`, `2,524` lossless restamped frames, `84.142 s` video / `84.122 s` audio, H.264 + AAC `191 kbps` `48 kHz` pitch-kept `atempo=1.25`, **`-14.03 LUFS`**, **`-2.98 dBTP`**, `52,197,538 bytes`, SHA-256 `54586e2f9c60618ee9d955ef13329c26ae698ff68827abbab483a147fdd48d0a`). *(Remuxed without `-shortest` on raw Annex-B H.264 so full `s11` closing narration plays through `83 s` and matches video duration cleanly.)*
 - **Delivered `1.25×` Sidecar Captions:** `exports/kolam-ikan-gabus-di-halaman-1.25x.srt` (`44` non-overlapping cues, `3,015 bytes`, SHA-256 `8b0b45aa2fcc5091ef4034691907c63efbff1b5c997a8c0b3e5f2e55c0496081`).
 - **Separate Thumbnail:** `exports/thumbnail.png` (`1080 × 1920`, T1 Before/After diagonal split, `334,553 bytes`, SHA-256 `3d5d7c31f3dfa1e12716d224b05436b71c0a7c2345ff1b689f1a6dd76d8d1681`).
-- **Export gate:** `episode_qa.py --stage export` **PASSED** (`status: passed`, `disclose: []`, receipt: `video/verification/quality-gate-export.json`). Decoded `1.25×` spot-check frames and `1.25×` audio track verified directly. Colab cleanup verified (`colab_runner.py down`: zero active sessions).
+- **Export gate:** `episode_qa.py --stage export` **PASSED** (`status: passed`, `disclose: []`, receipt: `video/verification/quality-gate-export.json`). Decoded `1.25×` spot-check frames and full `1.25×` closing audio (`t = 68–84.14 s`) verified directly. Colab cleanup verified (`colab_runner.py down`: zero active sessions).
 - **Content package (`stage: content_package`):** [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) — single shared Indonesian manual upload package unchanged across Instagram (`@bikindihalaman.id`), YouTube (`@bikindihalaman_id`), and Facebook (`Bangun Di Halaman`), affiliate mode `off`. Recommended title: `Bikin Kolam Ikan Gabus Batako Terpal di Halaman: 7 Perbaikan sampai Panen 10 Kg`.
 
 ## Google Drive Upload (`stage: drive_upload`)
 
-- **Status:** `ok` (synced via `gdrive.py sync kolam-ikan-gabus-di-halaman`, credential source: `doppler`)
+- **Status:** `ok` (synced in-place via `gdrive.py sync kolam-ikan-gabus-di-halaman`, credential source: `doppler`)
 - **Folder URL:** https://drive.google.com/drive/folders/186f0h6DD8Cfqbyh68suxCm23R2JsCKIT
 - **Folder ID:** `186f0h6DD8Cfqbyh68suxCm23R2JsCKIT`
 - **Remote path:** `budidaya-di-halaman/kolam-ikan-gabus-di-halaman`
-- **Synced at:** `2026-12-04T20:01:04Z`
-- **Synced files (4 uploaded, 0 skipped):**
-  - `kolam-ikan-gabus-di-halaman-1.25x.mp4` (`uploaded`, `52,003,410 bytes`, MD5 `9f63894e140f221e13af231f3a7c717b`)
-  - `kolam-ikan-gabus-di-halaman-1.25x.srt` (`uploaded`, `3,015 bytes`, MD5 `2e6081c06ef2a60ee5cbe9732931c54b`)
-  - `thumbnail.png` (`uploaded`, `334,553 bytes`, MD5 `0728a6dcb51d6975ce160a210ac585b9`)
-  - `CONTENT_PACKAGE.md` (`uploaded`, `6,199 bytes`, MD5 `42f7615a9c8bda4b6e124855848325a2`)
+- **Synced at:** `2026-12-05T08:35:27Z`
+- **Synced files (2 updated in-place, 2 unchanged skipped):**
+  - `kolam-ikan-gabus-di-halaman-1.25x.mp4` (`updated`, `52,197,538 bytes`, MD5 `baed07f15c37edc2441cf08eff0f9588`)
+  - `kolam-ikan-gabus-di-halaman-1.25x.srt` (`skipped`, `3,015 bytes`, MD5 `2e6081c06ef2a60ee5cbe9732931c54b`)
+  - `thumbnail.png` (`skipped`, `334,553 bytes`, MD5 `0728a6dcb51d6975ce160a210ac585b9`)
+  - `CONTENT_PACKAGE.md` (`updated`, `6,261 bytes`, MD5 `8546aa371438fd16cff97a0ba9e73b16`)
 
-`stage: drive_upload`, `status: complete`, `next_action: commit Git-archived production files and TRACKER.json on feat/kolam-ikan-gabus-di-halaman and open PR to main`.
+`stage: drive_upload`, `status: complete`, `next_action: PR #69 ready for merge into main`.
