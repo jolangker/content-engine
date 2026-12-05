@@ -141,22 +141,22 @@ Rotated opening verb and connector away from recent episodes (`kolam-patin-di-ha
 
 ## Delivered export & content package
 
-- **Master → Delivery retime:** Rendered accepted v3 1× delivery master at `24 fps` (`video/verification/master-24fps.mp4`, `82.3 MB`, `2,652 frames`, `10/10` audio boundaries passing), then restamped video losslessly to `30 fps` (`1.25×` speed) with pitch-kept `atempo=1.25` audio and 2-pass linear `loudnorm` (`-14.14 LUFS`, `-2.82 dBTP`). Native listening on `1.25×` audio and decoded frame inspection confirmed crisp diction and visual sharpness.
-- **Delivered video:** [`exports/bedengan-bawang-merah-halaman.mp4`](exports/bedengan-bawang-merah-halaman.mp4) (`1080×1920`, `30.0 fps`, `88.41 s`, `85,510,412 bytes` / `81.55 MB`, H.264 + AAC 48 kHz stereo, `-14.14 LUFS`, `-2.82 dBTP`, burned-in progressive captions).
+- **Master → Delivery retime:** Rendered accepted v3 1× delivery master at `24 fps` (`video/verification/master-24fps.mp4`, `82.3 MB`, `2,652 frames`, `10/10` audio boundaries passing), then restamped video losslessly to `30 fps` (`1.25×` speed, `-fflags +genpts`, without `-shortest` so full `88.39 s` audio stream is preserved without premature Annex-B truncation) with pitch-kept `atempo=1.25` audio and 2-pass linear `loudnorm` (`-14.03 LUFS`, `-2.82 dBTP`). Native listening on the final 20 s (`68.0–88.4 s`) confirmed full audio cleanly through `"Habis ini, apa lagi yang mau kamu bikin di halaman?"`.
+- **Delivered video:** [`exports/bedengan-bawang-merah-halaman.mp4`](exports/bedengan-bawang-merah-halaman.mp4) (`1080×1920`, `30.0 fps`, `88.41 s` video / `88.39 s` audio, `85,751,061 bytes` / `81.78 MB`, H.264 + AAC 48 kHz stereo, `-14.03 LUFS`, `-2.82 dBTP`, burned-in progressive captions).
 - **Delivered standalone cover:** [`exports/thumbnail.png`](exports/thumbnail.png) (`1080×1920`, `517,489 bytes`, T1 Before/After diagonal split; no in-video thumbnail end card).
 - **Content package:** [`CONTENT_PACKAGE.md`](CONTENT_PACKAGE.md) — shared copy unchanged across Instagram `@bikindihalaman.id`, YouTube `@bikindihalaman_id`, and Facebook `Bangun Di Halaman` (recommended title: *"Bikin Bedengan Papan Bawang Merah di Halaman, Panen 5 Kg!"*, 2 alternatives, 811-char caption with producer-price `Catatan:`, 5 hashtags incl. `#bikindihalaman`, discovery keywords; affiliate mode `off`).
 
 ## Google Drive upload (`drive_upload`)
 
-- **Status:** `ok` (uploaded via `gdrive.py sync bedengan-bawang-merah-halaman`, `env_source: doppler`)
+- **Status:** `ok` (synced in-place via `gdrive.py sync bedengan-bawang-merah-halaman`, `env_source: doppler`)
 - **Folder URL:** [https://drive.google.com/drive/folders/107FrJ1hTviDV4zp6GJtcfYnzkjnT7LkJ](https://drive.google.com/drive/folders/107FrJ1hTviDV4zp6GJtcfYnzkjnT7LkJ)
 - **Folder ID:** `107FrJ1hTviDV4zp6GJtcfYnzkjnT7LkJ`
 - **Remote path:** `budidaya-di-halaman/bedengan-bawang-merah-halaman`
-- **Synced at:** `2026-12-04T21:10:23Z`
+- **Synced at:** `2026-12-05T08:39:48Z`
 - **Synced files:**
-  - `bedengan-bawang-merah-halaman.mp4` (`85,510,412 bytes`, `md5: 500ba954dcbec5b3819982abbbb0af54`, `uploaded`)
-  - `thumbnail.png` (`517,489 bytes`, `md5: 00e9bc4950f61ad92cd8f38ccd938d0c`, `uploaded`)
-  - `CONTENT_PACKAGE.md` (`5,581 bytes`, `md5: 2a4b958ff431d8f13b2198fba96cc53c`, `uploaded`)
+  - `bedengan-bawang-merah-halaman.mp4` (`85,751,061 bytes`, `md5: 500bf43a45f652698a2dcba69de7eae9`, `updated`)
+  - `thumbnail.png` (`517,489 bytes`, `md5: 00e9bc4950f61ad92cd8f38ccd938d0c`, `skipped`)
+  - `CONTENT_PACKAGE.md` (`5,605 bytes`, `md5: a5538677152ccf0899abcfe75c1c2f31`, `updated`)
 
 ## Pipeline status & next action
 

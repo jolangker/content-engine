@@ -61,11 +61,11 @@ bikin bedengan bawang merah, budidaya bawang merah di halaman, cara tanam bawang
 | **Destination accounts** | Instagram `@bikindihalaman.id`, YouTube `@bikindihalaman_id`, Facebook `Bangun Di Halaman` (inherited from `boards/budidaya-di-halaman/ACCOUNTS.json`, `sha256: fcc83b138e9079d0145f41feea746d9df77426b94d9aaa4228c7fac70e1765a7`) |
 | **Affiliate mode** | `off` (purely editorial; zero affiliate links or disclosures) |
 | **Delivered version** | v3 (`composition_sha256: 0a65a8e68868da557ecf0a248734f25caf0ce34f313256f6ca5e18a6d4e9da69`), independent jury `APPROVE` (`8.17/10`, 0 P0s, 19/19 judged rules pass), `storyboard` / `verification` / `export` quality gates all `passed` |
-| **Video deliverable** | [`exports/bedengan-bawang-merah-halaman.mp4`](exports/bedengan-bawang-merah-halaman.mp4) (`85,510,412 bytes` / `81.55 MB`, H.264 + AAC 48 kHz stereo, `7.74 Mbps`, `+faststart`) |
+| **Video deliverable** | [`exports/bedengan-bawang-merah-halaman.mp4`](exports/bedengan-bawang-merah-halaman.mp4) (`85,751,061 bytes` / `81.78 MB`, H.264 + AAC 48 kHz stereo, `7.76 Mbps`, `+faststart`) |
 | **Dimensions & aspect ratio** | `1080 × 1920` (`9:16` vertical) |
 | **Frame rate & speed** | `30.0 fps` (`2,652 frames`; rendered at `24 fps` 1× delivery master and losslessly restamped to `30 fps` at `1.25×` with pitch-kept `atempo=1.25` audio) |
-| **Actual duration** | `88.41 s` (`1m 28.4s` delivered at `1.25×`; `110.47 s` 1× master) |
-| **Audio loudness** | `-14.14 LUFS` integrated, `-2.82 dBTP` true peak (`CONTRACT.json` target: `-15.0` to `-13.0 LUFS`, `<= -0.5 dBTP`; BGM: `none`) |
+| **Actual duration** | `88.41 s` video / `88.39 s` audio (`1m 28.4s` delivered at `1.25×`; `110.47 s` 1× master) |
+| **Audio loudness** | `-14.03 LUFS` integrated, `-2.82 dBTP` true peak (`CONTRACT.json` target: `-15.0` to `-13.0 LUFS`, `<= -0.5 dBTP`; BGM: `none`) |
 | **Caption mode** | Burned-in progressive captions (`46 px DM Sans 800`, white with `#FFD44D` active word highlight and `#281D18` stroke); no sidecar `.srt` file |
 | **Cover deliverable** | [`exports/thumbnail.png`](exports/thumbnail.png) (`1080 × 1920`, `506 KB`, standalone PNG) |
 | **Sources & claim boundary** | Verified in [`SOURCES.md`](SOURCES.md) (`C1–C10`: BBPP Lembang Kementan, BRMP Banten, Ditjen Hortikultura Kementan, IPB JHI, Polbangtan Manokwari, DKPPP Temanggung, SISKAPERBAPO Jatim `2026-12-04`) |
