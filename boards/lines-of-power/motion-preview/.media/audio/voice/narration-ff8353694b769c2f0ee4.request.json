@@ -1,0 +1,28 @@
+{
+  "provider": "elevenlabs",
+  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "model": "eleven_v4",
+  "request_sha256": "ff8353694b769c2f0ee4761f3056d0f38463eaa3cbd0dc953c93755075e76fe0",
+  "path": ".media/audio/voice/narration-ff8353694b769c2f0ee4.mp3",
+  "cache_hit": false,
+  "transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  },
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lines-of-power",
+    "path": "boards/lines-of-power/AUDIO.json",
+    "key": "voice_id"
+  },
+  "payload": {
+    "provider": "elevenlabs",
+    "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+    "model_id": "eleven_v4",
+    "text": "[calm] In 1683, the Ottoman Empire locked three continents from Vienna to the Persian Gulf. [measured] Yet in 1299, it began as one tiny border state beside unbreakable Constantinople. By crossing into Europe first, Mehmed the Second surrounded the walls, and hauled seventy warships overland across Galata Hill to take the city.",
+    "language_code": "en",
+    "output_format": "mp3_44100_128"
+  },
+  "audio_sha256": "2af459c5d23e8e7d579c82e899977802a9cdcdf1ded6d3b8bcfaf64a9f07a980",
+  "alignment_sha256": "afcf15318ccd7a364e5131ceb982a12767c9b22fa7d2439ca89c9f70223c183e"
+}
