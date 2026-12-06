@@ -4,9 +4,10 @@ When proposing competing visual directions during exploration, show them visuall
 
 ## When to build a direction peek
 
-Build an animated direction peek automatically whenever `shortform-board` proposes visual direction options:
+Build an animated direction peek automatically whenever `shortform-board` proposes visual directions:
 
 - **New board exploration** presenting roughly 3–5 distinct directions.
+- **`video-to-board` reference handoffs** always presenting **1–3 adaptation variations** grounded in the analyzed reference (for example, a faithful adaptation alongside 1–2 distinct visual or structural adaptations from the 3-tier matrix) before locking a direction and building the board package.
 - **Remix or refinement rounds** comparing combined or adjusted options before a direction is locked.
 - **Visual revision or revamp** of an existing board when offering multiple alternative visual directions.
 
@@ -14,8 +15,7 @@ Skip the direction peek for:
 
 - Operational edits (`ACCOUNTS.json`, `AUDIO.json`).
 - Purely editorial or conceptual discussions where no visual options are being pitched (or when the user explicitly asks to discuss conceptually first).
-- A single already-developed concept proceeding directly to full board package build.
-- `video-to-board`, which already presents reference evidence and measurements at its approval gate.
+- A single already-developed concept from a direct brief proceeding straight to full board package build (does not apply to `video-to-board`, which always previews 1–3 adaptation variations first).
 
 ## Delivery and ephemeral storage
 
@@ -50,7 +50,7 @@ Identify sample copy as illustrative; do not present unverified claims as episod
 
 ## Layout, styling, and playback controls
 
-- **Responsive side-by-side grid** (2–3 columns depending on count) so every card stays readable at a glance.
+- **Responsive side-by-side grid** (1–3 columns depending on count, centered when showing 1 variation) so every card stays readable at a glance.
 - **Auto-play loop on load** so the differences in pacing and feel are immediately visible.
 - **Lightweight controls** in a compact top bar:
   - **Play / Pause** toggling all animations cleanly (sync CSS `animation-play-state` and any JS/rAF timers).
