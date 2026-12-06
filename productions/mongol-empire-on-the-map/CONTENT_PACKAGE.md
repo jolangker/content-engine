@@ -8,13 +8,13 @@
 - **Composition SHA-256:** `af4c05193b67fdd3cf81d529176a3294a3feb03ec23c87bb17e504cb84fe64ce`
 - **Language:** English (`en`) — global documentary narration
 - **Intended destination:** International YouTube long-form (`16:9`) — `boards/lines-of-power/ACCOUNTS.json` currently has `accounts: []` (handle pending manual channel registration; closing handle cue omitted)
-- **Delivered version:** `v1` (verified via `episode_qa.py --stage export`: `status: passed`, `disclose: []`; independent Pass 2 jury review: `8.19/10`, 14/14 judged rules passed, 0 P0 blockers)
+- **Delivered version:** `v1.1` (audio remix revision — voice-first LUFS-calibrated mix with `30.2 dB` VO-over-BGM headroom; verified via `episode_qa.py --stage export`: `status: passed`, `disclose: []`; independent Pass 2 jury review: `8.19/10`, 14/14 judged rules passed, 0 P0 blockers)
 - **Video file:** [exports/mongol-empire-on-the-map.mp4](exports/mongol-empire-on-the-map.mp4)
   - **Duration:** `15:05` (`904.90 s`)
   - **Dimensions / Aspect / FPS:** `1920 × 1080` (`16:9`), `30.0 fps`
-  - **Codec / Bitrate / Size:** H.264 (`CRF 16`) + AAC stereo (`48 kHz`), `6.77 Mbps`, `730.8 MiB` (`766,289,370 bytes`)
-  - **Audio loudness:** `-14.3 LUFS` integrated, `-1.19 dBTP` true peak (EBU R128 mastered, within `-15.5` to `-13.0 LUFS`)
-  - **SHA-256:** `1bdaf0922f78e17fe8f16afdb8fca6810fc64434958662e27c0c149edd042535`
+  - **Codec / Bitrate / Size:** H.264 (`CRF 16`) + AAC stereo (`48 kHz`, `192 kbps`), `6.77 Mbps`, `730.3 MiB` (`765,780,689 bytes`)
+  - **Audio loudness:** `-14.02 LUFS` integrated, `-1.47 dBTP` true peak (EBU R128 mastered, within `-15.5` to `-13.0 LUFS`; `VO -13.10 LUFS` vs `BGM_ducked -43.30 LUFS`)
+  - **SHA-256:** `912ffca9d72e3caed2feb4844535942a7908998d72232530402eaa5850d92947`
 - **Caption mode:** Clean global visual master (`captions.region: null`, zero burned-in spoken subtitles) with synchronized English sidecar files for YouTube CC and multi-language translation:
   - [exports/mongol-empire-on-the-map.srt](exports/mongol-empire-on-the-map.srt) (SHA-256 `20db3117704222ac53087ff7b57e454a401f3891874456bac38ce8b881d6e35a`)
   - [exports/mongol-empire-on-the-map.vtt](exports/mongol-empire-on-the-map.vtt) (SHA-256 `ad2e08f6b245ecd496b221a268be58c761f3891874456bac38ce8b881d6e35a`)
