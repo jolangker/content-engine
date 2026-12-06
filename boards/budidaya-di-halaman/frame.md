@@ -162,7 +162,7 @@ Keep the yard visibly alive in every frame while preserving effortless caption c
 
 ## Audio
 
-Warm Indonesian conversational narration (`AUDIO.json`: **Pribs – Friendly Casual Narration**, `5g0yKK2JwTRka0IG61Hh`, `eleven_v4`) sets the pace. `bgm` stays strictly `none` across the full episode including opening and closing.
+Warm Indonesian conversational narration (`AUDIO.json`: Fish Audio **Liam**, `f74eaa8696fe42d8aa6fabdfe4f1a9fd`, `s3-pro-free`, aligned via `--auto-align`) sets the pace. Keep delivery tags subtle and natural (emotional/prosody cues only—no jarring `[whispering]` or `[sigh]`). `bgm` stays strictly `none` across the full episode including opening and closing.
 
 - **Board organic SFX library (hybrid sourcing):** Inherit the 16-asset curated CC0/Pixabay kit in `assets/sfx/` (`manifest.json`, `CREDITS.md`). Source additional episode-specific sounds hybrid (CC0/CC BY first, trimmed & loudness-normalized; ElevenLabs Sound Effects only for authorized gaps).
 - **Event-locked foley density:** Lock 1–2 frame-accurate organic micro-SFX cues to every physical impact, drop, water/weather onset, camera whoosh, and price-tag pop (~25–45 cues per 90–112.5 s 1× episode).
