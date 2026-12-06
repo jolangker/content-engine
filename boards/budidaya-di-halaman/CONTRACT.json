@@ -54,6 +54,48 @@
     "rubric_min_score": 7.5,
     "require_wow_fix": true
   },
+  "voice": {
+    "lang": "id",
+    "address_mode": "direct",
+    "banned_phrases": [
+      "halo guys",
+      "halo teman-teman",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa subscribe",
+      "jangan lupa follow",
+      "jangan lupa like",
+      "auto cuan",
+      "anti gagal"
+    ],
+    "wont_claim": [
+      "pasti untung",
+      "cuan terus",
+      "pasti cuan",
+      "dijamin untung",
+      "balik modal cepat",
+      "penghasilan tetap"
+    ],
+    "signature_phrases": [
+      "Kalo kamu",
+      "kamu sudah punya",
+      "Besok paginya",
+      "Seminggu jalan",
+      "Pas tengah hari",
+      "bikin di halaman"
+    ]
+  },
+  "packaging": {
+    "shared": true,
+    "platforms": [
+      "instagram",
+      "youtube_shorts",
+      "facebook"
+    ],
+    "require_chapters": false,
+    "max_title_chars": null,
+    "max_cover_words": 4
+  },
   "judged": [
     {
       "id": "build-first",
@@ -133,6 +175,8 @@
     "storyboard.max_same_shot_run": "frame.md#motion-and-caption-safe-event-camera",
     "captions.region": "frame.md components.caption (top 1392, 46 px, two lines, 88 px side inset) plus the closing handle beneath it; widen it in a production snapshot that repositions a caption",
     "audio": "frame.md#audio",
-    "craft": "quality-gate.md#production-defaults"
+    "craft": "quality-gate.md#production-defaults",
+    "voice": "EDITORIAL.md#hook-pattern, EDITORIAL.md#round-density, EDITORIAL.md#income-figures",
+    "packaging": "ACCOUNTS.json and EDITORIAL.md#duration-and-event-density"
   }
 }

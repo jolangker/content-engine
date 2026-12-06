@@ -10,15 +10,36 @@ Reuse the intended platforms recorded in the brief or inherited from the board's
 
 ## Write the package
 
+Treat the **title (or opening caption line on IG/FB/TikTok) and the cover/thumbnail text as ONE pairing**—different words, same promise. Repeating the same words on both wastes half the click surface.
+
+### Write 10 titles, lint all, keep the top 3
+
+Draft 10 title candidates across varied mechanisms (check recent board variety with `package_lint.py --audit-board <board>` so a channel does not fall into monotonous openings), lint them together with the actual cover/thumbnail text and active platforms, and keep the top 3 (1 recommended + 2 distinct alternatives):
+
+```bash
+python .agents/skills/shortform-production/scripts/package_lint.py --titles-file titles.txt --cover "<cover or thumbnail text>" --platforms <comma-list>
+```
+
+Apply platform-aware rules (for shared packages across multiple destinations, enforce the strictest active limit automatically):
+
+- **Visual ↔ copy pairing (all platforms):** Cover/thumbnail text stays at `<= 3–4 words` so it survives feed size, and does not echo `>= 50–70%` of the title's content words.
+- **Front-loading & anti-slop (all platforms):** Put the concrete subject in the first 3 words (no all-filler starts), favor a verifiable number/object/date over vague hype adjectives, keep ALL-CAPS to `<= 2` emphasis words, and honor board `voice.banned_phrases` / `voice.wont_claim`.
+- **Truncation & feed folds:**
+  - *YouTube Shorts & Long-Form:* report mobile feed preview (`~40 chars`—check the subject survives), target `<= 60 chars` for desktop search, never exceed `100 chars`; put the core payoff in the first 2 description lines above `...more`; keep tags to `<= 15` focused disambiguation terms.
+  - *Instagram Reels, Facebook Reels & TikTok:* keep the opening caption hook line inside the feed fold (`<= 125 chars` IG/FB, `<= 100 chars` TikTok) so the hook reads before `...more`; keep hashtags concise (`3–8`).
+- **3-Query Search Test (all platforms):** Include a short `### Target Search Queries` block (3 real queries a viewer would type) and verify their core words appear naturally in the **Title + top 2 description lines** (YouTube) or **caption line 1 + cover/on-screen copy** (Instagram, Facebook, TikTok).
+- **YouTube Chapters (long-form 16:9 YouTube only):** Generate draft timestamps from `video/timing.json` via `package_lint.py --chapters-from productions/<slug>/video/timing.json`, retitle each entry into a crisp 3–5 word section promise, and validate YouTube's three mandatory rules (`00:00` start, `>= 3` chapters, every chapter `>= 10 s`). Skip chapters on short-form-only packages.
+
 Keep publishable copy separate from editorial notes so it can be copied directly when uploading manually on each platform. Include:
 
 | Field | Content |
 | --- | --- |
-| Title | One recommended title and two alternatives with different hooks, faithful to the video's actual promise. |
-| Description / caption | One ready-to-paste version for each confirmed destination, or one shared/neutral version. Carry the central idea, useful context, and a CTA when it serves the board's purpose. Include source credits or disclosures where the production requires them. |
-| Hashtags | A concise, relevant set aligned with topic and audience. Keep these separate from discovery keywords. |
-| Tags / keywords | Topic and search phrases in a copyable comma-separated list. Identify these as editorial keywords when the destination has no dedicated tag field. |
-| Cover text | A short recommendation consistent with the existing cover or opening frame. Label an unimplemented suggestion; creating or changing cover artwork follows the accepted production scope. When the board defines a thumbnail, link its PNG (`exports/thumbnail.png`) for manual upload. |
+| Title | One recommended title and two alternatives with different hooks (picked from 10 linted candidates), faithful to the video's actual promise and paired with the cover/thumbnail text. |
+| Description / caption | One ready-to-paste version for each confirmed destination, or one shared/neutral version. Carry the central idea above the platform fold, useful context, chapters (YouTube long-form), and a CTA when it serves the board's purpose. Include source credits or disclosures where the production requires them. |
+| Hashtags | A concise, relevant set (typically 3–8) aligned with topic and audience. Keep these separate from discovery keywords. |
+| Tags / keywords | Focused topic and disambiguation phrases (`<= 15` for YouTube) in a copyable comma-separated list. Identify these as editorial keywords when the destination has no dedicated tag field. |
+| Target search queries | Three concrete search queries the video should win (used by `package_lint.py` for the 3-Query Search Test). |
+| Cover text | Short (`<= 3–4 words`) recommendation that complements rather than repeats the title, consistent with the existing cover or opening frame. Label an unimplemented suggestion; creating or changing cover artwork follows the accepted production scope. When the board defines a thumbnail, link its PNG (`exports/thumbnail.png`) for manual upload. |
 | Delivery metadata | Production slug, board/destination accounts when known, language, intended destinations, delivered version, and relative links to video, caption files, and cover when present. Record actual video duration, dimensions/aspect ratio, format, and caption mode (burned in, sidecar, both, or none) from the file and verification evidence. |
 
 Add a pinned comment, engagement prompt, account mentions, credits, or content notices only when supported by the content and board. When affiliate mode is active for this episode (see [affiliate](affiliate.md)), include the verified 1–3 product links (without rupiah prices) and plain Shopee affiliate disclosure inside the shared caption, add a copy-ready `### Pinned Comment` fenced block with the same product links, and verify the package with `python .agents/skills/shortform-production/scripts/affiliate.py check-package productions/<slug>/CONTENT_PACKAGE.md --expected-url <url>` before marking `content_package` complete. Never leave placeholder affiliate links in `CONTENT_PACKAGE.md`. Keep unknown optional upload settings explicitly unset. Publication date, timezone, visibility, audience designation, sponsorship, and rights declarations require actual production context or a user decision; do not invent them to fill a template.
@@ -27,7 +48,13 @@ Titles and descriptions must preserve the final script's claim boundaries. Keep 
 
 ## Verify and hand off
 
-Compare copy against the final script and exported content, verify metadata against the delivered file or recorded verification, and resolve every linked delivery path. If a required fact is missing, obtain or verify it before marking the stage complete; optional unresolved manual-publishing choices can remain unset.
+Run the multi-platform package gate before marking `content_package` complete:
+
+```bash
+python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage package
+```
+
+Compare copy against the final script and exported content, verify metadata against the delivered file or recorded verification, resolve every linked delivery path, and fix any `title-cover-pair`, `voice-guardrails`, `youtube-chapters`, or affiliate failures. If a required fact is missing, obtain or verify it before marking the stage complete; optional unresolved manual-publishing choices can remain unset.
 
 Record the delivered version, destination assumptions, and next action in `EPISODE.md`, then update the tracker to `stage: content_package`, `status: complete`.
 

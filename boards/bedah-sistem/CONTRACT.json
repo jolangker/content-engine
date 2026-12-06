@@ -67,6 +67,41 @@
     "rubric_min_score": 7.5,
     "require_wow_fix": true
   },
+  "voice": {
+    "lang": "id",
+    "address_mode": "auto",
+    "banned_phrases": [
+      "halo guys",
+      "balik lagi di channel",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa subscribe",
+      "aktifkan lonceng",
+      "game-changer",
+      "mind-blowing",
+      "wajib tahu"
+    ],
+    "wont_claim": [
+      "pasti kaya",
+      "dijamin sukses",
+      "rahasia terlarang"
+    ],
+    "signature_phrases": [
+      "Kita mundur sebentar",
+      "Akibatnya",
+      "Masalahnya",
+      "Padahal"
+    ]
+  },
+  "packaging": {
+    "shared": false,
+    "platforms": [
+      "youtube_long"
+    ],
+    "require_chapters": true,
+    "max_title_chars": 100,
+    "max_cover_words": 4
+  },
   "judged": [
     {
       "id": "concrete-paradox-hook",
@@ -122,6 +157,8 @@
     "motion.min_active_area": "frame.md#motion-and-camera-grammar (references/ANALYSIS.md: 0.217-0.357 active area)",
     "storyboard.max_same_shot_run": "frame.md#six-reusable-stage-modes",
     "captions.region": "frame.md#visual-thesis--anti-plagiarism-identity (references/ANALYSIS.md: 5/5 clips zero burned-in captions)",
-    "audio": "frame.md#audio-and-sound-design (normalized from reference -15.5 to -8.2 LUFS to safe YouTube -15.0 to -13.0 LUFS, <= -0.5 dBTP)"
+    "audio": "frame.md#audio-and-sound-design (normalized from reference -15.5 to -8.2 LUFS to safe YouTube -15.0 to -13.0 LUFS, <= -0.5 dBTP)",
+    "voice": "EDITORIAL.md#five-act-systemic-paradox-spine and EDITORIAL.md#voice-indonesian-register-and-epistemic-rigor",
+    "packaging": "EDITORIAL.md#purpose-niche-and-audience-experience and ACCOUNTS.json"
   }
 }

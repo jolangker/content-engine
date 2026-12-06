@@ -37,7 +37,9 @@ All commands run `python .agents/skills/shortform-insights/scripts/insights.py` 
 | --- | --- |
 | **Auth / setup** (`--auth=youtube:<alias>` or credential setup) | Follow [setup and credentials](references/setup.md). Done when the token key is printed with confirmed channel identity or the concrete Meta/GCP setup step is handed off. |
 | **Manual link** (`--link=<slug>:<ref>`) | Run `insights.py link <slug> <ref>`, then refresh the brief if requested. Done when the link returns `status: "ok"`. |
-| **Cached brief only** (`--cached`, or called internally by `shortform-production` for topic/hook selection) | Run `insights.py brief --board <slug> --days <days>`. Done when benchmarks, top/bottom episodes, and caveats are reported honestly (including `no_data` if nothing is synced yet). |
+| **Cached brief only** (`--cached`, or called internally by `shortform-production` for topic/hook selection) | Run `insights.py brief --board <slug> --days <days>`. Done when benchmarks, formula breakdown, qualified outliers (`>= 1.5x` median), top/bottom episodes with diagnosis, and caveats are reported honestly (including `no_data` if nothing is synced yet). |
+| **Retention cliff diagnostic** (when an audience-retention CSV export is supplied) | Run `insights.py retention <retention.csv> --production productions/<slug>` (maps steepest drops directly to `video/timing.json` scene IDs and spoken lines, separating `HOOK LEAK`, `CLIFFS`, `SLIDE`, and healthy-retention packaging issues). |
+| **Competitor / niche outlier swipe** (multi-platform public listings JSON) | Run `insights.py outliers <collected.json> --min 1.5` (ranks posts by multiple over each channel's own median across IG/FB/YT/TikTok, skipping channels with `< 4` posts, and tags visible title/opener formulas). |
 | **Live fetch & analysis** (default for `--board=<slug\|all>` or `--sync`) | Follow the live sync sequence below. Done when every targeted channel returns `status: "ok"` (or its exact error/remediation is surfaced) and the performance readout with editorial takeaways is delivered. |
 
 ### Live sync sequence
@@ -52,6 +54,7 @@ All commands run `python .agents/skills/shortform-insights/scripts/insights.py` 
 Present the brief concisely in the workspace's conversation language:
 
 1. **Platform benchmarks:** median views, avg watch time, retention %, 3-second hook hold (`100 - reels_skip_rate` on IG), and save+share % per platform.
-2. **Top performers vs underperformers:** group linked posts by `production_slug`, pairing metrics with the episode's topic and hook mechanism from `EPISODE.md`.
-3. **Editorial signals for upcoming episodes:** call out concrete breakout thresholds (retention, 3s hold, save/share), recurring winning topic patterns, and fatigued angles.
-4. **Honest caveats:** flag small sample sizes (`<5` episodes), unlinked posts, and newly published videos (`<48h` Meta/YouTube Analytics lag) so recent uploads are never misread as underperformers.
+2. **Hook & title formula breakdown + qualified outliers:** compare median multiples, retention, and 3s hold across recorded/classified formulas from `hook-formulas.json`, and surface `>= 1.5x` platform-median outliers (only when a platform has `>= 4` tracked posts).
+3. **Top performers vs underperformers:** group linked posts by `production_slug`, pairing metrics with the episode's topic, hook formula, and concrete diagnosis (`hook_leak`, `retention_drop`, or `packaging_friction` when retention is healthy but reach is below median).
+4. **Editorial signals for upcoming episodes:** call out concrete breakout thresholds (retention, 3s hold, save/share), recurring winning topic patterns, and fatigued angles.
+5. **Honest caveats:** flag small sample sizes (`<5` episodes), unlinked posts, heuristic formula-classification limits (describes text structure, not causal proof of views), and newly published videos (`<48h` Meta/YouTube Analytics lag) so recent uploads are never misread as underperformers.

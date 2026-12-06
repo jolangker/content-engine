@@ -28,6 +28,8 @@ DEFAULTS = {
     'audio': {'narration': None, 'bgm': None, 'sfx': None,
               'loudness_lufs': {'min': -15.0, 'max': -13.0}, 'true_peak_max_dbtp': -0.5},
     'craft': {'dom_lint': False, 'rubric_min_score': None, 'require_wow_fix': False},
+    'voice': {'lang': None, 'address_mode': None, 'banned_phrases': [], 'wont_claim': [], 'signature_phrases': []},
+    'packaging': {'shared': None, 'platforms': [], 'require_chapters': False, 'max_title_chars': None, 'max_cover_words': 4},
     'judged': [],
 }
 
@@ -72,7 +74,7 @@ def standing_rules(contract=None):
 CONTRACT_NOTES = ('schema_version', 'board', 'revision', 'sources', 'overrides')
 REVIEWERS = ('subagent', 'worker', 'human')
 LISTENERS = ('agent', 'worker', 'human', 'silent')
-STAGES = ('storyboard', 'verification', 'export')
+STAGES = ('script', 'storyboard', 'verification', 'export', 'package')
 DISCLOSED = ('failed', 'overridden', 'needs_human', 'unheard')
 SAMPLE_FPS = 5
 ANALYSIS_WIDTH = 270
@@ -187,6 +189,19 @@ def load_contract(folder):
     region = contract['captions']['region']
     if region is not None and (len(region) != 4 or not all(isinstance(n, (int, float)) and n >= 0 for n in region)):
         raise ValueError('captions.region is [x, y, width, height] in delivery pixels')
+    voice = contract['voice']
+    if voice['lang'] not in (None, 'id', 'en'):
+        raise ValueError('voice.lang must be "id", "en", or null')
+    if voice['address_mode'] not in (None, 'auto', 'direct', 'narrative'):
+        raise ValueError('voice.address_mode must be "auto", "direct", "narrative", or null')
+    for list_field in ('banned_phrases', 'wont_claim', 'signature_phrases'):
+        if not isinstance(voice[list_field], list) or not all(isinstance(x, str) for x in voice[list_field]):
+            raise ValueError(f'voice.{list_field} must be a list of strings')
+    pkg = contract['packaging']
+    if not isinstance(pkg['platforms'], list) or not all(isinstance(x, str) for x in pkg['platforms']):
+        raise ValueError('packaging.platforms must be a list of platform names')
+    if pkg['max_cover_words'] is not None and (isinstance(pkg['max_cover_words'], bool) or not isinstance(pkg['max_cover_words'], int) or pkg['max_cover_words'] < 1):
+        raise ValueError('packaging.max_cover_words must be a positive integer')
     return contract, judged, overrides, digest(path)
 
 
@@ -730,41 +745,71 @@ def check_film(film, root, hosts, timing, contract, stage):
     return out
 
 
+def _load_sibling_module(name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f'{name}.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def gate(production, stage, film=None, dom_lint=False):
     production = Path(production).resolve()
     video = production / 'video'
     contract, judged, overrides, contract_sha = load_contract(production)
-    parsed = load_root(video)
     verdict = {'stage': stage, 'production': production.name, 'contract_sha256': contract_sha}
-    if stage == 'storyboard':
-        checks = check_storyboard(video, parsed.root, contract)
+
+    if stage == 'script':
+        s_mod = _load_sibling_module('script_lint')
+        s_res = s_mod.lint_production_script(production, contract)
+        checks = s_res['checks']
+        verdict.update(
+            lang=s_res.get('lang'),
+            total_words=s_res.get('total_words'),
+            hook=s_res.get('hook'),
+            warnings=s_res.get('warnings', []),
+        )
+        out = production / 'verification' / 'quality-gate-script.json'
+    elif stage == 'package':
+        p_mod = _load_sibling_module('package_lint')
+        p_res = p_mod.lint_production_package(production, contract)
+        checks = p_res['checks']
+        verdict.update(
+            platforms=p_res.get('platforms'),
+            title=p_res.get('title'),
+            chapters=p_res.get('chapters'),
+            search_test=p_res.get('search_test'),
+            warnings=p_res.get('warnings', []),
+        )
+        out = (video / 'verification' / 'quality-gate-package.json') if (video / 'index.html').is_file() else (production / 'verification' / 'quality-gate-package.json')
     else:
-        if stage == 'export' and not film:
-            raise ValueError('--stage export needs --film pointing at the delivered file')
-        film = Path(film).resolve() if film else video / 'verification' / 'proof.mp4'
-        if not film.is_file():
-            raise ValueError(f'No film to measure at {film}: render a draft proof or pass --film')
-        if dom_lint:
-            import importlib.util
-            spec = importlib.util.spec_from_file_location('dom_lint', Path(__file__).with_name('dom_lint.py'))
-            mod = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(mod)
-            mod.lint_production_dom(production)
-        timing = load_timing(video)
-        checks = [*check_sources(video, parsed.hosts), *check_dom_lint(video, contract),
-                  *check_timing(parsed.root, timing, contract),
-                  check_audio_roles(video, contract), *check_review(video, judged, stage, contract),
-                  *check_film(film, parsed.root, parsed.hosts, timing, contract, stage)]
-        verdict.update(composition_sha256=composition_digest(video), film={
-            'path': film.relative_to(production).as_posix() if film.is_relative_to(production) else str(film), 'sha256': digest(film)})
+        parsed = load_root(video)
+        if stage == 'storyboard':
+            checks = check_storyboard(video, parsed.root, contract)
+        else:
+            if stage == 'export' and not film:
+                raise ValueError('--stage export needs --film pointing at the delivered file')
+            film = Path(film).resolve() if film else video / 'verification' / 'proof.mp4'
+            if not film.is_file():
+                raise ValueError(f'No film to measure at {film}: render a draft proof or pass --film')
+            if dom_lint:
+                _load_sibling_module('dom_lint').lint_production_dom(production)
+            timing = load_timing(video)
+            checks = [*check_sources(video, parsed.hosts), *check_dom_lint(video, contract),
+                      *check_timing(parsed.root, timing, contract),
+                      check_audio_roles(video, contract), *check_review(video, judged, stage, contract),
+                      *check_film(film, parsed.root, parsed.hosts, timing, contract, stage)]
+            verdict.update(composition_sha256=composition_digest(video), film={
+                'path': film.relative_to(production).as_posix() if film.is_relative_to(production) else str(film), 'sha256': digest(film)})
+        out = video / 'verification' / f'quality-gate-{stage}.json'
+
     for check in checks:
         if check['status'] == 'failed' and check['id'] in overrides:
             check.update(status='overridden', override=overrides[check['id']])
     states = {c['status'] for c in checks}
     status = 'failed' if 'failed' in states else 'needs_human_review' if 'needs_human' in states else 'passed'
     verdict = {'status': status, **verdict, 'disclose': [c for c in checks if c['status'] in DISCLOSED], 'checks': checks}
-    out = video / 'verification' / f'quality-gate-{stage}.json'
-    out.parent.mkdir(exist_ok=True)
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     return verdict
 
@@ -803,7 +848,7 @@ def budget(root, words, voice, production=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--production', type=Path, help='productions/<slug>')
-    parser.add_argument('--stage', choices=STAGES, help='Gate the storyboard plan, the assembled film (draft proof) or the delivery export')
+    parser.add_argument('--stage', choices=STAGES, help='Gate the script, storyboard plan, assembled film (draft proof), delivery export, or content package')
     parser.add_argument('--film', type=Path, help='Film to measure; defaults to video/verification/proof.mp4')
     parser.add_argument('--dom-lint', action='store_true', help='Run headless Playwright G5 anti-slop and readcheck DOM lint before gating')
     parser.add_argument('--digest', action='store_true', help='Print the composition hash a review record cites')

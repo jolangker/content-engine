@@ -536,6 +536,134 @@ class InsightsTests(unittest.TestCase):
             self.assertEqual(by_board['budidaya-di-halaman']['token_env_key'], 'YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN')
             self.assertEqual(by_board['dua-dunia']['token_env_key'], 'YOUTUBE_REFRESH_TOKEN_DUADUNIA')
 
+    def test_brief_includes_formula_breakdown_qualified_outliers_and_diagnosis(self) -> None:
+        # Add recorded formula tag to kolam-lele EPISODE.md and create 4 IG posts so median-multiple outliers qualify
+        ep_path = self.root / 'productions' / 'kolam-lele-di-halaman' / 'EPISODE.md'
+        ep_path.write_text(
+            ep_path.read_text(encoding='utf-8') + '\n- **Formula:** `premature-build-turn`\n',
+            encoding='utf-8',
+        )
+        with self._open_db() as db:
+            insights.ensure_insights_schema(db)
+            db.upsert_board('budidaya-di-halaman', status='approved')
+            db.upsert_production('kolam-lele-di-halaman', topic='Kolam Lele', board='budidaya-di-halaman', stage='drive_upload', status='complete')
+            db.upsert_production('kandang-puyuh-petelur-halaman', topic='Kandang Puyuh', board='budidaya-di-halaman', stage='drive_upload', status='complete')
+            ch = insights.upsert_channel(db, board='budidaya-di-halaman', platform='instagram', handle='bikindihalaman.id', external_id='ig_1')
+
+            samples = [
+                ('p1', 'kolam-lele-di-halaman', 'Bikin Kolam Lele', 45000, 18.0, 22.0),     # 3s hold = 78%, outlier
+                ('p2', 'kandang-puyuh-petelur-halaman', 'Bikin Kandang Puyuh', 3000, 42.0, 16.0),  # 3s hold = 58% -> hook_leak
+                ('p3', None, 'Bukan Kurang Oksigen — Ini Masalah Kolam', 10000, 25.0, 19.0),
+                ('p4', None, '7 Perbaikan Filter Tetes Halaman', 11000, 24.0, 20.0),
+            ]
+            for pid, slug, title, views, skip_3s, watch_s in samples:
+                post = adapter_base.PostRecord(
+                    platform='instagram',
+                    external_post_id=pid,
+                    handle='bikindihalaman.id',
+                    title=title,
+                    caption=title,
+                    permalink=f'https://instagram.com/reel/{pid}',
+                    published_at='2026-12-01T10:00:00Z',
+                    duration_sec=80.0,
+                    metrics=adapter_base.MetricSnapshot(
+                        views=views,
+                        likes=int(views * 0.04),
+                        shares=int(views * 0.01),
+                        saves=int(views * 0.02),
+                        avg_watch_sec=watch_s,
+                        skip_rate_3s=skip_3s,
+                    ),
+                )
+                insights.store_post_and_snapshot(
+                    db,
+                    post,
+                    channel_id=ch['id'],
+                    board='budidaya-di-halaman',
+                    production_slug=slug,
+                    match_method='manual' if slug else None,
+                    match_score=1.0 if slug else None,
+                )
+
+            brief = insights.build_board_brief(db, self.root, 'budidaya-di-halaman', days=90)
+            self.assertEqual(brief['status'], 'ok')
+            self.assertTrue(brief['formula_breakdown'])
+            self.assertTrue(brief['outliers'])
+            self.assertEqual(brief['outliers'][0]['production_slug'], 'kolam-lele-di-halaman')
+            self.assertGreaterEqual(brief['outliers'][0]['multiple'], 3.0)
+            bottom_diag = brief['bottom_episodes'][0]['diagnosis']
+            self.assertIn('hook_leak', bottom_diag)
+            md = insights.format_brief_markdown(brief)
+            self.assertIn('### Hook & Title Formula Breakdown', md)
+            self.assertIn('### Outliers (>= 1.5x Platform Median)', md)
+            self.assertIn('Premature Build -> Turn', md)
+
+    def test_retention_csv_maps_cliffs_to_timing_json_and_srt(self) -> None:
+        prod = self.root / 'productions' / 'kolam-lele-di-halaman'
+        (prod / 'video').mkdir(parents=True, exist_ok=True)
+        (prod / 'video' / 'timing.json').write_text(
+            json.dumps({
+                'duration_s': 60.0,
+                'scenes': [
+                    {'id': 's01', 'start': 0.0, 'end': 10.0},
+                    {'id': 's02', 'start': 10.0, 'end': 35.0},
+                    {'id': 's03', 'start': 35.0, 'end': 60.0},
+                ],
+                'words': [
+                    {'text': 'Kalo', 'start': 0.2, 'end': 0.5},
+                    {'text': 'pipa', 'start': 23.0, 'end': 23.6},
+                    {'text': 'filter', 'start': 23.7, 'end': 24.4},
+                    {'text': 'tersumbat', 'start': 24.5, 'end': 25.2},
+                ],
+            }),
+            encoding='utf-8',
+        )
+        csv_path = self.root / 'retention.csv'
+        # Percentage X-axis (0..100%) on a 60s video -> sharp cliff at 40% (24.0s)
+        csv_lines = [
+            'Position (%),Audience retention (%)',
+            '0,100',
+            '10,88',
+            '20,85',
+            '30,83',
+            '40,82',
+            '45,66',
+            '60,64',
+            '80,61',
+            '100,58',
+        ]
+        csv_path.write_text('\n'.join(csv_lines), encoding='utf-8')
+        rep = insights.analyze_retention_csv(csv_path, production_dir=prod)
+        self.assertEqual(rep['hook_verdict'], 'healthy')
+        self.assertTrue(rep['cliffs'])
+        self.assertEqual(rep['cliffs'][0]['at_seconds'], 24.0)
+        self.assertEqual(rep['cliffs'][0]['scene_id'], 's02')
+        self.assertIn('pipa filter tersumbat', rep['cliffs'][0]['spoken'])
+        md = insights.format_retention_markdown(rep)
+        self.assertIn('s02', md)
+        self.assertIn('pipa filter tersumbat', md)
+
+    def test_competitor_outliers_multi_platform_skips_thin_channels(self) -> None:
+        collected = self.root / 'swipe.json'
+        collected.write_text(
+            json.dumps([
+                {'channel': 'kebun_mini', 'platform': 'instagram', 'title': 'Bukan kurang pupuk — ini penyebab daun menguning', 'views': 240000},
+                {'channel': 'kebun_mini', 'platform': 'instagram', 'title': 'Cara siram cabai pagi hari', 'views': 40000},
+                {'channel': 'kebun_mini', 'platform': 'instagram', 'title': 'Panen bayam polibag', 'views': 50000},
+                {'channel': 'kebun_mini', 'platform': 'instagram', 'title': 'Media tanam sekam bakar', 'views': 45000},
+                {'channel': 'tiny_tiktok', 'platform': 'tiktok', 'title': 'Why routers slow down?', 'views': 999999},
+                {'channel': 'tiny_tiktok', 'platform': 'tiktok', 'title': 'Another clip', 'views': 100},
+            ]),
+            encoding='utf-8',
+        )
+        rep = insights.analyze_competitor_outliers(collected, min_multiple=2.0)
+        self.assertEqual(len(rep['outliers']), 1)
+        self.assertEqual(rep['outliers'][0]['platform'], 'instagram')
+        self.assertEqual(rep['outliers'][0]['formula_id'], 'negation-myth-buster')
+        self.assertGreaterEqual(rep['outliers'][0]['multiple'], 5.0)
+        self.assertEqual(len(rep['skipped_thin_channels']), 1)
+        self.assertEqual(rep['skipped_thin_channels'][0]['channel'], 'tiny_tiktok')
+
 
 if __name__ == '__main__':
     unittest.main()

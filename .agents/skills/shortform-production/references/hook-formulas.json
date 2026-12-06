@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "note": "Curated multi-platform, bilingual (id + en) hook and title formula bank for content-engine. Adapted from evidence-compatible structures across short-form (Instagram Reels, Facebook Reels, TikTok, YouTube Shorts) and long-form (YouTube 16:9). Every formula includes its functional layer (stop_scroll vs retention), concrete examples, an explicit fails_when guardrail, and regex matchers for heuristic classification. Heuristic matching describes text structure, not causal proof of views.",
+  "rules": [
+    "Confirm the title or cover promise in the first spoken sentence so viewers do not bounce at 0:03-0:08.",
+    "One central promise per hook. A hook carrying two competing promises holds neither.",
+    "Concrete numbers, named objects, places, or observable states beat vague adjectives every time.",
+    "If the hook promises a specific artifact, mechanism, or before/after payoff, show or begin proving it inside the opening window.",
+    "Never open with a channel intro, greeting filler, or an unearned follow/subscribe pitch."
+  ],
+  "layers": {
+    "stop_scroll": "Interrupts passive scrolling in 0-2 seconds via negation, concrete specificity, contrast, mistake naming, or a direct question.",
+    "retention": "Sustains attention past 3 seconds via an open causal loop, mid-action story, paradox, teardown, or bounded payoff."
+  },
+  "formulas": [
+    {
+      "id": "negation-myth-buster",
+      "name": "Negation / Myth Buster",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Contradict the assumed cause or popular belief in 2-6 words, then point to the real mechanism.",
+      "example_id": "Bukan kurang oksigen — ini yang bikin ikan kolam cepat stres tiap siang.",
+      "example_en": "It is not your Wi-Fi speed — one routing bottleneck is making your video buffer.",
+      "fails_when": "Fails if the rejected belief is a strawman nobody holds or if the real cause is not backed by SOURCES.md.",
+      "match_id": [
+        "^bukan\\b",
+        "\\bbukan\\b.{2,40}\\b(tapi|melainkan|melain|padahal|justru|—|-)\\b",
+        "\\bmitos\\b",
+        "\\bsalah kaprah\\b",
+        "\\bternyata bukan\\b"
+      ],
+      "match_en": [
+        "^not\\b",
+        "\\bit(?:'s| is) not\\b",
+        "\\bmyth\\s*:",
+        "\\bis a lie\\b",
+        "\\bforget what\\b",
+        "\\bdoesn'?t work\\b"
+      ]
+    },
+    {
+      "id": "specificity-data",
+      "name": "Specificity & Data",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Lead with a verifiable number, threshold, time, ratio, cost, or date and state its concrete consequence.",
+      "example_id": "15 ppt: batas kadar garam minimal biar kepiting bakau nggak lemas di boks.",
+      "example_en": "3:07 a.m.: the exact moment cortisol spikes and wakes you up.",
+      "fails_when": "Fails if the figure is unverified, cherry-picked, or omits source/range qualification when disputed.",
+      "match_id": [
+        "\\b\\d+(?:[.,]\\d+)?\\s?(%|persen|kg|gram|gr|cm|mm|meter|liter|ppt|detik|menit|jam|hari|minggu|bulan|tahun|ribu|juta|miliar|orang|ekor)\\b",
+        "\\brp\\s?\\d",
+        "^\\d{3,4}\\s*:"
+      ],
+      "match_en": [
+        "\\b\\d+(?:[.,]\\d+)?\\s?(%|percent|k|m|x|grams?|kg|cm|mm|seconds?|minutes?|hours?|days?|weeks?|months?|years?)\\b",
+        "\\$\\d",
+        "\\b\\d+\\s+(?:out of|in)\\s+\\d+\\b",
+        "\\b\\d+:\\d+\\b"
+      ]
+    },
+    {
+      "id": "contrarian-flip",
+      "name": "Contrarian Flip",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Name the default advice everyone repeats, then flip it with a demonstrable mechanism.",
+      "example_id": "Banyak orang ganti air kolam total tiap minggu, padahal itu justru bikin ikan kaget.",
+      "example_en": "Everyone tells you to close tabs for privacy. That does not hide them from your ISP.",
+      "fails_when": "Needs concrete evidence within the next 10-15 seconds or it reads as contrarian clickbait.",
+      "match_id": [
+        "\\b(banyak orang|kebanyakan orang|semua orang)\\s+(bilang|kira|pikir|saran|lakuin|melakukan)\\b",
+        "\\bberhenti\\b",
+        "\\bstop\\b",
+        "\\bjustru\\s+(bikin|membuat|merusak|salah)\\b",
+        "\\bpadahal\\s+(sebaliknya|itu salah|justru)\\b"
+      ],
+      "match_en": [
+        "\\beveryone\\s+(?:says|thinks|tells you)\\b",
+        "\\bstop\\s+(?:doing|using|blaming|posting|buying)\\b",
+        "\\bis\\s+(?:actually\\s+)?wrong\\b",
+        "\\bmaking\\s+(?:it|things)\\s+worse\\b",
+        "\\bthe opposite of\\b"
+      ]
+    },
+    {
+      "id": "direct-question",
+      "name": "Direct Question",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Ask the exact causal or practical question the viewer recognizes from daily life or types into search.",
+      "example_id": "Kenapa Wi-Fi kencang di rumah tetap bikin video buffering pas malam?",
+      "example_en": "Did deleting that photo from your phone actually delete every copy?",
+      "fails_when": "Fails when the question is vague, rhetorical fluff, or not something the target viewer actually cares about.",
+      "match_id": [
+        "^(kenapa|mengapa|gimana|bagaimana|apa|apakah|pernahkah|seberapa|berapa)\\b",
+        "\\?\\s*$"
+      ],
+      "match_en": [
+        "^(why|how|what|when|where|did|does|do|can|is|are|should|have you ever)\\b",
+        "\\?\\s*$"
+      ]
+    },
+    {
+      "id": "the-mistake",
+      "name": "The Mistake",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Name a specific, verifiable mistake the viewer or operator makes that causes a visible failure.",
+      "example_id": "Kesalahan paling sering di kolam terpal: pipa buang dipasang tanpa saringan halus.",
+      "example_en": "This one login habit is how attackers bypass a basic SMS code.",
+      "fails_when": "Only works if the mistake is concrete and checkable in one second; never shame or talk down to the viewer.",
+      "match_id": [
+        "\\b(kesalahan|keliru|salahnya|penyebab utama)\\b",
+        "\\bmasih\\s+(sering|lakuin|melakukan|pakai|pasang)\\b",
+        "\\balasan\\s+(kenapa|mengapa)\\b"
+      ],
+      "match_en": [
+        "\\bthe\\s+(?:mistake|error|reason)\\s+(?:most|everyone|people)\\b",
+        "\\bthis\\s+one\\s+\\w+\\s+(?:habit|mistake|error|setting|flaw)\\b",
+        "\\byou(?:'re| are)\\s+(?:probably\\s+|still\\s+)?(?:doing|making)\\b",
+        "\\bif you(?:'re| are) still\\b"
+      ]
+    },
+    {
+      "id": "the-warning",
+      "name": "The Warning / Stakes",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Name an avoidable real-world cost right before an action the viewer is about to take.",
+      "example_id": "Jangan balas SMS salah kirim ini sebelum lihat satu tanda kecil di baris kedua.",
+      "example_en": "Do not scan a parking-meter QR code until you check the sticker edge.",
+      "fails_when": "If the real risk is tiny or hypothetical, the warning destroys trust; reserve it for real documented stakes.",
+      "match_id": [
+        "\\bjangan\\s+(dulu|langsung|balas|klik|beli|pasang|isi|tebar|upload|coba)\\b",
+        "\\bsebelum\\s+(kamu|lo|anda)\\b",
+        "\\bhati-hati\\b"
+      ],
+      "match_en": [
+        "\\bdo not\\b",
+        "\\bdon'?t\\s+(?:click|reply|scan|upload|post|buy|start|ignore)\\b",
+        "\\bbefore you\\b"
+      ]
+    },
+    {
+      "id": "the-comparison",
+      "name": "Comparison / Before-After",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Put two named states, methods, or options side by side and name the observable difference.",
+      "example_id": "Dua kolam ukuran sama, satu pakai pipa overflow dan satu enggak — lihat bedanya pas hujan deras.",
+      "example_en": "Same router, two placements: one cuts latency in half.",
+      "fails_when": "Requires a clear visual contrast and must name the losing side honestly; a comparison with no tradeoff reads like an ad.",
+      "match_id": [
+        "\\b(vs\\.?|versus|dibanding|bandingkan|bedanya|lebih baik)\\b",
+        "\\b(sebelum|awal)\\b.{2,40}\\b(sesudah|hasil|sekarang)\\b",
+        "\\bdua\\s+(cara|kolam|pilihan|metode|versi)\\b"
+      ],
+      "match_en": [
+        "\\b(?:vs\\.?|versus|compared to)\\b",
+        "\\bbefore\\b.{2,40}\\bafter\\b",
+        "\\bthis was\\b.{2,40}\\bthis is\\b",
+        "\\bsame\\b.{2,30}\\b(?:two|three)\\s+\\w+"
+      ]
+    },
+    {
+      "id": "direct-address",
+      "name": "Direct Address",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Call out a narrow, specific viewer situation in the first six words.",
+      "example_id": "Kalau halaman rumahmu cuma 2 meter persegi, rak vertikal ini masih muat.",
+      "example_en": "If your phone asks for Face ID on a website, here is what actually leaves your device.",
+      "fails_when": "Narrow beats broad. 'If you use a phone' or 'Kalau kamu nonton ini' addresses nobody.",
+      "match_id": [
+        "^(kalau|kalo|buat|untuk)\\s+(kamu|lo|anda|kalian)\\s+yang\\b",
+        "^(kalau|kalo)\\s+[a-z]+mu\\b"
+      ],
+      "match_en": [
+        "^if you\\b",
+        "^if your\\b",
+        "\\bfor\\s+(?:anyone|people)\\s+who\\b"
+      ]
+    },
+    {
+      "id": "deadline-shift",
+      "name": "The Shift / Change",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Point to a verifiable rule, platform, seasonal, or historical shift tied to a real date or period.",
+      "example_id": "Mulai tahun ini, aturan ukuran panen kepiting bakau berubah — ini batas yang boleh diambil.",
+      "example_en": "By 1918, four empires vanished from this map in under four years.",
+      "fails_when": "Only use with a real, checkable date or period. Fake urgency is the fastest way to lose credibility.",
+      "match_id": [
+        "\\b(mulai|sejak|pada|di)\\s+(tahun\\s+)?\\d{4}\\b",
+        "\\b(berubah|diganti|tidak lagi|nggak lagi|sudah lewat)\\b"
+      ],
+      "match_en": [
+        "\\b(?:in|by|since|as of)\\s+\\d{4}\\b",
+        "\\b(?:is changing|no longer|replaced by|vanished)\\b"
+      ]
+    },
+    {
+      "id": "curiosity-gap",
+      "name": "Curiosity Gap",
+      "layer": "retention",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Highlight an unexpected detail or hidden cost without resolving the causal mechanism in sentence one.",
+      "example_id": "Ada satu bagian kecil di tutup boks yang jarang diperhatikan, padahal itu penentu air tetap adem.",
+      "example_en": "There is one hidden cost of synced passkeys almost nobody checks until they lose their phone.",
+      "fails_when": "Fails if sentence one already answers 'because...' or if the payoff turns out to be trivial.",
+      "match_id": [
+        "\\b(jarang|nggak banyak|belum banyak)\\s+(dibahas|tahu|sadar|diperhatikan)\\b",
+        "\\b(biaya tersembunyi|sisi tersembunyi|hal yang terjadi|apa yang terjadi)\\b",
+        "\\bternyata\\b"
+      ],
+      "match_en": [
+        "\\b(nobody|almost nobody|few people)\\s+(?:talks about|notices|checks|knows)\\b",
+        "\\bthe\\s+(?:hidden|real|quiet)\\s+(?:cost|reason|cause|detail)\\b",
+        "\\bwhat\\s+(?:actually\\s+)?happens\\s+when\\b"
+      ]
+    },
+    {
+      "id": "paradox-contrast",
+      "name": "Paradox / Scale Contrast",
+      "layer": "retention",
+      "best_platforms": ["youtube_long", "youtube_shorts", "instagram", "facebook", "tiktok"],
+      "shape": "Pair a striking peak, triumph, or apparent advantage against an abrupt reversal or vulnerability.",
+      "example_id": "Pada 1683, Kesultanan Utsmaniyah menguasai tiga benua — tapi satu pengepungan mengubah arahnya.",
+      "example_en": "In 1683, the Ottoman Empire spanned three continents — yet within decades its frontier began to fracture.",
+      "fails_when": "Fails if the contrast exaggerates historical or technical facts beyond SOURCES.md.",
+      "match_id": [
+        "\\b(tapi|namun|padahal)\\b.{3,60}\\b(runtuh|hilang|jatuh|berubah|kalah|gagal|terbalik|pecah)\\b",
+        "\\b(menguasai|terbesar|terkuat|puncak)\\b.{3,60}\\b(tapi|namun|padahal)\\b"
+      ],
+      "match_en": [
+        "\\b(yet|but|however)\\b.{3,60}\\b(collapse|collapsed|fell|vanished|fractured|lost|failed|broke)\\b",
+        "\\b(spanned|ruled|controlled|peak|largest)\\b.{3,60}\\b(yet|but|however)\\b"
+      ]
+    },
+    {
+      "id": "premature-build-turn",
+      "name": "Premature Build -> Turn",
+      "layer": "retention",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts"],
+      "shape": "Complete two concrete starter actions on a bare site to name a working system, then hit an immediate observable shortfall.",
+      "example_id": "Kalo kamu tumpuk boks plastik, habis itu kamu isi air keran dan lepas kepiting bakau, kamu sudah punya apartemen kepiting. Tapi besok paginya kepitingnya lemas.",
+      "example_en": "If you stack four plastic bins in a yard corner and add tap water, you have a crab rack. But by morning they stop moving.",
+      "fails_when": "Fails if Frame 0 already shows the finished setup, if the actions are abstract, or if 'Tapi/But' arrives past the contract's turn window.",
+      "match_id": [
+        "^(kalo|kalau)\\s+kamu\\b.{10,160}\\bkamu\\s+(?:sudah|udah)\\s+punya\\b.{3,60}\\btapi\\b",
+        "^(kalo|kalau)\\s+kamu\\b.{10,160}\\btapi\\b"
+      ],
+      "match_en": [
+        "^if you\\b.{10,160}\\byou\\s+(?:already\\s+)?have\\b.{3,60}\\bbut\\b"
+      ]
+    },
+    {
+      "id": "mid-action-story",
+      "name": "Mid-Action / Familiar Moment",
+      "layer": "retention",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Drop straight into a recognizable everyday moment already underway, then reveal the hidden turn.",
+      "example_id": "Sebuah pesan masuk pas kamu lagi masak: 'Halo Nina, jadi makan malam?' — dan kamu bukan Nina.",
+      "example_en": "A text lands while you are making dinner: 'Hey Nina, still on for lunch?' — and you are not Nina.",
+      "fails_when": "Fails if the scene needs long backstory before the viewer recognizes what is happening.",
+      "match_id": [
+        "\\b(pas kamu|saat kamu|suatu pagi|malam itu|kemarin|tiba-tiba)\\b",
+        "\\b(sebuah pesan|notifikasi|telepon|paket)\\s+(masuk|muncul|datang)\\b",
+        "^pov\\s*:"
+      ],
+      "match_en": [
+        "\\b(while you(?:'re| are)|yesterday|last week|suddenly|one morning)\\b",
+        "\\b(a text|an email|a message|a call|a notice)\\s+(?:arrives|lands|pops up)\\b",
+        "^pov\\s*:"
+      ]
+    },
+    {
+      "id": "the-reveal-receipt",
+      "name": "The Reveal / Artifact Proof",
+      "layer": "retention",
+      "best_platforms": ["youtube_long", "youtube_shorts", "instagram", "facebook", "tiktok"],
+      "shape": "Put a concrete artifact, diagram, advisory, or measurement on screen first, then unpack what it proves.",
+      "example_id": "Ini potongan pesan asli dari laporan FTC — lihat satu kalimat yang jadi jebakan utamanya.",
+      "example_en": "This is the exact packet path your phone sends when you tap 'Accept'. Here is who sees it.",
+      "fails_when": "Requires showing the actual visual artifact or clean reconstruction immediately; promising a reveal for the end causes early drop-off.",
+      "match_id": [
+        "\\b(ini(?:\\s+dia)?|lihat|perhatikan)\\s+(potongan|bukti|data|grafik|peta|jalur|hasil|tanda)\\b",
+        "\\bdi layar\\b"
+      ],
+      "match_en": [
+        "\\bthis is\\s+(?:the|an)\\s+(?:exact|real|actual)\\b",
+        "\\bon screen\\b",
+        "\\bhere(?:'s| is)\\s+(?:the exact|what)\\b"
+      ]
+    },
+    {
+      "id": "the-teardown",
+      "name": "The Teardown / Breakdown",
+      "layer": "retention",
+      "best_platforms": ["youtube_long", "youtube_shorts", "instagram", "facebook", "tiktok"],
+      "shape": "Dissect a named system, case, object, or set of real examples piece by piece.",
+      "example_id": "Kita bedah isi dalam sistem filter tetes ini untuk lihat kenapa air payau tetap jernih.",
+      "example_en": "Let us take apart how a parcel-smishing text moves from first tap to stolen card.",
+      "fails_when": "Fails when it stays abstract or summarizes without showing distinct structural parts.",
+      "match_id": [
+        "\\b(bedah|bongkar|kupas|urai|pecah)\\b",
+        "\\bcara kerja\\b"
+      ],
+      "match_en": [
+        "\\b(break(?:ing)? down|broke down|teardown|take apart|dissect|autopsy)\\b",
+        "\\bhow\\s+.{2,40}\\s+actually works\\b"
+      ]
+    },
+    {
+      "id": "the-experiment",
+      "name": "Experiment / Field Test",
+      "layer": "retention",
+      "best_platforms": ["youtube_long", "youtube_shorts", "instagram", "facebook", "tiktok"],
+      "shape": "Frame a documented test or scenario with a clear parameter, timeframe, or constraint.",
+      "example_id": "Apa jadinya kalau kertas dilipat 42 kali berturut-turut? Di lipatan ke-20 tingginya sudah lewat awan.",
+      "example_en": "What happens if you double a single sheet of paper 42 times? By fold 20 it passes commercial jets.",
+      "fails_when": "Never fabricate a personal experiment you did not run; label thought experiments or documented trials honestly.",
+      "match_id": [
+        "\\bapa jadinya\\s+(kalau|kalo|jika)\\b",
+        "\\bbayangkan\\s+(kalau|kalo|jika)\\b",
+        "\\bdiuji\\s+selama\\b",
+        "\\bselama\\s+\\d+\\s+(hari|minggu|bulan)\\b"
+      ],
+      "match_en": [
+        "\\bwhat\\s+(?:if|happens if)\\b",
+        "\\btested\\s+for\\s+\\d+\\b",
+        "\\bfor\\s+\\d+\\s+(?:days|weeks|months)\\b"
+      ]
+    },
+    {
+      "id": "counted-value-stack",
+      "name": "Counted Value Stack",
+      "layer": "retention",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Promise an exact count of distinct causes, upgrades, or checks upfront so viewers can gauge payoff.",
+      "example_id": "7 perbaikan bertahap yang bikin apartemen kepiting di halaman nggak keruh dan panen 5 kg.",
+      "example_en": "Three geographic choke-points explain why this empire stopped at the Danube.",
+      "fails_when": "The count must be exact and every item must be distinct in kind — never pad a list to hit a number.",
+      "match_id": [
+        "^\\d+\\s+(perbaikan|cara|tanda|alasan|faktor|tahap|kesalahan|langkah|bagian|hal)\\b",
+        "\\b(ada|inilah)\\s+\\d+\\s+(perbaikan|cara|tanda|alasan|faktor|tahap|kesalahan|langkah|hal)\\b"
+      ],
+      "match_en": [
+        "^(?:\\d+|three|four|five|six|seven)\\s+(?:\\w+\\s+)?(?:reasons|signs|fixes|steps|mistakes|choke-points|rules|ways|causes|upgrades|lessons)\\b",
+        "\\b(?:here are|these are)\\s+\\d+\\b"
+      ]
+    },
+    {
+      "id": "the-clock",
+      "name": "Bounded Time Payoff",
+      "layer": "retention",
+      "best_platforms": ["youtube_shorts", "youtube_long", "instagram", "facebook", "tiktok"],
+      "shape": "Promise a clear, checkable understanding or outcome within a truthful short timeframe.",
+      "example_id": "Dalam 60 detik, kamu bakal tahu kenapa air hujan bikin kadar garam kolam anjlok.",
+      "example_en": "In 45 seconds, you will spot the one detail that exposes a wrong-number scam.",
+      "fails_when": "The clock must be truthful to the actual video runtime; overrunning it erodes trust on future videos.",
+      "match_id": [
+        "\\bdalam\\s+\\d+\\s+(detik|menit)\\b",
+        "\\bdi akhir video\\b"
+      ],
+      "match_en": [
+        "\\bin\\s+(?:the next\\s+|under\\s+)?\\d+\\s+(?:seconds|minutes)\\b",
+        "\\bby the end of this video\\b"
+      ]
+    }
+  ]
+}

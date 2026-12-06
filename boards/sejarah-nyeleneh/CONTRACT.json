@@ -49,6 +49,42 @@
     },
     "true_peak_max_dbtp": -0.5
   },
+  "voice": {
+    "lang": "id",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "halo guys",
+      "halo teman-teman",
+      "hari ini kita bakal bahas",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa like",
+      "jangan lupa komen",
+      "jangan lupa subscribe",
+      "jangan lupa follow"
+    ],
+    "wont_claim": [
+      "fakta 100 persen pasti",
+      "terbukti mutlak"
+    ],
+    "signature_phrases": [
+      "ujung-ujungnya",
+      "cuma gara-gara",
+      "menurut catatan"
+    ]
+  },
+  "packaging": {
+    "shared": true,
+    "platforms": [
+      "instagram",
+      "youtube_shorts",
+      "tiktok",
+      "facebook"
+    ],
+    "require_chapters": false,
+    "max_title_chars": null,
+    "max_cover_words": 4
+  },
   "judged": [
     {
       "id": "cold-open-absurdity-hook",
@@ -114,6 +150,8 @@
     "motion.min_active_area": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.3429 via clone_measure.py)",
     "storyboard.max_same_shot_run": "EDITORIAL.md#duration-and-pace",
     "captions.region": "EDITORIAL.md#endings-and-clean-frame-policy (reference 3e6vsu.mp4: 0% burned-in text)",
-    "audio": "frame.md#audio-direction-paired-with-visual-package (reference 3e6vsu.mp4: -14.22 LUFS / -0.87 dBTP; pilot motion-preview.mp4: -14.43 LUFS / -1.28 dBTP)"
+    "audio": "frame.md#audio-direction-paired-with-visual-package (reference 3e6vsu.mp4: -14.22 LUFS / -0.87 dBTP; pilot motion-preview.mp4: -14.43 LUFS / -1.28 dBTP)",
+    "voice": "EDITORIAL.md#hook-craft, EDITORIAL.md#voice-and-spoken-indonesian-craft, and EDITORIAL.md#endings-and-clean-frame-policy",
+    "packaging": "EDITORIAL.md#purpose-and-audience and ACCOUNTS.json"
   }
 }

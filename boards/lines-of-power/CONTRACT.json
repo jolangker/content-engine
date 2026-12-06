@@ -66,6 +66,39 @@
     "rubric_min_score": 7.5,
     "require_wow_fix": true
   },
+  "voice": {
+    "lang": "en",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "hey guys",
+      "welcome back to",
+      "in today's video",
+      "before we dive in",
+      "smash that like button",
+      "don't forget to subscribe",
+      "game-changer",
+      "mind-blowing"
+    ],
+    "wont_claim": [
+      "exact casualty count",
+      "historians universally agree",
+      "proved beyond doubt"
+    ],
+    "signature_phrases": [
+      "because",
+      "which meant",
+      "yet"
+    ]
+  },
+  "packaging": {
+    "shared": false,
+    "platforms": [
+      "youtube_long"
+    ],
+    "require_chapters": true,
+    "max_title_chars": 100,
+    "max_cover_words": 4
+  },
   "judged": [
     {
       "id": "paradox-dual-thesis-hook",
@@ -126,6 +159,8 @@
     "motion.min_active_area": "frame.md#motion-audio-and-youtube-thumbnail-system",
     "storyboard.max_same_shot_run": "frame.md#six-stage-modes",
     "captions.region": "frame.md#typography-and-labels (references: zero burned-in captions on global visual master)",
-    "audio": "frame.md#motion-audio-and-youtube-thumbnail-system (Fish Audio Documentary UK + 6-act Incompetech BGM + 20-cue SFX)"
+    "audio": "frame.md#motion-audio-and-youtube-thumbnail-system (Fish Audio Documentary UK + 6-act Incompetech BGM + 20-cue SFX)",
+    "voice": "EDITORIAL.md#voice-and-spoken-english-craft and EDITORIAL.md#epistemic-rigor-and-sourcing",
+    "packaging": "ACCOUNTS.json and EDITORIAL.md#epistemic-rigor-and-sourcing"
   }
 }

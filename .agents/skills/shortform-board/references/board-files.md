@@ -50,7 +50,15 @@ Use HyperFrames' [look reference](../../hyperframes/references/look.md) for `fra
 
 For a board using 3D, follow [reusable 3D treatment](visual-craft.md#define-a-reusable-3d-treatment) for the canonical visual decisions, editable study source/assets, rendered evidence, and production handoff. Keep these within the existing board package and revision policy.
 
-`EDITORIAL.md` records the content purpose, niche or scope, intended audience experience, and reusable format rules. Include account identity, pillars, story structures, sourcing rules, voice, and endings where relevant to the concept. Use illustrative examples to clarify choices and mark unresolved choices as open fields. This guidance applies to productions that select the board.
+`EDITORIAL.md` records the content purpose, niche or scope, intended audience experience, and reusable format rules. Include account identity, pillars, story structures, sourcing rules, voice guardrails, and endings where relevant to the concept. For spoken-voice consistency across episodes, capture five concrete voice anchors inside `EDITORIAL.md` (and mirror the checkable lists into `CONTRACT.json` `voice`):
+
+1. **One specific viewer portrait** (who exactly the narrator is addressing).
+2. **Real spoken exemplars** (2–3 concrete script excerpts showing actual cadence and register).
+3. **Words never used (`banned_phrases`)** (AI/influencer cliches or off-brand tone markers).
+4. **Signature phrasing (`signature_phrases`)** (recurring connectors, idioms, or rhythm markers).
+5. **Claim red lines (`wont_claim`)** (promises, numbers, or causal claims the board refuses to make).
+
+Use illustrative examples to clarify choices and mark unresolved choices as open fields. This guidance applies to productions that select the board.
 
 The style-board source and its export show the same revision. Review at board scale and zoom into sample frames. Check font loading, contrast/readability, overflow, and layout; inspect actual output rather than relying only on source syntax. Image/PDF existence is not evidence that the user approved the board.
 
@@ -73,6 +81,8 @@ The style-board source and its export show the same revision. Review at board sc
   "storyboard": {"max_same_shot_run": null},
   "captions": {"region": [88, 1550, 848, 190]},
   "audio": {"narration": "use", "bgm": "none", "sfx": "use", "loudness_lufs": {"min": null, "max": null}, "true_peak_max_dbtp": null},
+  "voice": {"lang": "id", "address_mode": "direct", "banned_phrases": ["di video kali ini", "auto cuan"], "wont_claim": ["pasti untung"], "signature_phrases": ["Besok paginya"]},
+  "packaging": {"shared": true, "platforms": [], "require_chapters": false, "max_title_chars": null, "max_cover_words": 4},
   "judged": [
     {"id": "closing-answer", "rule": "The ending answers the opening question.", "source": "EDITORIAL.md#narrative-reasoning"}
   ],
@@ -86,6 +96,8 @@ The style-board source and its export show the same revision. Review at board sc
 - **`hook.turn`** serves a format that pivots on a spoken hinge: list the hinge words and the latest second the first one may be spoken.
 - **`storyboard.max_same_shot_run`** is the longest run of storyboard frames that may share one shot scale; raise it for a format that deliberately stays in one view and carries its variety inside the frame.
 - **`audio`** roles take `use` or `none` when the board fixes them and stay `null` when the episode decides.
+- **`voice`** holds optional machine-checkable spoken guardrails enforced by `episode_qa.py --stage script` and `--stage package`: `lang` (`"id"` | `"en"`), `address_mode` (`"auto"` | `"direct"` | `"narrative"` — use `"narrative"` for third-person documentaries), `banned_phrases`, `wont_claim`, and `signature_phrases`.
+- **`packaging`** holds optional packaging rules enforced by `--stage package`: `shared` (whether one package serves all destinations), `platforms` (optional override when not inheriting `ACCOUNTS.json`), `require_chapters` (`true` for long-form YouTube chapters), `max_title_chars`, and `max_cover_words` (default `4`).
 - **`judged`** holds the five to ten statements that define the format, each observable in the script or film, with a stable lowercase id. The gate's standing rules already ask every board about the hook frame, the pictures alone, event density, motion variety, subject scale and the ear test.
 
 Write the contract with the editorial framework and update it in the same revision that changes a rule, keeping `revision` current. Validate it with `python .agents/skills/shortform-production/scripts/episode_qa.py --contract boards/<slug>`; a misspelled field is an error. Adding or correcting the contract to match documents the user already approved is an operational edit: record it in `DIRECTION.md` and keep the board's approval, exports and tracker status. A changed rule follows [revising an approved board](#revising-an-approved-board). Existing productions keep their snapshots.

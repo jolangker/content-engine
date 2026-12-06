@@ -31,6 +31,9 @@ An unset field inherits these starting values, tuned on this project's existing 
 | `craft.dom_lint` | false | Require headless Playwright DOM anti-slop (Gate G5) and on-screen text read-time (`readcheck`) receipt `verification/dom-lint.json`. |
 | `craft.rubric_min_score` | null | Minimum 1–10 score across all 7 independent jury dimensions (`7.0` floor when a rubric block is present). |
 | `craft.require_wow_fix` | false | Require a concrete `wow_upgrade` entry in `REVIEW.md`. |
+| `voice.lang` / `voice.address_mode` | `null` / `null` | Optional script/package linter language (`"id"` \| `"en"`) and opening address mode (`"auto"` \| `"direct"` \| `"narrative"`). |
+| `voice.banned_phrases` / `voice.wont_claim` | `[]` / `[]` | Board-level disallowed cliches and hard factual claim red lines enforced at `--stage script` and `--stage package`. |
+| `packaging.platforms` / `packaging.max_cover_words` | `[]` / `4` | Optional platform override list (`instagram`, `facebook`, `tiktok`, `youtube_shorts`, `youtube_long`) and cover/thumbnail word ceiling (`packaging.require_chapters: true` enforces YouTube chapters on long-form). |
 
 Duration, scene count, word limits, audio roles and the hook turn are enforced where the contract sets them. Change a default in `episode_qa.py` together with its tests, then run `python -m unittest discover -s .agents/skills/shortform-production/scripts -p "test_*.py"`; it encodes small synthetic films locally and makes no API calls.
 
@@ -82,16 +85,20 @@ Duration, scene count, word limits, audio roles and the hook turn are enforced w
 From the project root, once per stage (add `--dom-lint` at `verification` to run and bind `verification/dom-lint.json` in one pass):
 
 ```bash
+python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage script
 python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage storyboard
 python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage verification --dom-lint
 python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage export --film productions/<slug>/exports/<file>.mp4
+python .agents/skills/shortform-production/scripts/episode_qa.py --production productions/<slug> --stage package
 ```
 
+- **`script`** lints `SCRIPT.md` before HyperFrames or TTS synthesis (writes `productions/<slug>/verification/quality-gate-script.json` without creating `video/`): weakest-link bilingual hook panel (`script_lint.py`), anti-throat-clearing, estimated first-sentence and hook-turn timing, board `voice.banned_phrases` / `voice.wont_claim`, contract word budgets and per-scene caps, plus advisory warnings for self-answering hooks, Frame 0 duplication, dense unmarked scenes, and stacked CTAs.
 - **`storyboard`** reads the plan under [visual storyboard](storyboard.md#plan-change-over-time): planned duration and frame count against the contract, shot variety, the cadence of timed reads, the hook and long-frame poses, and the board artifacts (`boards/storyboard.png` or multi-sheet `boards/storyboard-*.png` for long-form plans).
 - **`verification`** measures a draft proof. Render it from the video project with `npx hyperframes render --quality draft --output verification/proof.mp4`; a proof is verification evidence, and the delivery render keeps its own authorization. The gate checks that every mounted scene animates or plays footage, the contract's duration, scene count, word and audio-role limits, the first sentence and turn timing, the review record against the current composition, a passing verdict for every judged rule (standing rules adapt phrasing automatically for landscape `width > height` contracts), and that no P0 is open. On the film it measures format, streaming motion in each scene with the caption region masked (handling long-form runtimes in low RAM), and the first picture change.
 - **`export`** repeats the verification checks on the delivered file and adds its loudness. With `delivery.speed` other than 1, render the accepted 1x master, then retime it: video to `1/speed` duration with every composition frame kept (for 30 fps at 1.25x, render the master at 24 fps and restamp it to 30 fps), audio time-stretched with pitch kept (`atempo`), and sidecar caption times divided by the speed. Verify scene-cut silence and effect cues on the 1x master; the gate measures the retimed file.
+- **`package`** lints `CONTENT_PACKAGE.md` across every active platform resolved from `CONTRACT.json` / `boards/<slug>/ACCOUNTS.json` (`package_lint.py`): Title ↔ Cover/Thumbnail non-duplication and cover word ceiling, platform truncation and social feed folds, front-loading, ALL-CAPS ceiling, voice guardrails, YouTube tag hygiene, optional 3-Query Search Test, and conditional YouTube Chapters validation (`00:00`, `>= 3`, `>= 10 s`).
 
-Each run writes `video/verification/quality-gate-<stage>.json`; record the status and path in `EPISODE.md`.
+Video stages write `video/verification/quality-gate-<stage>.json`; `script` (and package-only runs without `video/`) write `productions/<slug>/verification/quality-gate-<stage>.json`. Record each status and path in `EPISODE.md`.
 
 | Exit | Status | Next |
 | --- | --- | --- |

@@ -19,7 +19,7 @@ Created on 2026-12-06 via `/video-to-board` + `/shortform-board` exploration fro
 ## Package
 
 - [Editorial framework v1](EDITORIAL.md) and [canonical visual specification v1](frame.md).
-- [Production contract](CONTRACT.json) (`editorial v1 / visual v1`, SHA-256 `aca192f3884e0e1c04a36a546a36c7107bbd30e4d298575e531af2e7b6c4055d`, validated via `episode_qa.py --contract boards/bedah-sistem` with `0` overrides/errors).
+- [Production contract](CONTRACT.json) (`editorial v1 / visual v1`, validated via `episode_qa.py --contract boards/bedah-sistem` with `0` overrides/errors; operationally synced on 2026-12-07 with `voice` [`lang: "id"`, `banned_phrases`, `wont_claim`, `signature_phrases`] and `packaging` [`youtube_long`, `require_chapters: true`, `max_title_chars: 100`, `max_cover_words: 4`] guardrails for `--stage script` and `--stage package`, preserving v1 approval).
 - [Reference evidence summary](references/ANALYSIS.md) and [side-by-side look comparison](references/compare-look.png) (`9.5%` / `0.0953` quantized palette overlap against `@WeAreBigAStory` `v1_chart_title_014.png` — confirming strong anti-plagiarism visual separation while retaining comparable whitespace, clarity, and editorial scale).
 - [Editable static style board](style-board.html), [rendered high-DPI board PNG](style-board.png) (`1680 × 2261` @ `2×` → `3360 × 4522`), and [single-page board PDF](style-board.pdf).
 - [Bundled SIL OFL fonts](assets/fonts): [Sora-Variable.ttf](assets/fonts/Sora-Variable.ttf) ([license](assets/fonts/Sora-OFL.txt)) and [SpaceGrotesk-Variable.ttf](assets/fonts/SpaceGrotesk-Variable.ttf) ([license](assets/fonts/SpaceGrotesk-OFL.txt)).

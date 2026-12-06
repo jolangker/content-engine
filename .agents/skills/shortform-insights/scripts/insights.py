@@ -13,6 +13,7 @@ performance digests for topic discovery and hook writing.
 from __future__ import annotations
 
 import argparse
+import csv
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 import json
@@ -40,6 +41,7 @@ from insight_adapters import (
     normalize_env_suffix,
     normalize_handle,
 )
+import script_lint
 import tracker_db
 from tracker_db import TrackerDB, format_iso_utc, now_utc
 
@@ -470,6 +472,9 @@ def _extract_episode_context(root: Path, slug: str) -> dict[str, Any]:
         'board': None,
         'hook_option': None,
         'hook_mechanism': None,
+        'hook_formula_id': None,
+        'hook_formula_name': None,
+        'hook_formula_source': None,
         'hook_line': None,
     }
     if not episode_path.is_file():
@@ -514,16 +519,34 @@ def _extract_episode_context(root: Path, slug: str) -> dict[str, Any]:
                 context['hook_mechanism'] = mech.group(1).strip()
             elif opt_heading:
                 context['hook_mechanism'] = opt_heading.group(1).strip()
+            fm = re.search(r'(?:\*\*Formula(?:\s+ID)?:\*\*|formula_id\s*:)\s*`?([a-z0-9-]+)`?', body, re.I)
+            if fm:
+                context['hook_formula_id'] = fm.group(1).strip().lower()
             quote = re.search(r'^>\s*[“"]?(.+?)[”"]?\s*$', body, re.MULTILINE)
             if quote:
                 context['hook_line'] = quote.group(1).strip()
         elif opt_heading:
             context['hook_mechanism'] = opt_heading.group(1).strip()
 
+    if not context['hook_formula_id']:
+        fm_any = re.search(r'(?:\*\*Formula(?:\s+ID)?:\*\*|formula_id\s*:)\s*`?([a-z0-9-]+)`?', text, re.I)
+        if fm_any:
+            context['hook_formula_id'] = fm_any.group(1).strip().lower()
+
     if not context['hook_line']:
         spoken_m = re.search(r'\*Spoken line:\*\s*[“"]?(.+?)[”"]?$', text, re.MULTILINE)
         if spoken_m:
             context['hook_line'] = spoken_m.group(1).strip()
+
+    bank_by_id = {f['id']: f for f in script_lint.load_formula_bank().get('formulas', [])}
+    if context['hook_formula_id'] and context['hook_formula_id'] in bank_by_id:
+        context['hook_formula_name'] = bank_by_id[context['hook_formula_id']]['name']
+        context['hook_formula_source'] = 'recorded'
+    elif context['hook_line'] or context['title']:
+        classified = script_lint.classify_formula(context['hook_line'] or context['title'] or '')
+        context['hook_formula_id'] = classified['id']
+        context['hook_formula_name'] = classified['name']
+        context['hook_formula_source'] = 'classified'
 
     return context
 
@@ -1108,6 +1131,24 @@ def _fetch_latest_board_posts(
     return res.rows
 
 
+def _diagnose_episode(ep: dict[str, Any], platform_summary: dict[str, dict[str, Any]]) -> str:
+    """Return a single concrete editorial diagnosis across Instagram, Facebook, and YouTube metrics."""
+    holds = [p['hook_hold_3s_pct'] for p in ep['platforms'].values() if p.get('hook_hold_3s_pct') is not None]
+    rets = [p['avg_view_pct'] for p in ep['platforms'].values() if p.get('avg_view_pct') is not None]
+    mults = [p['relative_views_vs_median'] for p in ep['platforms'].values() if p.get('relative_views_vs_median') is not None]
+
+    if holds and min(holds) < 65.0:
+        return f'hook_leak (3s hold {min(holds)}% < 65% — tighten first 3s spoken line & Frame 0)'
+    if rets and min(rets) < 40.0:
+        return f'retention_drop (avg retention {min(rets)}% < 40% — audit hook & mid-video pacing)'
+    if mults and max(mults) < 0.7:
+        healthy_hold = not holds or min(holds) >= 70.0
+        healthy_ret = not rets or min(rets) >= 50.0
+        if healthy_hold and healthy_ret and (holds or rets):
+            return 'packaging_friction (retention/hold healthy but reach < 0.7x median — revise Title + Cover pairing)'
+    return 'on_track_or_mixed'
+
+
 def build_board_brief(
     db: TrackerDB,
     root: Path,
@@ -1168,12 +1209,24 @@ def build_board_brief(
         bucket_key = slug or r['post_key']
         if bucket_key not in episode_buckets:
             ep_ctx = _extract_episode_context(root, slug) if slug else {}
+            ep_title = ep_ctx.get('title') or r.get('title') or bucket_key
+            formula_id = ep_ctx.get('hook_formula_id')
+            formula_name = ep_ctx.get('hook_formula_name')
+            formula_source = ep_ctx.get('hook_formula_source')
+            if not formula_id and ep_title:
+                classified = script_lint.classify_formula(ep_title)
+                formula_id = classified['id']
+                formula_name = classified['name']
+                formula_source = 'classified_title'
             episode_buckets[bucket_key] = {
                 'key': bucket_key,
                 'production_slug': slug,
-                'title': ep_ctx.get('title') or r.get('title') or bucket_key,
+                'title': ep_title,
                 'hook_option': ep_ctx.get('hook_option'),
                 'hook_mechanism': ep_ctx.get('hook_mechanism'),
+                'hook_formula_id': formula_id,
+                'hook_formula_name': formula_name,
+                'hook_formula_source': formula_source,
                 'hook_line': ep_ctx.get('hook_line'),
                 'published_at': r.get('published_at'),
                 'platforms': {},
@@ -1258,6 +1311,8 @@ def build_board_brief(
             composite = 0.0
 
         ep['performance_score'] = composite
+        ep['median_multiple'] = round(sum(rel_views_vals) / len(rel_views_vals), 2) if rel_views_vals else None
+        ep['diagnosis'] = _diagnose_episode(ep, platform_summary)
         episodes.append(ep)
 
     episodes.sort(key=lambda e: (e['performance_score'], e['total_views']), reverse=True)
@@ -1265,6 +1320,50 @@ def build_board_brief(
     bottom_episodes = list(reversed(episodes[-min(limit, max(0, len(episodes) - len(top_episodes))):])) if len(episodes) > 1 else []
     if not bottom_episodes and len(episodes) > 1:
         bottom_episodes = [episodes[-1]]
+
+    # 4. Formula performance breakdown & qualified outliers (>= 1.5x platform median with >= 4 posts)
+    formula_buckets: dict[str, list[dict[str, Any]]] = {}
+    for ep in episodes:
+        fname = ep.get('hook_formula_name') or 'Unclassified'
+        formula_buckets.setdefault(fname, []).append(ep)
+
+    formula_breakdown: list[dict[str, Any]] = []
+    for fname, items in formula_buckets.items():
+        mults = [e['median_multiple'] for e in items if e.get('median_multiple') is not None]
+        rets = [p['avg_view_pct'] for e in items for p in e['platforms'].values() if p.get('avg_view_pct') is not None]
+        holds = [p['hook_hold_3s_pct'] for e in items for p in e['platforms'].values() if p.get('hook_hold_3s_pct') is not None]
+        saves = [p['save_share_rate_pct'] for e in items for p in e['platforms'].values() if p.get('save_share_rate_pct') is not None]
+        formula_breakdown.append({
+            'formula': fname,
+            'episodes': len(items),
+            'median_multiple': _median(mults),
+            'median_retention_pct': _median(rets),
+            'median_hook_hold_3s_pct': _median(holds),
+            'median_save_share_rate_pct': _median(saves),
+            'avg_score': round(sum(e['performance_score'] for e in items) / len(items), 1),
+        })
+    formula_breakdown.sort(key=lambda x: ((x['median_multiple'] or 0.0), x['avg_score'], x['episodes']), reverse=True)
+
+    outliers: list[dict[str, Any]] = []
+    for ep in episodes:
+        qualified = [
+            (plat, pm['relative_views_vs_median'])
+            for plat, pm in ep['platforms'].items()
+            if pm.get('relative_views_vs_median') is not None
+            and platform_summary.get(plat, {}).get('posts_tracked', 0) >= 4
+            and pm['relative_views_vs_median'] >= 1.5
+        ]
+        if qualified:
+            best_plat, best_mult = max(qualified, key=lambda kv: kv[1])
+            outliers.append({
+                'production_slug': ep['production_slug'],
+                'title': ep['title'],
+                'platform': best_plat,
+                'multiple': best_mult,
+                'views': ep['platforms'][best_plat].get('views'),
+                'formula': ep.get('hook_formula_name') or 'Unclassified',
+            })
+    outliers.sort(key=lambda o: -o['multiple'])
 
     caveats: list[str] = []
     if len(episodes) < 5:
@@ -1276,6 +1375,7 @@ def build_board_brief(
         caveats.append(
             f'{unlinked_count} post(s) are not yet linked to a production_slug (run `insights.py match --board {board} --apply` or `insights.py link`).'
         )
+    caveats.append('Formula classifications describe text/hook structure, not causal proof of why a post outperformed.')
     caveats.append('Meta & YouTube Analytics retention metrics can lag up to 48 hours on newly published posts.')
 
     return {
@@ -1286,6 +1386,8 @@ def build_board_brief(
         'posts_tracked': len(rows),
         'linked_posts': len(rows) - unlinked_count,
         'platform_summary': platform_summary,
+        'formula_breakdown': formula_breakdown,
+        'outliers': outliers,
         'top_episodes': top_episodes,
         'bottom_episodes': bottom_episodes,
         'caveats': caveats,
@@ -1324,22 +1426,30 @@ def format_brief_markdown(brief: dict[str, Any]) -> str:
             f"{_fmt(stats['median_save_share_rate_pct'], '%')} |"
         )
 
-    def _render_episode_section(heading: str, items: list[dict[str, Any]]) -> None:
+    def _render_episode_section(heading: str, items: list[dict[str, Any]], *, show_diagnosis: bool = False) -> None:
         if not items:
             return
         lines.extend(['', f'### {heading}', ''])
         for idx, ep in enumerate(items, 1):
             slug_badge = f" (`{ep['production_slug']}`)" if ep.get('production_slug') else ' *(unlinked)*'
+            mult_str = f", multiple `{ep['median_multiple']}x`" if ep.get('median_multiple') is not None else ''
             lines.append(
-                f"{idx}. **{ep['title']}**{slug_badge} — score `{ep['performance_score']}`, total views `{ep['total_views']:,}`"
+                f"{idx}. **{ep['title']}**{slug_badge} — score `{ep['performance_score']}`{mult_str}, total views `{ep['total_views']:,}`"
             )
+            if ep.get('hook_formula_name'):
+                src_tag = f" ({ep['hook_formula_source']})" if ep.get('hook_formula_source') else ''
+                lines.append(f"   - *Hook formula:* {ep['hook_formula_name']}{src_tag}")
             if ep.get('hook_mechanism'):
                 lines.append(f"   - *Hook mechanism:* {ep['hook_mechanism']}")
             if ep.get('hook_line'):
                 lines.append(f"   - *Opening line:* “{ep['hook_line']}”")
+            if show_diagnosis and ep.get('diagnosis'):
+                lines.append(f"   - *Diagnosis:* {ep['diagnosis']}")
             plat_bits: list[str] = []
             for plat, pm in sorted(ep['platforms'].items()):
                 parts = [f"views={_fmt(pm.get('views'))}"]
+                if pm.get('relative_views_vs_median') is not None:
+                    parts.append(f"{pm['relative_views_vs_median']}x")
                 if pm.get('avg_view_pct') is not None:
                     parts.append(f"ret={pm['avg_view_pct']}%")
                 elif pm.get('avg_watch_sec') is not None:
@@ -1351,14 +1461,307 @@ def format_brief_markdown(brief: dict[str, Any]) -> str:
                 plat_bits.append(f"{plat}({', '.join(parts)})")
             lines.append(f"   - *Metrics:* {' · '.join(plat_bits)}")
 
+    if brief.get('formula_breakdown'):
+        lines.extend([
+            '',
+            '### Hook & Title Formula Breakdown',
+            '',
+            '| Formula | Episodes | Median Multiple | Median Retention % | Median 3s Hold % | Median Save+Share % |',
+            '| --- | ---: | ---: | ---: | ---: | ---: |',
+        ])
+        for fb in brief['formula_breakdown']:
+            lines.append(
+                f"| {fb['formula']} | {fb['episodes']} | {_fmt(fb['median_multiple'], 'x')} | "
+                f"{_fmt(fb['median_retention_pct'], '%')} | {_fmt(fb['median_hook_hold_3s_pct'], '%')} | "
+                f"{_fmt(fb['median_save_share_rate_pct'], '%')} |"
+            )
+
+    if brief.get('outliers'):
+        lines.extend(['', '### Outliers (>= 1.5x Platform Median)', ''])
+        for o in brief['outliers'][:5]:
+            lines.append(f"- **{o['multiple']}x** on `{o['platform']}` ({_fmt(o['views'])} views) — {o['title']} *(formula: {o['formula']})*")
+
     _render_episode_section('Top Performers (replicate angle / hook mechanics)', brief['top_episodes'])
-    _render_episode_section('Underperformers (diagnose hook / topic friction)', brief['bottom_episodes'])
+    _render_episode_section('Underperformers (diagnose hook / topic friction)', brief['bottom_episodes'], show_diagnosis=True)
 
     if brief.get('caveats'):
         lines.extend(['', '### Data Caveats', ''])
         for note in brief['caveats']:
             lines.append(f'- {note}')
 
+    return '\n'.join(lines) + '\n'
+
+
+# -- Retention Curve Diagnostic (CSV -> timing.json / SRT alignment) --
+
+_SRT_TIME_RE = re.compile(r'(\d{2}):(\d{2}):(\d{2})[,.](\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})[,.](\d{3})')
+
+
+def _load_srt_cues(path: Path) -> list[tuple[float, float, str]]:
+    text = path.read_text(encoding='utf-8-sig', errors='replace')
+    cues: list[tuple[float, float, str]] = []
+    for block in re.split(r'\n\s*\n', text):
+        m = _SRT_TIME_RE.search(block)
+        if not m:
+            continue
+        start = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + int(m.group(4)) / 1000.0
+        end = int(m.group(5)) * 3600 + int(m.group(6)) * 60 + int(m.group(7)) + int(m.group(8)) / 1000.0
+        body = block[m.end():].strip()
+        spoken = re.sub(r'<[^>]+>', '', re.sub(r'\s+', ' ', body)).strip()
+        if spoken:
+            cues.append((start, end, spoken))
+    return cues
+
+
+def _lookup_speech_at(
+    second: float,
+    *,
+    timing: dict[str, Any] | None = None,
+    srt_cues: list[tuple[float, float, str]] | None = None,
+    window: float = 4.0,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {'scene_id': None, 'spoken': ''}
+    if timing:
+        for sc in timing.get('scenes') or []:
+            if float(sc.get('start', 0)) <= second <= float(sc.get('end', 0)):
+                out['scene_id'] = str(sc.get('id'))
+                break
+        words = [
+            str(w.get('text', w.get('word', ''))).strip()
+            for w in (timing.get('words') or [])
+            if float(w.get('start', 0)) <= second + window and float(w.get('end', 0)) >= second - window
+        ]
+        if words:
+            out['spoken'] = ' '.join(words)[:160]
+            return out
+    if srt_cues:
+        near = [txt for s, e, txt in srt_cues if s <= second + window and e >= second - window]
+        if near:
+            out['spoken'] = ' '.join(near)[:160]
+    return out
+
+
+def analyze_retention_csv(
+    csv_path: Path,
+    *,
+    duration_s: float | None = None,
+    timing_path: Path | None = None,
+    srt_path: Path | None = None,
+    production_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Read an exported audience-retention CSV and separate Hook Leak, Cliffs, and Middle Slide."""
+    rows: list[tuple[float, float]] = []
+    with Path(csv_path).open(newline='', encoding='utf-8-sig', errors='replace') as fh:
+        for r in csv.reader(fh):
+            vals = []
+            for cell in r:
+                cleaned = cell.strip().replace('%', '').replace(',', '')
+                try:
+                    vals.append(float(cleaned))
+                except ValueError:
+                    pass
+            if len(vals) >= 2:
+                rows.append((vals[0], vals[1]))
+    if len(rows) < 8:
+        raise ValueError(f'Could not read at least 8 numeric retention points from {csv_path}')
+
+    timing = None
+    srt_cues = None
+    if production_dir:
+        pdir = Path(production_dir)
+        if timing_path is None and (pdir / 'video' / 'timing.json').is_file():
+            timing_path = pdir / 'video' / 'timing.json'
+        if srt_path is None and (pdir / 'exports').is_dir():
+            srts = sorted((pdir / 'exports').glob('*.srt'))
+            if srts:
+                srt_path = srts[0]
+    if timing_path and Path(timing_path).is_file():
+        timing = json.loads(Path(timing_path).read_text(encoding='utf-8-sig'))
+        if duration_s is None and timing.get('duration_s'):
+            duration_s = float(timing['duration_s'])
+    if srt_path and Path(srt_path).is_file():
+        srt_cues = _load_srt_cues(Path(srt_path))
+
+    xs = [r[0] for r in rows]
+    ys = [r[1] for r in rows]
+    pct_axis = max(xs) <= 100.5
+
+    def to_sec(x: float) -> float | None:
+        if not pct_axis:
+            return round(x, 1)
+        if duration_s:
+            return round(x / 100.0 * duration_s, 1)
+        return None
+
+    is_short = duration_s is not None and duration_s <= 120.0
+    hook_window_s = 5.0 if is_short else 30.0
+    cutoff = hook_window_s if not pct_axis else (hook_window_s / duration_s * 100.0 if duration_s else 10.0)
+
+    start = ys[0] or 100.0
+    hook_end = min((y for x, y in rows if x <= cutoff), default=start)
+    hook_leak = round(start - hook_end, 2)
+    hook_verdict = 'healthy' if hook_leak < 25.0 else ('leaking' if hook_leak < 40.0 else 'severe')
+
+    drops: list[tuple[float, float, float, float]] = []
+    for i in range(1, len(rows)):
+        delta = ys[i - 1] - ys[i]
+        span = max(1e-6, xs[i] - xs[i - 1])
+        drops.append((delta / span, xs[i - 1], xs[i], delta))
+    drops.sort(reverse=True)
+
+    cliffs: list[dict[str, Any]] = []
+    for _, x0, x1, lost in drops[:5]:
+        if lost <= 0.8:
+            continue
+        sec = to_sec(x0)
+        entry: dict[str, Any] = {'from': round(x0, 2), 'to': round(x1, 2), 'lost_pct': round(lost, 2), 'at_seconds': sec}
+        if sec is not None and (timing or srt_cues):
+            aligned = _lookup_speech_at(sec, timing=timing, srt_cues=srt_cues)
+            if aligned['scene_id']:
+                entry['scene_id'] = aligned['scene_id']
+            if aligned['spoken']:
+                entry['spoken'] = aligned['spoken']
+        cliffs.append(entry)
+
+    mid_rates = [rate for rate, x0, _, _ in drops if x0 > cutoff]
+    slide = round(sum(mid_rates) / len(mid_rates), 3) if mid_rates else 0.0
+
+    # Single prioritized editorial fix (avoid dumping 20 fixes)
+    if hook_leak >= 25.0:
+        primary_fix = f'Fix HOOK LEAK first ({hook_leak}% lost in opening {hook_window_s:g}s): tighten sentence 1 & Frame 0 before touching middle scenes.'
+    elif cliffs:
+        top_c = cliffs[0]
+        where = f'{top_c["at_seconds"]}s' if top_c['at_seconds'] is not None else f'{top_c["from"]}%'
+        sc = f' ({top_c["scene_id"]})' if top_c.get('scene_id') else ''
+        quote = f' — "{top_c["spoken"]}"' if top_c.get('spoken') else ''
+        primary_fix = f'Fix the steepest CLIFF (-{top_c["lost_pct"]}% at {where}{sc}{quote}): remove setup friction or add an explicit turn/visual change.'
+    elif slide > 0.35:
+        primary_fix = f'Tighten middle pacing (SLIDE {slide}%/unit): trim filler beats rather than rewriting the topic.'
+    else:
+        primary_fix = 'Retention curve looks healthy — if views are underperforming, the bottleneck is packaging (Title + Cover via package_lint.py).'
+
+    return {
+        'status': 'ok',
+        'file': str(csv_path),
+        'points': len(rows),
+        'duration_s': duration_s,
+        'start_pct': round(ys[0], 2),
+        'end_pct': round(ys[-1], 2),
+        'hook_window_s': hook_window_s,
+        'hook_leak_pct': hook_leak,
+        'hook_verdict': hook_verdict,
+        'cliffs': cliffs,
+        'slide_per_unit': slide,
+        'primary_fix': primary_fix,
+    }
+
+
+def format_retention_markdown(rep: dict[str, Any]) -> str:
+    lines = [
+        f"## Retention Diagnostic (`{Path(rep['file']).name}`)",
+        '',
+        f"- **Curve:** {rep['start_pct']}% → {rep['end_pct']}% ({rep['points']} points)",
+        f"- **HOOK LEAK (first {rep['hook_window_s']:g}s):** `{rep['hook_leak_pct']}%` lost **[{rep['hook_verdict']}]**",
+        f"- **SLIDE (middle bleed):** `{rep['slide_per_unit']}%` per axis unit",
+        f"- **Primary Fix:** {rep['primary_fix']}",
+        '',
+        '### Steepest Cliffs',
+        '',
+    ]
+    if not rep['cliffs']:
+        lines.append('- None steeper than 0.8% — loss is steady slide rather than isolated drop-off moments.')
+    else:
+        for c in rep['cliffs']:
+            where = f"{c['at_seconds']}s" if c['at_seconds'] is not None else f"{c['from']}%"
+            sc = f" `{c['scene_id']}`" if c.get('scene_id') else ''
+            sp = f' — “{c["spoken"]}”' if c.get('spoken') else ''
+            lines.append(f"- **-{c['lost_pct']}%** at `{where}`{sc}{sp}")
+    return '\n'.join(lines) + '\n'
+
+
+# -- Multi-Platform Competitor Swipe-File Outlier Analysis --
+
+def analyze_competitor_outliers(collected_path: Path, *, min_multiple: float = 1.5) -> dict[str, Any]:
+    """Rank collected videos across any platform by multiple over each channel's OWN median (>= 4 videos/channel)."""
+    raw = json.loads(Path(collected_path).read_text(encoding='utf-8-sig'))
+    rows = raw.get('videos', []) if isinstance(raw, dict) else raw
+    by_channel: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in rows:
+        ch = str(r.get('channel') or r.get('handle') or '?').strip()
+        plat = str(r.get('platform') or 'unspecified').strip().lower()
+        by_channel.setdefault((ch, plat), []).append(r)
+
+    outliers: list[dict[str, Any]] = []
+    skipped_thin: list[dict[str, Any]] = []
+    for (ch, plat), vids in by_channel.items():
+        if len(vids) < 4:
+            skipped_thin.append({'channel': ch, 'platform': plat, 'videos': len(vids)})
+            continue
+        views_list = [float(v.get('views') or 0) for v in vids]
+        med = statistics.median(views_list) if views_list else 0.0
+        for v in vids:
+            v_views = float(v.get('views') or 0)
+            mult = round(v_views / med, 2) if med > 0 else 0.0
+            if mult < min_multiple:
+                continue
+            title = str(v.get('title') or v.get('caption') or '').strip().splitlines()[0] if (v.get('title') or v.get('caption')) else ''
+            formula = script_lint.classify_formula(title)
+            outliers.append({
+                'channel': ch,
+                'platform': plat,
+                'title': title,
+                'views': int(v_views),
+                'channel_median': int(med),
+                'multiple': mult,
+                'formula_id': formula['id'],
+                'formula': formula['name'],
+                'url': v.get('url') or '',
+            })
+
+    outliers.sort(key=lambda r: (-r['multiple'], -r['views']))
+    formula_counts: dict[str, int] = {}
+    for o in outliers:
+        formula_counts[o['formula']] = formula_counts.get(o['formula'], 0) + 1
+
+    return {
+        'status': 'ok',
+        'total_items': len(rows),
+        'channels_seen': len(by_channel),
+        'min_multiple': min_multiple,
+        'outliers': outliers,
+        'formula_counts': dict(sorted(formula_counts.items(), key=lambda kv: -kv[1])),
+        'skipped_thin_channels': skipped_thin,
+        'caveat': 'Formula labels classify the visible title/opener text only, not causal proof of why an outlier got views.',
+    }
+
+
+def format_outliers_markdown(rep: dict[str, Any]) -> str:
+    lines = [
+        f"## Multi-Platform Outlier Swipe Analysis (>={rep['min_multiple']}x own-channel median)",
+        '',
+        f"- **Analyzed:** {rep['total_items']} posts across {rep['channels_seen']} channel(s); **{len(rep['outliers'])}** outlier(s) found.",
+        '',
+    ]
+    if rep['outliers']:
+        lines.extend([
+            '| Multiple | Platform | Channel | Views vs Median | Formula | Title / Opener |',
+            '| ---: | --- | --- | ---: | --- | --- |',
+        ])
+        for o in rep['outliers'][:25]:
+            lines.append(
+                f"| **{o['multiple']}x** | {o['platform']} | {o['channel']} | {o['views']:,} vs {o['channel_median']:,} | {o['formula']} | {o['title'][:70]} |"
+            )
+    else:
+        lines.append('_No posts cleared the multiple threshold — collect more posts per channel or lower `--min`._')
+
+    if rep['formula_counts']:
+        lines.extend(['', '### Formulas Among Outliers', ''])
+        for f, n in rep['formula_counts'].items():
+            lines.append(f'- `{n}x` {f}')
+    if rep['skipped_thin_channels']:
+        skipped = ', '.join(f"{c['channel']} ({c['platform']}: {c['videos']})" for c in rep['skipped_thin_channels'][:8])
+        lines.extend(['', f"- **Skipped thin channels (< 4 videos, median unreliable):** {skipped}"])
+    lines.extend(['', f"> {rep['caveat']}"])
     return '\n'.join(lines) + '\n'
 
 
@@ -1425,11 +1828,49 @@ def _build_parser() -> argparse.ArgumentParser:
     p_brief.add_argument('--limit', type=int, default=5, help='Max top/bottom episodes to display')
     p_brief.add_argument('--format', default='markdown', choices=('markdown', 'json'))
 
+    p_ret = sub.add_parser('retention', help='Diagnose an exported audience-retention CSV and map cliffs to timing.json or SRT')
+    p_ret.add_argument('csv_path', type=Path, help='Audience retention CSV export (e.g. from YouTube Studio)')
+    p_ret.add_argument('--production', type=Path, default=None, help='Optional productions/<slug> folder to auto-locate timing.json / SRT')
+    p_ret.add_argument('--timing', type=Path, default=None, help='Optional video/timing.json path')
+    p_ret.add_argument('--srt', type=Path, default=None, help='Optional .srt subtitle path')
+    p_ret.add_argument('--duration', type=float, default=None, help='Video duration in seconds (required if CSV X-axis is percentage and no timing.json)')
+    p_ret.add_argument('--format', default='markdown', choices=('markdown', 'json'))
+
+    p_out = sub.add_parser('outliers', help='Rank competitor/niche swipe-file posts across any platform by multiple over own-channel median')
+    p_out.add_argument('collected_json', type=Path, help='JSON list of {channel, platform, title, views, url}')
+    p_out.add_argument('--min', dest='min_multiple', type=float, default=1.5, help='Minimum own-channel median multiple (default 1.5)')
+    p_out.add_argument('--format', default='markdown', choices=('markdown', 'json'))
+
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
     args = _build_parser().parse_args(argv)
+    if args.command == 'retention':
+        try:
+            rep = analyze_retention_csv(
+                args.csv_path,
+                duration_s=args.duration,
+                timing_path=args.timing,
+                srt_path=args.srt,
+                production_dir=args.production,
+            )
+        except (ValueError, OSError) as exc:
+            print(json.dumps({'status': 'error', 'message': str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 1
+        print(format_retention_markdown(rep) if args.format == 'markdown' else json.dumps(rep, ensure_ascii=False, indent=2), end='' if args.format == 'markdown' else '\n')
+        return 0
+    if args.command == 'outliers':
+        try:
+            rep = analyze_competitor_outliers(args.collected_json, min_multiple=args.min_multiple)
+        except (ValueError, OSError) as exc:
+            print(json.dumps({'status': 'error', 'message': str(exc)}, ensure_ascii=False, indent=2), file=sys.stderr)
+            return 1
+        print(format_outliers_markdown(rep) if args.format == 'markdown' else json.dumps(rep, ensure_ascii=False, indent=2), end='' if args.format == 'markdown' else '\n')
+        return 0
+
     root = env_loader.find_project_root(args.root)
     env, env_meta = env_loader.load_env(root)
 
