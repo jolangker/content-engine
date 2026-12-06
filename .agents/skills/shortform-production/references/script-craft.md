@@ -6,7 +6,7 @@ HyperFrames' [vertical](../../hyperframes/references/types/vertical.md) (for 9:1
 
 ## Budget the words first
 
-A script is sized from the measured pace of the voice that will read it. Resolve the voice under [audio generation](audio.md#voiceover-elevenlabs), then from the project root:
+A script is sized from the measured pace of the voice that will read it. Resolve the voice under [audio generation](audio.md#voiceover-providers-adapter-architecture), then from the project root:
 
 ```bash
 python .agents/skills/shortform-production/scripts/episode_qa.py --budget <WORDS> --voice <VOICE_ID> --production productions/<slug>

@@ -25,6 +25,7 @@ from narration import (
     synthesize,
 )
 from voiceover_adapters import (
+    DEFAULT_PROVIDER,
     ElevenLabsAdapter,
     FishAudioAdapter,
     get_adapter,
@@ -90,13 +91,15 @@ class VoiceoverAdapterTests(unittest.TestCase):
         return config
 
     def test_registry_lists_elevenlabs_and_fish_audio(self):
+        self.assertEqual(DEFAULT_PROVIDER, 'fish_audio')
         self.assertEqual(registered_providers(), ('elevenlabs', 'fish_audio'))
+        self.assertIsInstance(get_adapter(None), FishAudioAdapter)
         self.assertIsInstance(get_adapter('elevenlabs'), ElevenLabsAdapter)
         self.assertIsInstance(get_adapter('fish_audio'), FishAudioAdapter)
         described = {item['provider']: item for item in list_adapters()}
         self.assertTrue(described['elevenlabs']['supports_native_alignment'])
         self.assertFalse(described['fish_audio']['supports_native_alignment'])
-        self.assertEqual(described['fish_audio']['default_model'], 's3-pro')
+        self.assertEqual(described['fish_audio']['default_model'], 's3-pro-free')
         with self.assertRaisesRegex(ValueError, 'Unknown voiceover provider'):
             get_adapter('unknown_tts')
 
@@ -323,16 +326,25 @@ class VoiceoverAdapterTests(unittest.TestCase):
         self.assertEqual(voice, 'fish-default')
         self.assertEqual(res, {'source': 'project_env', 'key': 'FISH_AUDIO_VOICE_ID'})
 
-        # Legacy ElevenLabs board with explicit voice rejects Fish Audio without episode_override
-        self.configure_board({'schema_version': 1, 'voice_id': 'el-board'})
+        # Board omitting provider defaults to Fish Audio and rejects ElevenLabs without episode_override
+        self.configure_board({'schema_version': 1, 'voice_id': 'fish-board-implicit'})
+        self.assertEqual(resolve_voice(self.root, board='example')[0], 'fish-board-implicit')
+        with self.assertRaisesRegex(ValueError, "provider='fish_audio'"):
+            resolve_voice(self.root, board='example', provider='elevenlabs')
+
+        # Explicit ElevenLabs board with voice rejects Fish Audio without episode_override
+        self.configure_board({'schema_version': 1, 'provider': 'elevenlabs', 'voice_id': 'el-board'})
         with self.assertRaisesRegex(ValueError, "provider='elevenlabs'"):
             resolve_voice(self.root, board='example', provider='fish_audio')
 
-        # Legacy board with null voice allows Fish Audio and inherits FISH_AUDIO_VOICE_ID
+        # Unset board voice defaults to Fish Audio and also allows explicit ElevenLabs lookup
         self.configure_board({'schema_version': 1, 'voice_id': None})
-        voice, res = resolve_voice(self.root, board='example', provider='fish_audio')
+        voice, res = resolve_voice(self.root, board='example')
         self.assertEqual(voice, 'fish-default')
         self.assertEqual(res, {'source': 'project_env', 'key': 'FISH_AUDIO_VOICE_ID'})
+        voice_el, res_el = resolve_voice(self.root, board='example', provider='elevenlabs')
+        self.assertEqual(voice_el, 'el-default')
+        self.assertEqual(res_el, {'source': 'project_env', 'key': 'ELEVENLABS_VOICE_ID'})
 
         # Invalid provider or mismatched tts_model in AUDIO.json rejected
         self.configure_board({'schema_version': 1, 'provider': 'bogus', 'voice_id': None})
