@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "board": "sejarah-nyeleneh",
+  "revision": "editorial v1 / visual v1",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 55,
+    "max": 75
+  },
+  "scene_count": {
+    "min": 14,
+    "max": 38
+  },
+  "narration": {
+    "words": {
+      "min": 140,
+      "max": 225
+    },
+    "max_words_per_scene": 28
+  },
+  "hook": {
+    "first_sentence_max_seconds": 5.5,
+    "first_motion_max_seconds": 0.5
+  },
+  "motion": {
+    "max_static_seconds": 1.5,
+    "min_active_area": 0.14
+  },
+  "storyboard": {
+    "max_same_shot_run": 2
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.5,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "voice": {
+    "lang": "id",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "halo guys",
+      "halo teman-teman",
+      "hari ini kita bakal bahas",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa like",
+      "jangan lupa komen",
+      "jangan lupa subscribe",
+      "jangan lupa follow"
+    ],
+    "wont_claim": [
+      "fakta 100 persen pasti",
+      "terbukti mutlak"
+    ],
+    "signature_phrases": [
+      "ujung-ujungnya",
+      "cuma gara-gara",
+      "menurut catatan"
+    ]
+  },
+  "packaging": {
+    "shared": true,
+    "platforms": [
+      "instagram",
+      "youtube_shorts",
+      "tiktok",
+      "facebook"
+    ],
+    "require_chapters": false,
+    "max_title_chars": null,
+    "max_cover_words": 4
+  },
+  "judged": [
+    {
+      "id": "cold-open-absurdity-hook",
+      "rule": "The video opens directly on kinetic action at frame 0 and lands an absurd historical premise plus deadpan reversal in the first sentence (<= 5.5 s) with zero greetings, meta-announcements, or title cards.",
+      "source": "EDITORIAL.md#hook-craft"
+    },
+    {
+      "id": "clause-to-action-visual-translation",
+      "rule": "Every spoken clause maps to a concrete literal or comedic physical visual action on screen with zero abstract talking-head or static filler stretches.",
+      "source": "EDITORIAL.md#voice-and-spoken-indonesian-craft"
+    },
+    {
+      "id": "rapid-visual-inventory",
+      "rule": "An early escalation beat enumerates concrete forces, leaders, tools, or stakes via rapid 1-to-1 visual cuts (roughly 0.6-1.2 s per item).",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "escalating-comedic-failures",
+      "rule": "The story includes at least two escalating serious attempts that fail or backfire for concrete, visibly comical physical reasons.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "sunset-pivot-and-sight-gag",
+      "rule": "A mid-story tonal pivot uses a smooth cross-dissolve into the board's warm apricot sunset and deep indigo cast-shadow lighting paired with one deadpan visual sight gag.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "modern-analogy-and-physical-stat",
+      "rule": "The causal explanation includes one relatable modern everyday cutaway analogy and turns at least one key statistic into falling, lining, or piling physical objects with synced SFX.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "clean-cinema-frame",
+      "rule": "Zero spoken captions, titles, corner tags, or HUD chrome are burned into the 1080x1920 video frame; standard eye-level shots keep roughly the top 30% open sky/atmosphere clear for platform UI.",
+      "source": "EDITORIAL.md#endings-and-clean-frame-policy"
+    },
+    {
+      "id": "tier-b-25d-in-3d-look",
+      "rule": "Scenes use the Three.js cel-shaded 3D toon stage (plum-black #130016 outlines, THREE.NoToneMapping, violet/indigo cast shadows, deterministic Z-buffer subtle DoF) populated by articulated 2D stick-figure/animal puppets and InstancedMesh crowds when depicting 8 or more figures.",
+      "source": "frame.md#3d-treatment-tier-b-25d-in-3d"
+    },
+    {
+      "id": "verified-history-deadpan-id",
+      "rule": "All historical dates, figures, and quotes are backed by verified sources in EPISODE.md, qualified honestly where debated, and delivered in natural conversational deadpan Indonesian without mocking tragedy victims.",
+      "source": "EDITORIAL.md#sourcing-and-historical-integrity"
+    },
+    {
+      "id": "ironic-button-no-hard-cta",
+      "rule": "The film closes on the pragmatic resolution and an ironic present-day button shot with symmetrical pull-back and musical cadence resolve, with zero spoken like, follow, or subscribe prompts.",
+      "source": "EDITORIAL.md#endings-and-clean-frame-policy"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 9:16 vertical, 30.0 fps; upscaled to 1080x1920 delivery)",
+    "delivery.speed": "EDITORIAL.md#duration-and-pace (1.0x natural pacing)",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 70.12 s)",
+    "scene_count": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 37 shots / 14 narrative beats)",
+    "narration.words": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 200 written / ~214 spoken words at ~2.85-3.17 wps; accommodates 2.4-3.2 wps voices)",
+    "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-craft (reference 3e6vsu.mp4: 4.6 s)",
+    "hook.first_motion_max_seconds": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.20 s; pilot motion-preview.mp4: 0.20 s)",
+    "motion.max_static_seconds": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.00 s; pilot motion-preview.mp4: 0.00 s)",
+    "motion.min_active_area": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.3429 via clone_measure.py)",
+    "storyboard.max_same_shot_run": "EDITORIAL.md#duration-and-pace",
+    "captions.region": "EDITORIAL.md#endings-and-clean-frame-policy (reference 3e6vsu.mp4: 0% burned-in text)",
+    "audio": "frame.md#audio-direction-paired-with-visual-package (reference 3e6vsu.mp4: -14.22 LUFS / -0.87 dBTP; pilot motion-preview.mp4: -14.43 LUFS / -1.28 dBTP)",
+    "voice": "EDITORIAL.md#hook-craft, EDITORIAL.md#voice-and-spoken-indonesian-craft, and EDITORIAL.md#endings-and-clean-frame-policy",
+    "packaging": "EDITORIAL.md#purpose-and-audience and ACCOUNTS.json"
+  }
+}
