@@ -97,8 +97,8 @@ class FetchEnvTests(unittest.TestCase):
 
     def test_main_writes_env_and_never_prints_secret_values(self):
         payload = (
-            'ELEVENLABS_API_KEY="SUPER_SECRET_ELEVEN"\n'
-            'ELEVENLABS_VOICE_ID="voice_abc"\n'
+            'FISH_AUDIO_API_KEY="SUPER_SECRET_FISH"\n'
+            'FISH_AUDIO_VOICE_ID="fish_voice_abc"\n'
             'GOOGLE_CLIENT_ID="cid_123"\n'
             'GOOGLE_CLIENT_SECRET="SUPER_SECRET_GOOGLE"\n'
             'GOOGLE_REFRESH_TOKEN="SUPER_SECRET_REFRESH"\n'
@@ -116,7 +116,7 @@ class FetchEnvTests(unittest.TestCase):
 
         self.assertEqual(code, 0)
         out = stdout.getvalue()
-        self.assertNotIn('SUPER_SECRET_ELEVEN', out)
+        self.assertNotIn('SUPER_SECRET_FISH', out)
         self.assertNotIn('SUPER_SECRET_GOOGLE', out)
         self.assertNotIn('SUPER_SECRET_REFRESH', out)
         self.assertNotIn('SUPER_SECRET_TURSO', out)
@@ -158,6 +158,11 @@ class FetchEnvTests(unittest.TestCase):
             stderr = ''
 
         with patch('fetch_env.subprocess.run', return_value=_Proc()) as mock_run:
+            skipped = run_checks(self.root, set())
+            self.assertIn('skipped', skipped['fish_audio'])
+            self.assertNotIn('elevenlabs', skipped)
+            mock_run.assert_not_called()
+
             checked = run_checks(self.root, {'FISH_AUDIO_API_KEY'})
             self.assertEqual(checked['fish_audio'], 'ok')
             self.assertEqual(mock_run.call_count, 1)

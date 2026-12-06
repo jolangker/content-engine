@@ -1,6 +1,6 @@
 # Audio generation and resolution
 
-Read for the production's audio stage. Resolve narration, SFX, and BGM separately from the accepted brief and board. Generate voiceover through a registered provider adapter in [narration.py](../scripts/narration.py) (`elevenlabs` or `fish_audio`). Generate SFX/BGM through the [ElevenLabs transport](#choose-the-elevenlabs-transport) when original generation is requested; source SFX from existing media-use assets first.
+Read for the production's audio stage. Resolve narration, SFX, and BGM separately from the accepted brief and board. Generate voiceover through a registered provider adapter in [narration.py](../scripts/narration.py) (`fish_audio` by default, or `elevenlabs` when explicitly configured). Source SFX/BGM from existing `media-use` assets first; generate original SFX/BGM through the [ElevenLabs transport](#choose-the-elevenlabs-transport) only when original generation is requested.
 
 ## Completion
 
@@ -16,10 +16,10 @@ python .agents/skills/shortform-production/scripts/narration.py --list-providers
 
 | Provider | Default model | Supported models | Env keys (Doppler first, `.env` fallback) | Transports | Native word timings |
 | --- | --- | --- | --- | --- | --- |
-| `elevenlabs` | `eleven_v4` | `eleven_v4` | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | API key → CLI → MCP | Yes (`/with-timestamps`) |
-| `fish_audio` | `s3-pro` | `s3-pro`, `s3-pro-free`, `drama-3`, `s2.1-pro`, `s2-pro` | `FISH_AUDIO_API_KEY` (alias `FISH_API_KEY`), `FISH_AUDIO_VOICE_ID` (alias `FISH_VOICE_ID`) | API key (`POST /v1/tts`) | No (use `--auto-align` or `--timings`) |
+| `fish_audio` *(default)* | `s3-pro-free` | `s3-pro-free`, `s3-pro`, `drama-3`, `s2.1-pro`, `s2-pro` | `FISH_AUDIO_API_KEY` (alias `FISH_API_KEY`), `FISH_AUDIO_VOICE_ID` (alias `FISH_VOICE_ID`) | API key (`POST /v1/tts`) | No (use `--auto-align` or `--timings`) |
+| `elevenlabs` *(optional)* | `eleven_v4` | `eleven_v4` | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` | API key → CLI → MCP | Yes (`/with-timestamps`) |
 
-Resolve the voice with [narration.py](../scripts/narration.py) in this order: an explicit user-selected episode override with its reason, the selected board's `AUDIO.json` `voice_id` (matching the active provider), then the project root `.env` / Doppler default for that provider (`ELEVENLABS_VOICE_ID` or `FISH_AUDIO_VOICE_ID`). The [board configuration contract](../../shortform-board/references/board-files.md#narration-voice) defines optional `provider` / `tts_model` fields, unset values, and validation. Shell settings, examples, and historical episodes do not override these sources. An unset board voice with no root default is an error. Preserve completed audio and its historical metadata until regeneration is authorized.
+Resolve the voice with [narration.py](../scripts/narration.py) in this order: an explicit user-selected episode override with its reason, the selected board's `AUDIO.json` `voice_id` (matching the active provider), then the project root `.env` / Doppler default for that provider (`FISH_AUDIO_VOICE_ID` by default, or `ELEVENLABS_VOICE_ID`). The [board configuration contract](../../shortform-board/references/board-files.md#narration-voice) defines optional `provider` / `tts_model` fields, unset values, and validation. Shell settings, examples, and historical episodes do not override these sources. An unset board voice with no root default is an error. Preserve completed audio and its historical metadata until regeneration is authorized.
 
 Generate exactly one take per request on any provider or transport. Never call a generation endpoint again to retry an uncertain run; check its status, saved pending response, or provider history first.
 
@@ -35,31 +35,49 @@ Select the highest-priority available transport that supports the role: **API ke
 
 MCP speech defaults to 2 variations, so always pass `generations_count: 1`.
 
-## Fish Audio adapter
+## Fish Audio adapter (default)
 
 Before Fish Audio narration generation, verify `FISH_AUDIO_API_KEY` (or `FISH_API_KEY`) without spending credits:
 
 ```bash
-python .agents/skills/shortform-production/scripts/narration.py --provider fish_audio --check-api
+python .agents/skills/shortform-production/scripts/narration.py --check-api
 ```
 
 This checks `GET https://api.fish.audio/wallet/self/api-credit` with `Authorization: Bearer` and never logs the key. Record `tts_provider: fish_audio` and `tts_transport: fish_audio_api` in `EPISODE.md`.
 
-Fish Audio `POST /v1/tts` sends the `model` header (default `s3-pro`), `reference_id` (the Fish Audio voice model ID), `format: "mp3"`, `sample_rate: 44100`, `mp3_bitrate: 128`, `latency: "normal"`, and `normalize: true`. Optional `voice_settings` supports Fish Audio synthesis fields (`temperature`, `top_p`, `prosody`, `chunk_length`, `min_chunk_length`, `repetition_penalty`, `condition_on_previous_chunks`, `max_new_tokens`, `early_stop_threshold`) while enforcing native speed (`prosody.speed == 1`).
+Fish Audio `POST /v1/tts` sends the `model` header (default `s3-pro-free`; paid `s3-pro` also supported), `reference_id` (the Fish Audio voice model ID), `format: "mp3"`, `sample_rate: 44100`, `mp3_bitrate: 128`, `latency: "normal"`, and `normalize: true`. Optional `voice_settings` supports Fish Audio synthesis fields (`temperature`, `top_p`, `prosody`, `chunk_length`, `min_chunk_length`, `repetition_penalty`, `condition_on_previous_chunks`, `max_new_tokens`, `early_stop_threshold`) while enforcing native speed (`prosody.speed == 1`). Note that `s3-pro-free` does not support `latency: "low"`.
 
 Because Fish Audio streams raw MP3 bytes without native word timestamps, pass `--auto-align` to run `align_narration.py` in one pass, or run without `--auto-align` to save the take first, align externally (e.g. via Colab offload), and finish with `--timings timings.json` without resynthesizing.
 
 ## Voiceover preparation
 
-Prepare the full final narration as one `lines` entry with ID `narration`. Preserve punctuation and paragraphs; keep visual directions and on-screen copy outside the spoken text. One continuous recording supplies every scene's timing. Split only when an actual provider limit or explicit user request requires it; document the reason and use a suitable [alternative integration](audio-alternatives.md).
+For short-form episodes, prepare the full final narration as one `lines` entry with ID `narration` so one continuous recording supplies every scene's timing. For long-form episodes (for example 10–25 minute scripts exceeding single-request TTS caps such as ~5,000 characters on `eleven_v4`), use the native chapter-segmented format (`chapters` + optional `chapter_pause_s`, default `1.6` s) below instead of ad-hoc split scripts. Preserve punctuation and paragraphs; keep visual directions and on-screen copy outside the spoken text.
 
 Before synthesis, verify that this exact spoken text retains the script's accepted speaker cues and satisfies any board-required POV check under [research and script](research.md#develop-the-script). On an audio-stage resume, reuse the recorded check only when it covers this wording and the production's recorded editorial revision; otherwise complete the affected check before generating.
 
-For ElevenLabs, read the installed `text-to-speech` skill for model settings and delivery. Both ElevenLabs `eleven_v4` and Fish Audio `s3-pro` accept concise English delivery tags in square brackets (e.g. `[calm]`, `[whisper]`, `[chuckle]`) where the speaker's intent, energy, pace, or relationship to the listener changes. Store tagged narration in `audio_request.json`. Keep captions and word counts to spoken words.
+For ElevenLabs, read the installed `text-to-speech` skill for model settings and delivery. Both Fish Audio (`s3-pro-free` / `s3-pro`) and ElevenLabs (`eleven_v4`) accept concise English delivery tags in square brackets (e.g. `[calm]`, `[whisper]`, `[chuckle]`) where the speaker's intent, energy, pace, or relationship to the listener changes. Store tagged narration in `audio_request.json`. Keep captions and word counts to spoken words.
 
 ### Maintained workspace synthesis entry point
 
 Write `video/audio_request.json` with the explicit `provider`, `tts_model`, resolved literal voice, its provenance, and the full tagged script. Replace all placeholders before generation:
+
+Default Fish Audio example:
+
+```json
+{
+  "provider": "fish_audio",
+  "board": "<SELECTED_BOARD_SLUG>",
+  "lang": "id",
+  "voice": "<RESOLVED_FISH_REFERENCE_ID>",
+  "voice_resolution": {"source": "project_env", "key": "FISH_AUDIO_VOICE_ID"},
+  "tts_model": "s3-pro-free",
+  "lines": [
+    {"id": "narration", "text": "<FULL_FINAL_NARRATION_WITH_DELIVERY_TAGS>"}
+  ]
+}
+```
+
+Optional ElevenLabs example:
 
 ```json
 {
@@ -75,21 +93,27 @@ Write `video/audio_request.json` with the explicit `provider`, `tts_model`, reso
 }
 ```
 
-Fish Audio example:
+### Long-form chapter-segmented synthesis (`chapters`)
+
+For long-form episodes, replace `lines` with a `chapters` list (each entry having a unique `id` such as `ch01`–`ch06`, nonempty `text`, and optional per-chapter `pause_after_s`) plus optional `chapter_pause_s` (default `1.6` s, range `0`–`10` s). Do not include both `lines` and `chapters` in the same request:
 
 ```json
 {
   "provider": "fish_audio",
-  "board": "<SELECTED_BOARD_SLUG>",
-  "lang": "id",
+  "board": "lines-of-power",
+  "lang": "en",
   "voice": "<RESOLVED_FISH_REFERENCE_ID>",
-  "voice_resolution": {"source": "project_env", "key": "FISH_AUDIO_VOICE_ID"},
-  "tts_model": "s3-pro",
-  "lines": [
-    {"id": "narration", "text": "<FULL_FINAL_NARRATION_WITH_DELIVERY_TAGS>"}
+  "voice_resolution": {"source": "board_config", "board": "lines-of-power", "path": "boards/lines-of-power/AUDIO.json", "key": "voice_id"},
+  "tts_model": "s3-pro-free",
+  "chapter_pause_s": 1.6,
+  "chapters": [
+    {"id": "ch01", "text": "[brisk, authoritative] Act I narration..."},
+    {"id": "ch02", "text": "[calm, measured] Act II narration..."}
   ]
 }
 ```
+
+`narration.py` validates every chapter through the active provider adapter (`elevenlabs` or `fish_audio`), synthesizes and caches each chapter independently under `video/.media/audio/voice/chapter-<id>-<hash>.mp3` (with crash-safe pending responses and per-chapter alignment), and then stitches all chapters via FFmpeg PCM concatenation with exact silence gaps into a single continuous master `narration-<master_hash>.mp3` with shifted word timings (`w0000`–`wNNNN`) and a `voices[0].chapters` manifest in `audio_meta.json`. Editing one chapter only regenerates that chapter and re-stitches without re-spending credits on unchanged chapters. Use `--chapter <id>` when recovering timings (`--timings`) or importing MCP audio for a specific chapter; `narration.py` auto-stitches the master once every chapter is cached.
 
 Prepare `voice` and `voice_resolution` together with `resolve_voice(root, board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. For a configured board voice, the returned resolution is `{"source": "board_config", "board": "<SELECTED_BOARD_SLUG>", "path": "boards/<SELECTED_BOARD_SLUG>/AUDIO.json", "key": "voice_id"}`; root fallback uses the `project_env` resolution shown above. Pass the selected board even when it currently inherits the root default. Omit `board` only for a production with no board.
 
@@ -104,7 +128,7 @@ python .agents/skills/shortform-production/scripts/narration.py --video producti
 python .agents/skills/shortform-production/scripts/narration.py --video productions/<slug>/video --auto-align
 ```
 
-`--check` inspects the request and cache without network calls or writes. `cached` reuses a verified take, `resume_api` or `resume_cli` recovers a saved response, and `awaiting_api` or `awaiting_cli` indicates a new take is needed. Run without `--check` to write `audio_meta.json` or generate the new take when authorized. For ElevenLabs, `--transport auto` prefers `ELEVENLABS_API_KEY` (`elevenlabs_api`) and falls back to the signed-in `@elevenlabs/cli` on PATH (`elevenlabs_cli`); pass `--transport cli` if the preflight `--check-api` failed and you are falling back to CLI, or import MCP takes with [MCP narration](elevenlabs-mcp.md). For Fish Audio, only the REST API transport (`fish_audio_api`) is used. All local synthesis flows require `ffprobe`.
+`--check` inspects the request and cache without network calls or writes. `cached` reuses a verified take, `ready_to_stitch` means all chapter takes are cached and ready to stitch into the master MP3, `resume_api` or `resume_cli` recovers a saved response, and `awaiting_api` or `awaiting_cli` indicates a new take is needed. Run without `--check` to write `audio_meta.json` or generate the new take when authorized. For ElevenLabs, `--transport auto` prefers `ELEVENLABS_API_KEY` (`elevenlabs_api`) and falls back to the signed-in `@elevenlabs/cli` on PATH (`elevenlabs_cli`); pass `--transport cli` if the preflight `--check-api` failed and you are falling back to CLI, or import MCP takes with [MCP narration](elevenlabs-mcp.md). For Fish Audio, only the REST API transport (`fish_audio_api`) is used. Local synthesis requires `ffprobe`, and chapter stitching requires both `ffmpeg` and `ffprobe`.
 
 On ElevenLabs API/CLI transports, the helper calls `/v1/text-to-speech/{voice_id}/with-timestamps` (or `elevenlabs text-to-speech convert_with_timestamps`) once and verifies MP3 and native word timings before returning `ready`, capping the final native word end at the file duration when only that endpoint exceeds it by up to 100 ms. On Fish Audio, it calls `POST /v1/tts` once, saves the pending MP3 response atomically before alignment so a failed alignment never resynthesizes, and verifies timings via `--auto-align` or `--timings`. Narration, timing, and request receipts live in `video/.media/audio/voice/`. Existing valid API, CLI, MCP, and SDK cache sets are reusable by request and file hashes.
 

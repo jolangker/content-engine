@@ -1,18 +1,18 @@
 # Video analysis
 
-Use reviewed [rea-video](../../rea-video/SKILL.md) findings to propose reusable style rules and show uncertainty at the board approval gate.
+Use reviewed [rea-video](../../rea-video/SKILL.md) findings to build an evidence-backed reference brief and surface uncertainty during direction alignment in [shortform-board](../../shortform-board/SKILL.md).
 
 ## Discover clips and choose output paths
 
 - For a supplied local folder, find the playable video files in it and its subfolders. Skip `_analysis/` trees during discovery. Use `<reference-folder>/_analysis/` as the output root. For individually supplied local files, use `_analysis/` in each file's parent folder and analyze the selected files.
 - Give each clip its own output directory under `_analysis/` using its path relative to the reference folder, including the filename extension. For example, write the output for `references/jadiginisodara/clip.mp4` to `references/jadiginisodara/_analysis/clip.mp4/`. Use that directory for `decompose -o`, the optional `survey -o`, and subsequent review commands. Keep `VIDEO.md`, the `video/` handoff, reports, and supporting files together there.
-- For URL-only references, follow project research guidance to fetch the playable source and use a temporary per-clip directory when the user supplies no local reference folder or output path.
+- For URL-only references (YouTube, TikTok, Instagram, X, playlists, etc.), fetch playable local clips first via `.agents/skills/video-to-board/scripts/reclip_fetch.py` (which uses `RECLIP_BASE_URL` + `RECLIP_API_KEY` from Doppler/`.env` via `env_loader.py`) into a gitignored folder under `references/<slug>/` (for example: `python .agents/skills/video-to-board/scripts/reclip_fetch.py download <url...> --out references/<slug> --max-height 1080 --manifest references/<slug>/_analysis/reclip_manifest.json --json`). Pass `--playlist --max-items N` to expand a playlist URL and cap clip count, or use `info` / `playlist` / `check --ping` to inspect before downloading. Remember ReClip's operational limits: `info` timeout is 60s, `download` timeout is 300s, job state is in-memory (lost on container restart), and server files auto-expire after 24h. If ReClip is unconfigured or a URL fails (e.g. login wall / HTTP 400), report the error and ask the user for a downloadable clip before claiming an analysis.
 
 ## Decompose and review the source
 
 1. Follow `rea-video`'s analysis and review workflow with the installed CLI. Check `rea-video --help` for available commands. Use `survey` when the CLI supports it and the skill calls for it, then run `decompose` and `summary`. Use `--no-vlm` for local analysis and the configured VLM workflow when requested. Use `--lang en` for Indonesian requests and synthesize the findings in Indonesian.
 2. Follow `rea-video`'s visual and audio review guidance. Inspect the storyboard, representative shots, and motion around important cuts, reveals, and transitions. When visual review is available, merge reviewed findings using `review` and `apply-review`. For clips with audio, follow the [native audio review priorities](#native-audio-review) and compare available audio timestamps with the visual sequence. Treat uncertain classifications and unverified detections as provisional.
-3. Start with the reviewed `VIDEO.md` and use its map to find available evidence for timing, story, packaging, and sound. Fill evidence gaps from the source clip and record what remains uncertain. The user-facing response follows `video-to-board`'s proposal and approval step. Treat any automatically generated remake material as scratch output.
+3. Start with the reviewed `VIDEO.md` and use its map to find available evidence for timing, story, packaging, and sound. Fill evidence gaps from the source clip and record what remains uncertain. The user-facing response follows `video-to-board`'s reference brief and handoff into `shortform-board`. Treat any automatically generated remake material as scratch output.
 
 ### Native audio review
 
@@ -28,7 +28,7 @@ For either native route, use the source clip when the session can ingest its aud
 
 Record the source file or URL, analyzed duration or range, aspect ratio, audio availability, and methods actually used. Inspect the full clip's progression where practical. For a long reference, agree on a representative range if full coverage is impractical. Review each clip before identifying shared traits and variations.
 
-If the CLI or its analysis output is unavailable, use direct inspection for visuals and follow the same native audio review priorities. If important visuals or audio remain inaccessible, resolve access or agree on reduced coverage at the same vision gate. Use contact sheets for composition, frame sequences or playback for motion, transcripts for wording and structure, and native audio observations for delivery and sound cues.
+If the CLI or its analysis output is unavailable, use direct inspection for visuals and follow the same native audio review priorities. If important visuals or audio remain inaccessible, resolve access or agree on reduced coverage during direction alignment in `shortform-board`. Use contact sheets for composition, frame sequences or playback for motion, transcripts for wording and structure, and native audio observations for delivery and sound cues.
 
 ## Measure each clip
 
@@ -69,8 +69,8 @@ Capture a small set of identity-defining traits, flexible patterns, and episode-
 
 ## Carry evidence into the board
 
-Before approval, write `_analysis/ANALYSIS.md` for each local reference folder. List the source clips, link their per-clip `VIDEO.md` files when available, and include the per-clip measures, the beat maps, timestamped findings, recurring traits, and variations. Keep the proposal in conversation.
+Before locking a direction, write `_analysis/ANALYSIS.md` for each local reference folder. List the source clips, link their per-clip `VIDEO.md` files when available, and include the per-clip measures, the beat maps, timestamped findings, recurring traits, and variations. Keep direction alignment and the ephemeral direction peek out of the board folder until a direction is chosen.
 
-After approval, write the evidence relevant to the new board in its `references/ANALYSIS.md`. Include source provenance, coverage, timestamped findings, uncertainty, and the reasoning behind selected substitutes or user-directed departures. Copy selected frames with source timestamps where they materially support the decisions.
+Once a direction is selected and the board folder is created, write the evidence relevant to the new board in its `references/ANALYSIS.md`. Include source provenance, coverage, timestamped findings, uncertainty, and the reasoning behind selected substitutes or user-directed departures. Copy selected frames with source timestamps where they materially support the decisions.
 
 Treat factual claims inside the reference as source content, not independently verified facts. Mark sample copy as illustrative and follow the project's research rules if making factual claims. Reference analysis does not authorize copying operational account identities or configuring publishing targets.

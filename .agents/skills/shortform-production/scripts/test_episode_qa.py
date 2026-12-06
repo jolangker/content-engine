@@ -7,7 +7,7 @@ import tempfile
 import unittest
 import numpy as np
 
-from episode_qa import STANDING, budget, composition_digest, fingerprint, gate
+from episode_qa import STANDING, budget, composition_digest, fingerprint, gate, load_contract, standing_rules
 
 W, H, FPS, SECONDS = 270, 480, 10, 12
 REGION = [20, 380, 230, 60]
@@ -317,6 +317,53 @@ class EpisodeQATests(unittest.TestCase):
         rubric_high = rubric_low.replace('6.5/10', '8/10') + '\nwow_upgrade: s01, push camera into the valve contact at t=1.2s'
         self.review(extra=rubric_high)
         self.assertEqual(gate(self.production, 'verification')['status'], 'passed')
+
+    def test_landscape_contract_adapts_standing_rules_and_preserves_ids(self):
+        self.contract['format'] = {'width': 1920, 'height': 1080, 'fps': 30}
+        self.save()
+        _, judged, _, _ = load_contract(self.production)
+        standing_ids = [r['id'] for r in STANDING]
+        self.assertEqual([r['id'] for r in judged[:len(STANDING)]], standing_ids)
+        rules_by_id = {r['id']: r['rule'] for r in judged}
+        self.assertNotIn('phone size', rules_by_id['hook-frame'])
+        self.assertNotIn('phone size', rules_by_id['subject-scale'])
+        self.assertIn('target viewing scale', rules_by_id['hook-frame'])
+        # Vertical contracts keep phone-size framing wording.
+        vertical_rules = {r['id']: r['rule'] for r in standing_rules({'format': {'width': 1080, 'height': 1920}})}
+        self.assertIn('phone size', vertical_rules['hook-frame'])
+
+    def test_multi_sheet_storyboard_pngs_pass_and_missing_pngs_fail(self):
+        self.storyboard()
+        boards = self.video / 'boards'
+        (boards / 'storyboard.png').unlink()
+        self.assertEqual(self.failed(gate(self.production, 'storyboard')), {'storyboard-artifacts'})
+        pose(boards / 'storyboard-act1.png', 60)
+        pose(boards / 'storyboard-act2.png', 90)
+        verdict = gate(self.production, 'storyboard')
+        self.assertEqual(verdict['status'], 'passed', verdict['disclose'])
+        art_check = next(c for c in verdict['checks'] if c['id'] == 'storyboard-artifacts')
+        self.assertEqual(art_check['measured']['board_pngs'], 2)
+
+    def test_budget_handles_chaptered_longform_audio_meta(self):
+        (self.video / 'index.html').write_text(
+            f'<html><body><div id="root" data-composition-id="main" data-duration="900" data-width="1920" data-height="1080"></div></body></html>',
+            encoding='utf-8',
+        )
+        (self.video / 'audio_meta.json').write_text(json.dumps({
+            'voice_id': 'doc-voice',
+            'voices': [{
+                'id': 'narration',
+                'duration_s': 880.0,
+                'words': [{}] * 2200,
+                'chapters': [{'id': 'ch01', 'start_s': 0.0, 'end_s': 439.2, 'duration_s': 439.2, 'words': 1100}],
+            }],
+        }), encoding='utf-8')
+        self.contract['duration_seconds'] = {'min': 600, 'max': 1350}
+        self.save()
+        result = budget(self.root, 2000, 'doc-voice', self.production)
+        self.assertEqual(result['words_per_second'], 2.5)
+        self.assertTrue(result['fits'])
+        self.assertEqual(result['duration_seconds'], {'min': 600, 'max': 1350})
 
 
 if __name__ == '__main__':

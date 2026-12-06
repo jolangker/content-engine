@@ -1,0 +1,545 @@
+{
+  "audio_sha256": "2442d009c9a2c5526ab32994e15b47f73481e3d215466d7850a37053da41959d",
+  "alignment_method": "ctc_wav2vec2_forced",
+  "asr_model": "faster-whisper:medium",
+  "align_model": "facebook/wav2vec2-base-960h",
+  "language": "en",
+  "duration": 22.1779,
+  "asr_verification": {
+    "passed": false,
+    "similarity": 0.3333,
+    "threshold": 0.9,
+    "numbers_matched": false,
+    "tags_spoken": [],
+    "number_mismatches": [
+      {
+        "op": "delete",
+        "expected": [
+          "in",
+          "#num:1683",
+          "the",
+          "ottoman",
+          "empire",
+          "locked",
+          "#num:3",
+          "continents",
+          "from",
+          "vienna",
+          "to",
+          "the",
+          "persian",
+          "gulf",
+          "yet",
+          "in",
+          "#num:1299",
+          "it",
+          "began",
+          "as",
+          "#num:1",
+          "tiny",
+          "border",
+          "state",
+          "beside",
+          "unbreakable",
+          "constantinople",
+          "by",
+          "crossing",
+          "into",
+          "europe",
+          "first",
+          "mehmed",
+          "the",
+          "second",
+          "surrounded",
+          "the",
+          "walls",
+          "and",
+          "hauled"
+        ],
+        "heard": [],
+        "expected_range": [
+          0,
+          40
+        ]
+      }
+    ],
+    "clipped_edges": [
+      "opening_words_missing"
+    ],
+    "mismatches": [
+      {
+        "op": "delete",
+        "expected": [
+          "in",
+          "#num:1683",
+          "the",
+          "ottoman",
+          "empire",
+          "locked",
+          "#num:3",
+          "continents",
+          "from",
+          "vienna",
+          "to",
+          "the",
+          "persian",
+          "gulf",
+          "yet",
+          "in",
+          "#num:1299",
+          "it",
+          "began",
+          "as",
+          "#num:1",
+          "tiny",
+          "border",
+          "state",
+          "beside",
+          "unbreakable",
+          "constantinople",
+          "by",
+          "crossing",
+          "into",
+          "europe",
+          "first",
+          "mehmed",
+          "the",
+          "second",
+          "surrounded",
+          "the",
+          "walls",
+          "and",
+          "hauled"
+        ],
+        "heard": [],
+        "expected_range": [
+          0,
+          40
+        ]
+      }
+    ],
+    "expected_token_count": 50,
+    "observed_token_count": 10
+  },
+  "words": [
+    {
+      "text": "In",
+      "start": 0.06,
+      "end": 0.6205,
+      "score": 0.5739,
+      "id": "w0000"
+    },
+    {
+      "text": "1683,",
+      "start": 0.6205,
+      "end": 0.9608,
+      "score": 0.5,
+      "id": "w0001"
+    },
+    {
+      "text": "the",
+      "start": 0.9608,
+      "end": 1.201,
+      "score": 0.5901,
+      "id": "w0002"
+    },
+    {
+      "text": "Ottoman",
+      "start": 1.9015,
+      "end": 2.2018,
+      "score": 0.5486,
+      "id": "w0003"
+    },
+    {
+      "text": "Empire",
+      "start": 2.3019,
+      "end": 2.7022,
+      "score": 0.6128,
+      "id": "w0004"
+    },
+    {
+      "text": "locked",
+      "start": 2.7622,
+      "end": 3.0024,
+      "score": 0.7108,
+      "id": "w0005"
+    },
+    {
+      "text": "three",
+      "start": 3.1425,
+      "end": 3.3627,
+      "score": 0.7045,
+      "id": "w0006"
+    },
+    {
+      "text": "continents",
+      "start": 3.4828,
+      "end": 3.9832,
+      "score": 0.5253,
+      "id": "w0007"
+    },
+    {
+      "text": "from",
+      "start": 4.0633,
+      "end": 4.1834,
+      "score": 0.914,
+      "id": "w0008"
+    },
+    {
+      "text": "Vienna",
+      "start": 4.2634,
+      "end": 4.6438,
+      "score": 0.4085,
+      "id": "w0009"
+    },
+    {
+      "text": "to",
+      "start": 4.7038,
+      "end": 4.7639,
+      "score": 0.75,
+      "id": "w0010"
+    },
+    {
+      "text": "the",
+      "start": 4.8239,
+      "end": 4.884,
+      "score": 0.9997,
+      "id": "w0011"
+    },
+    {
+      "text": "Persian",
+      "start": 4.944,
+      "end": 5.3043,
+      "score": 0.6574,
+      "id": "w0012"
+    },
+    {
+      "text": "Gulf.",
+      "start": 5.3643,
+      "end": 5.6446,
+      "score": 0.3399,
+      "id": "w0013"
+    },
+    {
+      "text": "Yet",
+      "start": 6.4852,
+      "end": 6.6053,
+      "score": 0.7774,
+      "id": "w0014"
+    },
+    {
+      "text": "in",
+      "start": 7.2258,
+      "end": 7.7463,
+      "score": 0.6007,
+      "id": "w0015"
+    },
+    {
+      "text": "1299,",
+      "start": 7.7463,
+      "end": 8.2267,
+      "score": 0.5,
+      "id": "w0016"
+    },
+    {
+      "text": "it",
+      "start": 8.2267,
+      "end": 8.2867,
+      "score": 0.7502,
+      "id": "w0017"
+    },
+    {
+      "text": "began",
+      "start": 8.3267,
+      "end": 8.667,
+      "score": 0.3997,
+      "id": "w0018"
+    },
+    {
+      "text": "as",
+      "start": 8.7471,
+      "end": 8.7871,
+      "score": 1.0,
+      "id": "w0019"
+    },
+    {
+      "text": "one",
+      "start": 8.9873,
+      "end": 9.1074,
+      "score": 0.9071,
+      "id": "w0020"
+    },
+    {
+      "text": "tiny",
+      "start": 9.2675,
+      "end": 9.6478,
+      "score": 0.3045,
+      "id": "w0021"
+    },
+    {
+      "text": "border",
+      "start": 9.7279,
+      "end": 10.0481,
+      "score": 0.4069,
+      "id": "w0022"
+    },
+    {
+      "text": "state",
+      "start": 10.0882,
+      "end": 10.3684,
+      "score": 0.5928,
+      "id": "w0023"
+    },
+    {
+      "text": "beside",
+      "start": 10.4685,
+      "end": 10.8288,
+      "score": 0.5258,
+      "id": "w0024"
+    },
+    {
+      "text": "unbreakable",
+      "start": 10.9889,
+      "end": 11.6094,
+      "score": 0.5454,
+      "id": "w0025"
+    },
+    {
+      "text": "Constantinople.",
+      "start": 11.7095,
+      "end": 12.5502,
+      "score": 0.5316,
+      "id": "w0026"
+    },
+    {
+      "text": "By",
+      "start": 13.4108,
+      "end": 13.5109,
+      "score": 0.6662,
+      "id": "w0027"
+    },
+    {
+      "text": "crossing",
+      "start": 13.591,
+      "end": 13.9313,
+      "score": 0.7202,
+      "id": "w0028"
+    },
+    {
+      "text": "into",
+      "start": 13.9713,
+      "end": 14.1314,
+      "score": 0.6876,
+      "id": "w0029"
+    },
+    {
+      "text": "Europe",
+      "start": 14.2715,
+      "end": 14.5117,
+      "score": 0.6678,
+      "id": "w0030"
+    },
+    {
+      "text": "first,",
+      "start": 14.5918,
+      "end": 14.9121,
+      "score": 0.6239,
+      "id": "w0031"
+    },
+    {
+      "text": "Mehmed",
+      "start": 15.3924,
+      "end": 15.7127,
+      "score": 0.353,
+      "id": "w0032"
+    },
+    {
+      "text": "the",
+      "start": 15.7527,
+      "end": 15.8328,
+      "score": 0.8334,
+      "id": "w0033"
+    },
+    {
+      "text": "Second",
+      "start": 15.8929,
+      "end": 16.2732,
+      "score": 0.5665,
+      "id": "w0034"
+    },
+    {
+      "text": "surrounded",
+      "start": 16.3332,
+      "end": 16.8136,
+      "score": 0.6297,
+      "id": "w0035"
+    },
+    {
+      "text": "the",
+      "start": 16.8736,
+      "end": 16.9337,
+      "score": 0.9998,
+      "id": "w0036"
+    },
+    {
+      "text": "walls,",
+      "start": 16.9737,
+      "end": 17.334,
+      "score": 0.6117,
+      "id": "w0037"
+    },
+    {
+      "text": "and",
+      "start": 17.7544,
+      "end": 17.8344,
+      "score": 0.8333,
+      "id": "w0038"
+    },
+    {
+      "text": "hauled",
+      "start": 17.8945,
+      "end": 18.1947,
+      "score": 0.6209,
+      "id": "w0039"
+    },
+    {
+      "text": "seventy",
+      "start": 18.3148,
+      "end": 18.6951,
+      "score": 0.6401,
+      "id": "w0040"
+    },
+    {
+      "text": "warships",
+      "start": 18.7752,
+      "end": 19.2956,
+      "score": 0.5374,
+      "id": "w0041"
+    },
+    {
+      "text": "overland",
+      "start": 19.4557,
+      "end": 19.8761,
+      "score": 0.5559,
+      "id": "w0042"
+    },
+    {
+      "text": "across",
+      "start": 19.9361,
+      "end": 20.1963,
+      "score": 0.6112,
+      "id": "w0043"
+    },
+    {
+      "text": "Galata",
+      "start": 20.2564,
+      "end": 20.6967,
+      "score": 0.2498,
+      "id": "w0044"
+    },
+    {
+      "text": "Hill",
+      "start": 20.7368,
+      "end": 20.977,
+      "score": 0.676,
+      "id": "w0045"
+    },
+    {
+      "text": "to",
+      "start": 21.057,
+      "end": 21.1371,
+      "score": 0.6669,
+      "id": "w0046"
+    },
+    {
+      "text": "take",
+      "start": 21.1971,
+      "end": 21.3973,
+      "score": 0.7327,
+      "id": "w0047"
+    },
+    {
+      "text": "the",
+      "start": 21.4574,
+      "end": 21.5374,
+      "score": 0.9517,
+      "id": "w0048"
+    },
+    {
+      "text": "city.",
+      "start": 21.5975,
+      "end": 21.8977,
+      "score": 0.3266,
+      "id": "w0049"
+    }
+  ],
+  "segments": [
+    {
+      "text": "70 warships overland across Galata Hill to take the city.",
+      "start": 18.02,
+      "end": 21.94,
+      "words": [
+        {
+          "text": "70",
+          "start": 18.02,
+          "end": 18.7,
+          "probability": 0.0
+        },
+        {
+          "text": "warships",
+          "start": 18.7,
+          "end": 19.38,
+          "probability": 0.988
+        },
+        {
+          "text": "overland",
+          "start": 19.38,
+          "end": 19.92,
+          "probability": 0.8644
+        },
+        {
+          "text": "across",
+          "start": 19.92,
+          "end": 20.26,
+          "probability": 0.955
+        },
+        {
+          "text": "Galata",
+          "start": 20.26,
+          "end": 20.74,
+          "probability": 0.8299
+        },
+        {
+          "text": "Hill",
+          "start": 20.74,
+          "end": 21.02,
+          "probability": 0.4189
+        },
+        {
+          "text": "to",
+          "start": 21.02,
+          "end": 21.26,
+          "probability": 0.9801
+        },
+        {
+          "text": "take",
+          "start": 21.26,
+          "end": 21.44,
+          "probability": 0.9965
+        },
+        {
+          "text": "the",
+          "start": 21.44,
+          "end": 21.66,
+          "probability": 0.9927
+        },
+        {
+          "text": "city.",
+          "start": 21.66,
+          "end": 21.94,
+          "probability": 0.9908
+        }
+      ]
+    }
+  ]
+}

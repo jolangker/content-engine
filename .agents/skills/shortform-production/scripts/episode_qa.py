@@ -1,5 +1,6 @@
 """Gate a production against its contract: storyboard plan, sources, timing, review record and the rendered film."""
 import argparse
+from collections import deque
 import hashlib
 from html.parser import HTMLParser
 import json
@@ -47,6 +48,26 @@ STANDING = [
     {'id': 'subject-scale', 'rule': 'The active subject fills the usable stage at phone size.'},
     {'id': 'ear-test', 'rule': 'The narration alone is followable: every actor, pronoun and instruction resolves.'},
 ]
+
+LANDSCAPE_STANDING_OVERRIDES = {
+    'hook-frame': 'Frame 0 already shows the subject, result or action, with legible focal framing and typography at target viewing scale.',
+    'subject-scale': 'The active subject fills the usable stage cleanly at target viewing scale.',
+}
+
+TAIL_WINDOW_SAMPLES = 300  # 60s exact trailing-hold buffer at 5 fps (~12 MB max)
+
+
+def standing_rules(contract=None):
+    """Return the six standing judged rules adapted to the contract's target orientation."""
+    fmt = (contract or {}).get('format') or {}
+    width, height = fmt.get('width'), fmt.get('height')
+    is_landscape = isinstance(width, (int, float)) and isinstance(height, (int, float)) and width > height
+    if not is_landscape:
+        return [dict(rule) for rule in STANDING]
+    return [
+        {'id': rule['id'], 'rule': LANDSCAPE_STANDING_OVERRIDES.get(rule['id'], rule['rule'])}
+        for rule in STANDING
+    ]
 
 CONTRACT_NOTES = ('schema_version', 'board', 'revision', 'sources', 'overrides')
 REVIEWERS = ('subagent', 'worker', 'human')
@@ -151,7 +172,7 @@ def load_contract(folder):
     if extra:
         raise ValueError(f'Unknown contract fields, so their rules would not be enforced: {", ".join(extra)}')
     contract = merged(DEFAULTS, raw)
-    judged = STANDING + contract['judged']
+    judged = standing_rules(contract) + contract['judged']
     ids = [j.get('id', '') for j in judged]
     if len(set(ids)) != len(ids) or not all(re.fullmatch(r'[a-z0-9][a-z0-9-]*', i) and j.get('rule') for i, j in zip(ids, judged)):
         raise ValueError('Judged rules need unique lowercase ids and a rule')
@@ -284,8 +305,10 @@ def check_storyboard(video, root, contract):
     out.append(passed('poses', not problems, problems, {'hook': HOOK_POSES, 'frames_longer_than_seconds': hold},
                       'boards/poses holds hook-*.png and NN-*.png for every long frame'))
     stills = len(list((boards / 'stills').glob('*.png')))
+    board_pngs = [p for p in [boards / 'storyboard.png', *sorted(boards.glob('storyboard-*.png'))] if p.is_file()]
     out.append(passed('storyboard-artifacts', stills >= len(frames) and (boards / 'storyboard.html').is_file()
-                      and (boards / 'storyboard.png').is_file(), {'stills': stills, 'frames': len(frames)}))
+                      and bool(board_pngs), {'stills': stills, 'frames': len(frames), 'board_pngs': len(board_pngs)},
+                      detail='' if board_pngs else 'Requires boards/storyboard.png or multi-sheet boards/storyboard-*.png'))
     import importlib.util
     sb_spec = importlib.util.spec_from_file_location('storyboard_lint', Path(__file__).with_name('storyboard_lint.py'))
     sb_mod = importlib.util.module_from_spec(sb_spec)
@@ -488,54 +511,140 @@ def probe(path):
 
 
 def motion(path, info, scenes, region):
-    """Sample the film with the caption region masked and measure how long each scene holds still."""
+    """Sample the film with the caption region masked and measure how long each scene holds still.
+
+    Streams frames incrementally in O(1) memory per active scene so long-form exports (10-30+ min)
+    do not buffer thousands of frames in RAM.
+    """
     import numpy as np
     w, h = analysis_size(info['width'], info['height'])
     keep = unmasked(w, h, info['width'], info['height'], region)
-    frames = []
+    keep_total = float(keep.sum())
+    step = 1 / SAMPLE_FPS
+    floor = MOVING_AREA * keep_total
+    hold_from = info['duration'] - FINAL_HOLD
+
+    def frames_differ(a, b):
+        return int(((np.abs(b.astype(np.int16) - a.astype(np.int16)) > PIXEL_DELTA) & keep).sum()) >= floor
+
+    scene_states = [
+        {
+            'id': str(scene.get('id', n + 1)),
+            'start': scene['start'],
+            'end': scene['end'],
+            'limit_end': min(scene['end'], hold_from),
+            'anchor_idx': None,
+            'anchor_fr': None,
+            'last_idx': None,
+            'runs': [],
+            'min_fr': None,
+            'max_fr': None,
+            'active_area': 0.0,
+            'finalized': False,
+        }
+        for n, scene in enumerate(scenes)
+    ]
+
+    def finalize_scene(st):
+        if st['finalized']:
+            return
+        if st['anchor_idx'] is None:
+            st['runs'].append(0)
+            st['active_area'] = 0.0
+        else:
+            st['runs'].append(st['last_idx'] - st['anchor_idx'])
+            diff = st['max_fr'].astype(np.int16) - st['min_fr'].astype(np.int16)
+            st['active_area'] = float(((diff > 2 * PIXEL_DELTA) & keep).sum() / keep_total)
+        st['anchor_fr'] = None
+        st['min_fr'] = None
+        st['max_fr'] = None
+        st['finalized'] = True
+
+    first = None
+    frame0 = None
+    empty_run = longest_empty = 0
+    tail = deque(maxlen=TAIL_WINDOW_SAMPLES)
+    global_anchor = None
+    last_global_motion_idx = 0
+    total_frames = 0
+
     with subprocess.Popen(['ffmpeg', '-v', 'error', '-i', str(path), '-an', '-vf',
                            f'fps={SAMPLE_FPS},scale={w}:{h}:flags=area,format=gray', '-f', 'rawvideo', 'pipe:1'],
                           stdout=subprocess.PIPE) as proc:
         while len(chunk := proc.stdout.read(w * h)) == w * h:
-            frames.append(np.frombuffer(chunk, np.uint8).reshape(h, w).astype(np.int16))
-    if proc.returncode or len(frames) < 2:
+            fr = np.frombuffer(chunk, np.uint8).reshape(h, w).copy()
+            idx = total_frames
+            t = idx * step
+            total_frames += 1
+
+            if idx == 0:
+                frame0 = fr
+                global_anchor = fr
+            else:
+                if first is None and frames_differ(frame0, fr):
+                    first = round(t, 2)
+                if frames_differ(global_anchor, fr):
+                    global_anchor = fr
+                    last_global_motion_idx = idx
+
+            tail.append((idx, fr))
+
+            vals = fr[keep]
+            is_flat = vals.size > 0 and float(vals.std()) < 1.5 and int(vals.max() - vals.min()) < 8
+            empty_run = empty_run + 1 if is_flat else 0
+            longest_empty = max(longest_empty, empty_run)
+
+            for st in scene_states:
+                if st['finalized']:
+                    continue
+                if st['start'] <= t < st['limit_end']:
+                    if st['anchor_idx'] is None:
+                        st['anchor_idx'] = idx
+                        st['anchor_fr'] = fr
+                        st['last_idx'] = idx
+                        st['min_fr'] = fr.copy()
+                        st['max_fr'] = fr.copy()
+                    else:
+                        np.minimum(st['min_fr'], fr, out=st['min_fr'])
+                        np.maximum(st['max_fr'], fr, out=st['max_fr'])
+                        if frames_differ(st['anchor_fr'], fr):
+                            st['runs'].append(idx - 1 - st['anchor_idx'])
+                            st['anchor_idx'] = idx
+                            st['anchor_fr'] = fr
+                        st['last_idx'] = idx
+                elif t >= st['limit_end']:
+                    finalize_scene(st)
+
+    if proc.returncode or total_frames < 2:
         raise ValueError(f'Could not decode frames from {path}')
-    step = 1 / SAMPLE_FPS
-    floor = MOVING_AREA * keep.sum()
-    changed = lambda a, b: ((abs(frames[b] - frames[a]) > PIXEL_DELTA) & keep).sum() >= floor
-    first = next((round(i * step, 2) for i in range(1, len(frames)) if changed(0, i)), None)
-    hold_from = info['duration'] - FINAL_HOLD
+
     report = []
-    for n, scene in enumerate(scenes):
-        index = [i for i in range(len(frames)) if scene['start'] <= i * step < min(scene['end'], hold_from)]
-        anchor = index[0] if index else 0
-        runs = []
-        for i in index[1:]:
-            # Compare with the last changed frame, so a slow drift still counts as change.
-            if changed(anchor, i):
-                runs.append(i - 1 - anchor)
-                anchor = i
-        runs.append((index[-1] if index else 0) - anchor)
-        stack = np.stack([frames[i] for i in index]) if index else np.zeros((1, h, w), np.int16)
-        active = float((((stack.max(0) - stack.min(0)) > 2 * PIXEL_DELTA) & keep).sum() / keep.sum())
-        report.append({'id': str(scene.get('id', n + 1)), 'start': round(scene['start'], 2), 'end': round(scene['end'], 2),
-                       'longest_static_seconds': round(max(runs) * step, 1),
-                       'held_seconds': round(sum(r for r in runs if r * step >= 1) * step, 1), 'active_area': round(active, 4)})
-    # Detect blank/flat frames (motionmaxxing G2: luma std < 1.5 and range < 8 outside masked region)
-    empty_run = longest_empty = 0
-    for fr in frames:
-        vals = fr[keep]
-        is_flat = vals.size > 0 and float(vals.std()) < 1.5 and int(vals.max() - vals.min()) < 8
-        empty_run = empty_run + 1 if is_flat else 0
-        longest_empty = max(longest_empty, empty_run)
+    for st in scene_states:
+        finalize_scene(st)
+        runs = st['runs']
+        report.append({
+            'id': st['id'],
+            'start': round(st['start'], 2),
+            'end': round(st['end'], 2),
+            'longest_static_seconds': round(max(runs) * step, 1),
+            'held_seconds': round(sum(r for r in runs if r * step >= 1) * step, 1),
+            'active_area': round(st['active_area'], 4),
+        })
+
     longest_empty_frames = round(longest_empty * info['fps'] / SAMPLE_FPS)
 
     # Measure trailing static end-hold duration (motionmaxxing G3)
+    tail_list = list(tail)
+    last_fr = tail_list[-1][1]
     trailing_samples = 0
-    for i in range(len(frames) - 2, -1, -1):
-        if changed(i, len(frames) - 1):
+    hit_change = False
+    for i in range(len(tail_list) - 2, -1, -1):
+        if frames_differ(tail_list[i][1], last_fr):
+            hit_change = True
             break
         trailing_samples += 1
+    if not hit_change and total_frames > len(tail_list):
+        trailing_samples = max(trailing_samples, (total_frames - 1) - last_global_motion_idx)
     end_hold_seconds = round(trailing_samples * step, 2)
 
     return {

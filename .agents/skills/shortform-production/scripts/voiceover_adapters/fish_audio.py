@@ -12,7 +12,7 @@ from .base import USER_AGENT, VoiceoverAdapter, atomic_write, fingerprint
 FISH_AUDIO_API_BASE = 'https://api.fish.audio'
 FISH_AUDIO_API_KEY_PLACEHOLDERS = frozenset({'', 'your-fish-audio-api-key', 'your-fish-api-key'})
 FISH_AUDIO_VOICE_ID_PLACEHOLDERS = frozenset({'', 'your-fish-audio-voice-id', 'your-fish-voice-id'})
-FISH_AUDIO_MODELS = ('s3-pro', 's3-pro-free', 'drama-3', 's2.1-pro', 's2-pro')
+FISH_AUDIO_MODELS = ('s3-pro-free', 's3-pro', 'drama-3', 's2.1-pro', 's2-pro')
 FISH_AUDIO_LATENCIES = ('normal', 'balanced', 'low')
 FISH_AUDIO_VOICE_SETTING_KEYS = frozenset({
     'temperature',
@@ -29,7 +29,7 @@ FISH_AUDIO_VOICE_SETTING_KEYS = frozenset({
 
 class FishAudioAdapter(VoiceoverAdapter):
     name = 'fish_audio'
-    default_model = 's3-pro'
+    default_model = 's3-pro-free'
     supported_models = FISH_AUDIO_MODELS
     api_key_env_keys = ('FISH_AUDIO_API_KEY', 'FISH_API_KEY')
     voice_id_env_keys = ('FISH_AUDIO_VOICE_ID', 'FISH_VOICE_ID')

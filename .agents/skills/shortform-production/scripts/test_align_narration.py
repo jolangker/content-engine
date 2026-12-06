@@ -14,6 +14,7 @@ import numpy as np
 from align_narration import (
     align_audio_to_script,
     ctc_align_words,
+    extract_request_script_text,
     normalize_for_asr,
     strip_delivery_tags,
     verify_asr_against_script,
@@ -123,6 +124,23 @@ class AlignNarrationTests(unittest.TestCase):
             self.assertTrue(out['asr_verification']['passed'])
             self.assertEqual([w['text'] for w in out['words']], ['Halo,', 'Dunia!'])
             self.assertEqual([w['id'] for w in out['words']], ['w0000', 'w0001'])
+
+    def test_extract_request_script_text_supports_lines_and_chapters(self):
+        single = {'lines': [{'id': 'narration', 'text': '[calm] Halo dunia.'}]}
+        self.assertEqual(extract_request_script_text(single), '[calm] Halo dunia.')
+        with self.assertRaisesRegex(ValueError, 'chapter-segmented'):
+            extract_request_script_text(single, chapter_id='ch01')
+
+        chaptered = {
+            'chapters': [
+                {'id': 'ch01', 'text': '[calm] Act one text.'},
+                {'id': 'ch02', 'text': '[serious] Act two text.'},
+            ],
+        }
+        self.assertEqual(extract_request_script_text(chaptered, chapter_id='ch02'), '[serious] Act two text.')
+        self.assertEqual(extract_request_script_text(chaptered), '[calm] Act one text.\n\n[serious] Act two text.')
+        with self.assertRaisesRegex(ValueError, 'not found'):
+            extract_request_script_text(chaptered, chapter_id='ch99')
 
 
 if __name__ == '__main__':

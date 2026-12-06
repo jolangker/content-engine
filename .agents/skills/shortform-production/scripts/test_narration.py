@@ -14,9 +14,9 @@ import urllib.error
 
 import tracker_db
 from narration import (
-    api_response, cached_result, check_api_key, file_hash, fingerprint, generation_payload,
-    measured_words, merge_supplemental_audio, resolve_api_key, resolve_voice, synthesize,
-    words_from_alignment,
+    api_response, cached_result, chapter_generation_payloads, check_api_key, file_hash, fingerprint,
+    generation_payload, measured_words, merge_supplemental_audio, resolve_api_key, resolve_voice,
+    synthesize, words_from_alignment,
 )
 
 
@@ -35,11 +35,14 @@ class NarrationTests(unittest.TestCase):
         self.request = {'provider': 'elevenlabs', 'voice': 'zephlyn-id', 'tts_model': 'eleven_v4', 'lang': 'id',
                         'voice_resolution': {'source': 'project_env'}, 'lines': [{'id': 'narration', 'text': '[calm] Halo lo.'}]}
 
-    def configure_board(self, voice='board-voice'):
+    def configure_board(self, voice='board-voice', provider='elevenlabs'):
         folder = self.root / 'boards/example'
         folder.mkdir(parents=True, exist_ok=True)
         config = folder / 'AUDIO.json'
-        config.write_text(json.dumps({'schema_version': 1, 'voice_id': voice}), encoding='utf-8')
+        data = {'schema_version': 1, 'voice_id': voice}
+        if provider is not None:
+            data['provider'] = provider
+        config.write_text(json.dumps(data), encoding='utf-8')
         with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
             db.init_schema()
             db.upsert_board('example', status='approved', path='boards/example')
@@ -57,7 +60,7 @@ class NarrationTests(unittest.TestCase):
         self.configure_board(' board-voice ')
         (self.root / '.env').write_text(f'TURSO_DATABASE_URL={self.db_url}\n', encoding='utf-8')
         with patch.dict(os.environ, {'ELEVENLABS_VOICE_ID': 'shell-voice'}):
-            voice, resolution = resolve_voice(self.root, board='example')
+            voice, resolution = resolve_voice(self.root, board='example', provider='elevenlabs')
         self.assertEqual(voice, 'board-voice')
         self.assertEqual(resolution, {'source': 'board_config', 'board': 'example',
                                      'path': 'boards/example/AUDIO.json', 'key': 'voice_id'})
@@ -68,12 +71,21 @@ class NarrationTests(unittest.TestCase):
         for value in (None, '', '  '):
             with self.subTest(value=value):
                 self.configure_board(value)
-                self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+                self.assertEqual(
+                    resolve_voice(self.root, board='example', provider='elevenlabs'),
+                    resolve_voice(self.root, provider='elevenlabs'),
+                )
         config = self.configure_board()
         config.write_text('{"schema_version": 1}', encoding='utf-8')
-        self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+        self.assertEqual(
+            resolve_voice(self.root, board='example', provider='elevenlabs'),
+            resolve_voice(self.root, provider='elevenlabs'),
+        )
         config.unlink()
-        self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+        self.assertEqual(
+            resolve_voice(self.root, board='example', provider='elevenlabs'),
+            resolve_voice(self.root, provider='elevenlabs'),
+        )
         self.request['board'] = 'example'
         self.assertEqual(generation_payload(self.request, self.root)['voice_id'], 'zephlyn-id')
 
@@ -81,12 +93,13 @@ class NarrationTests(unittest.TestCase):
         config = self.configure_board()
         for content in ('broken json', '[]', '{}', '{"schema_version": true}',
                         '{"schema_version": 2}', '{"schema_version": 1, "voice_id": 42}',
-                        '{"schema_version": 1, "voice_id": "your-elevenlabs-voice-id"}'):
+                        '{"schema_version": 1, "voice_id": "your-fish-audio-voice-id"}',
+                        '{"schema_version": 1, "provider": "elevenlabs", "voice_id": "your-elevenlabs-voice-id"}'):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 config.write_text(content, encoding='utf-8')
                 resolve_voice(self.root, board='example')
         with self.assertRaisesRegex(ValueError, 'registered board'):
-            resolve_voice(self.root, board='unknown')
+            resolve_voice(self.root, board='unknown', provider='elevenlabs')
 
     def test_episode_override_wins_over_board(self):
         self.configure_board()
@@ -148,7 +161,7 @@ class NarrationTests(unittest.TestCase):
 
     def test_project_file_wins_over_inherited_shell(self):
         with patch.dict(os.environ, {'ELEVENLABS_VOICE_ID': 'old-shell-voice'}):
-            self.assertEqual(resolve_voice(self.root)[0], 'zephlyn-id')
+            self.assertEqual(resolve_voice(self.root, provider='elevenlabs')[0], 'zephlyn-id')
 
     def test_stale_request_fails_before_generation(self):
         self.request['voice'] = 'brian-id'
@@ -158,7 +171,7 @@ class NarrationTests(unittest.TestCase):
     def test_missing_voice_fails_instead_of_falling_back(self):
         (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=\n', encoding='utf-8')
         with self.assertRaises(ValueError):
-            resolve_voice(self.root)
+            resolve_voice(self.root, provider='elevenlabs')
 
     def test_explicit_override_needs_recorded_reason(self):
         self.request['voice'] = 'episode-voice'
@@ -484,13 +497,13 @@ class NarrationTests(unittest.TestCase):
 
     def test_resolve_api_key_reads_project_env_and_ignores_placeholders_and_shell(self):
         with patch.dict(os.environ, {'ELEVENLABS_API_KEY': 'shell-secret'}):
-            self.assertIsNone(resolve_api_key(self.root))
+            self.assertIsNone(resolve_api_key(self.root, provider='elevenlabs'))
             for raw in ('ELEVENLABS_API_KEY=\n', 'ELEVENLABS_API_KEY=your-elevenlabs-api-key\n'):
                 (self.root / '.env').write_text(f'ELEVENLABS_VOICE_ID=zephlyn-id\n{raw}', encoding='utf-8')
-                self.assertIsNone(resolve_api_key(self.root))
+                self.assertIsNone(resolve_api_key(self.root, provider='elevenlabs'))
             (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=zephlyn-id\nELEVENLABS_API_KEY="sk-live-secret"\n',
                                             encoding='utf-8')
-            self.assertEqual(resolve_api_key(self.root), 'sk-live-secret')
+            self.assertEqual(resolve_api_key(self.root, provider='elevenlabs'), 'sk-live-secret')
 
     def test_check_api_key_verifies_without_leaking_secret(self):
         (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=zephlyn-id\nELEVENLABS_API_KEY=sk-secret-value\n',
@@ -516,7 +529,7 @@ class NarrationTests(unittest.TestCase):
             seen['key'] = req.get_header('Xi-api-key')
             return FakeResp(b'{"subscription": {"tier": "creator"}}')
 
-        result = check_api_key(self.root, opener=fake_open)
+        result = check_api_key(self.root, provider='elevenlabs', opener=fake_open)
         self.assertEqual(result, {'status': 'ok', 'transport': 'elevenlabs_api', 'tier': 'creator'})
         self.assertEqual(seen['url'], 'https://api.elevenlabs.io/v1/user')
         self.assertEqual(seen['method'], 'GET')
@@ -526,7 +539,7 @@ class NarrationTests(unittest.TestCase):
             raise urllib.error.HTTPError(req.full_url, 401, 'Unauthorized', {}, BytesIO(b'{"detail":"sk-secret-value"}'))
 
         with self.assertRaises(ValueError) as ctx:
-            check_api_key(self.root, opener=fake_401)
+            check_api_key(self.root, provider='elevenlabs', opener=fake_401)
         self.assertIn('HTTP 401', str(ctx.exception))
         self.assertNotIn('sk-secret-value', str(ctx.exception))
 
@@ -629,6 +642,162 @@ class NarrationTests(unittest.TestCase):
         self.assertEqual(synthesize(video, self.root, timings=timings)['status'], 'ready')
         self.assertFalse(dest.with_suffix('.api-response.json').exists())
         api_mock.assert_called_once()
+
+    def _make_mp3_bytes(self, duration_s: float = 1.0, freq: int = 440) -> bytes:
+        tmp = self.root / f'tone_{freq}_{duration_s}.mp3'
+        subprocess.run(
+            ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i',
+             f'sine=frequency={freq}:sample_rate=44100:duration={duration_s}',
+             '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', str(tmp)],
+            check=True,
+        )
+        return tmp.read_bytes()
+
+    def test_chaptered_payload_validation_and_fingerprint(self):
+        base = {
+            'provider': 'elevenlabs',
+            'voice': 'zephlyn-id',
+            'tts_model': 'eleven_v4',
+            'lang': 'en',
+            'voice_resolution': {'source': 'project_env'},
+            'chapter_pause_s': 1.6,
+            'chapters': [
+                {'id': 'ch01', 'text': '[calm] Act one.'},
+                {'id': 'ch02', 'text': '[serious] Act two.'},
+            ],
+        }
+        master, entries = chapter_generation_payloads(base, self.root)
+        self.assertEqual(master['mode'], 'chapters')
+        self.assertEqual(master['chapter_pause_s'], 1.6)
+        self.assertEqual([cid for cid, _, _ in entries], ['ch01', 'ch02'])
+        ch1_hash = fingerprint(entries[0][1])
+
+        # Mutating ch02 changes master hash while keeping ch01 hash identical for cache reuse.
+        edited = copy.deepcopy(base)
+        edited['chapters'][1]['text'] = '[serious] Act two revised.'
+        master2, entries2 = chapter_generation_payloads(edited, self.root)
+        self.assertNotEqual(fingerprint(master), fingerprint(master2))
+        self.assertEqual(fingerprint(entries2[0][1]), ch1_hash)
+        self.assertNotEqual(fingerprint(entries2[1][1]), fingerprint(entries[1][1]))
+
+        # Changing pause changes master hash without invalidating chapter takes.
+        paused = {**base, 'chapter_pause_s': 0.8}
+        master3, entries3 = chapter_generation_payloads(paused, self.root)
+        self.assertNotEqual(fingerprint(master), fingerprint(master3))
+        self.assertEqual(fingerprint(entries3[0][1]), ch1_hash)
+
+        # Reject invalid shapes.
+        for bad, pattern in [
+            ({**base, 'lines': [{'id': 'narration', 'text': 'both'}]}, 'not both'),
+            ({**base, 'chapters': []}, 'nonempty list'),
+            ({**base, 'chapters': [{'id': 'ch01', 'text': 'a'}, {'id': 'ch01', 'text': 'b'}]}, 'Duplicate chapter'),
+            ({**base, 'chapters': [{'id': '../escape', 'text': 'a'}]}, 'Invalid chapter id'),
+            ({**base, 'chapters': [{'id': 'ch01', 'text': '   '}]}, 'nonempty spoken text'),
+            ({**base, 'chapter_pause_s': -0.5}, 'between 0 and'),
+            ({**base, 'chapter_pause_s': True}, 'finite number'),
+            ({**base, 'chapters': [{'id': 'ch01', 'text': 'a', 'pause_after_s': 15}]}, 'between 0 and'),
+        ]:
+            with self.subTest(pattern=pattern), self.assertRaisesRegex(ValueError, pattern):
+                generation_payload(bad, self.root)
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'Requires local FFmpeg tools')
+    @patch('narration.api_response')
+    def test_elevenlabs_chapter_synthesis_stitching_and_partial_cache_reuse(self, api_mock):
+        (self.root / '.env').write_text(
+            f'ELEVENLABS_VOICE_ID=zephlyn-id\nELEVENLABS_API_KEY=sk-valid-key\nTURSO_DATABASE_URL={self.db_url}\n',
+            encoding='utf-8',
+        )
+        video = self.root / 'video'
+        video.mkdir()
+        req = {
+            'provider': 'elevenlabs',
+            'voice': 'zephlyn-id',
+            'tts_model': 'eleven_v4',
+            'lang': 'en',
+            'voice_resolution': {'source': 'project_env'},
+            'chapter_pause_s': 1.0,
+            'chapters': [
+                {'id': 'ch01', 'text': '[calm] Act one.'},
+                {'id': 'ch02', 'text': '[serious] Act two.'},
+            ],
+        }
+        (video / 'audio_request.json').write_text(json.dumps(req), encoding='utf-8')
+
+        check_before = synthesize(video, self.root, check=True)
+        self.assertEqual(check_before['status'], 'awaiting_api')
+        self.assertEqual([c['status'] for c in check_before['chapters']], ['awaiting_api', 'awaiting_api'])
+        self.assertFalse((video / '.media').exists())
+
+        mp3_a = self._make_mp3_bytes(1.0, freq=440)
+        mp3_b = self._make_mp3_bytes(1.0, freq=660)
+
+        def fake_api(payload, api_key):
+            txt = payload['text']
+            if 'one.' in txt:
+                raw_align = {
+                    'characters': ['[calm]', ' ', 'Act', ' ', 'one.'],
+                    'character_start_times_seconds': [0.0, 0.05, 0.10, 0.45, 0.50],
+                    'character_end_times_seconds': [0.05, 0.10, 0.45, 0.50, 0.90],
+                }
+                audio_bytes = mp3_a
+            else:
+                word2 = 'revised.' if 'revised.' in txt else 'two.'
+                raw_align = {
+                    'characters': ['[serious]', ' ', 'Act', ' ', word2],
+                    'character_start_times_seconds': [0.0, 0.05, 0.10, 0.45, 0.50],
+                    'character_end_times_seconds': [0.05, 0.10, 0.45, 0.50, 0.90],
+                }
+                audio_bytes = mp3_b
+            return {
+                'api': {'endpoint': '/v1/text-to-speech/{voice_id}/with-timestamps'},
+                'request_sha256': fingerprint(payload),
+                'response': {'audio_base64': base64.b64encode(audio_bytes).decode(), 'alignment': raw_align},
+            }
+
+        api_mock.side_effect = fake_api
+
+        res = synthesize(video, self.root)
+        self.assertEqual(res['status'], 'ready')
+        self.assertEqual(res['mode'], 'chapters')
+        self.assertEqual(res['chapters'], 2)
+        self.assertEqual(res['words'], 4)
+        self.assertAlmostEqual(res['duration_s'], 3.0, delta=0.15)
+        self.assertEqual(api_mock.call_count, 2)
+
+        meta = json.loads((video / 'audio_meta.json').read_text(encoding='utf-8'))
+        voice_entry = meta['voices'][0]
+        self.assertEqual([w['text'] for w in voice_entry['words']], ['Act', 'one.', 'Act', 'two.'])
+        self.assertEqual([w['id'] for w in voice_entry['words']], ['w0000', 'w0001', 'w0002', 'w0003'])
+        self.assertEqual(len(voice_entry['chapters']), 2)
+        self.assertAlmostEqual(voice_entry['chapters'][1]['start_s'], 2.0, delta=0.1)
+        self.assertGreater(voice_entry['words'][2]['start'], 1.9)
+
+        # Full cache hit performs zero TTS calls.
+        reused = synthesize(video, self.root)
+        self.assertTrue(reused['cache_hit'])
+        self.assertEqual(api_mock.call_count, 2)
+
+        # Editing only ch02 reuses ch01 from cache and calls TTS only once.
+        req['chapters'][1]['text'] = '[serious] Act revised.'
+        (video / 'audio_request.json').write_text(json.dumps(req), encoding='utf-8')
+        check_partial = synthesize(video, self.root, check=True)
+        self.assertEqual([c['status'] for c in check_partial['chapters']], ['cached', 'awaiting_api'])
+        updated = synthesize(video, self.root)
+        self.assertEqual(updated['status'], 'ready')
+        self.assertEqual(api_mock.call_count, 3)
+        meta2 = json.loads((video / 'audio_meta.json').read_text(encoding='utf-8'))
+        self.assertEqual([w['text'] for w in meta2['voices'][0]['words']], ['Act', 'one.', 'Act', 'revised.'])
+
+        # Zero pause between chapters still produces strictly monotonic word timings.
+        req['chapter_pause_s'] = 0.0
+        (video / 'audio_request.json').write_text(json.dumps(req), encoding='utf-8')
+        self.assertEqual(synthesize(video, self.root, check=True)['status'], 'ready_to_stitch')
+        zero_pause = synthesize(video, self.root)
+        self.assertEqual(zero_pause['status'], 'ready')
+        self.assertEqual(api_mock.call_count, 3)  # stitched purely from cached chapters
+        self.assertAlmostEqual(zero_pause['duration_s'], 2.0, delta=0.15)
+        align_saved = json.loads((video / zero_pause['path']).with_suffix('.alignment.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(words_from_alignment(align_saved)), 4)
 
 
 if __name__ == '__main__':

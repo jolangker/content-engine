@@ -8,7 +8,7 @@ from pathlib import Path
 import tempfile
 
 USER_AGENT = 'content-engine/1.0'
-DEFAULT_PROVIDER = 'elevenlabs'
+DEFAULT_PROVIDER = 'fish_audio'
 
 
 def fingerprint(payload: dict) -> str:

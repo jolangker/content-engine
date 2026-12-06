@@ -20,7 +20,7 @@ The conversation with “Nina,” the reserved 555 number, the parcel brand and 
 
 ## Sound and playback
 
-The proposed English narrator is ElevenLabs Alice, recorded in one take with `eleven_v4`. All 39 spoken words passed the alignment check. A buzz cues the first text, a muted ping accompanies the follow-up, and a low tone introduces the payment record. The final line plays without a music bed. The visible AI voice credit sits beside the dated source. See the [voice selection](AUDIO.json), [timings and provenance](motion-preview/audio_meta.json), [mix recipe](motion-preview/audio/mix.py) and [Pixabay license for the bundled ping](https://pixabay.com/service/license-summary/).
+The motion preview's English narrator was ElevenLabs Alice (`Xb7hH8MSUJpSbSDYk0k2`), recorded in one take with `eleven_v4`; on 2026-12-06 [AUDIO.json](AUDIO.json) was reset to `voice_id: null` so future productions inherit the workspace Fish Audio (`s3-pro-free`) default. All 39 spoken words passed the alignment check. A buzz cues the first text, a muted ping accompanies the follow-up, and a low tone introduces the payment record. The final line plays without a music bed. The visible AI voice credit sits beside the dated source. See the [voice selection](AUDIO.json), [timings and provenance](motion-preview/audio_meta.json), [mix recipe](motion-preview/audio/mix.py) and [Pixabay license for the bundled ping](https://pixabay.com/service/license-summary/).
 
 To rebuild from the board folder, run `npm --prefix motion-preview run check`, then `npm --prefix motion-preview run render`. The saved mix plays without contacting ElevenLabs.
 
