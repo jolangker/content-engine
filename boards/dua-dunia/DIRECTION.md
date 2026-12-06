@@ -45,6 +45,6 @@
 
 ## Approved Configuration & Remaining Optional Setup
 
-- **Board voice config (`AUDIO.json`):** Configured to `AfkBqzsATOuueGnLAvJi` (*Samsul — Warm & Clear Narrator*, Indonesian male, `eleven_v4`).
+- **Board voice config (`AUDIO.json`):** Reset to `voice_id: null` on 2026-12-06 to inherit the workspace Fish Audio (`s3-pro-free`) default (historical pilot voice: ElevenLabs `AfkBqzsATOuueGnLAvJi`, *Samsul — Warm & Clear Narrator*, `eleven_v4`).
 - **Destination accounts (`ACCOUNTS.json`):** Lists Instagram `@duadunia.lab`, YouTube `@duadunia_lab`, and Facebook **Dua Dunia Lab** for manual publishing copy in `CONTENT_PACKAGE.md`.
 - **Next step:** Ready to use as a reusable board (`editorial v3 / visual v1`) for new short-form productions. Existing productions (such as `transportasi-umum-gratis`) keep their recorded `editorial v2` contract snapshot.

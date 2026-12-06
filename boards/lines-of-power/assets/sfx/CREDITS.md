@@ -8,14 +8,16 @@ Complete reusable long-form audio library for `10–22.5 minute` *Lines of Power
 
 Sourced directly from Kevin MacLeod's official catalog (`https://incompetech.com/music/royalty-free/`, Creative Commons Attribution 4.0 International — commercial YouTube monetization permitted with standard description credit below):
 
-| File | Original Title | Duration | SHA-256 (prefix) | 6-Act Story Role |
-| --- | --- | --- | --- | --- |
-| `bgm-baseline-tension.mp3` | *Crusade* | `3:19` (`198.7 s`) | `863758365f6a` | **Act I / II:** Geographic bottleneck, brooding geopolitical baseline, dark brass & percussion |
-| `bgm-campaign-march.mp3` | *All This* | `3:49` (`228.9 s`) | `15aa40f76bf1` | **Act III:** Opening expansion wave, relentless 7/4 strategic strings & horn momentum |
-| `bgm-siege-climax.mp3` | *The Descent* | `3:12` (`191.8 s`) | `f097d51700b9` | **Act IV:** Decisive battle & tactical zoom climax (driving underscore engineered to sit cleanly beneath narration) |
-| `bgm-clash-attrition.mp3` | *Clash Defiant* | `6:16` (`375.6 s`) | `e2c0dfd33481` | **Act IV / V:** Prolonged siege attrition, asymmetric showdown, war horn & dark strings |
-| `bgm-decline-elegy.mp3` | *Lost Time* | `3:47` (`227.4 s`) | `c6c061988543` | **Act V:** Structural overextension, crisis shock, and imperial collapse (violas, cellos, basses) |
-| `bgm-causal-synthesis.mp3` | *Virtutes Instrumenti* | `4:22` (`262.1 s`) | `46e4569b5f51` | **Act VI:** Numbered `1–2–3` causal synthesis and contemplative circular geographic bookend |
+| File | Original Title | Duration | Measured Raw Loudness | SHA-256 (prefix) | 6-Act Story Role |
+| --- | --- | --- | --- | --- | --- |
+| `bgm-baseline-tension.mp3` | *Crusade* | `3:19` (`198.7 s`) | `-14.70 LUFS` (`-1.08 dBTP`) | `863758365f6a` | **Act I / II:** Geographic bottleneck, brooding geopolitical baseline, dark brass & percussion |
+| `bgm-campaign-march.mp3` | *All This* | `3:49` (`228.9 s`) | `-17.00 LUFS` (`-0.87 dBTP`) | `15aa40f76bf1` | **Act III:** Opening expansion wave, relentless 7/4 strategic strings & horn momentum |
+| `bgm-siege-climax.mp3` | *The Descent* | `3:12` (`191.8 s`) | `-15.64 LUFS` (`-1.26 dBTP`) | `f097d51700b9` | **Act IV:** Decisive battle & tactical zoom climax (driving underscore engineered to sit cleanly beneath narration) |
+| `bgm-clash-attrition.mp3` | *Clash Defiant* | `6:16` (`375.6 s`) | `-11.10 LUFS` (`+0.74 dBTP`) | `e2c0dfd33481` | **Act IV / V:** Prolonged siege attrition, asymmetric showdown, war horn & dark strings *(hottest track — requires per-segment LUFS pre-normalization!)* |
+| `bgm-decline-elegy.mp3` | *Lost Time* | `3:47` (`227.4 s`) | `-17.40 LUFS` (`-5.03 dBTP`) | `c6c061988543` | **Act V:** Structural overextension, crisis shock, and imperial collapse (violas, cellos, basses) |
+| `bgm-causal-synthesis.mp3` | *Virtutes Instrumenti* | `4:22` (`262.1 s`) | `-18.69 LUFS` (`-2.54 dBTP`) | `46e4569b5f51` | **Act VI:** Numbered `1–2–3` causal synthesis and contemplative circular geographic bookend |
+
+> **Mixing warning (calibrated stem headroom required):** Fish Audio `Documentary (UK)` raw voiceover outputs around **`-27.5 LUFS`** (`-10.3 dBTP`), whereas these orchestral tracks span **`-11.1` to `-18.7 LUFS`** (`bgm-imperial-siege.mp3`: `-14.33 LUFS`). Always pre-normalize the VO stem to **`-14.5 LUFS`** and each BGM track segment individually to **`-36.0` to `-38.0 LUFS`** (with vocal-pocket EQ `-3.5 dB @ 1.8 kHz`, `lowpass=6.5 kHz`, and sidechain ducking driven by the normalized VO) so BGM stays **`≥ 20 dB` below speech** at all times. See [frame.md](../../frame.md#motion-audio-and-youtube-thumbnail-system).
 
 **Required YouTube description attribution block (`CONTENT_PACKAGE.md` — include only the track titles used in that episode):**
 

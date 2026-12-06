@@ -106,6 +106,11 @@
       "id": "clear-documentary-english",
       "rule": "Narration uses plain, vivid, globally intelligible documentary English anchored in physical geography and cause-and-effect connectors, defining foreign institutional terms on first use.",
       "source": "EDITORIAL.md#voice-and-spoken-english-craft"
+    },
+    {
+      "id": "voice-led-bgm-headroom",
+      "rule": "Narration is strictly the dominant foreground layer at all times: VO is pre-normalized near -14.5 LUFS before mixing while every orchestral BGM segment is pre-normalized individually to -36 to -38 LUFS with vocal-pocket EQ and sidechain ducking under normalized VO so BGM sits at least 20 dB below speech (never competing with or masking the narrator), verified by measured stem headroom and native listening across both quiet and climax acts.",
+      "source": "frame.md#motion-audio-and-youtube-thumbnail-system"
     }
   ],
   "sources": {

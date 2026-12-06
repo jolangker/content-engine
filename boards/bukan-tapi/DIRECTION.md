@@ -18,7 +18,7 @@ Narrated Indonesian parables of 75–110 seconds for a general audience. The vie
 - [Study source](studies/studies.html) with four rendered stills in `studies/`
 - [Drawing kit](assets/kit.js), [sample scenes and pilot](assets/scenes.js), [export script](export-board.cjs)
 - [Reference evidence and adaptation matrix](references/ANALYSIS.md), [look comparison](references/compare-look.png)
-- [Voice configuration](AUDIO.json): Eman Lawa (`aAmDu76s8GN3Gq749D7h`). [Publishing accounts](ACCOUNTS.json): none configured.
+- [Voice configuration](AUDIO.json): reset to `voice_id: null` on 2026-12-06 to inherit the workspace Fish Audio (`s3-pro-free`) default (historical pilot voice: ElevenLabs Eman Lawa `aAmDu76s8GN3Gq749D7h`). [Publishing accounts](ACCOUNTS.json): none configured.
 
 ## Decisions
 
