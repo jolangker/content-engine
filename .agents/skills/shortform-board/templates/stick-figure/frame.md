@@ -59,5 +59,5 @@ Characters use the `drawStick` rig:
 ## Adapting this template to a new board
 
 1. Import `stick-kit.js` into the board's `assets/` (or copy and extend with niche-specific hats/props/environments).
-2. Keep audio generation on `narration.py` (ElevenLabs) and `media-use` SFX/BGM rather than upstream's Kokoro/Parakeet scripts.
+2. Keep audio generation on `narration.py` (default `fish_audio`, optional `elevenlabs`) and `media-use` SFX/BGM rather than upstream's Kokoro/Parakeet scripts.
 3. Define domain-specific storytelling rules, sourcing standards, and duration limits in `EDITORIAL.md` and `CONTRACT.json`.

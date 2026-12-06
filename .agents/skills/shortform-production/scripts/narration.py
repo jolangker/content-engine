@@ -1,4 +1,4 @@
-"""Generate timed narration via voiceover provider adapters (ElevenLabs, Fish Audio) and reuse verified recordings."""
+"""Generate timed narration via voiceover provider adapters (Fish Audio, ElevenLabs) and reuse verified recordings."""
 from __future__ import annotations
 
 import argparse
@@ -410,7 +410,14 @@ def run_auto_alignment(audio: Path, payload: dict, request: dict) -> dict:
 
 def recover_saved_take(pending: Path, dest: Path, identity: str, timings: Path | None, *,
                        transport: str = 'elevenlabs_cli', provider: str | None = None) -> tuple[dict, dict]:
-    inferred_provider = provider or ('fish_audio' if transport.startswith('fish_audio') else DEFAULT_PROVIDER)
+    if provider:
+        inferred_provider = provider
+    elif transport.startswith('fish_audio'):
+        inferred_provider = 'fish_audio'
+    elif transport.startswith('elevenlabs'):
+        inferred_provider = 'elevenlabs'
+    else:
+        inferred_provider = DEFAULT_PROVIDER
     adapter = get_adapter(inferred_provider)
     return adapter.recover_saved_take(pending, dest, identity, timings, load_timings, transport=transport)
 
@@ -1008,7 +1015,7 @@ def main():
     parser.add_argument('--check-api', action='store_true',
                         help='Verify provider API key from Doppler/.env without spending credits')
     parser.add_argument('--provider', choices=registered_providers(), default=DEFAULT_PROVIDER,
-                        help='Voiceover provider for --check-api (default: elevenlabs)')
+                        help=f'Voiceover provider for --check-api (default: {DEFAULT_PROVIDER})')
     parser.add_argument('--list-providers', action='store_true',
                         help='Print registered voiceover provider adapters and exit')
     parser.add_argument('--transport', choices=('auto', 'api', 'cli'), default='auto',

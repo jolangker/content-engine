@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "lines-of-power",
-  "revision": "editorial v1 / visual v1",
+  "revision": "editorial v1 / visual v2",
   "format": {
     "width": 1920,
     "height": 1080,
@@ -79,13 +79,13 @@
     },
     {
       "id": "shaded-relief-map-identity",
-      "rule": "Map scenes pair an obsidian sea (#0C0F14) and neutral shaded hillshade terrain (#5C5F63) with translucent imperial territory washes bordered in crisp 2px off-white (#F0F2F5) and a persistent bottom-center gold chronometer pill marked data-board-chrome.",
+      "rule": "Map scenes pair stepped bathymetric obsidian sea (#080C12 / #132030 / #1D3047) and sculpted 315-degree DEM basalt hillshade (#4A515B) with luminous satin imperial washes bordered in crisp 2px off-white (#F3F6FA) and a persistent bottom-center smoked-glass brass chronometer pill (#E8B93A in JetBrains Mono) marked data-board-chrome.",
       "source": "frame.md#cartographic-medium"
     },
     {
       "id": "scale-and-mode-variety",
-      "rule": "The film alternates purposefully across macro/theater relief maps, tactical-zoom close-ups with a bottom-left locator mini-map, left-docked archival portraits, twin commander duel cards, and 2.5D parallax cutaways.",
-      "source": "frame.md#five-stage-modes"
+      "rule": "The film alternates purposefully across macro/theater DEM maps, elevated 2.5D/3D tactical diorama close-ups with brass spatial pins and a bottom-left smoked-glass locator mini-map, left-docked archival portraits, flank-docked smoked-glass tactical wing bezels preserving an open center battlefield, and 2.5D parallax cutaways.",
+      "source": "frame.md#six-stage-modes"
     },
     {
       "id": "epistemic-ranges-on-screen",
@@ -106,6 +106,11 @@
       "id": "clear-documentary-english",
       "rule": "Narration uses plain, vivid, globally intelligible documentary English anchored in physical geography and cause-and-effect connectors, defining foreign institutional terms on first use.",
       "source": "EDITORIAL.md#voice-and-spoken-english-craft"
+    },
+    {
+      "id": "voice-led-bgm-headroom",
+      "rule": "Narration is strictly the dominant foreground layer at all times: VO is pre-normalized near -14.5 LUFS before mixing while every orchestral BGM segment is pre-normalized individually to -36 to -38 LUFS with vocal-pocket EQ and sidechain ducking under normalized VO so BGM sits at least 20 dB below speech (never competing with or masking the narrator), verified by measured stem headroom and native listening across both quiet and climax acts.",
+      "source": "frame.md#motion-audio-and-youtube-thumbnail-system"
     }
   ],
   "sources": {
@@ -115,12 +120,12 @@
     "narration.words": "EDITORIAL.md#duration-and-pace (references: 2271-2621 RU words at 1.86-1.93 wps ~= 2.30-2.55 EN wps)",
     "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-and-dual-thesis (references: 3.52s, 3.92s, 4.12s)",
-    "hook.first_motion_max_seconds": "frame.md#motion-and-camera-grammar",
+    "hook.first_motion_max_seconds": "frame.md#motion-audio-and-youtube-thumbnail-system",
     "hook.turn": "EDITORIAL.md#hook-and-dual-thesis (references: 16s-41s dual thesis turn)",
-    "motion.max_static_seconds": "frame.md#motion-and-camera-grammar",
-    "motion.min_active_area": "frame.md#motion-and-camera-grammar",
-    "storyboard.max_same_shot_run": "frame.md#five-stage-modes",
+    "motion.max_static_seconds": "frame.md#motion-audio-and-youtube-thumbnail-system",
+    "motion.min_active_area": "frame.md#motion-audio-and-youtube-thumbnail-system",
+    "storyboard.max_same_shot_run": "frame.md#six-stage-modes",
     "captions.region": "frame.md#typography-and-labels (references: zero burned-in captions on global visual master)",
-    "audio": "frame.md#audio-and-sound-design (references: 47-74 VTT music cues + documentary voiceover)"
+    "audio": "frame.md#motion-audio-and-youtube-thumbnail-system (Fish Audio Documentary UK + 6-act Incompetech BGM + 20-cue SFX)"
   }
 }

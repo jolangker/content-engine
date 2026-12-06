@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lines of Power — Social Media Branding Kit (v2 · Obsidian Elevation)</title>
+<style>
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("../assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("../assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("../assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("../assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
+    font-weight: 800;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("../assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../assets/fonts/Newsreader-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("../assets/fonts/Newsreader.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+  }
+  #stage {
+    position: relative;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script src="../assets/map-kit/geo-theaters.js"></script>
+<script src="../assets/map-kit/cartography-kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const K = window.CartographyKit;
+  const G = window.GeoTheaters;
+  const P = K.PALETTE;
+
+  // Organic high-vertex historical frontier polygons following Danube, Alps, Carpathians, Taurus, Zagros & Nile
+  const BANNER_POLITIES = {
+    ottomanCore: [
+      [15.8, 44.4], [17.4, 45.2], [19.2, 45.6], [21.0, 44.9], [22.6, 44.3], [24.2, 43.9],
+      [26.1, 44.1], [27.9, 44.8], [29.4, 45.2], [30.2, 43.5], [29.1, 41.4], [32.4, 41.9],
+      [35.6, 42.1], [38.8, 41.2], [41.2, 40.8], [42.6, 39.2], [41.8, 37.6], [39.4, 36.8],
+      [36.5, 36.3], [33.8, 36.1], [30.4, 36.5], [27.2, 36.8], [24.5, 37.8], [21.8, 36.6],
+      [19.8, 39.4], [18.6, 41.9], [16.9, 43.2],
+    ],
+    westernEmpire: [
+      [-3.5, 36.4], [-0.4, 37.6], [2.4, 41.4], [5.4, 43.3], [7.2, 44.8], [9.6, 45.8],
+      [12.4, 46.1], [14.2, 45.3], [15.4, 43.2], [17.2, 41.1], [18.3, 39.8], [15.8, 37.8],
+      [13.2, 37.4], [10.4, 38.6], [8.5, 40.8], [5.2, 41.2], [1.4, 39.8], [-1.2, 41.8],
+      [-3.5, 42.8],
+    ],
+    easternRealm: [
+      [42.8, 39.6], [44.8, 40.2], [47.2, 40.6], [49.4, 38.4], [51.8, 36.9], [54.2, 35.4],
+      [54.6, 31.8], [54.0, 27.6], [51.2, 27.8], [48.4, 29.9], [46.2, 31.6], [44.4, 33.4],
+      [43.2, 35.8], [42.2, 37.8],
+    ],
+    levantEgypt: [
+      [25.2, 31.8], [27.8, 31.3], [30.5, 31.5], [32.8, 31.2], [35.1, 32.8], [36.2, 35.6],
+      [38.4, 35.4], [39.2, 33.4], [37.4, 30.8], [35.4, 28.4], [34.4, 25.4], [32.0, 23.6],
+      [27.8, 23.4], [25.2, 24.4],
+    ],
+    northernFrontier: [
+      [14.6, 46.4], [16.8, 47.6], [19.6, 48.9], [22.8, 49.4], [26.2, 49.0], [29.8, 48.6],
+      [33.4, 48.4], [36.8, 47.4], [38.4, 46.2], [36.2, 45.0], [32.8, 45.6], [29.4, 45.5],
+      [26.0, 44.6], [22.6, 44.8], [19.4, 46.0], [16.6, 45.6],
+    ],
+  };
+
+  function drawBrassRule(ctx, x, y, w, h) {
+    const grad = ctx.createLinearGradient(x, y, x + w, y);
+    grad.addColorStop(0, '#E8B93A');
+    grad.addColorStop(0.65, '#F2D785');
+    grad.addColorStop(1, 'rgba(232, 185, 58, 0.25)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  function drawPillarChip(ctx, x, y, text, fontSize, padX, padY) {
+    ctx.save();
+    ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
+    const tw = ctx.measureText(text).width;
+    const w = tw + padX * 2;
+    const h = fontSize + padY * 2;
+
+    ctx.fillStyle = 'rgba(11, 15, 22, 0.90)';
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, 6);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.46)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Small brass left indicator pip
+    ctx.fillStyle = P.chronoGold;
+    ctx.fillRect(x + 1, y + 5, 3, h - 10);
+
+    ctx.fillStyle = '#E8EEF6';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + padX, y + h * 0.52);
+    ctx.restore();
+    return w;
+  }
+
+  function drawWordmark(ctx, x, baselineY, sizePx) {
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = 'rgba(4, 7, 12, 0.92)';
+    ctx.shadowBlur = Math.round(sizePx * 0.22);
+    ctx.shadowOffsetY = Math.round(sizePx * 0.05);
+
+    ctx.font = `800 ${sizePx}px "Barlow Condensed", sans-serif`;
+    ctx.fillStyle = '#F3F6FA';
+    const part1 = 'LINES OF ';
+    ctx.fillText(part1, x, baselineY);
+    const w1 = ctx.measureText(part1).width;
+
+    ctx.font = `italic 800 ${sizePx}px "Barlow Condensed", sans-serif`;
+    const goldGrad = ctx.createLinearGradient(x + w1, baselineY - sizePx * 0.85, x + w1, baselineY);
+    goldGrad.addColorStop(0, '#F7E099');
+    goldGrad.addColorStop(0.55, '#E8B93A');
+    goldGrad.addColorStop(1, '#C99622');
+    ctx.fillStyle = goldGrad;
+    ctx.fillText('POWER', x + w1, baselineY);
+    ctx.restore();
+  }
+
+  function drawPanoramicBackdrop(ctx, W, H, bbox, cacheKey, opts) {
+    const o = opts || {};
+    const base = K.getBaseMapCanvas(cacheKey, W, H, G.ottoman_macro, bbox, 'strategic');
+    ctx.drawImage(base.canvas, 0, 0);
+
+    K.drawTerritories(ctx, G.ottoman_macro, base.proj, [
+      { coords: BANNER_POLITIES.ottomanCore, color: P.imperialCrimson, washOpacity: 0.72, borderWidth: 2.2 },
+      { coords: BANNER_POLITIES.westernEmpire, color: P.dynasticViolet, washOpacity: 0.56, borderWidth: 1.8 },
+      { coords: BANNER_POLITIES.easternRealm, color: P.imperialAmber, washOpacity: 0.58, borderWidth: 1.8 },
+      { coords: BANNER_POLITIES.levantEgypt, color: P.steppeTeal, washOpacity: 0.48, borderWidth: 1.6 },
+      { coords: BANNER_POLITIES.northernFrontier, color: P.maritimeCobalt, washOpacity: 0.48, borderWidth: 1.6 },
+    ], W, H);
+
+    // Subtle hydrographic meridian hairlines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(186, 206, 232, 0.065)';
+    ctx.lineWidth = 1;
+    for (let lon = 0; lon <= 50; lon += 10) {
+      const [x0, y0] = base.proj.project(lon, bbox[1]);
+      const [x1, y1] = base.proj.project(lon, bbox[3]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    for (let lat = 25; lat <= 50; lat += 5) {
+      const [x0, y0] = base.proj.project(bbox[0], lat);
+      const [x1, y1] = base.proj.project(bbox[2], lat);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Target rings on Constantinople & Rome
+    const [cx, cy] = base.proj.project(28.97, 41.01);
+    K.drawTargetRings(ctx, cx, cy, 1.0, 0.22, P.chronoGold);
+
+    const [rx, ry] = base.proj.project(12.5, 41.9);
+    K.drawTargetRings(ctx, rx, ry, 0.75, 0.16, '#F3F6FA');
+
+    K.applyRadialVignette(ctx, W, H, 0.42);
+    return base;
+  }
+
+  function drawFlankArrows(ctx, proj, variant) {
+    ctx.save();
+    ctx.globalAlpha = 0.88;
+    // Left flank: Alpine / Western Mediterranean campaign arc into Rome
+    K.drawCampaignArrow(ctx, proj, [
+      [2.2, 41.0], [6.4, 44.5], [10.4, 44.4], [12.3, 42.3],
+    ], 1.0, { color: P.chronoGold, width: 10, headLength: 28, headWidth: 18 });
+
+    // Right flank: Mesopotamian / Zagros vector curving cleanly in eastern theater clear of card
+    if (variant === 'youtube') {
+      K.drawCampaignArrow(ctx, proj, [
+        [50.4, 31.2], [47.4, 35.4], [44.2, 38.6],
+      ], 1.0, { color: P.chronoGold, width: 9.5, headLength: 27, headWidth: 17 });
+
+      // Upper Danube expansion vector cleanly visible in desktop/TV upper strip
+      K.drawCampaignArrow(ctx, proj, [
+        [28.6, 41.2], [24.6, 43.2], [20.4, 45.8], [17.4, 47.4],
+      ], 1.0, { color: '#F3F6FA', width: 9.5, headLength: 27, headWidth: 17 });
+    } else {
+      K.drawCampaignArrow(ctx, proj, [
+        [48.2, 33.2], [44.8, 35.8], [40.8, 38.4],
+      ], 1.0, { color: P.chronoGold, width: 9.5, headLength: 27, headWidth: 17 });
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 1. PROFILE AVATAR (1080 x 1080 px, Circle-Safe Cartographic Seal)
+  // =========================================================================
+  function renderAvatar(canvas) {
+    const W = 1080, H = 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const cx = W * 0.5, cy = H * 0.5;
+
+    // 1. Sculpted Obsidian DEM relief zoomed tightly on Bosphorus / Aegean crossroads
+    const bbox = [17.8, 33.4, 40.2, 47.4];
+    const base = K.getBaseMapCanvas('avatar_obs_v2', W, H, G.ottoman_macro, bbox, 'strategic');
+    ctx.drawImage(base.canvas, 0, 0);
+
+    // Rich imperial crimson wash across Anatolia & Balkans + violet Western edge
+    K.drawTerritories(ctx, G.ottoman_macro, base.proj, [
+      { coords: BANNER_POLITIES.ottomanCore, color: P.imperialCrimson, washOpacity: 0.80, borderWidth: 3.4 },
+      { coords: BANNER_POLITIES.northernFrontier, color: P.maritimeCobalt, washOpacity: 0.48, borderWidth: 2.2 },
+    ], W, H);
+
+    // Deep atmospheric radial focus scrim (darkens edges for circular framing, keeps relief luminous)
+    const scrim = ctx.createRadialGradient(cx, cy, 110, cx, cy, 560);
+    scrim.addColorStop(0, 'rgba(8, 12, 18, 0.58)');
+    scrim.addColorStop(0.58, 'rgba(8, 12, 18, 0.72)');
+    scrim.addColorStop(0.84, 'rgba(7, 10, 16, 0.86)');
+    scrim.addColorStop(1, 'rgba(5, 8, 13, 0.96)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle concentric hydrographic graticule rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.14)';
+    ctx.lineWidth = 1.6;
+    [255, 365].forEach((r) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    // Crosshair meridian hairlines
+    ctx.strokeStyle = 'rgba(243, 246, 250, 0.08)';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 430); ctx.lineTo(cx, cy + 430);
+    ctx.moveTo(cx - 430, cy); ctx.lineTo(cx + 430, cy);
+    ctx.stroke();
+    ctx.restore();
+
+    // Outer Brushed-Brass Precision Astrolabe Bezel (circle-safe r = 456)
+    ctx.save();
+    const ringR = 456;
+    const brassGrad = ctx.createLinearGradient(cx - ringR, cy - ringR, cx + ringR, cy + ringR);
+    brassGrad.addColorStop(0, '#F7E099');
+    brassGrad.addColorStop(0.35, '#E8B93A');
+    brassGrad.addColorStop(0.7, '#B8871F');
+    brassGrad.addColorStop(1, '#F2D785');
+
+    // Outer thick ring
+    ctx.strokeStyle = brassGrad;
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner hairline ring
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.45)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR - 26, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Precision degree ticks around bezel
+    for (let deg = 0; deg < 360; deg += 15) {
+      const rad = (deg * Math.PI) / 180;
+      const isCardinal = deg % 90 === 0;
+      const isMajor = deg % 45 === 0;
+      const rOuter = ringR - 8;
+      const rInner = isCardinal ? ringR - 42 : (isMajor ? ringR - 28 : ringR - 19);
+      ctx.strokeStyle = isCardinal ? '#F7E099' : 'rgba(232, 185, 58, 0.55)';
+      ctx.lineWidth = isCardinal ? 5.5 : (isMajor ? 3.2 : 1.8);
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rad) * rInner, cy + Math.sin(rad) * rInner);
+      ctx.lineTo(cx + Math.cos(rad) * rOuter, cy + Math.sin(rad) * rOuter);
+      ctx.stroke();
+    }
+
+    // North cardinal diamond pip
+    ctx.fillStyle = '#E8B93A';
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - ringR - 12);
+    ctx.lineTo(cx + 18, cy - ringR + 12);
+    ctx.lineTo(cx, cy - ringR + 30);
+    ctx.lineTo(cx - 18, cy - ringR + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // Dramatic Sweeping Golden Campaign Vector slicing across the emblem (SW -> NE)
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+
+    // Curved tapered arrow path (manual high-precision bezier polygon for razor clarity at 32px)
+    ctx.beginPath();
+    ctx.moveTo(188, 738);
+    ctx.quadraticCurveTo(465, 642, 744, 318);
+    ctx.lineTo(680, 294);
+    ctx.lineTo(852, 218);
+    ctx.lineTo(796, 396);
+    ctx.lineTo(766, 338);
+    ctx.quadraticCurveTo(492, 684, 210, 764);
+    ctx.closePath();
+
+    const arrowGrad = ctx.createLinearGradient(195, 760, 845, 240);
+    arrowGrad.addColorStop(0, 'rgba(196, 49, 64, 0.92)');
+    arrowGrad.addColorStop(0.32, '#C43140');
+    arrowGrad.addColorStop(0.62, '#E8B93A');
+    arrowGrad.addColorStop(1, '#FAF0C4');
+    ctx.fillStyle = arrowGrad;
+    ctx.fill();
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#0B0F16';
+    ctx.stroke();
+    ctx.restore();
+
+    // Smoked-glass focal halo behind LP monogram so letters read with crisp contrast at 32px
+    const monoBack = ctx.createRadialGradient(cx, cy - 10, 40, cx, cy - 10, 290);
+    monoBack.addColorStop(0, 'rgba(8, 12, 18, 0.84)');
+    monoBack.addColorStop(0.68, 'rgba(8, 12, 18, 0.56)');
+    monoBack.addColorStop(1, 'rgba(8, 12, 18, 0)');
+    ctx.fillStyle = monoBack;
+    ctx.beginPath();
+    ctx.arc(cx, cy - 10, 290, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Monumental LP Monogram (Barlow Condensed 800, optical balance for tiny icons)
+    ctx.save();
+    ctx.textBaseline = 'alphabetic';
+    ctx.shadowColor = 'rgba(4, 7, 12, 0.96)';
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 10;
+
+    const monoSize = 432;
+    const baseY = cy + 144;
+
+    ctx.font = `800 ${monoSize}px "Barlow Condensed", sans-serif`;
+    const wL = ctx.measureText('L').width;
+    ctx.font = `italic 800 ${monoSize}px "Barlow Condensed", sans-serif`;
+    const wP = ctx.measureText('P').width;
+    const kerning = 10;
+    const totalW = wL + wP + kerning;
+    const startX = cx - totalW * 0.5 - 10;
+
+    // L in crisp Frontier White
+    ctx.font = `800 ${monoSize}px "Barlow Condensed", sans-serif`;
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = '#080C12';
+    ctx.strokeText('L', startX, baseY);
+    ctx.fillStyle = '#F3F6FA';
+    ctx.fillText('L', startX, baseY);
+
+    // P in Brushed Brass Italic
+    ctx.font = `italic 800 ${monoSize}px "Barlow Condensed", sans-serif`;
+    const pGrad = ctx.createLinearGradient(0, baseY - monoSize * 0.82, 0, baseY);
+    pGrad.addColorStop(0, '#FCF0BE');
+    pGrad.addColorStop(0.45, '#E8B93A');
+    pGrad.addColorStop(1, '#BE8A1E');
+    ctx.lineWidth = 14;
+    ctx.strokeStyle = '#080C12';
+    ctx.strokeText('P', startX + wL + kerning, baseY);
+    ctx.fillStyle = pGrad;
+    ctx.fillText('P', startX + wL + kerning, baseY);
+    ctx.restore();
+
+    // Bottom subtle smoked-glass brass micro-pill (full-size detail, cleanly inside circle)
+    ctx.save();
+    const pillW = 310, pillH = 54;
+    const px = cx - pillW * 0.5, py = cy + 258;
+    ctx.fillStyle = 'rgba(11, 15, 22, 0.94)';
+    ctx.beginPath();
+    ctx.roundRect(px, py, pillW, pillH, 999);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.65)';
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+
+    ctx.font = '700 22px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#E8B93A';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('LINES OF POWER', cx, py + pillH * 0.52);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 2. YOUTUBE CHANNEL BANNER (2560 x 1440 px)
+  //    All-Device Safe Area: x = 507..2053 (w=1546), y = 508..931 (h=423)
+  // =========================================================================
+  function renderYouTubeBanner(canvas) {
+    const W = 2560, H = 1440;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Panoramic sculpted Mediterranean, Europe, Anatolia, Middle East & Caucasus DEM
+    const bbox = [-3.5, 22.0, 54.0, 51.0];
+    const base = drawPanoramicBackdrop(ctx, W, H, bbox, 'yt_banner_obs_v2');
+
+    // Scenic water labels on flanks / TV area
+    K.drawWaterLabel(ctx, W * 0.34, H * 0.72, 'MEDITERRANEAN SEA', 26, 0.04);
+    K.drawWaterLabel(ctx, W * 0.66, H * 0.31, 'BLACK SEA', 24, -0.02);
+
+    // Subtle smoked-glass atmospheric scrim across center band so safe-area text pops on all devices
+    const bandGrad = ctx.createRadialGradient(W * 0.48, H * 0.5, 180, W * 0.5, H * 0.5, 1120);
+    bandGrad.addColorStop(0, 'rgba(8, 12, 18, 0.88)');
+    bandGrad.addColorStop(0.55, 'rgba(8, 12, 18, 0.72)');
+    bandGrad.addColorStop(0.85, 'rgba(8, 12, 18, 0.34)');
+    bandGrad.addColorStop(1, 'rgba(8, 12, 18, 0.08)');
+    ctx.fillStyle = bandGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Draw crisp campaign arrows on top of subtle scrim so flank vectors shine cleanly
+    drawFlankArrows(ctx, base.proj, 'youtube');
+
+    // Subtle horizontal brass rail lines framing desktop banner strip (y = 514 and y = 926)
+    ctx.save();
+    const railGrad = ctx.createLinearGradient(0, 0, W, 0);
+    railGrad.addColorStop(0, 'rgba(232, 185, 58, 0.04)');
+    railGrad.addColorStop(0.22, 'rgba(232, 185, 58, 0.30)');
+    railGrad.addColorStop(0.5, 'rgba(232, 185, 58, 0.44)');
+    railGrad.addColorStop(0.78, 'rgba(232, 185, 58, 0.30)');
+    railGrad.addColorStop(1, 'rgba(232, 185, 58, 0.04)');
+    ctx.fillStyle = railGrad;
+    ctx.fillRect(0, 514, W, 1.5);
+    ctx.fillRect(0, 926, W, 1.5);
+    ctx.restore();
+
+    // --- ALL-DEVICE SAFE AREA: x = 507..2053, y = 508..931 ---
+    const safeL = 562;
+
+    // Eyebrow + Brass Rule
+    drawBrassRule(ctx, safeL, 584, 52, 4);
+    ctx.save();
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.chronoGold;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CARTOGRAPHIC HISTORY  ·  GEOPOLITICS', safeL + 66, 586);
+    ctx.restore();
+
+    // Monumental Wordmark: LINES OF POWER
+    drawWordmark(ctx, safeL - 4, 738, 148);
+
+    // Editorial Tagline
+    ctx.save();
+    ctx.font = 'italic 400 32px "Newsreader", Georgia, serif';
+    ctx.fillStyle = '#D9E2EE';
+    ctx.shadowColor = 'rgba(4, 7, 12, 0.90)';
+    ctx.shadowBlur = 14;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('How geography built empires—and broke them.', safeL, 796);
+    ctx.restore();
+
+    // Three Pillar Chips
+    let chipX = safeL;
+    const chipY = 834;
+    ['01  EMPIRES', '02  CAMPAIGNS', '03  BORDERS'].forEach((label) => {
+      const w = drawPillarChip(ctx, chipX, chipY, label, 15, 16, 10);
+      chipX += w + 14;
+    });
+
+    // Right-Side Smoked-Glass Tactical Briefing Panel (strictly inside safe area: x = 1585..2000, y = 556..884)
+    const cardX = 1588, cardY = 556, cardW = 412, cardH = 326;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 32;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = 'rgba(11, 15, 22, 0.92)';
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 12);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.56)';
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 12);
+    ctx.stroke();
+
+    // Top crimson/brass accent strip inside panel
+    ctx.fillStyle = P.imperialCrimson;
+    ctx.beginPath();
+    ctx.roundRect(cardX + 1, cardY + 1, cardW - 2, 6, [11, 11, 0, 0]);
+    ctx.fill();
+
+    // Panel header
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.chronoGold;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('GLOBAL ATLAS · DOCUMENTARY', cardX + 26, cardY + 34);
+
+    // Subtle divider
+    ctx.strokeStyle = 'rgba(243, 246, 250, 0.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(cardX + 24, cardY + 56);
+    ctx.lineTo(cardX + cardW - 24, cardY + 56);
+    ctx.stroke();
+
+    // Telemetry rows
+    const rows = [
+      ['THEATERS', 'EMPIRES, SIEGES & FRONTIERS'],
+      ['RIGOR', 'SCHOLARLY RANGES & SOURCES'],
+      ['FORMAT', '16:9 LONG-FORM MAP ESSAYS'],
+    ];
+    rows.forEach(([k, v], i) => {
+      const ry = cardY + 88 + i * 58;
+      ctx.fillStyle = P.chronoGold;
+      ctx.fillRect(cardX + 26, ry - 9, 3, 28);
+
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#8F9EB2';
+      ctx.fillText(k, cardX + 40, ry);
+
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#F3F6FA';
+      ctx.fillText(v, cardX + 40, ry + 20);
+    });
+
+    // Bottom chronometer-style pill inside panel
+    const pillX = cardX + 26, pillY = cardY + 264, pillW = cardW - 52, pillH = 40;
+    ctx.fillStyle = 'rgba(232, 185, 58, 0.12)';
+    ctx.beginPath();
+    ctx.roundRect(pillX, pillY, pillW, pillH, 999);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.60)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.font = '700 14px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#F2D785';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText("41°01'N · 28°58'E  ·  16:9 ATLAS", pillX + pillW * 0.5, pillY + pillH * 0.52);
+    ctx.restore();
+
+    // Optional visual flourish on TV top/bottom bands (clean minimal metadata outside desktop crop)
+    ctx.save();
+    ctx.font = '500 14px "JetBrains Mono", monospace';
+    ctx.fillStyle = 'rgba(232, 185, 58, 0.36)';
+    ctx.textAlign = 'center';
+    ctx.fillText('OBSIDIAN ELEVATION CARTOGRAPHIC SERIES  ·  NATURAL EARTH RELIEF  ·  PRIMARY SOURCES', W * 0.5, 1340);
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 3. FACEBOOK PAGE COVER (1640 x 624 px, 2x Retina)
+  //    Safe from Desktop bottom-left avatar (x < 380, y > 350) & Mobile side crops (180px)
+  // =========================================================================
+  function renderFacebookCover(canvas) {
+    const W = 1640, H = 624;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const bbox = [-2.0, 28.5, 52.0, 49.5];
+    const base = drawPanoramicBackdrop(ctx, W, H, bbox, 'fb_cover_obs_v2');
+
+    // Atmospheric radial scrim biased toward center-right where typography lives
+    const scrim = ctx.createRadialGradient(W * 0.58, H * 0.5, 140, W * 0.56, H * 0.5, 860);
+    scrim.addColorStop(0, 'rgba(8, 12, 18, 0.88)');
+    scrim.addColorStop(0.62, 'rgba(8, 12, 18, 0.68)');
+    scrim.addColorStop(1, 'rgba(8, 12, 18, 0.22)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    drawFlankArrows(ctx, base.proj, 'cover');
+
+    // Subtle brass corner accent lines (top-right)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.38)';
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.restore();
+
+    // Hero block safely placed inside x = 420..1420 (clear of Desktop avatar & Mobile crop!)
+    const startX = 430;
+
+    drawBrassRule(ctx, startX, 156, 46, 4);
+    ctx.save();
+    ctx.font = '700 16px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.chronoGold;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CARTOGRAPHIC HISTORY  ·  GEOPOLITICS', startX + 60, 158);
+    ctx.restore();
+
+    drawWordmark(ctx, startX - 4, 304, 134);
+
+    ctx.save();
+    ctx.font = 'italic 400 29px "Newsreader", Georgia, serif';
+    ctx.fillStyle = '#D9E2EE';
+    ctx.shadowColor = 'rgba(4, 7, 12, 0.90)';
+    ctx.shadowBlur = 12;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('How geography built empires—and broke them.', startX, 362);
+    ctx.restore();
+
+    let chipX = startX;
+    const chipY = 404;
+    ['01  EMPIRES', '02  CAMPAIGNS', '03  BORDERS'].forEach((label) => {
+      const w = drawPillarChip(ctx, chipX, chipY, label, 14, 15, 9);
+      chipX += w + 12;
+    });
+
+    // Subtle top-right coordinate stamp (inside mobile safe x <= 1440)
+    K.drawEpistemicTag(ctx, 1435, 58, "ATLAS SERIES · 41°01'N 28°58'E", 'LONG-FORM MAP DOCUMENTARIES', {
+      align: 'right',
+    });
+  }
+
+  // =========================================================================
+  // 4. X / TWITTER HEADER (1500 x 500 px, 3:1)
+  //    Safe from bottom-left circular profile avatar overlap (x < 360, y > 240)
+  // =========================================================================
+  function renderXHeader(canvas) {
+    const W = 1500, H = 500;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const bbox = [1.0, 30.8, 52.0, 49.0];
+    const base = drawPanoramicBackdrop(ctx, W, H, bbox, 'x_header_obs_v2');
+
+    const scrim = ctx.createRadialGradient(W * 0.58, H * 0.5, 110, W * 0.56, H * 0.5, 760);
+    scrim.addColorStop(0, 'rgba(8, 12, 18, 0.88)');
+    scrim.addColorStop(0.65, 'rgba(8, 12, 18, 0.68)');
+    scrim.addColorStop(1, 'rgba(8, 12, 18, 0.24)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    drawFlankArrows(ctx, base.proj, 'cover');
+
+    // Subtle brass framing line
+    ctx.save();
+    ctx.strokeStyle = 'rgba(232, 185, 58, 0.34)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+    ctx.restore();
+
+    // Hero block safely offset right of X avatar (x = 408..1410)
+    const startX = 412;
+
+    drawBrassRule(ctx, startX, 112, 44, 3.5);
+    ctx.save();
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillStyle = P.chronoGold;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('CARTOGRAPHIC HISTORY  ·  GEOPOLITICS', startX + 56, 114);
+    ctx.restore();
+
+    drawWordmark(ctx, startX - 3, 246, 120);
+
+    ctx.save();
+    ctx.font = 'italic 400 26px "Newsreader", Georgia, serif';
+    ctx.fillStyle = '#D9E2EE';
+    ctx.shadowColor = 'rgba(4, 7, 12, 0.90)';
+    ctx.shadowBlur = 12;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('How geography built empires—and broke them.', startX, 300);
+    ctx.restore();
+
+    let chipX = startX;
+    const chipY = 338;
+    ['01  EMPIRES', '02  CAMPAIGNS', '03  BORDERS'].forEach((label) => {
+      const w = drawPillarChip(ctx, chipX, chipY, label, 13.5, 14, 8);
+      chipX += w + 12;
+    });
+
+    // Right coordinate tag
+    K.drawEpistemicTag(ctx, W - 46, 46, "ATLAS SERIES · 41°01'N 28°58'E", 'MAP DOCUMENTARIES', {
+      align: 'right',
+    });
+  }
+
+  // =========================================================================
+  // 5. YOUTUBE VIDEO BRANDING WATERMARK (150 x 150 px, Transparent PNG)
+  // =========================================================================
+  function renderWatermark(canvas) {
+    const W = 150, H = 150;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const cx = 75, cy = 75, r = 64;
+
+    ctx.clearRect(0, 0, W, H);
+
+    // Smoked-glass circular disc
+    ctx.save();
+    ctx.fillStyle = 'rgba(11, 15, 22, 0.86)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brushed brass ring
+    const brassGrad = ctx.createLinearGradient(12, 12, 138, 138);
+    brassGrad.addColorStop(0, '#F7E099');
+    brassGrad.addColorStop(0.5, '#E8B93A');
+    brassGrad.addColorStop(1, '#BE8A1E');
+    ctx.strokeStyle = brassGrad;
+    ctx.lineWidth = 4.5;
+    ctx.stroke();
+
+    // Subtle crimson-gold curved vector arrow behind monogram
+    ctx.beginPath();
+    ctx.moveTo(24, 108);
+    ctx.quadraticCurveTo(68, 92, 105, 44);
+    ctx.lineTo(96, 40);
+    ctx.lineTo(120, 29);
+    ctx.lineTo(112, 54);
+    ctx.lineTo(108, 47);
+    ctx.quadraticCurveTo(71, 96, 27, 112);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(232, 185, 58, 0.56)';
+    ctx.fill();
+
+    // Crisp LP monogram
+    ctx.textBaseline = 'alphabetic';
+    const sz = 70;
+    ctx.font = `800 ${sz}px "Barlow Condensed", sans-serif`;
+    const wL = ctx.measureText('L').width;
+    ctx.font = `italic 800 ${sz}px "Barlow Condensed", sans-serif`;
+    const wP = ctx.measureText('P').width;
+    const kern = 3;
+    const sx = cx - (wL + wP + kern) * 0.5 - 2;
+    const by = cy + 24;
+
+    ctx.font = `800 ${sz}px "Barlow Condensed", sans-serif`;
+    ctx.fillStyle = '#F3F6FA';
+    ctx.fillText('L', sx, by);
+
+    ctx.font = `italic 800 ${sz}px "Barlow Condensed", sans-serif`;
+    ctx.fillStyle = '#E8B93A';
+    ctx.fillText('P', sx + wL + kern, by);
+    ctx.restore();
+  }
+
+  async function boot() {
+    await document.fonts.ready;
+    const params = new URLSearchParams(window.location.search);
+    const asset = params.get('asset') || 'avatar';
+    const stage = document.getElementById('stage');
+    const canvas = document.createElement('canvas');
+    stage.appendChild(canvas);
+
+    if (asset === 'avatar') renderAvatar(canvas);
+    else if (asset === 'youtube') renderYouTubeBanner(canvas);
+    else if (asset === 'facebook') renderFacebookCover(canvas);
+    else if (asset === 'x') renderXHeader(canvas);
+    else if (asset === 'watermark') renderWatermark(canvas);
+    else throw new Error('Unknown asset: ' + asset);
+
+    stage.style.width = canvas.width + 'px';
+    stage.style.height = canvas.height + 'px';
+    window.__ready = true;
+  }
+
+  boot().catch((err) => {
+    console.error(err);
+    window.__error = String(err);
+  });
+})();
+</script>
+</body>
+</html>

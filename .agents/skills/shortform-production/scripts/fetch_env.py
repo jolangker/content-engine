@@ -23,8 +23,8 @@ DOPPLER_DOWNLOAD_URL = 'https://api.doppler.com/v3/configs/config/secrets/downlo
 USER_AGENT = 'content-engine/1.0'
 DEFAULT_TIMEOUT = 30
 EXPECTED_KEYS = (
-    'ELEVENLABS_API_KEY',
-    'ELEVENLABS_VOICE_ID',
+    'FISH_AUDIO_API_KEY',
+    'FISH_AUDIO_VOICE_ID',
     'GOOGLE_CLIENT_ID',
     'GOOGLE_CLIENT_SECRET',
     'GOOGLE_REFRESH_TOKEN',
@@ -142,18 +142,6 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
     scripts_dir = Path(__file__).resolve().parent
     results: dict[str, str] = {}
 
-    if 'ELEVENLABS_API_KEY' in keys:
-        proc = subprocess.run(
-            [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root),
-             '--provider', 'elevenlabs', '--check-api'],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        results['elevenlabs'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
-    else:
-        results['elevenlabs'] = 'skipped (ELEVENLABS_API_KEY not in .env)'
-
     if 'FISH_AUDIO_API_KEY' in keys or 'FISH_API_KEY' in keys:
         proc = subprocess.run(
             [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root),
@@ -163,6 +151,18 @@ def run_checks(root: Path, keys: set[str]) -> dict[str, str]:
             check=False,
         )
         results['fish_audio'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
+    else:
+        results['fish_audio'] = 'skipped (FISH_AUDIO_API_KEY not in .env)'
+
+    if 'ELEVENLABS_API_KEY' in keys:
+        proc = subprocess.run(
+            [sys.executable, str(scripts_dir / 'narration.py'), '--project-root', str(root),
+             '--provider', 'elevenlabs', '--check-api'],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        results['elevenlabs'] = 'ok' if proc.returncode == 0 else f'failed: {(proc.stderr or proc.stdout).strip()}'
 
     if all(k in keys for k in GDRIVE_KEYS):
         proc = subprocess.run(
@@ -206,7 +206,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--project', default=None, help='Doppler project (only needed for personal/service-account tokens)')
     parser.add_argument('--config', default=None, help='Doppler config (only needed for personal/service-account tokens)')
     parser.add_argument('--token-stdin', action='store_true', help='Read Doppler token from stdin')
-    parser.add_argument('--check', action='store_true', help='Run ElevenLabs and Google Drive connectivity checks after writing .env')
+    parser.add_argument('--check', action='store_true', help='Run Fish Audio, Google Drive, and Turso connectivity checks (plus ElevenLabs if configured) after writing .env')
     parser.add_argument('--json', action='store_true', dest='as_json', help='Print machine-readable summary without secret values')
     args = parser.parse_args(argv)
 
