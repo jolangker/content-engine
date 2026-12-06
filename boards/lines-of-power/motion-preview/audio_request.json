@@ -1,15 +1,15 @@
 {
-  "provider": "elevenlabs",
+  "provider": "fish_audio",
   "board": "lines-of-power",
   "lang": "en",
-  "voice": "JBFqnCBsd6RMkjVDRZzb",
+  "voice": "c3958f083c2d407982263c77cfa831e3",
   "voice_resolution": {
     "source": "board_config",
     "board": "lines-of-power",
     "path": "boards/lines-of-power/AUDIO.json",
     "key": "voice_id"
   },
-  "tts_model": "eleven_v4",
+  "tts_model": "s3-pro-free",
   "lines": [
     {
       "id": "narration",

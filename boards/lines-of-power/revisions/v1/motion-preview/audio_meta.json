@@ -1,0 +1,329 @@
+{
+  "tts_provider": "elevenlabs",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "tts_model": "eleven_v4",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lines-of-power",
+    "path": "boards/lines-of-power/AUDIO.json",
+    "key": "voice_id"
+  },
+  "request_sha256": "ff8353694b769c2f0ee4761f3056d0f38463eaa3cbd0dc953c93755075e76fe0",
+  "voices": [
+    {
+      "id": "narration",
+      "path": ".media/audio/voice/narration-ff8353694b769c2f0ee4.mp3",
+      "duration_s": 23.562449,
+      "words": [
+        {
+          "text": "In",
+          "start": 0.08,
+          "end": 0.16,
+          "id": "w0000"
+        },
+        {
+          "text": "1683,",
+          "start": 0.32,
+          "end": 1.84,
+          "id": "w0001"
+        },
+        {
+          "text": "the",
+          "start": 1.92,
+          "end": 2.0,
+          "id": "w0002"
+        },
+        {
+          "text": "Ottoman",
+          "start": 2.08,
+          "end": 2.4,
+          "id": "w0003"
+        },
+        {
+          "text": "Empire",
+          "start": 2.48,
+          "end": 2.96,
+          "id": "w0004"
+        },
+        {
+          "text": "locked",
+          "start": 3.04,
+          "end": 3.44,
+          "id": "w0005"
+        },
+        {
+          "text": "three",
+          "start": 3.6,
+          "end": 3.76,
+          "id": "w0006"
+        },
+        {
+          "text": "continents",
+          "start": 3.84,
+          "end": 4.48,
+          "id": "w0007"
+        },
+        {
+          "text": "from",
+          "start": 4.72,
+          "end": 4.88,
+          "id": "w0008"
+        },
+        {
+          "text": "Vienna",
+          "start": 4.96,
+          "end": 5.44,
+          "id": "w0009"
+        },
+        {
+          "text": "to",
+          "start": 5.6,
+          "end": 5.68,
+          "id": "w0010"
+        },
+        {
+          "text": "the",
+          "start": 5.72,
+          "end": 5.76,
+          "id": "w0011"
+        },
+        {
+          "text": "Persian",
+          "start": 5.84,
+          "end": 6.16,
+          "id": "w0012"
+        },
+        {
+          "text": "Gulf.",
+          "start": 6.32,
+          "end": 6.96,
+          "id": "w0013"
+        },
+        {
+          "text": "Yet",
+          "start": 7.28,
+          "end": 7.52,
+          "id": "w0014"
+        },
+        {
+          "text": "in",
+          "start": 7.6,
+          "end": 7.76,
+          "id": "w0015"
+        },
+        {
+          "text": "1299,",
+          "start": 7.84,
+          "end": 9.12,
+          "id": "w0016"
+        },
+        {
+          "text": "it",
+          "start": 9.2,
+          "end": 9.28,
+          "id": "w0017"
+        },
+        {
+          "text": "began",
+          "start": 9.413,
+          "end": 9.68,
+          "id": "w0018"
+        },
+        {
+          "text": "as",
+          "start": 9.76,
+          "end": 9.92,
+          "id": "w0019"
+        },
+        {
+          "text": "one",
+          "start": 10.0,
+          "end": 10.24,
+          "id": "w0020"
+        },
+        {
+          "text": "tiny",
+          "start": 10.32,
+          "end": 10.72,
+          "id": "w0021"
+        },
+        {
+          "text": "border",
+          "start": 10.8,
+          "end": 11.04,
+          "id": "w0022"
+        },
+        {
+          "text": "state",
+          "start": 11.12,
+          "end": 11.52,
+          "id": "w0023"
+        },
+        {
+          "text": "beside",
+          "start": 11.64,
+          "end": 12.0,
+          "id": "w0024"
+        },
+        {
+          "text": "unbreakable",
+          "start": 12.08,
+          "end": 12.8,
+          "id": "w0025"
+        },
+        {
+          "text": "Constantinople.",
+          "start": 12.88,
+          "end": 14.4,
+          "id": "w0026"
+        },
+        {
+          "text": "By",
+          "start": 14.48,
+          "end": 14.56,
+          "id": "w0027"
+        },
+        {
+          "text": "crossing",
+          "start": 14.68,
+          "end": 14.88,
+          "id": "w0028"
+        },
+        {
+          "text": "into",
+          "start": 14.96,
+          "end": 15.2,
+          "id": "w0029"
+        },
+        {
+          "text": "Europe",
+          "start": 15.4,
+          "end": 15.6,
+          "id": "w0030"
+        },
+        {
+          "text": "first,",
+          "start": 15.84,
+          "end": 16.32,
+          "id": "w0031"
+        },
+        {
+          "text": "Mehmed",
+          "start": 16.4,
+          "end": 16.72,
+          "id": "w0032"
+        },
+        {
+          "text": "the",
+          "start": 16.8,
+          "end": 16.96,
+          "id": "w0033"
+        },
+        {
+          "text": "Second",
+          "start": 17.16,
+          "end": 17.36,
+          "id": "w0034"
+        },
+        {
+          "text": "surrounded",
+          "start": 17.44,
+          "end": 17.92,
+          "id": "w0035"
+        },
+        {
+          "text": "the",
+          "start": 18.0,
+          "end": 18.08,
+          "id": "w0036"
+        },
+        {
+          "text": "walls,",
+          "start": 18.4,
+          "end": 18.773,
+          "id": "w0037"
+        },
+        {
+          "text": "and",
+          "start": 18.827,
+          "end": 18.88,
+          "id": "w0038"
+        },
+        {
+          "text": "hauled",
+          "start": 18.92,
+          "end": 19.28,
+          "id": "w0039"
+        },
+        {
+          "text": "seventy",
+          "start": 19.36,
+          "end": 19.72,
+          "id": "w0040"
+        },
+        {
+          "text": "warships",
+          "start": 19.76,
+          "end": 20.32,
+          "id": "w0041"
+        },
+        {
+          "text": "overland",
+          "start": 20.4,
+          "end": 20.96,
+          "id": "w0042"
+        },
+        {
+          "text": "across",
+          "start": 21.08,
+          "end": 21.44,
+          "id": "w0043"
+        },
+        {
+          "text": "Galata",
+          "start": 21.52,
+          "end": 21.92,
+          "id": "w0044"
+        },
+        {
+          "text": "Hill",
+          "start": 22.0,
+          "end": 22.4,
+          "id": "w0045"
+        },
+        {
+          "text": "to",
+          "start": 22.48,
+          "end": 22.56,
+          "id": "w0046"
+        },
+        {
+          "text": "take",
+          "start": 22.68,
+          "end": 22.8,
+          "id": "w0047"
+        },
+        {
+          "text": "the",
+          "start": 22.84,
+          "end": 22.88,
+          "id": "w0048"
+        },
+        {
+          "text": "city.",
+          "start": 22.96,
+          "end": 23.562449,
+          "id": "w0049"
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 23.562449,
+  "tts_transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  }
+}
