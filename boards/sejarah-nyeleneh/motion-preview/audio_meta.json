@@ -1,0 +1,333 @@
+{
+  "tts_provider": "elevenlabs",
+  "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+  "tts_model": "eleven_v4",
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "ELEVENLABS_VOICE_ID"
+  },
+  "request_sha256": "ed717c937c465ae672842dfa200a9fd6d393e8bfa3624990bd591706e2988aed",
+  "voices": [
+    {
+      "id": "narration",
+      "path": ".media/audio/voice/narration-ed717c937c465ae67284.mp3",
+      "duration_s": 23.797551,
+      "words": [
+        {
+          "text": "Tahun",
+          "start": 0.069,
+          "end": 0.48,
+          "id": "w0000"
+        },
+        {
+          "text": "1325,",
+          "start": 0.56,
+          "end": 2.8,
+          "id": "w0001"
+        },
+        {
+          "text": "dua",
+          "start": 2.88,
+          "end": 3.04,
+          "id": "w0002"
+        },
+        {
+          "text": "kota",
+          "start": 3.12,
+          "end": 3.28,
+          "id": "w0003"
+        },
+        {
+          "text": "Italia",
+          "start": 3.36,
+          "end": 3.84,
+          "id": "w0004"
+        },
+        {
+          "text": "perang",
+          "start": 4.08,
+          "end": 4.4,
+          "id": "w0005"
+        },
+        {
+          "text": "ribuan",
+          "start": 4.48,
+          "end": 4.96,
+          "id": "w0006"
+        },
+        {
+          "text": "pasukan",
+          "start": 5.04,
+          "end": 5.52,
+          "id": "w0007"
+        },
+        {
+          "text": "—",
+          "start": 5.84,
+          "end": 5.867,
+          "id": "w0008"
+        },
+        {
+          "text": "cuma",
+          "start": 5.893,
+          "end": 6.16,
+          "id": "w0009"
+        },
+        {
+          "text": "gara-gara",
+          "start": 6.2,
+          "end": 6.64,
+          "id": "w0010"
+        },
+        {
+          "text": "satu",
+          "start": 6.68,
+          "end": 6.88,
+          "id": "w0011"
+        },
+        {
+          "text": "ember",
+          "start": 7.04,
+          "end": 7.2,
+          "id": "w0012"
+        },
+        {
+          "text": "kayu.",
+          "start": 7.28,
+          "end": 7.76,
+          "id": "w0013"
+        },
+        {
+          "text": "Bologna",
+          "start": 8.24,
+          "end": 8.64,
+          "id": "w0014"
+        },
+        {
+          "text": "kerahkan",
+          "start": 8.72,
+          "end": 9.12,
+          "id": "w0015"
+        },
+        {
+          "text": "tiga",
+          "start": 9.28,
+          "end": 9.52,
+          "id": "w0016"
+        },
+        {
+          "text": "puluh",
+          "start": 9.6,
+          "end": 9.76,
+          "id": "w0017"
+        },
+        {
+          "text": "ribu",
+          "start": 9.84,
+          "end": 10.04,
+          "id": "w0018"
+        },
+        {
+          "text": "prajurit",
+          "start": 10.08,
+          "end": 10.64,
+          "id": "w0019"
+        },
+        {
+          "text": "buat",
+          "start": 10.72,
+          "end": 10.8,
+          "id": "w0020"
+        },
+        {
+          "text": "merebutnya,",
+          "start": 10.88,
+          "end": 11.68,
+          "id": "w0021"
+        },
+        {
+          "text": "tapi",
+          "start": 11.72,
+          "end": 12.08,
+          "id": "w0022"
+        },
+        {
+          "text": "barisan",
+          "start": 12.16,
+          "end": 12.48,
+          "id": "w0023"
+        },
+        {
+          "text": "raksasa",
+          "start": 12.533,
+          "end": 12.88,
+          "id": "w0024"
+        },
+        {
+          "text": "itu",
+          "start": 13.04,
+          "end": 13.2,
+          "id": "w0025"
+        },
+        {
+          "text": "malah",
+          "start": 13.28,
+          "end": 13.52,
+          "id": "w0026"
+        },
+        {
+          "text": "macet",
+          "start": 13.68,
+          "end": 13.92,
+          "id": "w0027"
+        },
+        {
+          "text": "di",
+          "start": 14.0,
+          "end": 14.08,
+          "id": "w0028"
+        },
+        {
+          "text": "bukit",
+          "start": 14.107,
+          "end": 14.32,
+          "id": "w0029"
+        },
+        {
+          "text": "sempit.",
+          "start": 14.36,
+          "end": 14.8,
+          "id": "w0030"
+        },
+        {
+          "text": "Sore",
+          "start": 15.267,
+          "end": 15.44,
+          "id": "w0031"
+        },
+        {
+          "text": "harinya,",
+          "start": 15.52,
+          "end": 16.24,
+          "id": "w0032"
+        },
+        {
+          "text": "pasukan",
+          "start": 16.36,
+          "end": 16.64,
+          "id": "w0033"
+        },
+        {
+          "text": "besar",
+          "start": 16.72,
+          "end": 16.88,
+          "id": "w0034"
+        },
+        {
+          "text": "itu",
+          "start": 16.96,
+          "end": 17.2,
+          "id": "w0035"
+        },
+        {
+          "text": "mundur",
+          "start": 17.36,
+          "end": 17.68,
+          "id": "w0036"
+        },
+        {
+          "text": "dengan",
+          "start": 17.76,
+          "end": 18.0,
+          "id": "w0037"
+        },
+        {
+          "text": "harga",
+          "start": 18.08,
+          "end": 18.4,
+          "id": "w0038"
+        },
+        {
+          "text": "diri",
+          "start": 18.48,
+          "end": 18.64,
+          "id": "w0039"
+        },
+        {
+          "text": "hancur.",
+          "start": 18.72,
+          "end": 19.36,
+          "id": "w0040"
+        },
+        {
+          "text": "Sampai",
+          "start": 19.84,
+          "end": 20.16,
+          "id": "w0041"
+        },
+        {
+          "text": "sekarang,",
+          "start": 20.24,
+          "end": 20.96,
+          "id": "w0042"
+        },
+        {
+          "text": "ember",
+          "start": 21.12,
+          "end": 21.28,
+          "id": "w0043"
+        },
+        {
+          "text": "itu",
+          "start": 21.4,
+          "end": 21.52,
+          "id": "w0044"
+        },
+        {
+          "text": "masih",
+          "start": 21.6,
+          "end": 21.76,
+          "id": "w0045"
+        },
+        {
+          "text": "dipajang",
+          "start": 21.84,
+          "end": 22.32,
+          "id": "w0046"
+        },
+        {
+          "text": "di",
+          "start": 22.36,
+          "end": 22.4,
+          "id": "w0047"
+        },
+        {
+          "text": "balai",
+          "start": 22.48,
+          "end": 22.64,
+          "id": "w0048"
+        },
+        {
+          "text": "kota",
+          "start": 22.68,
+          "end": 22.88,
+          "id": "w0049"
+        },
+        {
+          "text": "Modena.",
+          "start": 23.0,
+          "end": 23.76,
+          "id": "w0050"
+        }
+      ]
+    }
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 23.797551,
+  "tts_transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  }
+}

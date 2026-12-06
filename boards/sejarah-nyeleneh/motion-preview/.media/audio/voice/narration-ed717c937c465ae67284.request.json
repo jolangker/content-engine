@@ -1,0 +1,26 @@
+{
+  "provider": "elevenlabs",
+  "voice": "CwhRBWXzGAHq8TQ4Fs17",
+  "model": "eleven_v4",
+  "request_sha256": "ed717c937c465ae672842dfa200a9fd6d393e8bfa3624990bd591706e2988aed",
+  "path": ".media/audio/voice/narration-ed717c937c465ae67284.mp3",
+  "cache_hit": false,
+  "transport": "elevenlabs_api",
+  "api": {
+    "endpoint": "/v1/text-to-speech/{voice_id}/with-timestamps"
+  },
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "ELEVENLABS_VOICE_ID"
+  },
+  "payload": {
+    "provider": "elevenlabs",
+    "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+    "model_id": "eleven_v4",
+    "text": "[amused] Tahun 1325, dua kota Italia perang ribuan pasukan — cuma gara-gara satu ember kayu. [energetic] Bologna kerahkan tiga puluh ribu prajurit buat merebutnya, tapi barisan raksasa itu malah macet di bukit sempit. [deadpan] Sore harinya, pasukan besar itu mundur dengan harga diri hancur. [amused] Sampai sekarang, ember itu masih dipajang di balai kota Modena.",
+    "language_code": "id",
+    "output_format": "mp3_44100_128"
+  },
+  "audio_sha256": "e079d77476a1751d0e974af8331d7bbfada85b92b64f25d725f22c4972b93456",
+  "alignment_sha256": "9b0c51a9edc34f2290bf567494452675116cadb129999d427b04a5e6194e8f1a"
+}
