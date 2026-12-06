@@ -1,0 +1,17 @@
+{
+  "provider": "elevenlabs",
+  "board": "sejarah-nyeleneh",
+  "lang": "id",
+  "voice": "CwhRBWXzGAHq8TQ4Fs17",
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "ELEVENLABS_VOICE_ID"
+  },
+  "tts_model": "eleven_v4",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[amused] Tahun 1325, dua kota Italia perang ribuan pasukan — cuma gara-gara satu ember kayu. [energetic] Bologna kerahkan tiga puluh ribu prajurit buat merebutnya, tapi barisan raksasa itu malah macet di bukit sempit. [deadpan] Sore harinya, pasukan besar itu mundur dengan harga diri hancur. [amused] Sampai sekarang, ember itu masih dipajang di balai kota Modena."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="icon" href="data:," />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #86B9EB;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }
+      canvas#gl {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="24.5" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="24.5" data-track-index="0" data-layout-allow-overflow></canvas>
+      <audio id="pilot-mix" src="audio/pilot-mix.wav" data-start="0" data-duration="24.5" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script type="module">
+      import { createPilotController } from "./assets/pilot-3d.js";
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      let controller = null;
+
+      window.__hf.buildReady.scene = (async () => {
+        controller = await createPilotController({
+          canvas: document.getElementById("gl"),
+        });
+        controller.renderAt(0);
+      })();
+
+      window.addEventListener("hf-seek", (e) => {
+        if (controller) controller.renderAt(e.detail.time);
+      });
+      window.__renderAt = (t) => {
+        if (controller) controller.renderAt(t);
+      };
+      window.__getPerfStats = () => (controller ? controller.getPerfStats() : null);
+    </script>
+  </body>
+</html>
