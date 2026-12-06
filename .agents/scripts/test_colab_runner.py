@@ -579,6 +579,28 @@ class ColabRunnerTests(unittest.TestCase):
             str(captured['remote_cmd']),
         )
 
+    def test_preset_blender_auto_syncs_internal_blender_kit(self) -> None:
+        (self.root / 'productions' / 'ep-3d').mkdir(parents=True)
+        kit_rel = Path('.agents/skills/shortform-production/scripts/blender_kit')
+        (self.root / kit_rel).mkdir(parents=True)
+        parser = colab_runner.build_parser()
+        args = parser.parse_args([
+            'blender', 'ep-3d', '--gpu', 'T4', '--',
+            '-b', '--factory-startup', '-P', 'productions/ep-3d/build.py',
+        ])
+        captured: dict[str, object] = {}
+
+        def _fake_offload(**kwargs: object) -> dict[str, object]:
+            captured.update(kwargs)
+            return {'status': 'ok', 'returncode': 0}
+
+        with mock.patch.object(colab_runner, 'run_offload_job', side_effect=_fake_offload):
+            res = colab_runner._preset_blender(args, self.root)
+
+        self.assertEqual(res['status'], 'ok')
+        self.assertIn(Path('productions/ep-3d'), captured['sync_paths'])
+        self.assertIn(kit_rel, captured['sync_paths'])
+
 
 if __name__ == '__main__':
     unittest.main()

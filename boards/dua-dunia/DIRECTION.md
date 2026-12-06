@@ -2,8 +2,8 @@
 
 - **Board slug:** `dua-dunia`
 - **Status:** `approved` (visual + editorial v1 approved 2026-11-23; editorial v2 accepted 2026-11-24; **editorial v3** approved by user on 2026-11-24)
-- **Last updated:** 2026-11-24
-- **Current revision:** `editorial v3 / visual v1` — provocative everyday/public+social topic mix with 4-check selection litmus test, direct sharp/controversial premise hooks (no format announcement in opening line), flexible 6-phase causal spine with 3 rotating unpredictable outcome archetypes (delayed crossover, honeymoon-to-backfire, bitter trade-off), natural spoken Indonesian storytelling voice, and soft `dua dunia` closing choice CTA. Previous versions preserved under `revisions/1/` (editorial v1) and `revisions/2/` (editorial v2).
+- **Last updated:** 2026-12-06
+- **Current revision:** `editorial v3 / visual v1` — provocative everyday/public+social topic mix with 4-check selection litmus test, direct sharp/controversial premise hooks (no format announcement in opening line), flexible 6-phase causal spine with 3 rotating unpredictable outcome archetypes (delayed crossover, honeymoon-to-backfire, bitter trade-off), natural spoken Indonesian storytelling voice, soft `dua dunia` closing choice CTA, and internal headless Blender 5.2 / procedural Three.js 3D prop authoring (Polyfork MCP sourcing retired 2026-12-06; the 6 locally vendored CC BY 4.0 starter street GLBs remain available with attribution). Previous versions preserved under `revisions/1/` (editorial v1) and `revisions/2/` (editorial v2).
 
 ## Approved Vision & Adaptation Decisions
 

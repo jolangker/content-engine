@@ -13,7 +13,7 @@ See [`AGENTS.md`](AGENTS.md) for the authoritative agent operating rules, and [`
 | `shortform-production` | Creating, continuing, or revising an episode through export, `CONTENT_PACKAGE.md`, and Google Drive upload (`drive_upload`). | [`.agents/skills/shortform-production/SKILL.md`](.agents/skills/shortform-production/SKILL.md) |
 | `board-export` | Exporting a board as a standalone, tool-agnostic creative-direction package under `exports/`. | [`.agents/skills/board-export/SKILL.md`](.agents/skills/board-export/SKILL.md) |
 
-Upstream craft and media skills (`hyperframes*`, `media-use`, `threejs-*`, `scenario-blender-*`, `rea-video`, `polyfork`) are tracked in [`skills-lock.json`](skills-lock.json). Keep those upstream copies unchanged so updates apply cleanly; put project adaptations in `.agents/skills/shortform-production/` or `.agents/skills/shortform-board/`.
+Upstream video and media skills (`hyperframes*`, `media-use`, `rea-video`) are tracked in [`skills-lock.json`](skills-lock.json). Keep those upstream copies unchanged so updates apply cleanly; project-owned 2D/3D craft standards (`threejs.md`, `blender.md`, `blender_kit`, `procedural-kit`) and workflow adaptations live directly in `.agents/skills/shortform-production/` and `.agents/skills/shortform-board/`.
 
 ## Workspace Layout
 
@@ -70,7 +70,7 @@ Every episode snapshots its board's `CONTRACT.json` at `brief` and passes the [q
    - **`@elevenlabs/cli` (fallback)** — second-priority ElevenLabs transport when `ELEVENLABS_API_KEY` is not configured or unavailable (`elevenlabs auth status` to verify login, `elevenlabs auth login` to sign in).
    - **Playwright (optional, required when `craft.dom_lint` is enabled)** — powers `dom_lint.py` headless anti-slop and text read-time checks.
    - **`doppler` CLI** — secret management; provisioned automatically in cloud VMs via [`.agents/environment.json`](.agents/environment.json).
-   - **`rea-video` and `blender` (5.2 LTS, on-demand)** — reference-video decomposition (`video-to-board`) and headless 3D workflows (`scenario-blender-*`); install only when needed via `bash .agents/scripts/install-optional.sh rea-video` or `bash .agents/scripts/install-optional.sh blender` (or `all`).
+   - **`rea-video` and `blender` (5.2 LTS, on-demand)** — reference-video decomposition (`video-to-board`) and headless 3D workflows (`shortform-production/references/blender.md` + `blender_kit`); install only when needed via `bash .agents/scripts/install-optional.sh rea-video` or `bash .agents/scripts/install-optional.sh blender` (or `all`).
 3. **Optional MCP integrations:**
    - **ElevenLabs MCP** — fallback narration transport when neither `ELEVENLABS_API_KEY` nor the CLI is available; single take only ([transport choice](.agents/skills/shortform-production/references/audio.md#choose-the-elevenlabs-transport)).
    - **Web research, Context7, MarkItDown** — claim verification, current library/CLI docs, and document extraction during research.

@@ -1945,6 +1945,9 @@ def _preset_blender(args: argparse.Namespace, root: Path) -> dict[str, object]:
     slug = args.slug
     prod_dir = Path('productions') / slug
     sync_paths = [Path(p) for p in args.sync] if args.sync else [prod_dir]
+    kit_rel = Path('.agents/skills/shortform-production/scripts/blender_kit')
+    if (root / kit_rel).is_dir() and kit_rel not in sync_paths:
+        sync_paths.append(kit_rel)
     pull_paths = list(args.pull) if args.pull else [prod_dir.as_posix()]
     remote_cmd = shlex.join(['blender', *bl_args])
     local_cmd = ['blender', *bl_args]

@@ -6,7 +6,7 @@ Use this branch for visual exploration, new style boards, and visual revisions o
 
 Read HyperFrames' [look guidance](../../hyperframes/references/look.md) for visual-spec precedence and [composition numbers](../../hyperframes/references/spec.md#composition-numbers) for measurable rules. For 2D/2.5D illustrated or mechanical boards, read [procedural mark-making and cutaways](illustration-and-mechanisms.md) to define a physical mark-making hand (tapered strokes, washes, part-anchored hatching, risograph, cut-paper, or 3-layer split housings via [`assets/procedural-kit/mark-making.js`](../assets/procedural-kit/mark-making.js)) and [explainer grammars and motion presets](../../shortform-production/references/motion-and-grammars.md#4-emotion-to-motion-personality-presets-for-boards--episodes) to translate emotional character into concrete timing tokens. Use editable HTML/SVG/Canvas or another suitable local source for static studies. Reuse board-local font files and licenses; keep new required assets with the board.
 
-For a chosen 3D direction, follow [reusable 3D treatment](#define-a-reusable-3d-treatment) below. Use the installed Three.js craft skills for the board's studies.
+For a chosen 3D direction, follow [reusable 3D treatment](#define-a-reusable-3d-treatment) below using the internal [Three.js craft guide](../../shortform-production/references/threejs.md) and [headless Blender 5.2 craft guide](../../shortform-production/references/blender.md).
 
 On a revision, inspect the current visual source, rendered samples, `frame.md`, and latest feedback first; record which aspects are being preserved or reworked. Broader visual replacement follows the user's requested scope. Preserve the approved version as required by [board files](board-files.md#revising-an-approved-board).
 
@@ -24,7 +24,7 @@ Build independent samples that exercise different communication needs appropriat
 
 ## Define a reusable 3D treatment
 
-Use this branch when a selected direction includes 3D or the user requests a 3D revision. Preserve the accepted medium on other board work. Read [Three.js craft integration](../../shortform-production/references/threejs.md#ownership-and-skill-selection) for skill routing, source provenance, and compatibility. Load geometry, materials, or lighting for the actual study; load post-processing when finishing changes the look, and animation when planning poses or reusable movement principles requires it. Technical examples support the board's chosen style rather than prescribing photorealism.
+Use this branch when a selected direction includes 3D or the user requests a 3D revision. Preserve the accepted medium on other board work. Read [Three.js craft](../../shortform-production/references/threejs.md) (and [headless Blender 5.2 craft](../../shortform-production/references/blender.md) when baking custom `.glb` kits or offline renders via `blender_kit`) for deterministic frame seeking, metric grounding, materials, lighting, and asset optimization. Technical examples support the board's chosen style rather than prescribing photorealism.
 
 Record the following decisions where they apply in the body of the board's canonical `frame.md`, using the existing visual-guidance format. Keep recognized visual tokens in their existing frontmatter fields; these decisions do not introduce new HyperFrames YAML keys.
 
@@ -42,7 +42,7 @@ Develop independent static studies that exercise this treatment, including the d
 
 At the existing visual review, inspect silhouette, material separation, shadows/reflections, important contact points, finishing, and annotation clearance at phone scale. Use static start, hold, and end poses when movement direction needs explanation. Where applicable, check these states and their transitions in the motion preview. Record inspected studies and unresolved limits in `DIRECTION.md` alongside the normal review notes.
 
-Before handoff, reconcile the selected treatment in `frame.md`, rendered studies, and recorded visual revision. Link the reusable scene source/assets from that guidance where needed. Productions inherit this accepted treatment under [Three.js production integration](../../shortform-production/references/threejs.md#plan-and-pose-the-scene), then build and verify their own timeline. A draft study stays a proposal until accepted under shortform-board's existing review policy.
+Before handoff, reconcile the selected treatment in `frame.md`, rendered studies, and recorded visual revision. Link the reusable scene source/assets from that guidance where needed. Productions inherit this accepted treatment under [Three.js craft](../../shortform-production/references/threejs.md), then build and verify their own timeline. A draft study stays a proposal until accepted under shortform-board's existing review policy.
 
 ## Review the rendered work
 
