@@ -1,6 +1,6 @@
 /**
- * Reusable scene studies for Lines of Power style-board.html and motion-preview.
- * Uses window.GeoTheaters and window.CartographyKit deterministically.
+ * Reusable scene studies for Lines of Power v2 (Obsidian Elevation + 2.5D Tactical Diorama + Epistemic Telemetry).
+ * Consumed by drafts/v2/style-board.html and drafts/v2/motion-preview/.
  */
 (function (global) {
   'use strict';
@@ -8,7 +8,6 @@
   const K = global.CartographyKit;
   const G = global.GeoTheaters;
 
-  // Organic historical polygon contours (clipped automatically to 1:10m Natural Earth land)
   const POLITIES = {
     ottoman1683: [
       [11.5, 32.4], [18.0, 30.8], [25.5, 31.0], [31.5, 30.2], [34.8, 27.2], [39.2, 21.5],
@@ -57,33 +56,34 @@
     ],
   };
 
-  // Study A: 1511 Strait of Malacca Bottleneck & Maritime Spice Web (1920x1080)
+  // Study A: 1511 Strait of Malacca Bottleneck & Maritime Spice Web (theater-map)
   function renderStudyMalacca(canvas) {
     const W = canvas.width, H = canvas.height;
     const ctx = canvas.getContext('2d');
+    const s = W / 1920;
     const bbox = [94.2, -9.8, 130.5, 8.4];
-    const base = K.getBaseMapCanvas('studyA_v2', W, H, G.malacca_spice, bbox, 'strategic');
+    const base = K.getBaseMapCanvas('studyA_v2_obs', W, H, G.malacca_spice, bbox, 'strategic');
     ctx.drawImage(base.canvas, 0, 0);
 
     K.drawTerritories(ctx, G.malacca_spice, base.proj, [
-      { coords: POLITIES.malacca1511, color: K.PALETTE.steppeTeal, washOpacity: 0.76 },
-      { coords: POLITIES.javaPorts1511, color: K.PALETTE.imperialAmber, washOpacity: 0.72 },
-      { coords: POLITIES.spiceIslands, color: K.PALETTE.dynasticViolet, washOpacity: 0.78 },
+      { coords: POLITIES.malacca1511, color: K.PALETTE.steppeTeal, washOpacity: 0.78 },
+      { coords: POLITIES.javaPorts1511, color: K.PALETTE.imperialAmber, washOpacity: 0.74 },
+      { coords: POLITIES.spiceIslands, color: K.PALETTE.dynasticViolet, washOpacity: 0.80 },
     ], W, H);
-    K.applyRadialVignette(ctx, W, H, 0.36);
+    K.applyRadialVignette(ctx, W, H, 0.34);
 
-    K.drawWaterLabel(ctx, W * 0.16, H * 0.74, 'INDIAN OCEAN', 25, 0.12);
-    K.drawWaterLabel(ctx, W * 0.56, H * 0.31, 'SOUTH CHINA SEA', 22, -0.06);
+    K.drawWaterLabel(ctx, W * 0.16, H * 0.74, 'INDIAN OCEAN', 24, 0.12);
+    K.drawWaterLabel(ctx, W * 0.56, H * 0.29, 'SOUTH CHINA SEA', 22, -0.05);
 
-    // Spice supply route from Maluku -> Java -> Malacca
+    // Spice trade route from Maluku -> Java -> Malacca
     K.drawCampaignArrow(ctx, base.proj, [
       [127.8, -0.8], [120.5, -5.4], [112.7, -6.8], [104.8, -1.2], [102.45, 2.05],
     ], 1.0, { color: K.PALETTE.chronoGold, width: 11 });
 
-    // Portuguese assault arrow across Indian Ocean to Malacca
+    // Portuguese assault vector across Indian Ocean
     K.drawCampaignArrow(ctx, base.proj, [
       [95.2, 3.6], [98.6, 3.4], [101.85, 2.28],
-    ], 1.0, { color: '#F4F5F7', width: 13 });
+    ], 1.0, { color: '#F3F6FA', width: 13 });
 
     const [mx, my] = base.proj.project(102.25, 2.19);
     K.drawTargetRings(ctx, mx, my, 1, 0.2, K.PALETTE.chronoGold);
@@ -92,105 +92,124 @@
     const [tx, ty] = base.proj.project(127.4, 0.78);
     K.drawCityPin(ctx, tx, ty, 'MALUKU SPICE ISLANDS', { align: 'left', darkPill: true });
 
-    // Separated cleanly with zero collision
     const [sx, sy] = base.proj.project(102.4, 5.25);
-    K.drawPolityLabel(ctx, sx, sy, 'SULTANATE OF MALACCA', 23);
+    K.drawPolityLabel(ctx, sx, sy, 'SULTANATE OF MALACCA', 24);
     const [jx, jy] = base.proj.project(110.4, -7.55);
-    K.drawPolityLabel(ctx, jx, jy, 'JAVANESE PORTS', 23);
+    K.drawPolityLabel(ctx, jx, jy, 'JAVANESE PORTS', 24);
 
-    K.drawDiamondEmblem(ctx, W * 0.065, H * 0.53, 25, 'portugal', '#F4F5F7', 'ALBUQUERQUE · 18 SHIPS', 'right');
+    K.drawDiamondEmblem(ctx, W * 0.065, H * 0.53, 25, 'portugal', '#F3F6FA', 'ALBUQUERQUE · 18 SHIPS', 'right');
     K.drawParchmentMedallion(ctx, W * 0.37, H * 0.16, 35, 'ship', { blocked: true });
     K.drawParchmentMedallion(ctx, W * 0.44, H * 0.16, 35, 'coins', { blocked: true });
+
+    // v2 Epistemic Coordinate Stamp (top-right, clear of geography)
+    K.drawEpistemicTag(ctx, W - 48 * s, 44 * s, "MARITIME CHOKE-POINT · 02°11'N 102°15'E", 'MONSOON SPICE BOTTLENECK', {
+      align: 'right',
+    });
 
     K.drawChronometerCanvas(ctx, W, H, '1511');
   }
 
-  // Study B: 1453 Siege of Constantinople — Twin Commander Duel Cards
+  // Study B: 1453 Siege of Constantinople — Smoked-Glass Tactical Wing Bezels (open live battlefield center!)
   function renderStudyDuel1453(canvas, enterProgress) {
     const W = canvas.width, H = canvas.height;
     const ctx = canvas.getContext('2d');
-    const bbox = [19.0, 35.2, 37.2, 44.8];
-    const base = K.getBaseMapCanvas('studyB_v2', W, H, G.aegean_anatolia, bbox, 'strategic');
+    const bbox = [20.5, 36.2, 36.8, 44.5];
+    const base = K.getBaseMapCanvas('studyB_v2_obs', W, H, G.aegean_anatolia, bbox, 'strategic');
     ctx.drawImage(base.canvas, 0, 0);
 
     K.drawTerritories(ctx, G.aegean_anatolia, base.proj, [
-      { coords: POLITIES.ottoman1451_anatolia, color: K.PALETTE.imperialCrimson, washOpacity: 0.76 },
-      { coords: POLITIES.ottoman1451_balkans, color: K.PALETTE.imperialCrimson, washOpacity: 0.76 },
-      { coords: POLITIES.byzantine1453, color: K.PALETTE.dynasticViolet, washOpacity: 0.85 },
+      { coords: POLITIES.ottoman1451_anatolia, color: K.PALETTE.imperialCrimson, washOpacity: 0.78 },
+      { coords: POLITIES.ottoman1451_balkans, color: K.PALETTE.imperialCrimson, washOpacity: 0.78 },
+      { coords: POLITIES.byzantine1453, color: K.PALETTE.dynasticViolet, washOpacity: 0.88 },
       { coords: POLITIES.byzantineMorea, color: K.PALETTE.dynasticViolet, washOpacity: 0.78 },
     ], W, H);
-    K.applyRadialVignette(ctx, W, H, 0.35);
+
+    // Keep live converging pincers & target lock visible in the open 920px center corridor!
+    K.drawCampaignArrow(ctx, base.proj, [
+      [26.4, 41.65], [27.6, 41.38], [28.72, 41.06],
+    ], 1.0, { color: K.PALETTE.chronoGold, width: 12 });
+    K.drawCampaignArrow(ctx, base.proj, [
+      [30.3, 40.25], [29.65, 40.78], [29.15, 41.02],
+    ], 1.0, { color: '#F3F6FA', width: 11 });
+
+    const [bx, by] = base.proj.project(28.97, 41.01);
+    K.drawTargetRings(ctx, bx, by, 1.0, 0.25, K.PALETTE.chronoGold);
+    K.drawCityPin(ctx, bx, by - 92 * (W / 1920), 'CONSTANTINOPLE · 1453', { darkPill: true, align: 'right' });
+
+    K.applyRadialVignette(ctx, W, H, 0.30);
 
     K.drawDuelOverlay(ctx, W, H, {
-      topColor: '#781722',
-      midColor: '#2B1014',
+      accentColor: K.PALETTE.imperialCrimson,
+      roleLabel: 'OTTOMAN SIEGE COMMAND',
       emblem: 'crescent',
       emblemBg: '#8E1B28',
       commanderId: 'mehmed2',
-      name: 'Mehmed II',
+      name: 'Sultan Mehmed II',
+      subtitle: 'Anatolian & Rumelian Field Army',
       troops: '≈ 60 000 – 80 000',
+      sourceNote: '[EST. · MODERN SCHOLARLY RANGE]',
     }, {
-      topColor: '#5B1E6E',
-      midColor: '#22112B',
+      accentColor: K.PALETTE.dynasticViolet,
+      roleLabel: 'IMPERIAL GARRISON',
       emblem: 'cross-byz',
       emblemBg: '#6B2480',
       commanderId: 'constantine11',
       name: 'Constantine XI',
+      subtitle: 'Byzantine & Genoese Defenders',
       troops: '≈ 7 000 – 8 000',
-    }, enterProgress == null ? 1.0 : enterProgress);
+      sourceNote: '[EST. · CHRONICLE / MODERN CONSENSUS]',
+    }, enterProgress == null ? 1.0 : enterProgress, {
+      showForceBar: true,
+      leftRatio: 0.90,
+      ratioLabel: 'FORCE RATIO · ≈ 10 : 1 NUMERICAL ADVANTAGE',
+    });
 
     K.drawChronometerCanvas(ctx, W, H, '1453');
   }
 
-  // Study C: Tactical Satellite Zoom — 22 Apr 1453 Golden Horn Overland Ship Portage
+  // Study C: Elevated 2.5D/3D Tactical Diorama — 22 Apr 1453 Golden Horn Overland Ship Portage
   function renderStudyGoldenHorn(canvas, opts) {
     const o = opts || {};
     const W = canvas.width, H = canvas.height;
     const ctx = canvas.getContext('2d');
     const bbox = [28.918, 40.990, 29.058, 41.066];
-    const base = K.getBaseMapCanvas('studyC', W, H, G.golden_horn_1453, bbox, 'tactical');
+    const base = K.getBaseMapCanvas('studyC_v2_obs', W, H, G.golden_horn_1453, bbox, 'tactical');
     ctx.drawImage(base.canvas, 0, 0);
-    K.applyRadialVignette(ctx, W, H, 0.38);
+    K.applyRadialVignette(ctx, W, H, 0.34);
 
     const proj = base.proj;
     const s = W / 1920;
 
-    // Theodosian Land Walls
-    const wallPts = [
-      [28.925, 40.992], [28.932, 41.018], [28.939, 41.040],
-    ].map(([lon, lat]) => proj.project(lon, lat));
-    ctx.save();
-    ctx.strokeStyle = '#E53935';
-    ctx.lineWidth = 6 * s;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    wallPts.forEach(([x, y], idx) => (idx ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
-    ctx.stroke();
-    ctx.strokeStyle = '#F4EFE0';
-    ctx.lineWidth = 2.2 * s;
-    ctx.setLineDash([8 * s, 6 * s]);
-    ctx.stroke();
-    ctx.restore();
+    // 1. Extruded 2.5D Theodosian Triple Land Walls + Bastion Towers casting SE shadows
+    K.drawFortressWall(ctx, proj, [
+      [28.924, 40.992], [28.931, 41.016], [28.939, 41.039],
+    ], { accent: K.PALETTE.imperialCrimson, towerStep: 4 });
 
-    // Iron Harbor Chain blocking mouth of Golden Horn
+    // Genoese Galata fortified perimeter along north bank
+    K.drawFortressWall(ctx, proj, [
+      [28.969, 41.024], [28.976, 41.027], [28.983, 41.025],
+    ], { accent: '#7D6A44', towerStep: 7 });
+
+    // 2. Iron Harbor Chain blocking the mouth of the Golden Horn
     const [cx0, cy0] = proj.project(28.984, 41.016);
     const [cx1, cy1] = proj.project(28.985, 41.024);
     ctx.save();
-    ctx.strokeStyle = '#ECC138';
+    // Water cast shadow under floating chain boom
+    ctx.strokeStyle = 'rgba(0,0,0,0.65)';
+    ctx.lineWidth = 7 * s;
+    ctx.beginPath(); ctx.moveTo(cx0 + 4 * s, cy0 + 4 * s); ctx.lineTo(cx1 + 4 * s, cy1 + 4 * s); ctx.stroke();
+    ctx.strokeStyle = K.PALETTE.chronoGold;
     ctx.lineWidth = 5 * s;
     ctx.setLineDash([7 * s, 5 * s]);
-    ctx.beginPath();
-    ctx.moveTo(cx0, cy0);
-    ctx.lineTo(cx1, cy1);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(cx1, cy1); ctx.stroke();
     ctx.restore();
 
     const chainProgress = o.chainBlock == null ? 1 : o.chainBlock;
     if (chainProgress > 0.02) {
       const mx = (cx0 + cx1) * 0.5 + 48 * s;
-      const my = (cy0 + cy1) * 0.5 + 16 * s;
+      const my = (cy0 + cy1) * 0.5 + 14 * s;
       const slamScale = o.slam ? K.lerp(1.72, 1.0, K.easeOutExpo(chainProgress)) : K.springSnap(chainProgress, 0.8, 14);
-      K.drawParchmentMedallion(ctx, mx, my, 30, 'chain', {
+      K.drawParchmentMedallion(ctx, mx, my, 29, 'chain', {
         blocked: true,
         blockProgress: chainProgress,
         scale: slamScale,
@@ -200,6 +219,7 @@
       }
     }
 
+    // 3. Elevated 2.5D Ottoman Galley Portage Convoy across Galata Hill
     const routeProgress = o.portageProgress == null ? 1 : o.portageProgress;
     K.drawPortageConvoy(ctx, proj, [
       [29.004, 41.035], [28.994, 41.041], [28.980, 41.042], [28.967, 41.036], [28.959, 41.031],
@@ -210,51 +230,71 @@
       K.drawTargetRings(ctx, tx, ty, (routeProgress - 0.65) / 0.35, o.pulsePhase || 0.25, K.PALETTE.chronoGold);
     }
 
-    const [kx, ky] = proj.project(28.958, 41.011);
-    K.drawPolityLabel(ctx, kx, ky, 'CONSTANTINOPLE', 30);
-    const [gx, gy] = proj.project(28.980, 41.031);
+    // 4. Floating 3D Brass Spatial Leader Pins rising off terrain (Direction C craft upgrade!)
+    const [wx, wy] = proj.project(28.932, 41.018);
+    K.drawSpatialPin(ctx, wx, wy, 'THEODOSIAN WALLS', '5.7 KM TRIPLE WALLS', {
+      side: 'right',
+      stemHeight: 68,
+      accent: K.PALETTE.imperialCrimson,
+      alpha: 0.96,
+    });
+
     if (routeProgress > 0.18) {
       const shipCount = o.animateCount ? Math.max(8, Math.round(70 * K.easeOutExpo(K.clamp((routeProgress - 0.12) / 0.82, 0, 1)))) : 70;
-      K.drawCityPin(ctx, gx, gy, `GALATA HILL · ${shipCount} SHIPS`, {
-        darkPill: true,
-        alpha: K.clamp((routeProgress - 0.18) / 0.22, 0, 1),
+      const [gx, gy] = proj.project(28.983, 41.044);
+      K.drawSpatialPin(ctx, gx, gy, `GALATA RIDGE · ${shipCount} SHIPS`, 'OVERLAND TIMBER PORTAGE', {
+        side: 'right',
+        stemHeight: 60,
+        accent: K.PALETTE.chronoGold,
+        alpha: K.clamp((routeProgress - 0.18) / 0.24, 0, 1),
       });
     }
 
-    const [bx, by] = proj.project(29.004, 41.015);
-    K.drawWaterLabel(ctx, bx, by, 'BOSPHORUS', 22, -1.12);
+    const [kx, ky] = proj.project(28.957, 41.011);
+    K.drawPolityLabel(ctx, kx, ky, 'CONSTANTINOPLE', 32);
+
+    const [bx, by] = proj.project(29.006, 41.015);
+    K.drawWaterLabel(ctx, bx, by, 'BOSPHORUS', 21, -1.12);
     const [mx, my] = proj.project(28.972, 40.994);
-    K.drawWaterLabel(ctx, mx, my, 'SEA OF MARMARA', 21, 0);
+    K.drawWaterLabel(ctx, mx, my, 'SEA OF MARMARA', 20, 0);
+
+    // Top-right 2.5D tactical elevation telemetry tag (optional screen-space override in motion preview)
+    if (!o.skipTopTag) {
+      K.drawEpistemicTag(ctx, W - 48 * s, 40 * s, '2.5D TACTICAL DIORAMA · CONTOUR 20M', 'GOLDEN HORN BYPASS', {
+        align: 'right',
+      });
+    }
 
     if (!o.skipChrome) {
-      K.drawLocatorMiniMap(ctx, W, H, G.aegean_anatolia, [22.0, 37.5, 34.0, 43.2], bbox);
+      K.drawLocatorMiniMap(ctx, W, H, G.aegean_anatolia, [22.0, 37.5, 34.0, 43.2], bbox, "LOCATOR · 41°01'N 28°58'E");
       K.drawChronometerCanvas(ctx, W, H, '22 APR 1453');
     }
   }
 
-  // Study D: 218 BC Hannibal's Alpine Crossing & 1-2-3 Causal Synthesis
+  // Study D: 218 BC Hannibal's Alpine Crossing & 1-2-3 Causal Synthesis (macro-map)
   function renderStudyHannibal(canvas) {
     const W = canvas.width, H = canvas.height;
     const ctx = canvas.getContext('2d');
+    const s = W / 1920;
     const bbox = [-9.5, 32.2, 19.0, 47.4];
-    const base = K.getBaseMapCanvas('studyD_v2', W, H, G.punic_w_med, bbox, 'strategic');
+    const base = K.getBaseMapCanvas('studyD_v2_obs', W, H, G.punic_w_med, bbox, 'strategic');
     ctx.drawImage(base.canvas, 0, 0);
 
     K.drawTerritories(ctx, G.punic_w_med, base.proj, [
-      { coords: POLITIES.carthage218, color: K.PALETTE.dynasticViolet, washOpacity: 0.75 },
-      { coords: POLITIES.carthageAfrica, color: K.PALETTE.dynasticViolet, washOpacity: 0.75 },
-      { coords: POLITIES.rome218, color: K.PALETTE.imperialCrimson, washOpacity: 0.76 },
+      { coords: POLITIES.carthage218, color: K.PALETTE.dynasticViolet, washOpacity: 0.78 },
+      { coords: POLITIES.carthageAfrica, color: K.PALETTE.dynasticViolet, washOpacity: 0.78 },
+      { coords: POLITIES.rome218, color: K.PALETTE.imperialCrimson, washOpacity: 0.78 },
     ], W, H);
-    K.applyRadialVignette(ctx, W, H, 0.35);
+    K.applyRadialVignette(ctx, W, H, 0.34);
 
-    K.drawWaterLabel(ctx, W * 0.44, H * 0.62, 'MEDITERRANEAN SEA', 24, 0.05);
+    K.drawWaterLabel(ctx, W * 0.44, H * 0.62, 'MEDITERRANEAN SEA', 23, 0.05);
 
     K.drawCampaignArrow(ctx, base.proj, [
       [-0.98, 37.6], [0.8, 41.2], [4.8, 43.8], [6.9, 45.1], [9.2, 45.0], [11.6, 43.5],
     ], 1.0, { color: K.PALETTE.chronoGold, width: 12 });
 
     const [hx, hy] = base.proj.project(6.9, 45.15);
-    K.drawDiamondEmblem(ctx, hx, hy, 25, 'crescent', '#6B2480', 'HANNIBAL', 'left');
+    K.drawDiamondEmblem(ctx, hx, hy, 25, 'crescent', '#6B2480', 'HANNIBAL · ALPS CROSSING', 'left');
 
     const [rx, ry] = base.proj.project(12.5, 41.9);
     K.drawTargetRings(ctx, rx, ry, 1, 0.15, K.PALETTE.chronoGold);
@@ -264,6 +304,11 @@
     K.drawPolityLabel(ctx, ix, iy, 'CARTHAGE', 28);
     const [itx, ity] = base.proj.project(14.9, 41.2);
     K.drawPolityLabel(ctx, itx, ity, 'ROMAN REPUBLIC', 24);
+
+    // Epistemic source note top-right
+    K.drawEpistemicTag(ctx, W - 48 * s, 44 * s, '[EST. · POLYBIUS / LIVY RANGE]', '≈ 20 000 – 26 000 REACHED ITALY', {
+      align: 'right',
+    });
 
     const my = H * 0.80;
     [
@@ -277,36 +322,34 @@
     K.drawChronometerCanvas(ctx, W, H, '218 BC');
   }
 
-  // YouTube 16:9 Browse-Contrast Thumbnail Study (#102846 ocean + unclipped bold white arrows + Bellini oil portrait)
+  // YouTube 16:9 Browse-Contrast Thumbnail Study v2 (Barlow Condensed 800 + Prussian Navy + Bellini Oil)
   function renderThumbnailStudy(canvas) {
     const W = canvas.width, H = canvas.height;
     const ctx = canvas.getContext('2d');
+    const s = W / 1920;
     const bbox = [13.0, 30.0, 48.0, 49.0];
-    const base = K.getBaseMapCanvas('thumb1453_v2', W, H, G.ottoman_macro, bbox, 'thumbnail');
+    const base = K.getBaseMapCanvas('thumb1453_v2_obs', W, H, G.ottoman_macro, bbox, 'thumbnail');
     ctx.drawImage(base.canvas, 0, 0);
 
     K.drawTerritories(ctx, G.ottoman_macro, base.proj, [
-      { coords: POLITIES.ottoman1683, color: '#D92B3A', washOpacity: 0.88, borderWidth: 3.4 },
+      { coords: POLITIES.ottoman1683, color: '#D62C3C', washOpacity: 0.88, borderWidth: 3.4 },
       { coords: POLITIES.ottoman1299, color: '#7A111B', washOpacity: 0.95, borderWidth: 3.0 },
     ], W, H);
-    K.applyRadialVignette(ctx, W, H, 0.42);
+    K.applyRadialVignette(ctx, W, H, 0.40);
 
-    // All bold white expansion arrows land cleanly above the bottom-left headline
     K.drawCampaignArrow(ctx, base.proj, [[29.6, 40.3], [24.2, 43.2], [19.4, 46.2]], 1.0, {
       color: '#FFFFFF', width: 22, headLength: 48, headWidth: 32, casingWidth: 3.8,
     });
     K.drawCampaignArrow(ctx, base.proj, [[30.1, 39.8], [33.8, 38.2], [36.2, 36.6]], 1.0, {
       color: '#FFFFFF', width: 20, headLength: 44, headWidth: 30, casingWidth: 3.8,
     });
-    K.drawCampaignArrow(ctx, base.proj, [[29.2, 40.0], [25.2, 38.8], [20.8, 38.4]], 1.0, {
+    K.drawCampaignArrow(ctx, base.proj, [[29.2, 40.3], [25.6, 39.6], [21.6, 39.8]], 1.0, {
       color: '#FFFFFF', width: 18, headLength: 42, headWidth: 28, casingWidth: 3.6,
     });
 
     const [dx, dy] = base.proj.project(28.97, 41.01);
     K.drawDiamondEmblem(ctx, dx, dy, 40, 'crescent', '#8E1B28', null);
 
-    // Right-third classical museum oil portrait of Mehmed II looking toward the map
-    const s = W / 1920;
     const rGrad = ctx.createLinearGradient(W * 0.54, 0, W, 0);
     rGrad.addColorStop(0, 'rgba(10, 22, 42, 0)');
     rGrad.addColorStop(0.38, 'rgba(10, 22, 42, 0.72)');
@@ -319,39 +362,40 @@
       const ph = H * 0.98;
       const pw = ph * (oilImg.naturalWidth / oilImg.naturalHeight);
       ctx.save();
-      ctx.shadowColor = 'rgba(0,0,0,0.75)';
+      ctx.shadowColor = 'rgba(0,0,0,0.78)';
       ctx.shadowBlur = 36 * s;
       ctx.drawImage(oilImg, W - pw + 26 * s, H - ph + 8 * s, pw, ph);
       ctx.restore();
-    } else {
-      ctx.save();
-      ctx.translate(W * 0.82, H * 0.54);
-      ctx.scale(-1, 1);
-      K.drawCommanderBust(ctx, 0, 0, 760 * s, 'mehmed2');
-      ctx.restore();
     }
 
-    // Bottom dark scrim behind 2-line YouTube headline
-    const bGrad = ctx.createLinearGradient(0, H * 0.66, 0, H);
+    const bGrad = ctx.createLinearGradient(0, H * 0.58, 0, H);
     bGrad.addColorStop(0, 'rgba(6, 12, 22, 0)');
-    bGrad.addColorStop(1, 'rgba(6, 12, 22, 0.78)');
+    bGrad.addColorStop(1, 'rgba(6, 12, 22, 0.86)');
     ctx.fillStyle = bGrad;
-    ctx.fillRect(0, H * 0.66, W, H * 0.34);
+    ctx.fillRect(0, H * 0.58, W, H * 0.42);
 
     ctx.save();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
+
+    // Crisp gold editorial top accent + year stamp (well clear of arrows)
+    ctx.fillStyle = K.PALETTE.chronoGold;
+    ctx.fillRect(64 * s, H - 284 * s, 90 * s, 6 * s);
+    ctx.font = `700 ${Math.round(28 * s)}px "JetBrains Mono", monospace`;
+    ctx.fillStyle = K.PALETTE.chronoGold;
+    ctx.fillText('1453 · CONSTANTINOPLE', 170 * s, H - 273 * s);
+
     ctx.shadowColor = 'rgba(0,0,0,0.95)';
     ctx.shadowBlur = 24 * s;
     ctx.shadowOffsetY = 6 * s;
 
-    ctx.font = `900 ${Math.round(92 * s)}px "Montserrat", sans-serif`;
+    ctx.font = `800 ${Math.round(118 * s)}px "Barlow Condensed", sans-serif`;
     ctx.fillStyle = '#FFFFFF';
-    ctx.fillText('HOW ONE SIEGE', 64 * s, H - 156 * s);
+    ctx.fillText('HOW ONE SIEGE', 64 * s, H - 152 * s);
 
-    ctx.font = `900 ${Math.round(104 * s)}px "Montserrat", sans-serif`;
-    ctx.fillStyle = '#F5B81D';
-    ctx.fillText('REDREW THE MAP?', 64 * s, H - 50 * s);
+    ctx.font = `800 ${Math.round(130 * s)}px "Barlow Condensed", sans-serif`;
+    ctx.fillStyle = '#F2BC2B';
+    ctx.fillText('REDREW THE MAP?', 64 * s, H - 36 * s);
     ctx.restore();
   }
 

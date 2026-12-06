@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lines of Power — Style Board (Draft v1)</title>
+<style>
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/fonts/Montserrat-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Montserrat";
+    src: url("assets/fonts/Montserrat-Italic-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("assets/fonts/Newsreader-Italic.ttf") format("truetype");
+    font-weight: 400;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("assets/fonts/Newsreader.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1680px;
+    background: #0A0D12;
+    color: #F0F2F5;
+    font-family: "Montserrat", sans-serif;
+    padding: 52px 56px 60px;
+    line-height: 1.45;
+  }
+
+  .masthead {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 36px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(240, 242, 245, 0.14);
+    align-items: end;
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #ECC138;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    color: #F0F2F5;
+  }
+  h1 span { color: #ECC138; font-style: italic; }
+  .subtitle {
+    margin-top: 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #B4BAC3;
+    max-width: 820px;
+  }
+  .meta-box {
+    background: #12161D;
+    border: 1px solid rgba(240, 242, 245, 0.14);
+    border-radius: 12px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    font-size: 13px;
+  }
+  .meta-box b {
+    display: block;
+    color: #ECC138;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .meta-box span { color: #E4E8EE; font-weight: 600; }
+
+  .section { margin-top: 38px; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+  }
+  .section-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #F0F2F5;
+  }
+  .section-head p {
+    font-size: 13px;
+    color: #9AA2AE;
+  }
+
+  /* Palette strip */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 10px;
+  }
+  .swatch {
+    background: #12161D;
+    border: 1px solid rgba(240, 242, 245, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .swatch-chip { height: 58px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .swatch-info { padding: 9px 10px; }
+  .swatch-name { font-size: 11px; font-weight: 700; color: #F0F2F5; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .swatch-hex { font-size: 11px; font-weight: 600; color: #9AA2AE; font-variant-numeric: tabular-nums; }
+
+  /* Type & Primitives 2-col */
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px;
+  }
+  .panel {
+    background: #11151C;
+    border: 1px solid rgba(240, 242, 245, 0.12);
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .type-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(240, 242, 245, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .type-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .type-item:first-child { padding-top: 0; }
+  .type-meta { font-size: 12px; color: #9AA2AE; text-align: right; min-width: 215px; }
+  .type-meta strong { display: block; color: #ECC138; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  .sample-chrono {
+    display: inline-block;
+    background: #121417;
+    border: 1.5px solid rgba(240,242,245,0.26);
+    border-radius: 999px;
+    padding: 6px 28px;
+    font-weight: 800;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    color: #ECC138;
+  }
+  .sample-polity {
+    font-weight: 800;
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+    color: #F0F2F5;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+  }
+  .sample-stat {
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: -0.02em;
+    color: #EFD98A;
+  }
+  .sample-water {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: 24px;
+    letter-spacing: 0.28em;
+    color: rgba(216, 226, 240, 0.62);
+  }
+
+  /* Studies 2x2 grid */
+  .studies-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .study-card {
+    background: #11151C;
+    border: 1px solid rgba(240, 242, 245, 0.14);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .study-canvas-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0C0F14;
+    position: relative;
+  }
+  .study-canvas-wrap canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .study-caption {
+    padding: 14px 18px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-top: 1px solid rgba(240, 242, 245, 0.1);
+  }
+  .study-caption b { font-size: 14px; font-weight: 800; color: #F0F2F5; }
+  .study-caption em { font-style: normal; color: #ECC138; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+  .study-caption p { font-size: 12.5px; color: #9AA2AE; margin-top: 4px; }
+
+  /* Bottom row: Thumbnail + 3-pose motion strip */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px;
+  }
+  .poses-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .pose-box {
+    background: #0C0F14;
+    border: 1px solid rgba(240, 242, 245, 0.14);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .pose-box canvas { width: 100%; aspect-ratio: 16 / 9; display: block; }
+  .pose-label { padding: 8px 10px; font-size: 11.5px; color: #B4BAC3; border-top: 1px solid rgba(255,255,255,0.08); }
+  .pose-label strong { color: #ECC138; display: block; font-size: 11px; }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Reusable Creative Board · Draft v1 · Global English Map-History Documentary</div>
+      <h1>LINES OF <span>POWER</span></h1>
+      <p class="subtitle">
+        Shaded-relief command-room cartography for 10–22.5 minute horizontal (<code>1920×1080 @ 30fps</code>) geopolitical &amp; military-history explainers.
+        Clean English-labeled visual master with zero burned-in spoken captions, explicit uncertainty ranges on debated historical estimates, and a six-act causal arc.
+      </p>
+    </div>
+    <div class="meta-box">
+      <div><b>Slug &amp; State</b><span>lines-of-power · draft (v1)</span></div>
+      <div><b>Delivery Format</b><span>1920 × 1080 (16:9) · 30 fps · 1.0×</span></div>
+      <div><b>Episode Window</b><span>600–1,350 s (10–22.5 min) · 60–130 scenes</span></div>
+      <div><b>Narration &amp; Master</b><span>English (2.3–2.55 wps) · Sidecar .srt/.vtt</span></div>
+    </div>
+  </header>
+
+  <!-- 1. Palette -->
+  <section class="section">
+    <div class="section-head">
+      <h2>1. Measured Cartographic &amp; Faction Palette</h2>
+      <p>Neutral slate relief and matte obsidian water keep up to four semi-transparent empire washes simultaneously legible.</p>
+    </div>
+    <div class="palette-grid" id="palette-grid"></div>
+  </section>
+
+  <!-- 2. Typography & Primitives -->
+  <section class="section">
+    <div class="spec-row">
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:14px">
+          <h2>2. Typography Hierarchy (SIL OFL)</h2>
+          <p>Montserrat Variable + Newsreader Italic</p>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-chrono">1453</span></div>
+          <div class="type-meta"><strong>Chronometer Pill (data-board-chrome)</strong>Montserrat 800 · 38px · -0.03em · #ECC138</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-polity">OTTOMAN EMPIRE</span></div>
+          <div class="type-meta"><strong>Polity &amp; Leader Ribbon</strong>Montserrat 800 Italic · 26–46px · +0.06em</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-stat">≈ 60 000 – 80 000</span></div>
+          <div class="type-meta"><strong>Duel Force &amp; Disputed Range</strong>Montserrat 800 · 44px · Thin-space thousands</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-water">AEGEAN SEA</span></div>
+          <div class="type-meta"><strong>Hydrographic Water Label</strong>Newsreader Italic · 24px · +0.28em · 42% alpha</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:12px">
+          <h2>3. Tactile Map Primitives</h2>
+          <p>Heraldic diamonds, blockade medallions &amp; tapered splines</p>
+        </div>
+        <canvas id="primitives-canvas" width="1360" height="580" style="width:100%;height:auto;border-radius:10px;background:#0C0F14;border:1px solid rgba(255,255,255,0.08)"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Independent Sample Compositions -->
+  <section class="section">
+    <div class="section-head">
+      <h2>4. Independent 16:9 Sample Studies (Illustrative Copy Across Distinct Theaters)</h2>
+      <p>Independent studies demonstrating reusable stage modes across Southeast Asia, Anatolia/Bosphorus, and the Western Mediterranean—not a single episode sequence.</p>
+    </div>
+    <div class="studies-grid">
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-a" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study A · Geographic Bottleneck &amp; Trade Web</b>
+            <p>Natural Earth 1:10m relief, translucent territory washes, blocked transit medallions, and converging maritime splines.</p>
+          </div>
+          <em>theater-map · 1511</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-b" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study B · Asymmetric Force Comparison</b>
+            <p>Twin gold-bordered Commander Duel Cards over dimmed theater relief with crossed blades and scholarly troop ranges.</p>
+          </div>
+          <em>duel-overlay · 1453</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-c" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study C · Tactical Satellite Close-Up &amp; Locator</b>
+            <p>Olive-earth satellite relief of the Golden Horn harbor chain, overland 70-ship Galata portage, and bottom-left mini-map.</p>
+          </div>
+          <em>tactical-zoom · 1453</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-d" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study D · Campaign Spline &amp; 1–2–3 Synthesis</b>
+            <p>Alpine crossing spline, 45° leader ribbon token, and Act VI numbered causal synthesis medallions above the chronometer.</p>
+          </div>
+          <em>macro-map · 218 BC</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Thumbnail + Motion Poses -->
+  <section class="section">
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:12px">
+          <h2>5. YouTube 16:9 Browse Thumbnail</h2>
+          <p>Prussian navy #102846 browse contrast (exports/thumbnail.png only)</p>
+        </div>
+        <canvas id="thumb-study" width="1920" height="1080" style="width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border:1px solid rgba(255,255,255,0.14)"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:6px">
+          <h2>6. Motion Vocabulary (Pilot Hook &amp; Portage Sequence)</h2>
+          <p>Camera holds while borders/splines actuate; logarithmic zoom bridges macro to tactical scale.</p>
+        </div>
+        <div class="poses-row">
+          <div class="pose-box">
+            <canvas id="pose-1" width="960" height="540"></canvas>
+            <div class="pose-label"><strong>Pose 1 · t = 0.2 s (Peak Paradox)</strong>1683 three-continent extent already live on Frame 0; immediate border pulse.</div>
+          </div>
+          <div class="pose-box">
+            <canvas id="pose-2" width="960" height="540"></canvas>
+            <div class="pose-label"><strong>Pose 2 · t = 4.2 s (Baseline Rollback)</strong>Chronometer rolls back to 1299 tiny Anatolian frontier beside Constantinople.</div>
+          </div>
+          <div class="pose-box">
+            <canvas id="pose-3" width="960" height="540"></canvas>
+            <div class="pose-label"><strong>Pose 3 · t = 18.5 s (Tactical Portage)</strong>Centreline-grown Galata spline hauls 70 ships past blocked Golden Horn chain.</div>
+          </div>
+        </div>
+        <p style="margin-top:14px;font-size:12.5px;color:#9AA2AE">
+          <b>Audio contract:</b> Calm British/global documentary voiceover (George, <code>eleven_v4</code>) at 2.3–2.55 wps over a -20 dB historical drone bed and sparse cartographic cues (era drum, parchment route sweep, duel chime). All historical numbers on this sheet are illustrative until verified per episode in <code>SOURCES.md</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/map-kit/geo-theaters.js"></script>
+  <script src="assets/map-kit/cartography-kit.js"></script>
+  <script src="assets/map-kit/board-studies.js"></script>
+  <script>
+    const SWATCHES = [
+      ['Obsidian Sea', '#0C0F14'],
+      ['Coastal Shelf', '#131820'],
+      ['Relief Mid', '#5C5F63'],
+      ['Relief Shadow', '#35373A'],
+      ['Frontier White', '#F0F2F5'],
+      ['Chrono Gold', '#ECC138'],
+      ['Parchment', '#EBE2CC'],
+      ['Crimson Wash', '#C83443'],
+      ['Amber Wash', '#C5862D'],
+      ['Cobalt Wash', '#4072C0'],
+      ['Violet Wash', '#834DA7'],
+      ['Thumb Navy', '#102846'],
+    ];
+    const grid = document.getElementById('palette-grid');
+    SWATCHES.forEach(([name, hex]) => {
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.innerHTML = `<div class="swatch-chip" style="background:${hex}"></div><div class="swatch-info"><span class="swatch-name">${name}</span><span class="swatch-hex">${hex}</span></div>`;
+      grid.appendChild(el);
+    });
+
+    function loadImg(src) {
+      return new Promise((resolve) => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+    }
+
+    async function renderAll() {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const [mehmed2, constantine11, mehmedOil] = await Promise.all([
+        loadImg('assets/portraits/mehmed-duel.png'),
+        loadImg('assets/portraits/constantine-duel.png'),
+        loadImg('assets/portraits/mehmed-oil.png'),
+      ]);
+      window.PortraitImages = { mehmed2, constantine11, mehmedOil };
+
+      const K = window.CartographyKit;
+      const G = window.GeoTheaters;
+      const S = window.BoardStudies;
+
+      // Primitives showcase canvas
+      const pc = document.getElementById('primitives-canvas');
+      const pctx = pc.getContext('2d');
+      pctx.fillStyle = '#0C0F14';
+      pctx.fillRect(0, 0, pc.width, pc.height);
+      K.drawDiamondEmblem(pctx, 130, 120, 44, 'crescent', '#8E1B28', 'MEHMED II', 'right');
+      K.drawDiamondEmblem(pctx, 560, 120, 44, 'cross-byz', '#6B2480', 'CONSTANTINE XI', 'right');
+      K.drawParchmentMedallion(pctx, 160, 330, 56, 'ship', { blocked: true });
+      K.drawParchmentMedallion(pctx, 350, 330, 56, 'coins', { blocked: true });
+      K.drawParchmentMedallion(pctx, 560, 330, 56, 'cannon', { goldRim: true, number: 1 });
+      K.drawParchmentMedallion(pctx, 740, 330, 56, 'alliance', { goldRim: true, number: 2 });
+
+      const fakeProj = { width: 1920, height: 1080, project: (x, y) => [x, y] };
+      K.drawCampaignArrow(pctx, fakeProj, [[890, 420], [1030, 290], [1220, 210]], 1.0, { color: '#ECC138', width: 16 });
+      K.drawTargetRings(pctx, 1245, 198, 1.0, 0.2, '#ECC138');
+      pctx.fillStyle = '#9AA2AE';
+      pctx.font = '600 20px "Montserrat", sans-serif';
+      pctx.fillText('Blockade Strikes', 128, 445);
+      pctx.fillText('Synthesis 1–2–3', 538, 445);
+      pctx.fillText('Centreline Spline + Target Lock', 905, 445);
+
+      // 4 Independent Studies + Thumbnail
+      S.renderStudyMalacca(document.getElementById('study-a'));
+      S.renderStudyDuel1453(document.getElementById('study-b'));
+      S.renderStudyGoldenHorn(document.getElementById('study-c'));
+      S.renderStudyHannibal(document.getElementById('study-d'));
+      S.renderThumbnailStudy(document.getElementById('thumb-study'));
+
+      // 3 Motion Poses
+      const p1 = document.getElementById('pose-1');
+      const c1 = p1.getContext('2d');
+      const b1 = K.getBaseMapCanvas('pose1', p1.width, p1.height, G.ottoman_macro, [2.0, 22.0, 54.0, 50.0], 'strategic');
+      c1.drawImage(b1.canvas, 0, 0);
+      K.drawTerritories(c1, G.ottoman_macro, b1.proj, [{ coords: S.POLITIES.ottoman1683, color: K.PALETTE.imperialCrimson, washOpacity: 0.78 }], p1.width, p1.height);
+      K.drawPolityLabel(c1, p1.width * 0.52, p1.height * 0.52, 'OTTOMAN EMPIRE', 34);
+      K.drawChronometerCanvas(c1, p1.width, p1.height, '1683');
+
+      const p2 = document.getElementById('pose-2');
+      const c2 = p2.getContext('2d');
+      const b2 = K.getBaseMapCanvas('pose2', p2.width, p2.height, G.aegean_anatolia, [22.0, 36.5, 35.5, 43.8], 'strategic');
+      c2.drawImage(b2.canvas, 0, 0);
+      K.drawTerritories(c2, G.aegean_anatolia, b2.proj, [
+        { coords: S.POLITIES.ottoman1299, color: K.PALETTE.imperialCrimson, washOpacity: 0.85 },
+        { coords: S.POLITIES.byzantine1453, color: K.PALETTE.dynasticViolet, washOpacity: 0.85 },
+      ], p2.width, p2.height);
+      const [bx, by] = b2.proj.project(28.97, 41.01);
+      K.drawCityPin(c2, bx, by, 'CONSTANTINOPLE', { align: 'left' });
+      const [ox, oy] = b2.proj.project(29.9, 40.1);
+      K.drawPolityLabel(c2, ox, oy + 26, 'OSMAN · 1299', 24);
+      K.drawChronometerCanvas(c2, p2.width, p2.height, '1299');
+
+      S.renderStudyGoldenHorn(document.getElementById('pose-3'), { portageProgress: 0.86, chainBlock: 1.0 });
+
+      window.__boardRendered = true;
+    }
+    renderAll();
+  </script>
+</body>
+</html>

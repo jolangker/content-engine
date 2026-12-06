@@ -1,14 +1,12 @@
-"""Build the dramatic 25.0s 48 kHz stereo audio mix for lines-of-power motion-preview (v2).
+"""Build the dramatic 25.0s 48 kHz stereo audio mix for lines-of-power motion-preview (v2 · Fish Audio Documentary UK).
 
 Combines:
-1. Verified single-take George (`eleven_v4`) documentary voiceover (`0 dB` lead).
+1. Verified single-take Fish Audio `Documentary (UK)` (`c3958f083c2d407982263c77cfa831e3`, `s3-pro-free`)
+   voiceover (`0 dB` lead, `22.18 s` spoken arc ending `"city."` at `21.90 s`).
 2. Original D-minor orchestral war-room score (`assets/bgm/bgm-imperial-siege.mp3`)
-   with dynamic ducking under speech (`-10.5 dB`) and dramatic swells (`-4.5 dB`) on
-   era transitions and the 1453 Golden Horn climax.
-3. 18 frame-locked historical & cartographic SFX cues (war drums, chronometer rewind ticks,
-   route whooshes, tension riser, steel scimitar clash, troop counter ticks, heavy harbor
-   chain clank, blockade stamp thud, and black-powder siege cannon volleys).
-4. Two-pass EBU R128 loudnorm (`I=-14.0 LUFS`, `TP=-1.0 dBTP`).
+   with smooth sidechain ducking under speech and dramatic swells on era jumps & the 1453 Golden Horn breach.
+3. Frame-locked historical & cartographic SFX cues synced to Wav2Vec2 CTC word timestamps and `pilot.js` v2.
+4. Two-pass EBU R128 loudnorm (`I=-13.8 LUFS`, `TP=-1.0 dBTP`).
 """
 from __future__ import annotations
 
@@ -21,14 +19,22 @@ DURATION = 25.0
 SR = 48000
 
 mp_dir = Path(__file__).resolve().parent.parent
-board_dir = mp_dir.parent
 audio_dir = Path(__file__).resolve().parent
 audio_dir.mkdir(parents=True, exist_ok=True)
 
+
+def resolve_board_assets(start: Path) -> Path:
+    for cand in (start / "assets", start.parent / "assets", start.parent.parent / "assets", start.parent.parent.parent / "assets"):
+        if (cand / "bgm" / "bgm-imperial-siege.mp3").is_file():
+            return cand
+    raise FileNotFoundError("Could not locate board assets/bgm/bgm-imperial-siege.mp3")
+
+
 meta = json.loads((mp_dir / "audio_meta.json").read_text(encoding="utf-8"))
 vo_src = mp_dir / meta["voices"][0]["path"]
-bgm_src = board_dir / "assets" / "bgm" / "bgm-imperial-siege.mp3"
-sfx_dir = board_dir / "assets" / "sfx"
+assets_root = resolve_board_assets(mp_dir)
+bgm_src = assets_root / "bgm" / "bgm-imperial-siege.mp3"
+sfx_dir = assets_root / "sfx"
 
 
 def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
@@ -66,44 +72,44 @@ def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
 def main() -> None:
     export_sidecar_vtt(meta["voices"][0]["words"], mp_dir / "subtitles.vtt")
 
-    # Frame-locked dramatic SFX cue sheet (synced to pilot.js v2 choreography)
+    # Frame-locked dramatic SFX cue sheet synced to Fish Audio Documentary (UK) CTC word timings!
     cues = [
-        # Beat 1: 1683 3-continent surge + Vienna + Persian Gulf
+        # Beat 1 (0.00 - 6.35s): 1683 surge + 3 continents (3.14s) + Vienna (4.26s) + Persian Gulf (4.94-5.64s)
         {"t": 0.06,  "file": "war-drum-hit.mp3",     "gain_db": -6.5},
         {"t": 0.25,  "file": "whoosh.mp3",           "gain_db": -11.5},
-        {"t": 3.05,  "file": "impact-bass-1.mp3",    "gain_db": -10.5},
-        {"t": 4.74,  "file": "war-drum-hit.mp3",     "gain_db": -9.5},
-        {"t": 5.38,  "file": "whoosh-short.mp3",     "gain_db": -9.5},
-        {"t": 6.08,  "file": "chime.mp3",            "gain_db": -12.0},
+        {"t": 3.08,  "file": "impact-bass-1.mp3",    "gain_db": -10.5},
+        {"t": 4.22,  "file": "war-drum-hit.mp3",     "gain_db": -9.5},
+        {"t": 4.86,  "file": "whoosh-short.mp3",     "gain_db": -9.5},
+        {"t": 5.56,  "file": "chime.mp3",            "gain_db": -11.5},
 
-        # Beat 2: 1683 -> 1299 rapid chronometer rewind + tiny border state + Constantinople walls
-        {"t": 7.26,  "file": "whoosh-cinematic.mp3", "gain_db": -8.5, "trim": 1.6},
-        {"t": 7.42,  "file": "click.mp3",            "gain_db": -10.5},
-        {"t": 7.68,  "file": "click.mp3",            "gain_db": -10.5},
-        {"t": 7.96,  "file": "click.mp3",            "gain_db": -10.0},
-        {"t": 8.26,  "file": "click.mp3",            "gain_db": -9.5},
-        {"t": 8.52,  "file": "war-drum-hit.mp3",     "gain_db": -9.0},
-        {"t": 9.85,  "file": "click-soft.mp3",       "gain_db": -8.5},
-        {"t": 12.02, "file": "impact-bass-2.mp3",    "gain_db": -9.0},
+        # Beat 2 (6.30 - 13.35s): 1683 -> 1299 rewind (6.40-7.95s) + Osman 1299 + unbreakable Constantinople (10.99s)
+        {"t": 6.30,  "file": "whoosh-cinematic.mp3", "gain_db": -8.5, "trim": 1.5},
+        {"t": 6.52,  "file": "click.mp3",            "gain_db": -10.5},
+        {"t": 6.84,  "file": "click.mp3",            "gain_db": -10.5},
+        {"t": 7.16,  "file": "click.mp3",            "gain_db": -10.0},
+        {"t": 7.50,  "file": "click.mp3",            "gain_db": -9.5},
+        {"t": 7.95,  "file": "war-drum-hit.mp3",     "gain_db": -9.0},
+        {"t": 9.25,  "file": "click-soft.mp3",       "gain_db": -9.0},
+        {"t": 10.98, "file": "impact-bass-2.mp3",    "gain_db": -9.0},
 
-        # Beat 3: Gallipoli pincer into Europe + Riser + 1453 Commander Duel Slam & Scimitar Clash
-        {"t": 11.40, "file": "riser.mp3",            "gain_db": -13.5, "trim": 5.05},
-        {"t": 14.48, "file": "whoosh.mp3",           "gain_db": -8.5},
-        {"t": 15.48, "file": "whoosh-short.mp3",     "gain_db": -9.0},
-        {"t": 16.40, "file": "impact-bass-1.mp3",    "gain_db": -6.5},
-        {"t": 16.52, "file": "sword-clash.mp3",      "gain_db": -5.5},
-        {"t": 16.82, "file": "click-soft.mp3",       "gain_db": -11.0},
-        {"t": 17.06, "file": "click-soft.mp3",       "gain_db": -11.0},
+        # Beat 3 (13.35 - 17.50s): Crossing into Europe (13.41s) + Riser + Wing Slam in breath before "Mehmed" (15.02-15.12s)
+        {"t": 10.10, "file": "riser.mp3",            "gain_db": -14.5, "trim": 4.95},
+        {"t": 13.42, "file": "whoosh.mp3",           "gain_db": -9.0},
+        {"t": 14.48, "file": "whoosh-short.mp3",     "gain_db": -9.5},
+        {"t": 15.02, "file": "impact-bass-1.mp3",    "gain_db": -7.5},
+        {"t": 15.12, "file": "sword-clash.mp3",      "gain_db": -7.8},
+        {"t": 15.80, "file": "click-soft.mp3",       "gain_db": -12.5},
+        {"t": 16.06, "file": "click-soft.mp3",       "gain_db": -12.5},
 
-        # Beat 4: Tactical dive onto Golden Horn + Chain Blockade + Siege Cannons + 70-Ship Portage
-        {"t": 18.80, "file": "whoosh-cinematic.mp3", "gain_db": -8.0, "trim": 1.5},
-        {"t": 19.00, "file": "scale-chain.mp3",      "gain_db": -6.5, "trim": 1.3},
-        {"t": 19.16, "file": "wood-stake.mp3",       "gain_db": -8.0},
-        {"t": 20.28, "file": "cannon-siege.mp3",     "gain_db": -12.5},
-        {"t": 20.52, "file": "whoosh-short.mp3",     "gain_db": -9.5},
-        {"t": 21.88, "file": "cannon-siege.mp3",     "gain_db": -12.0},
-        {"t": 23.34, "file": "cannon-siege.mp3",     "gain_db": -6.0},
-        {"t": 23.46, "file": "war-drum-hit.mp3",     "gain_db": -5.0},
+        # Beat 4 (17.38 - 25.00s): Diorama Dive + Chain Blockade in breath before "and hauled" + Climax Breach after "city." (21.90s)!
+        {"t": 17.38, "file": "whoosh-cinematic.mp3", "gain_db": -9.5, "trim": 1.3},
+        {"t": 17.50, "file": "scale-chain.mp3",      "gain_db": -9.2, "trim": 1.1},
+        {"t": 17.64, "file": "wood-stake.mp3",       "gain_db": -10.5},
+        {"t": 19.22, "file": "cannon-siege.mp3",     "gain_db": -15.0},
+        {"t": 19.50, "file": "whoosh-short.mp3",     "gain_db": -11.5},
+        {"t": 20.60, "file": "cannon-siege.mp3",     "gain_db": -14.5},
+        {"t": 21.96, "file": "cannon-siege.mp3",     "gain_db": -5.5},
+        {"t": 22.08, "file": "war-drum-hit.mp3",     "gain_db": -4.8},
     ]
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -119,12 +125,10 @@ def main() -> None:
                 raise FileNotFoundError(f"Missing SFX: {p}")
             cmd += ["-i", str(p)]
 
-        # Voice leads cleanly with gentle presence EQ; orchestral BGM sits audibly at -9.5 dB
-        # and sidechain-ducks smoothly by ~5 dB only while syllables are spoken, swelling in pauses & climax!
         fc = [
             f"[0:a]aformat=sample_rates={SR}:channel_layouts=stereo,"
-            f"highpass=f=80,equalizer=f=3200:t=q:w=1.2:g=2.0,"
-            f"apad=whole_dur={DURATION},atrim=0:{DURATION},volume=1.5dB,asplit=2[vo][vo_sc]",
+            f"highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=2.2,"
+            f"apad=whole_dur={DURATION},atrim=0:{DURATION},volume=1.8dB,asplit=2[vo][vo_sc]",
             f"[1:a]aformat=sample_rates={SR}:channel_layouts=stereo,"
             f"atrim=0:{DURATION},afade=t=in:st=0:d=0.35,afade=t=out:st=24.15:d=0.85,"
             f"volume=-5.5dB[bgm_pre]",
@@ -159,7 +163,6 @@ def main() -> None:
         ]
         subprocess.run(cmd, check=True)
 
-        # Two-pass EBU R128 loudnorm to -13.8 LUFS / -1.0 dBTP
         p1 = subprocess.run(
             [
                 "ffmpeg", "-i", str(raw_mix),

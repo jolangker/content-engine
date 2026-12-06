@@ -1,23 +1,52 @@
 <!doctype html>
-<html lang="en">
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Obsidian Sea","default":"#080C12"},
+    {"id":"color-ink","type":"color","label":"Frontier White","default":"#F3F6FA"},
+    {"id":"color-accent","type":"color","label":"Brushed Brass","default":"#E8B93A"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Barlow Condensed"}
+  ]'
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Lines of Power — Motion Preview (25s Pilot)</title>
+    <title>Lines of Power — Motion Preview v2 (Obsidian Elevation · 25s Pilot)</title>
     <style>
       @font-face {
-        font-family: "Montserrat";
-        src: url("./assets/fonts/Montserrat-Variable.ttf") format("truetype");
-        font-weight: 100 900;
+        font-family: "Barlow Condensed";
+        src: url("./assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+        font-weight: 600;
         font-style: normal;
         font-display: block;
       }
       @font-face {
-        font-family: "Montserrat";
-        src: url("./assets/fonts/Montserrat-Italic-Variable.ttf") format("truetype");
-        font-weight: 100 900;
+        font-family: "Barlow Condensed";
+        src: url("./assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("./assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+        font-weight: 800;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("./assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
+        font-weight: 800;
         font-style: italic;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("./assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
         font-display: block;
       }
       @font-face {
@@ -46,8 +75,8 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0C0F14;
-        font-family: "Montserrat", sans-serif;
+        background: var(--color-ground, #080C12);
+        font-family: var(--font-display, "Barlow Condensed"), sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -56,7 +85,7 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #0C0F14;
+        background: var(--color-ground, #080C12);
       }
 
       #stage-canvas {
@@ -67,7 +96,7 @@
         display: block;
       }
 
-      /* Persistent @Kingsmap Gold Chronometer Pill (exempt board chrome) */
+      /* v2 Smoked-Glass Brass Chronometer Pill (exempt board chrome) */
       #chrono-pill {
         position: absolute;
         left: 960px;
@@ -75,19 +104,19 @@
         transform: translateX(-50%);
         min-width: 198px;
         height: 58px;
-        padding: 0 34px;
+        padding: 0 36px;
         border-radius: 999px;
-        background: rgba(18, 20, 23, 0.94);
-        border: 1.6px solid rgba(240, 242, 245, 0.26);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+        background: rgba(11, 15, 22, 0.94);
+        border: 1.8px solid rgba(232, 185, 58, 0.56);
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.75);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #ECC138;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 800;
-        font-size: 37px;
-        letter-spacing: -0.03em;
+        color: var(--color-accent, #E8B93A);
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 33px;
+        letter-spacing: 0.02em;
         line-height: 1;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
@@ -95,18 +124,18 @@
         pointer-events: none;
       }
 
-      /* Tactical-Zoom Bottom-Left Locator Mini-Map (exempt board chrome) */
+      /* v2 Smoked-Glass Brass Tactical Locator Mini-Map (exempt board chrome) */
       #locator-wrap {
         position: absolute;
         left: 56px;
-        bottom: 84px;
-        width: 280px;
-        height: 168px;
-        border-radius: 8px;
+        bottom: 76px;
+        width: 296px;
+        height: 180px;
+        border-radius: 7px;
         overflow: hidden;
-        background-color: #0C0F14;
-        border: 1.8px solid rgba(240, 242, 245, 0.34);
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.68);
+        background-color: #0B0F16;
+        border: 1.6px solid rgba(232, 185, 58, 0.56);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.76);
         opacity: 0;
         z-index: 18;
         pointer-events: none;
@@ -176,8 +205,10 @@
 
       window.__hf.buildReady.scene = (async () => {
         await Promise.all([
-          document.fonts.load('800 38px "Montserrat"'),
-          document.fonts.load('italic 800 36px "Montserrat"'),
+          document.fonts.load('800 38px "Barlow Condensed"'),
+          document.fonts.load('italic 800 38px "Barlow Condensed"'),
+          document.fonts.load('700 33px "JetBrains Mono"'),
+          document.fonts.load('500 15px "JetBrains Mono"'),
           document.fonts.load('italic 400 24px "Newsreader"'),
         ]);
         await document.fonts.ready;

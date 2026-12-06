@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "provider": "elevenlabs",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "tts_model": "eleven_v4"
+}

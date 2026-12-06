@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "board": "lines-of-power",
+  "revision": "editorial v1 / visual v1",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 600,
+    "max": 1350
+  },
+  "scene_count": {
+    "min": 60,
+    "max": 130
+  },
+  "narration": {
+    "words": {
+      "min": 1400,
+      "max": 3300
+    },
+    "max_words_per_scene": 38
+  },
+  "hook": {
+    "first_sentence_max_seconds": 4.5,
+    "first_motion_max_seconds": 0.6,
+    "turn": {
+      "markers": [
+        "but",
+        "yet",
+        "however",
+        "how",
+        "why"
+      ],
+      "max_seconds": 42.0
+    }
+  },
+  "motion": {
+    "max_static_seconds": 4.5,
+    "min_active_area": 0.015,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
+  "storyboard": {
+    "max_same_shot_run": 4
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.5,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
+  },
+  "judged": [
+    {
+      "id": "paradox-dual-thesis-hook",
+      "rule": "Act I opens directly on a populated map or crisis moment, contrasts peak scale against humble origins or rapid collapse, poses a dual causal question (how it expanded/won and why it fell/shifted), and resets the chronometer to the starting baseline.",
+      "source": "EDITORIAL.md#hook-and-dual-thesis"
+    },
+    {
+      "id": "geographic-bottleneck-baseline",
+      "rule": "Act II anchors the conflict in concrete geography (blocked sea access, strait, mountain pass, river basin, or taxed trade route) before campaign expansion begins.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
+    },
+    {
+      "id": "shaded-relief-map-identity",
+      "rule": "Map scenes pair an obsidian sea (#0C0F14) and neutral shaded hillshade terrain (#5C5F63) with translucent imperial territory washes bordered in crisp 2px off-white (#F0F2F5) and a persistent bottom-center gold chronometer pill marked data-board-chrome.",
+      "source": "frame.md#cartographic-medium"
+    },
+    {
+      "id": "scale-and-mode-variety",
+      "rule": "The film alternates purposefully across macro/theater relief maps, tactical-zoom close-ups with a bottom-left locator mini-map, left-docked archival portraits, twin commander duel cards, and 2.5D parallax cutaways.",
+      "source": "frame.md#five-stage-modes"
+    },
+    {
+      "id": "epistemic-ranges-on-screen",
+      "rule": "Debated historical troop counts, casualties, or population estimates are qualified in narration and shown on screen with explicit approximations or ranges (e.g. ≈ 47 000, 60 000 – 80 000, 40 000+) rather than false single-number precision.",
+      "source": "EDITORIAL.md#epistemic-rigor-and-sourcing"
+    },
+    {
+      "id": "clean-global-visual-master",
+      "rule": "No spoken narration captions are burned into the 1920x1080 frame; all on-screen cartographic and HUD labels are concise English, and timed subtitles are packaged separately as sidecar .srt/.vtt.",
+      "source": "frame.md#typography-and-labels"
+    },
+    {
+      "id": "numbered-causal-synthesis",
+      "rule": "Act VI synthesizes the episode's core causal explanation through numbered gold-rimmed medallions (1, 2, 3) on the map and closes with a circular geographic bookend without hard subscribe/like prompts.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
+    },
+    {
+      "id": "clear-documentary-english",
+      "rule": "Narration uses plain, vivid, globally intelligible documentary English anchored in physical geography and cause-and-effect connectors, defining foreign institutional terms on first use.",
+      "source": "EDITORIAL.md#voice-and-spoken-english-craft"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#cartographic-medium (references: 16:9 horizontal, PM0MOqX-tmc native 30 fps)",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace (references: 1181s-1406s; 600s-1350s long-form window)",
+    "scene_count": "EDITORIAL.md#duration-and-pace (references: 92-133 macro visual shifts on 9.9s storyboard grid)",
+    "narration.words": "EDITORIAL.md#duration-and-pace (references: 2271-2621 RU words at 1.86-1.93 wps ~= 2.30-2.55 EN wps)",
+    "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-and-dual-thesis (references: 3.52s, 3.92s, 4.12s)",
+    "hook.first_motion_max_seconds": "frame.md#motion-and-camera-grammar",
+    "hook.turn": "EDITORIAL.md#hook-and-dual-thesis (references: 16s-41s dual thesis turn)",
+    "motion.max_static_seconds": "frame.md#motion-and-camera-grammar",
+    "motion.min_active_area": "frame.md#motion-and-camera-grammar",
+    "storyboard.max_same_shot_run": "frame.md#five-stage-modes",
+    "captions.region": "frame.md#typography-and-labels (references: zero burned-in captions on global visual master)",
+    "audio": "frame.md#audio-and-sound-design (references: 47-74 VTT music cues + documentary voiceover)"
+  }
+}
