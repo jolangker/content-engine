@@ -35,11 +35,14 @@ class NarrationTests(unittest.TestCase):
         self.request = {'provider': 'elevenlabs', 'voice': 'zephlyn-id', 'tts_model': 'eleven_v4', 'lang': 'id',
                         'voice_resolution': {'source': 'project_env'}, 'lines': [{'id': 'narration', 'text': '[calm] Halo lo.'}]}
 
-    def configure_board(self, voice='board-voice'):
+    def configure_board(self, voice='board-voice', provider='elevenlabs'):
         folder = self.root / 'boards/example'
         folder.mkdir(parents=True, exist_ok=True)
         config = folder / 'AUDIO.json'
-        config.write_text(json.dumps({'schema_version': 1, 'voice_id': voice}), encoding='utf-8')
+        data = {'schema_version': 1, 'voice_id': voice}
+        if provider is not None:
+            data['provider'] = provider
+        config.write_text(json.dumps(data), encoding='utf-8')
         with tracker_db.open_tracker(self.root, db_url=self.db_url) as db:
             db.init_schema()
             db.upsert_board('example', status='approved', path='boards/example')
@@ -57,7 +60,7 @@ class NarrationTests(unittest.TestCase):
         self.configure_board(' board-voice ')
         (self.root / '.env').write_text(f'TURSO_DATABASE_URL={self.db_url}\n', encoding='utf-8')
         with patch.dict(os.environ, {'ELEVENLABS_VOICE_ID': 'shell-voice'}):
-            voice, resolution = resolve_voice(self.root, board='example')
+            voice, resolution = resolve_voice(self.root, board='example', provider='elevenlabs')
         self.assertEqual(voice, 'board-voice')
         self.assertEqual(resolution, {'source': 'board_config', 'board': 'example',
                                      'path': 'boards/example/AUDIO.json', 'key': 'voice_id'})
@@ -68,12 +71,21 @@ class NarrationTests(unittest.TestCase):
         for value in (None, '', '  '):
             with self.subTest(value=value):
                 self.configure_board(value)
-                self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+                self.assertEqual(
+                    resolve_voice(self.root, board='example', provider='elevenlabs'),
+                    resolve_voice(self.root, provider='elevenlabs'),
+                )
         config = self.configure_board()
         config.write_text('{"schema_version": 1}', encoding='utf-8')
-        self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+        self.assertEqual(
+            resolve_voice(self.root, board='example', provider='elevenlabs'),
+            resolve_voice(self.root, provider='elevenlabs'),
+        )
         config.unlink()
-        self.assertEqual(resolve_voice(self.root, board='example'), resolve_voice(self.root))
+        self.assertEqual(
+            resolve_voice(self.root, board='example', provider='elevenlabs'),
+            resolve_voice(self.root, provider='elevenlabs'),
+        )
         self.request['board'] = 'example'
         self.assertEqual(generation_payload(self.request, self.root)['voice_id'], 'zephlyn-id')
 
@@ -81,12 +93,13 @@ class NarrationTests(unittest.TestCase):
         config = self.configure_board()
         for content in ('broken json', '[]', '{}', '{"schema_version": true}',
                         '{"schema_version": 2}', '{"schema_version": 1, "voice_id": 42}',
-                        '{"schema_version": 1, "voice_id": "your-elevenlabs-voice-id"}'):
+                        '{"schema_version": 1, "voice_id": "your-fish-audio-voice-id"}',
+                        '{"schema_version": 1, "provider": "elevenlabs", "voice_id": "your-elevenlabs-voice-id"}'):
             with self.subTest(content=content), self.assertRaises(ValueError):
                 config.write_text(content, encoding='utf-8')
                 resolve_voice(self.root, board='example')
         with self.assertRaisesRegex(ValueError, 'registered board'):
-            resolve_voice(self.root, board='unknown')
+            resolve_voice(self.root, board='unknown', provider='elevenlabs')
 
     def test_episode_override_wins_over_board(self):
         self.configure_board()
@@ -148,7 +161,7 @@ class NarrationTests(unittest.TestCase):
 
     def test_project_file_wins_over_inherited_shell(self):
         with patch.dict(os.environ, {'ELEVENLABS_VOICE_ID': 'old-shell-voice'}):
-            self.assertEqual(resolve_voice(self.root)[0], 'zephlyn-id')
+            self.assertEqual(resolve_voice(self.root, provider='elevenlabs')[0], 'zephlyn-id')
 
     def test_stale_request_fails_before_generation(self):
         self.request['voice'] = 'brian-id'
@@ -158,7 +171,7 @@ class NarrationTests(unittest.TestCase):
     def test_missing_voice_fails_instead_of_falling_back(self):
         (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=\n', encoding='utf-8')
         with self.assertRaises(ValueError):
-            resolve_voice(self.root)
+            resolve_voice(self.root, provider='elevenlabs')
 
     def test_explicit_override_needs_recorded_reason(self):
         self.request['voice'] = 'episode-voice'
@@ -484,13 +497,13 @@ class NarrationTests(unittest.TestCase):
 
     def test_resolve_api_key_reads_project_env_and_ignores_placeholders_and_shell(self):
         with patch.dict(os.environ, {'ELEVENLABS_API_KEY': 'shell-secret'}):
-            self.assertIsNone(resolve_api_key(self.root))
+            self.assertIsNone(resolve_api_key(self.root, provider='elevenlabs'))
             for raw in ('ELEVENLABS_API_KEY=\n', 'ELEVENLABS_API_KEY=your-elevenlabs-api-key\n'):
                 (self.root / '.env').write_text(f'ELEVENLABS_VOICE_ID=zephlyn-id\n{raw}', encoding='utf-8')
-                self.assertIsNone(resolve_api_key(self.root))
+                self.assertIsNone(resolve_api_key(self.root, provider='elevenlabs'))
             (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=zephlyn-id\nELEVENLABS_API_KEY="sk-live-secret"\n',
                                             encoding='utf-8')
-            self.assertEqual(resolve_api_key(self.root), 'sk-live-secret')
+            self.assertEqual(resolve_api_key(self.root, provider='elevenlabs'), 'sk-live-secret')
 
     def test_check_api_key_verifies_without_leaking_secret(self):
         (self.root / '.env').write_text('ELEVENLABS_VOICE_ID=zephlyn-id\nELEVENLABS_API_KEY=sk-secret-value\n',
@@ -516,7 +529,7 @@ class NarrationTests(unittest.TestCase):
             seen['key'] = req.get_header('Xi-api-key')
             return FakeResp(b'{"subscription": {"tier": "creator"}}')
 
-        result = check_api_key(self.root, opener=fake_open)
+        result = check_api_key(self.root, provider='elevenlabs', opener=fake_open)
         self.assertEqual(result, {'status': 'ok', 'transport': 'elevenlabs_api', 'tier': 'creator'})
         self.assertEqual(seen['url'], 'https://api.elevenlabs.io/v1/user')
         self.assertEqual(seen['method'], 'GET')
@@ -526,7 +539,7 @@ class NarrationTests(unittest.TestCase):
             raise urllib.error.HTTPError(req.full_url, 401, 'Unauthorized', {}, BytesIO(b'{"detail":"sk-secret-value"}'))
 
         with self.assertRaises(ValueError) as ctx:
-            check_api_key(self.root, opener=fake_401)
+            check_api_key(self.root, provider='elevenlabs', opener=fake_401)
         self.assertIn('HTTP 401', str(ctx.exception))
         self.assertNotIn('sk-secret-value', str(ctx.exception))
 
