@@ -1,0 +1,261 @@
+{
+  "tts_provider": "fish_audio",
+  "voice_id": "a819cf68dbeb4a5a991954250bd5ab24",
+  "tts_model": "s3-pro-free",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "bedah-sistem",
+    "path": "boards/bedah-sistem/AUDIO.json",
+    "key": "voice_id"
+  },
+  "request_sha256": "dc1bd6bb71bf6b689959bfbbf4aba2cc37d4f3e3d3e7c03cbe1c5956134c6f9c",
+  "voices": [
+    {
+      "id": "narration",
+      "path": ".media/audio/voice/narration-dc1bd6bb71bf6b689959.mp3",
+      "duration_s": 15.699563,
+      "words": [
+        {
+          "id": "w0000",
+          "text": "Kenapa",
+          "start": 0.04,
+          "end": 0.3404
+        },
+        {
+          "id": "w0001",
+          "text": "dua",
+          "start": 0.4205,
+          "end": 0.5607
+        },
+        {
+          "id": "w0002",
+          "text": "minimarket",
+          "start": 0.6208,
+          "end": 1.0613
+        },
+        {
+          "id": "w0003",
+          "text": "besar",
+          "start": 1.1414,
+          "end": 1.4017
+        },
+        {
+          "id": "w0004",
+          "text": "selalu",
+          "start": 1.4818,
+          "end": 1.7422
+        },
+        {
+          "id": "w0005",
+          "text": "buka",
+          "start": 1.8223,
+          "end": 2.0225
+        },
+        {
+          "id": "w0006",
+          "text": "bersebelahan?",
+          "start": 2.0826,
+          "end": 2.6433
+        },
+        {
+          "id": "w0007",
+          "text": "Padahal",
+          "start": 3.2841,
+          "end": 3.6045
+        },
+        {
+          "id": "w0008",
+          "text": "mereka",
+          "start": 3.6646,
+          "end": 3.9049
+        },
+        {
+          "id": "w0009",
+          "text": "berebut",
+          "start": 3.985,
+          "end": 4.2853
+        },
+        {
+          "id": "w0010",
+          "text": "pembeli",
+          "start": 4.3454,
+          "end": 4.6057
+        },
+        {
+          "id": "w0011",
+          "text": "yang",
+          "start": 4.6458,
+          "end": 4.7659
+        },
+        {
+          "id": "w0012",
+          "text": "sama.",
+          "start": 4.826,
+          "end": 5.0863
+        },
+        {
+          "id": "w0013",
+          "text": "Tapi",
+          "start": 5.7071,
+          "end": 5.9074
+        },
+        {
+          "id": "w0014",
+          "text": "riset",
+          "start": 5.9674,
+          "end": 6.2077
+        },
+        {
+          "id": "w0015",
+          "text": "lokasi",
+          "start": 6.2478,
+          "end": 6.5482
+        },
+        {
+          "id": "w0016",
+          "text": "sendiri",
+          "start": 6.6082,
+          "end": 6.9487
+        },
+        {
+          "id": "w0017",
+          "text": "habis",
+          "start": 7.0688,
+          "end": 7.3692
+        },
+        {
+          "id": "w0018",
+          "text": "ratusan",
+          "start": 7.4493,
+          "end": 7.7697
+        },
+        {
+          "id": "w0019",
+          "text": "juta,",
+          "start": 7.8498,
+          "end": 8.1502
+        },
+        {
+          "id": "w0020",
+          "text": "sedangkan",
+          "start": 8.5907,
+          "end": 8.9111
+        },
+        {
+          "id": "w0021",
+          "text": "menempel",
+          "start": 8.9712,
+          "end": 9.3316
+        },
+        {
+          "id": "w0022",
+          "text": "lawan",
+          "start": 9.3917,
+          "end": 9.6721
+        },
+        {
+          "id": "w0023",
+          "text": "jauh",
+          "start": 9.8523,
+          "end": 10.1126
+        },
+        {
+          "id": "w0024",
+          "text": "lebih",
+          "start": 10.1727,
+          "end": 10.3329
+        },
+        {
+          "id": "w0025",
+          "text": "hemat.",
+          "start": 10.3729,
+          "end": 10.6332
+        },
+        {
+          "id": "w0026",
+          "text": "Inilah",
+          "start": 11.3341,
+          "end": 11.6545
+        },
+        {
+          "id": "w0027",
+          "text": "Hukum",
+          "start": 11.6946,
+          "end": 11.9749
+        },
+        {
+          "id": "w0028",
+          "text": "Hotelling:",
+          "start": 12.015,
+          "end": 12.4355
+        },
+        {
+          "id": "w0029",
+          "text": "trafik",
+          "start": 12.9561,
+          "end": 13.2765
+        },
+        {
+          "id": "w0030",
+          "text": "terbukti",
+          "start": 13.3566,
+          "end": 13.7972
+        },
+        {
+          "id": "w0031",
+          "text": "selalu",
+          "start": 13.8773,
+          "end": 14.1777
+        },
+        {
+          "id": "w0032",
+          "text": "menarik",
+          "start": 14.2377,
+          "end": 14.5381
+        },
+        {
+          "id": "w0033",
+          "text": "pesaing",
+          "start": 14.5982,
+          "end": 14.9386
+        },
+        {
+          "id": "w0034",
+          "text": "ke",
+          "start": 14.9787,
+          "end": 15.0387
+        },
+        {
+          "id": "w0035",
+          "text": "tengah.",
+          "start": 15.0988,
+          "end": 15.3992
+        }
+      ],
+      "alignment_method": "ctc_wav2vec2_forced",
+      "align_model": "indonesian-nlp/wav2vec2-large-xlsr-indonesian",
+      "asr_model": "faster-whisper:small",
+      "asr_verification": {
+        "passed": true,
+        "similarity": 1.0,
+        "threshold": 0.9,
+        "numbers_matched": true,
+        "tags_spoken": [],
+        "number_mismatches": [],
+        "clipped_edges": [],
+        "mismatches": [],
+        "expected_token_count": 36,
+        "observed_token_count": 36
+      }
+    }
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 15.699563,
+  "tts_transport": "fish_audio_api",
+  "api": {
+    "endpoint": "/v1/tts",
+    "model": "s3-pro-free"
+  }
+}
