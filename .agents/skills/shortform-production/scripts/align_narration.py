@@ -778,10 +778,39 @@ def align_audio_to_script(
     }
 
 
+def extract_request_script_text(req: dict, *, chapter_id: str | None = None) -> str:
+    """Extract spoken script text from a single-take (lines) or chapter-segmented (chapters) audio_request.json."""
+    chapters = req.get('chapters')
+    if chapters is not None:
+        if not isinstance(chapters, list) or not chapters:
+            raise ValueError('audio_request.json chapters must be a nonempty list')
+        if chapter_id is not None:
+            for entry in chapters:
+                if isinstance(entry, dict) and entry.get('id') == chapter_id:
+                    text = entry.get('text', '')
+                    if not isinstance(text, str) or not text.strip():
+                        raise ValueError(f'Chapter {chapter_id!r} has empty text')
+                    return text
+            available = ', '.join(str(e.get('id')) for e in chapters if isinstance(e, dict))
+            raise ValueError(f'Chapter {chapter_id!r} not found in audio_request.json (available: {available})')
+        texts = [e.get('text', '').strip() for e in chapters if isinstance(e, dict) and isinstance(e.get('text'), str)]
+        texts = [t for t in texts if t]
+        if len(texts) != len(chapters):
+            raise ValueError('Every chapter in audio_request.json must contain nonempty text')
+        return '\n\n'.join(texts)
+    if chapter_id is not None:
+        raise ValueError('--chapter requires a chapter-segmented audio_request.json with a chapters list')
+    lines = req.get('lines') or []
+    if len(lines) != 1 or not lines[0].get('text', '').strip():
+        raise ValueError('audio_request.json must contain one nonempty narration line')
+    return lines[0]['text']
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--audio', type=Path, required=True, help='Path to recorded MP3/WAV narration')
     parser.add_argument('--request', type=Path, help='Path to video/audio_request.json containing tagged narration and lang')
+    parser.add_argument('--chapter', default=None, help='Chapter ID to extract when --request uses chapters')
     parser.add_argument('--script-text', help='Inline script text if --request is not supplied')
     parser.add_argument('--lang', default=None, help='ISO language code (defaults to audio_request.json lang or id)')
     parser.add_argument('--whisper-model', default='small', help='faster-whisper model name or path (default: small)')
@@ -800,13 +829,15 @@ def main() -> None:
 
     if args.request:
         req = json.loads(args.request.read_text(encoding='utf-8-sig'))
-        lines = req.get('lines') or []
-        if len(lines) != 1 or not lines[0].get('text', '').strip():
-            raise SystemExit('audio_request.json must contain one nonempty narration line')
-        script_text = lines[0]['text']
+        try:
+            script_text = extract_request_script_text(req, chapter_id=args.chapter)
+        except ValueError as exc:
+            raise SystemExit(str(exc)) from None
         lang = args.lang or req.get('lang', 'id')
         inline_aliases = req.get('asr_aliases') if isinstance(req.get('asr_aliases'), dict) else None
     else:
+        if args.chapter:
+            parser.error('--chapter can only be used together with --request')
         script_text = args.script_text
         lang = args.lang or 'id'
         inline_aliases = None

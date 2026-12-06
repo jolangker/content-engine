@@ -51,7 +51,7 @@ Because Fish Audio streams raw MP3 bytes without native word timestamps, pass `-
 
 ## Voiceover preparation
 
-Prepare the full final narration as one `lines` entry with ID `narration`. Preserve punctuation and paragraphs; keep visual directions and on-screen copy outside the spoken text. One continuous recording supplies every scene's timing. Split only when an actual provider limit or explicit user request requires it; document the reason and use a suitable [alternative integration](audio-alternatives.md).
+For short-form episodes, prepare the full final narration as one `lines` entry with ID `narration` so one continuous recording supplies every scene's timing. For long-form episodes (for example 10–25 minute scripts exceeding single-request TTS caps such as ~5,000 characters on `eleven_v4`), use the native chapter-segmented format (`chapters` + optional `chapter_pause_s`, default `1.6` s) below instead of ad-hoc split scripts. Preserve punctuation and paragraphs; keep visual directions and on-screen copy outside the spoken text.
 
 Before synthesis, verify that this exact spoken text retains the script's accepted speaker cues and satisfies any board-required POV check under [research and script](research.md#develop-the-script). On an audio-stage resume, reuse the recorded check only when it covers this wording and the production's recorded editorial revision; otherwise complete the affected check before generating.
 
@@ -91,6 +91,28 @@ Fish Audio example:
 }
 ```
 
+### Long-form chapter-segmented synthesis (`chapters`)
+
+For long-form episodes, replace `lines` with a `chapters` list (each entry having a unique `id` such as `ch01`–`ch06`, nonempty `text`, and optional per-chapter `pause_after_s`) plus optional `chapter_pause_s` (default `1.6` s, range `0`–`10` s). Do not include both `lines` and `chapters` in the same request:
+
+```json
+{
+  "provider": "elevenlabs",
+  "board": "lines-of-power",
+  "lang": "en",
+  "voice": "<RESOLVED_VOICE_ID>",
+  "voice_resolution": {"source": "board_config", "board": "lines-of-power", "path": "boards/lines-of-power/AUDIO.json", "key": "voice_id"},
+  "tts_model": "eleven_v4",
+  "chapter_pause_s": 1.6,
+  "chapters": [
+    {"id": "ch01", "text": "[brisk, authoritative] Act I narration..."},
+    {"id": "ch02", "text": "[calm, measured] Act II narration..."}
+  ]
+}
+```
+
+`narration.py` validates every chapter through the active provider adapter (`elevenlabs` or `fish_audio`), synthesizes and caches each chapter independently under `video/.media/audio/voice/chapter-<id>-<hash>.mp3` (with crash-safe pending responses and per-chapter alignment), and then stitches all chapters via FFmpeg PCM concatenation with exact silence gaps into a single continuous master `narration-<master_hash>.mp3` with shifted word timings (`w0000`–`wNNNN`) and a `voices[0].chapters` manifest in `audio_meta.json`. Editing one chapter only regenerates that chapter and re-stitches without re-spending credits on unchanged chapters. Use `--chapter <id>` when recovering timings (`--timings`) or importing MCP audio for a specific chapter; `narration.py` auto-stitches the master once every chapter is cached.
+
 Prepare `voice` and `voice_resolution` together with `resolve_voice(root, board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. For a configured board voice, the returned resolution is `{"source": "board_config", "board": "<SELECTED_BOARD_SLUG>", "path": "boards/<SELECTED_BOARD_SLUG>/AUDIO.json", "key": "voice_id"}`; root fallback uses the `project_env` resolution shown above. Pass the selected board even when it currently inherits the root default. Omit `board` only for a production with no board.
 
 For an explicit episode voice use `resolve_voice(root, override="<VOICE_ID>", reason="<USER_AUTHORIZED_REASON>", board="<SELECTED_BOARD_SLUG>", provider="<PROVIDER>")`. Its resolution source is `episode_override`. The helper checks the request against the production's registered board in the tracker DB (`tracker_db.py`) and the current voice configuration. Rebuild a stale request from its selected source before synthesis.
@@ -104,7 +126,7 @@ python .agents/skills/shortform-production/scripts/narration.py --video producti
 python .agents/skills/shortform-production/scripts/narration.py --video productions/<slug>/video --auto-align
 ```
 
-`--check` inspects the request and cache without network calls or writes. `cached` reuses a verified take, `resume_api` or `resume_cli` recovers a saved response, and `awaiting_api` or `awaiting_cli` indicates a new take is needed. Run without `--check` to write `audio_meta.json` or generate the new take when authorized. For ElevenLabs, `--transport auto` prefers `ELEVENLABS_API_KEY` (`elevenlabs_api`) and falls back to the signed-in `@elevenlabs/cli` on PATH (`elevenlabs_cli`); pass `--transport cli` if the preflight `--check-api` failed and you are falling back to CLI, or import MCP takes with [MCP narration](elevenlabs-mcp.md). For Fish Audio, only the REST API transport (`fish_audio_api`) is used. All local synthesis flows require `ffprobe`.
+`--check` inspects the request and cache without network calls or writes. `cached` reuses a verified take, `ready_to_stitch` means all chapter takes are cached and ready to stitch into the master MP3, `resume_api` or `resume_cli` recovers a saved response, and `awaiting_api` or `awaiting_cli` indicates a new take is needed. Run without `--check` to write `audio_meta.json` or generate the new take when authorized. For ElevenLabs, `--transport auto` prefers `ELEVENLABS_API_KEY` (`elevenlabs_api`) and falls back to the signed-in `@elevenlabs/cli` on PATH (`elevenlabs_cli`); pass `--transport cli` if the preflight `--check-api` failed and you are falling back to CLI, or import MCP takes with [MCP narration](elevenlabs-mcp.md). For Fish Audio, only the REST API transport (`fish_audio_api`) is used. Local synthesis requires `ffprobe`, and chapter stitching requires both `ffmpeg` and `ffprobe`.
 
 On ElevenLabs API/CLI transports, the helper calls `/v1/text-to-speech/{voice_id}/with-timestamps` (or `elevenlabs text-to-speech convert_with_timestamps`) once and verifies MP3 and native word timings before returning `ready`, capping the final native word end at the file duration when only that endpoint exceeds it by up to 100 ms. On Fish Audio, it calls `POST /v1/tts` once, saves the pending MP3 response atomically before alignment so a failed alignment never resynthesizes, and verifies timings via `--auto-align` or `--timings`. Narration, timing, and request receipts live in `video/.media/audio/voice/`. Existing valid API, CLI, MCP, and SDK cache sets are reusable by request and file hashes.
 

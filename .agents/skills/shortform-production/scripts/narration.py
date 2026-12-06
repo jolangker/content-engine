@@ -5,9 +5,11 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
@@ -36,6 +38,54 @@ from voiceover_adapters.elevenlabs import (
 
 NATIVE_TAIL_TOLERANCE_S = 0.1
 USER_AGENT = 'content-engine/1.0'
+DEFAULT_CHAPTER_PAUSE_S = 1.6
+MAX_CHAPTER_PAUSE_S = 10.0
+CHAPTER_ID_RE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$')
+STITCH_SAMPLE_RATE = 44100
+
+
+def is_chaptered_request(request: dict) -> bool:
+    return isinstance(request, dict) and request.get('chapters') is not None
+
+
+def _validate_pause(value: object, label: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f'{label} must be a finite number between 0 and {MAX_CHAPTER_PAUSE_S:g} seconds')
+    if not (0.0 <= float(value) <= MAX_CHAPTER_PAUSE_S):
+        raise ValueError(f'{label} must be between 0 and {MAX_CHAPTER_PAUSE_S:g} seconds')
+    return float(value)
+
+
+def _validate_chapters(request: dict) -> tuple[list[tuple[str, str, float | None]], float]:
+    if request.get('lines') is not None:
+        raise ValueError('Specify either lines (single take) or chapters (segmented long-form), not both')
+    raw_chapters = request.get('chapters')
+    if not isinstance(raw_chapters, list) or not raw_chapters:
+        raise ValueError('chapters must be a nonempty list of {"id", "text"} objects')
+    default_pause = (
+        DEFAULT_CHAPTER_PAUSE_S
+        if request.get('chapter_pause_s') is None
+        else _validate_pause(request.get('chapter_pause_s'), 'chapter_pause_s')
+    )
+    seen_ids: set[str] = set()
+    parsed: list[tuple[str, str, float | None]] = []
+    for index, entry in enumerate(raw_chapters):
+        if not isinstance(entry, dict):
+            raise ValueError(f'Chapter at index {index} must be an object with id and text')
+        ch_id = entry.get('id')
+        if not isinstance(ch_id, str) or not CHAPTER_ID_RE.fullmatch(ch_id):
+            raise ValueError(f'Invalid chapter id {ch_id!r}; use letters, digits, hyphens, or underscores')
+        if ch_id in seen_ids:
+            raise ValueError(f'Duplicate chapter id {ch_id!r}')
+        seen_ids.add(ch_id)
+        text = entry.get('text')
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f'Chapter {ch_id!r} must have nonempty spoken text')
+        pause_after = None
+        if entry.get('pause_after_s') is not None:
+            pause_after = _validate_pause(entry['pause_after_s'], f'chapters[{ch_id}].pause_after_s')
+        parsed.append((ch_id, text, pause_after))
+    return parsed, default_pause
 
 
 def read_env(root: Path) -> dict[str, str]:
@@ -134,7 +184,7 @@ def resolve_voice(root: Path, override: str | None = None, reason: str = '', *,
     return adapter.resolve_env_voice(read_env(root))
 
 
-def generation_payload(request: dict, root: Path, *, board: str | None = None) -> dict:
+def _resolve_request_adapter_and_voice(request: dict, root: Path, *, board: str | None = None):
     if board is not None and request.get('board') not in (None, board):
         raise ValueError('Request board differs from the registered production board')
     board = board if board is not None else request.get('board')
@@ -169,7 +219,44 @@ def generation_payload(request: dict, root: Path, *, board: str | None = None) -
                     f'Board {board!r} AUDIO.json configures tts_model={board_model.strip()!r}, '
                     f'not {request.get("tts_model")!r}; prepare the request again or use episode_override'
                 )
+    return adapter, voice
 
+
+def chapter_generation_payloads(
+    request: dict, root: Path, *, board: str | None = None
+) -> tuple[dict, list[tuple[str, dict, float | None]]]:
+    """Validate a chapter-segmented request and return (master_payload, [(chapter_id, payload, pause_after_s), ...])."""
+    adapter, voice = _resolve_request_adapter_and_voice(request, root, board=board)
+    chapters, default_pause = _validate_chapters(request)
+    base_request = {k: v for k, v in request.items() if k not in ('chapters', 'chapter_pause_s', 'lines')}
+    chapter_entries: list[tuple[str, dict, float | None]] = []
+    for ch_id, text, pause_after in chapters:
+        single_req = {**base_request, 'lines': [{'id': 'narration', 'text': text}]}
+        ch_payload = adapter.build_payload(single_req, voice)
+        chapter_entries.append((ch_id, ch_payload, pause_after))
+    shared_meta = {k: v for k, v in chapter_entries[0][1].items() if k != 'text'}
+    master_payload = {
+        **shared_meta,
+        'mode': 'chapters',
+        'chapter_pause_s': default_pause,
+        'chapters': [
+            {
+                'id': ch_id,
+                'request_sha256': fingerprint(ch_payload),
+                'text': ch_payload['text'],
+                **({'pause_after_s': pause_after} if pause_after is not None else {}),
+            }
+            for ch_id, ch_payload, pause_after in chapter_entries
+        ],
+    }
+    return master_payload, chapter_entries
+
+
+def generation_payload(request: dict, root: Path, *, board: str | None = None) -> dict:
+    if is_chaptered_request(request):
+        master_payload, _ = chapter_generation_payloads(request, root, board=board)
+        return master_payload
+    adapter, voice = _resolve_request_adapter_and_voice(request, root, board=board)
     return adapter.build_payload(request, voice)
 
 
@@ -344,9 +431,106 @@ def measured_words(result: dict, path: Path) -> tuple[list[dict], float]:
     return words, duration
 
 
+def audio_stream_info(path: Path) -> tuple[int, int]:
+    """Return (sample_rate, channels) of an audio recording via ffprobe."""
+    if not shutil.which('ffprobe'):
+        raise ValueError('Install ffprobe to inspect narration audio streams')
+    probe = subprocess.run(
+        ['ffprobe', '-v', 'error', '-select_streams', 'a:0',
+         '-show_entries', 'stream=sample_rate,channels', '-of', 'json', str(path)],
+        capture_output=True, text=True, check=True,
+    )
+    streams = json.loads(probe.stdout).get('streams') or []
+    if not streams:
+        return STITCH_SAMPLE_RATE, 1
+    sr = int(streams[0].get('sample_rate') or STITCH_SAMPLE_RATE)
+    ch = int(streams[0].get('channels') or 1)
+    return max(8000, sr), max(1, min(2, ch))
+
+
+def stitch_chapter_audio(
+    chapters: list[tuple[Path, float]],
+    dest: Path,
+    *,
+    sample_rate: int | None = None,
+    channels: int | None = None,
+) -> tuple[list[tuple[float, float]], float]:
+    """Concatenate chapter MP3s with exact PCM silence gaps and encode one master MP3 atomically.
+
+    chapters is a list of (mp3_path, pause_after_s) pairs; pause_after_s on the final chapter is ignored.
+    Returns ([(start_s, duration_s), ...], total_master_duration_s).
+    """
+    if not chapters:
+        raise ValueError('At least one chapter audio file is required for stitching')
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):
+        raise ValueError('Install ffmpeg and ffprobe before stitching chapter narration')
+    detected_sr, detected_ch = audio_stream_info(chapters[0][0])
+    sr = sample_rate or detected_sr
+    ch = channels or detected_ch
+    bytes_per_frame = 4 * ch  # f32le
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = None
+    offsets: list[tuple[float, float]] = []
+    frame_cursor = 0
+    try:
+        with tempfile.NamedTemporaryFile(dir=dest.parent, suffix='.mp3', delete=False) as handle:
+            tmp_path = Path(handle.name)
+        with subprocess.Popen(
+            [
+                'ffmpeg', '-v', 'error', '-y',
+                '-f', 'f32le', '-ar', str(sr), '-ac', str(ch), '-i', 'pipe:0',
+                '-c:a', 'libmp3lame', '-b:a', '128k', str(tmp_path),
+            ],
+            stdin=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        ) as enc:
+            assert enc.stdin is not None and enc.stderr is not None
+            try:
+                for index, (mp3_path, pause_after_s) in enumerate(chapters):
+                    dec = subprocess.run(
+                        [
+                            'ffmpeg', '-v', 'error', '-i', str(mp3_path), '-vn',
+                            '-ar', str(sr), '-ac', str(ch), '-f', 'f32le', 'pipe:1',
+                        ],
+                        capture_output=True,
+                        check=True,
+                    )
+                    pcm = dec.stdout
+                    n_frames = len(pcm) // bytes_per_frame
+                    if n_frames <= 0:
+                        raise ValueError(f'Decoded chapter audio is empty: {mp3_path}')
+                    pcm = pcm[:n_frames * bytes_per_frame]
+                    start_s = frame_cursor / sr
+                    dur_s = n_frames / sr
+                    offsets.append((start_s, dur_s))
+                    enc.stdin.write(pcm)
+                    frame_cursor += n_frames
+                    if index < len(chapters) - 1 and pause_after_s > 0:
+                        pause_frames = round(pause_after_s * sr)
+                        if pause_frames > 0:
+                            enc.stdin.write(bytes(pause_frames * bytes_per_frame))
+                            frame_cursor += pause_frames
+            finally:
+                enc.stdin.close()
+            err = enc.stderr.read().decode('utf-8', errors='replace')
+            rc = enc.wait()
+        if rc != 0:
+            raise ValueError(f'FFmpeg chapter stitching failed (exit {rc}): {err.strip()}')
+        tmp_path.replace(dest)
+        tmp_path = None
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+    return offsets, audio_duration(dest)
+
+
 def write_metadata(video: Path, request: dict, payload: dict, summary: dict,
-                   words: list[dict], duration: float, receipt: dict, alignment_info: dict | None = None) -> None:
+                   words: list[dict], duration: float, receipt: dict, alignment_info: dict | None = None,
+                   *, chapters: list[dict] | None = None) -> None:
     voice_entry = {'id': 'narration', 'path': summary['path'], 'duration_s': duration, 'words': words}
+    if chapters is not None:
+        voice_entry['chapters'] = chapters
     if isinstance(alignment_info, dict):
         for key in ('alignment_method', 'align_model', 'asr_model', 'asr_verification'):
             if alignment_info.get(key) is not None:
@@ -374,7 +558,7 @@ def write_metadata(video: Path, request: dict, payload: dict, summary: dict,
 
 def synthesize(video: Path, root: Path, *, check: bool = False, mcp_receipt: Path | None = None,
                audio: Path | None = None, timings: Path | None = None, auto_align: bool = False,
-               transport: str = 'auto') -> dict:
+               transport: str = 'auto', chapter: str | None = None) -> dict:
     if transport not in ('auto', 'api', 'cli'):
         raise ValueError('Transport must be one of: auto, api, cli')
     importing = mcp_receipt is not None or audio is not None
@@ -387,7 +571,7 @@ def synthesize(video: Path, root: Path, *, check: bool = False, mcp_receipt: Pat
     if not (video / 'audio_request.json').is_file():
         raise ValueError(f'Missing audio_request.json in {video}')
     if check:
-        return resolve_take(video, root, check=True, transport=transport)
+        return resolve_take(video, root, check=True, transport=transport, chapter=chapter)
     cache = video / '.media/audio/voice'
     cache.mkdir(parents=True, exist_ok=True)
     lock = cache / '.narration.lock'
@@ -397,20 +581,28 @@ def synthesize(video: Path, root: Path, *, check: bool = False, mcp_receipt: Pat
         raise ValueError(f'Narration is locked: {lock}. Check whether another run is active.') from None
     try:
         return resolve_take(video, root, mcp_receipt=mcp_receipt, audio=audio, timings=timings,
-                            auto_align=auto_align, transport=transport)
+                            auto_align=auto_align, transport=transport, chapter=chapter)
     finally:
         lock.rmdir()
 
 
-def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: Path | None = None,
-                 audio: Path | None = None, timings: Path | None = None, auto_align: bool = False,
-                 transport: str = 'auto') -> dict:
-    request = json.loads((video / 'audio_request.json').read_text(encoding='utf-8-sig'))
-    payload = generation_payload(request, root, board=production_board(video, root))
-    adapter = get_adapter(payload['provider'])
-    adapter.validate_transport(transport)
+def _resolve_single_unit(
+    video: Path,
+    root: Path,
+    request: dict,
+    payload: dict,
+    adapter,
+    dest: Path,
+    *,
+    check: bool = False,
+    mcp_receipt: Path | None = None,
+    audio: Path | None = None,
+    timings: Path | None = None,
+    auto_align: bool = False,
+    transport: str = 'auto',
+) -> tuple[dict, list[dict] | None, float | None, dict | None, dict | None]:
+    """Resolve, synthesize, recover, or reuse one single-take MP3 + alignment unit."""
     identity = fingerprint(payload)
-    dest = video / '.media/audio/voice' / f'narration-{identity[:20]}.mp3'
     alignment = dest.with_suffix('.alignment.json')
     receipt_path = dest.with_suffix('.request.json')
     pending_map = adapter.pending_paths(dest)
@@ -429,89 +621,368 @@ def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: P
         raise ValueError('Incomplete or corrupt audio cache; recover or archive it before starting a new take')
     if check:
         status = 'cached' if result is not None else adapter.check_status(dest, read_env(root), transport=transport)
-        return {**summary, 'status': status}
+        return {**summary, 'status': status}, None, None, None, None
     if result is not None:
         validate_asr_verification(result)
         words, duration = measured_words(result, dest)
         receipt = json.loads(receipt_path.read_text(encoding='utf-8'))
-    else:
-        pending_used: Path | None = None
-        if mcp_receipt:
-            if not adapter.supports_mcp_import:
-                raise ValueError(f'Provider {adapter.name!r} does not support MCP import')
-            if has_pending:
-                raise ValueError('A saved API or CLI take already exists for this request; resume it before importing MCP audio')
-            saved = json.loads(mcp_receipt.read_text(encoding='utf-8-sig'))
-            provenance = {
-                'transport': 'elevenlabs_mcp',
-                'mcp': validate_mcp_receipt(saved, payload, identity, audio),
-            }
-            result = run_auto_alignment(audio, payload, request) if auto_align else load_timings(timings, audio)
-            words, duration = measured_words(result, audio)
-            atomic_write(dest, audio.read_bytes())
-        else:
-            active_transport: str | None = None
-            for transport_name, pending_path in pending_map.items():
-                if pending_path.is_file():
-                    pending_used, active_transport = pending_path, transport_name
-                    break
-            if pending_used is None:
-                if timings:
-                    raise ValueError('--timings requires a saved API or CLI response for this request')
-                if not shutil.which('ffprobe'):
-                    raise ValueError('Install ffprobe before generating narration')
-                api_key = resolve_api_key(root, provider=adapter.name)
-                api_transport_name = f'{adapter.name}_api'
-                supports_cli = 'cli' in adapter.supported_transports
-                use_api = (
-                    not supports_cli
-                    or transport == 'api'
-                    or (transport == 'auto' and api_key is not None)
-                )
-                if use_api:
-                    if not api_key:
-                        primary_env = adapter.api_key_env_keys[0]
-                        raise ValueError(f'Set {primary_env} in the project root .env')
-                    pending_used, active_transport = pending_map[api_transport_name], api_transport_name
-                    write_json(pending_used, api_response(payload, api_key))
-                else:
-                    cli_transport_name = f'{adapter.name}_cli'
-                    pending_used, active_transport = pending_map[cli_transport_name], cli_transport_name
-                    write_json(pending_used, cli_response(payload, root))
-            assert active_transport is not None
-            label = 'API' if active_transport.endswith('_api') else 'CLI'
-            result, provenance = recover_saved_take(
-                pending_used, dest, identity, timings, transport=active_transport, provider=adapter.name,
-            )
-            try:
-                words, duration = measured_words(result, dest)
-            except ValueError as error:
-                if auto_align and not timings:
-                    result = run_auto_alignment(dest, payload, request)
-                    words, duration = measured_words(result, dest)
-                else:
-                    if not adapter.supports_native_alignment and not timings:
-                        raise ValueError(
-                            f'Provider {adapter.name!r} does not return native word timings; '
-                            f'rerun with --auto-align or align with align_narration.py and pass --timings. '
-                            f'Saved {label} take: {dest}'
-                        ) from None
-                    raise ValueError(f'{error}. Saved {label} take: {dest}') from None
-            except subprocess.CalledProcessError as error:
-                raise ValueError(f'{error}. Saved {label} take: {dest}') from None
-        result['audio_sha256'] = file_hash(dest)
-        write_json(alignment, result)
-        receipt = {
-            **summary,
-            **provenance,
-            'voice_resolution': request.get('voice_resolution'),
-            'payload': payload,
-            'audio_sha256': result['audio_sha256'],
-            'alignment_sha256': file_hash(alignment),
+        return summary, words, duration, receipt, result
+
+    pending_used: Path | None = None
+    if mcp_receipt:
+        if not adapter.supports_mcp_import:
+            raise ValueError(f'Provider {adapter.name!r} does not support MCP import')
+        if has_pending:
+            raise ValueError('A saved API or CLI take already exists for this request; resume it before importing MCP audio')
+        saved = json.loads(mcp_receipt.read_text(encoding='utf-8-sig'))
+        provenance = {
+            'transport': 'elevenlabs_mcp',
+            'mcp': validate_mcp_receipt(saved, payload, identity, audio),
         }
-        write_json(receipt_path, receipt)
-        if pending_used is not None:
-            pending_used.unlink(missing_ok=True)
+        result = run_auto_alignment(audio, payload, request) if auto_align else load_timings(timings, audio)
+        words, duration = measured_words(result, audio)
+        atomic_write(dest, audio.read_bytes())
+    else:
+        active_transport: str | None = None
+        for transport_name, pending_path in pending_map.items():
+            if pending_path.is_file():
+                pending_used, active_transport = pending_path, transport_name
+                break
+        if pending_used is None:
+            if timings:
+                raise ValueError('--timings requires a saved API or CLI response for this request')
+            if not shutil.which('ffprobe'):
+                raise ValueError('Install ffprobe before generating narration')
+            api_key = resolve_api_key(root, provider=adapter.name)
+            api_transport_name = f'{adapter.name}_api'
+            supports_cli = 'cli' in adapter.supported_transports
+            use_api = (
+                not supports_cli
+                or transport == 'api'
+                or (transport == 'auto' and api_key is not None)
+            )
+            if use_api:
+                if not api_key:
+                    primary_env = adapter.api_key_env_keys[0]
+                    raise ValueError(f'Set {primary_env} in the project root .env')
+                pending_used, active_transport = pending_map[api_transport_name], api_transport_name
+                write_json(pending_used, api_response(payload, api_key))
+            else:
+                cli_transport_name = f'{adapter.name}_cli'
+                pending_used, active_transport = pending_map[cli_transport_name], cli_transport_name
+                write_json(pending_used, cli_response(payload, root))
+        assert active_transport is not None
+        label = 'API' if active_transport.endswith('_api') else 'CLI'
+        result, provenance = recover_saved_take(
+            pending_used, dest, identity, timings, transport=active_transport, provider=adapter.name,
+        )
+        try:
+            words, duration = measured_words(result, dest)
+        except ValueError as error:
+            if auto_align and not timings:
+                result = run_auto_alignment(dest, payload, request)
+                words, duration = measured_words(result, dest)
+            else:
+                if not adapter.supports_native_alignment and not timings:
+                    raise ValueError(
+                        f'Provider {adapter.name!r} does not return native word timings; '
+                        f'rerun with --auto-align or align with align_narration.py and pass --timings. '
+                        f'Saved {label} take: {dest}'
+                    ) from None
+                raise ValueError(f'{error}. Saved {label} take: {dest}') from None
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f'{error}. Saved {label} take: {dest}') from None
+    result['audio_sha256'] = file_hash(dest)
+    write_json(alignment, result)
+    receipt = {
+        **summary,
+        **provenance,
+        'voice_resolution': request.get('voice_resolution'),
+        'payload': payload,
+        'audio_sha256': result['audio_sha256'],
+        'alignment_sha256': file_hash(alignment),
+    }
+    write_json(receipt_path, receipt)
+    if pending_used is not None:
+        pending_used.unlink(missing_ok=True)
+    return summary, words, duration, receipt, result
+
+
+def _aggregate_chapter_alignment_info(chapter_results: list[tuple[str, dict]]) -> dict:
+    info: dict[str, object] = {}
+    methods = [r.get('alignment_method') for _, r in chapter_results if r.get('alignment_method')]
+    if methods:
+        info['alignment_method'] = methods[0] if len(set(methods)) == 1 else 'mixed'
+    align_models = [r.get('align_model') for _, r in chapter_results if r.get('align_model')]
+    if align_models:
+        info['align_model'] = align_models[0]
+    asr_models = [r.get('asr_model') for _, r in chapter_results if r.get('asr_model')]
+    if asr_models:
+        info['asr_model'] = asr_models[0]
+    verifications = [
+        (ch_id, r['asr_verification'])
+        for ch_id, r in chapter_results
+        if isinstance(r.get('asr_verification'), dict)
+    ]
+    if verifications:
+        sims = [v['similarity'] for _, v in verifications if isinstance(v.get('similarity'), (int, float))]
+        info['asr_verification'] = {
+            'passed': all(v.get('passed') is not False or v.get('overridden') for _, v in verifications),
+            'similarity': round(min(sims), 4) if sims else None,
+            'tags_spoken': [t for _, v in verifications for t in (v.get('tags_spoken') or [])],
+            'number_mismatches': [m for _, v in verifications for m in (v.get('number_mismatches') or [])],
+            'chapters': [
+                {'id': ch_id, 'passed': bool(v.get('passed')), 'similarity': v.get('similarity')}
+                for ch_id, v in verifications
+            ],
+        }
+    return info
+
+
+def _resolve_chaptered_take(
+    video: Path,
+    root: Path,
+    request: dict,
+    *,
+    check: bool = False,
+    mcp_receipt: Path | None = None,
+    audio: Path | None = None,
+    timings: Path | None = None,
+    auto_align: bool = False,
+    transport: str = 'auto',
+    chapter: str | None = None,
+) -> dict:
+    master_payload, chapter_entries = chapter_generation_payloads(
+        request, root, board=production_board(video, root),
+    )
+    adapter = get_adapter(master_payload['provider'])
+    adapter.validate_transport(transport)
+    valid_chapter_ids = [ch_id for ch_id, _, _ in chapter_entries]
+    if chapter is not None and chapter not in valid_chapter_ids:
+        raise ValueError(f'Unknown chapter {chapter!r}; available chapters: {", ".join(valid_chapter_ids)}')
+    if (timings is not None or mcp_receipt is not None or audio is not None) and chapter is None:
+        raise ValueError('Chaptered requests require --chapter <id> when passing --timings or --import-mcp')
+
+    master_identity = fingerprint(master_payload)
+    voice_dir = video / '.media/audio/voice'
+    master_dest = voice_dir / f'narration-{master_identity[:20]}.mp3'
+    master_alignment_path = master_dest.with_suffix('.alignment.json')
+    master_receipt_path = master_dest.with_suffix('.request.json')
+    master_cached = cached_result(master_dest, master_identity)
+    if master_cached is None and any(p.exists() for p in (master_dest, master_alignment_path, master_receipt_path)):
+        raise ValueError('Incomplete or corrupt audio cache; recover or archive it before starting a new take')
+
+    master_summary = {
+        'provider': master_payload['provider'],
+        'voice': master_payload['voice_id'],
+        'model': master_payload['model_id'],
+        'mode': 'chapters',
+        'chapter_pause_s': master_payload['chapter_pause_s'],
+        'request_sha256': master_identity,
+        'path': master_dest.relative_to(video).as_posix(),
+        'cache_hit': master_cached is not None,
+    }
+
+    if check:
+        chapter_statuses = []
+        for ch_id, ch_payload, _ in chapter_entries:
+            if chapter is not None and ch_id != chapter:
+                continue
+            ch_hash = fingerprint(ch_payload)
+            ch_dest = voice_dir / f'chapter-{ch_id}-{ch_hash[:20]}.mp3'
+            ch_info, *_ = _resolve_single_unit(
+                video, root, request, ch_payload, adapter, ch_dest,
+                check=True, transport=transport,
+            )
+            chapter_statuses.append({
+                'id': ch_id,
+                'status': ch_info['status'],
+                'request_sha256': ch_hash,
+                'path': ch_info['path'],
+                'chars': len(ch_payload['text']),
+            })
+        if chapter is not None:
+            status = chapter_statuses[0]['status']
+        elif master_cached is not None:
+            status = 'cached'
+        elif all(c['status'] == 'cached' for c in chapter_statuses):
+            status = 'ready_to_stitch'
+        else:
+            resume = next((c['status'] for c in chapter_statuses if c['status'].startswith('resume_')), None)
+            status = resume or next(c['status'] for c in chapter_statuses if c['status'] != 'cached')
+        return {**master_summary, 'status': status, 'chapters': chapter_statuses}
+
+    if master_cached is not None and chapter is None:
+        validate_asr_verification(master_cached)
+        words, duration = measured_words(master_cached, master_dest)
+        receipt = json.loads(master_receipt_path.read_text(encoding='utf-8'))
+        chapter_manifest = master_cached.get('chapters') or receipt.get('chapters')
+        write_metadata(
+            video, request, master_payload, master_summary, words, duration, receipt,
+            alignment_info=master_cached, chapters=chapter_manifest,
+        )
+        return {
+            **master_summary,
+            'status': 'ready',
+            'duration_s': duration,
+            'words': len(words),
+            'chapters': len(chapter_entries),
+        }
+
+    # Verify FFmpeg/FFprobe up front before spending any TTS credits when stitching will be needed.
+    if chapter is None and (not shutil.which('ffmpeg') or not shutil.which('ffprobe')):
+        raise ValueError('Install ffmpeg and ffprobe before synthesizing chaptered narration')
+
+    if chapter is not None:
+        target_entry = next(entry for entry in chapter_entries if entry[0] == chapter)
+        ch_id, ch_payload, _ = target_entry
+        ch_hash = fingerprint(ch_payload)
+        ch_dest = voice_dir / f'chapter-{ch_id}-{ch_hash[:20]}.mp3'
+        ch_summary, ch_words, ch_dur, _, _ = _resolve_single_unit(
+            video, root, request, ch_payload, adapter, ch_dest,
+            mcp_receipt=mcp_receipt, audio=audio, timings=timings,
+            auto_align=auto_align, transport=transport,
+        )
+        assert ch_words is not None and ch_dur is not None
+        # Check if all chapters are now cached; if not, stop cleanly after preparing this chapter.
+        all_cached = all(
+            cached_result(voice_dir / f'chapter-{cid}-{fingerprint(cp)[:20]}.mp3', fingerprint(cp)) is not None
+            for cid, cp, _ in chapter_entries
+        )
+        if not all_cached:
+            return {
+                **ch_summary,
+                'status': 'chapter_ready',
+                'chapter': ch_id,
+                'duration_s': ch_dur,
+                'words': len(ch_words),
+            }
+
+    resolved_chapters: list[tuple[str, Path, str, list[dict], float, dict, dict, float]] = []
+    default_pause = master_payload['chapter_pause_s']
+    for ch_id, ch_payload, pause_after in chapter_entries:
+        ch_hash = fingerprint(ch_payload)
+        ch_dest = voice_dir / f'chapter-{ch_id}-{ch_hash[:20]}.mp3'
+        _, ch_words, ch_dur, ch_receipt, ch_result = _resolve_single_unit(
+            video, root, request, ch_payload, adapter, ch_dest,
+            auto_align=auto_align, transport=transport,
+        )
+        assert ch_words is not None and ch_dur is not None and ch_receipt is not None and ch_result is not None
+        effective_pause = default_pause if pause_after is None else pause_after
+        resolved_chapters.append((ch_id, ch_dest, ch_hash, ch_words, ch_dur, ch_receipt, ch_result, effective_pause))
+
+    offsets, master_duration = stitch_chapter_audio(
+        [(ch_dest, pause_s) for _, ch_dest, _, _, _, _, _, pause_s in resolved_chapters],
+        master_dest,
+    )
+
+    all_words: list[dict] = []
+    chapter_manifest: list[dict] = []
+    prev_start = -1.0
+    prev_end = -1.0
+    for (ch_id, ch_dest, ch_hash, ch_words, _, _, _, _), (start_s, decoded_dur) in zip(resolved_chapters, offsets):
+        for w in ch_words:
+            local_start = min(w['start'], max(0.0, decoded_dur - 0.001))
+            local_end = min(w['end'], decoded_dur)
+            w_start = round(max(prev_start, start_s + local_start), 4)
+            w_end = round(max(prev_end, w_start + 0.001, start_s + local_end), 4)
+            prev_start, prev_end = w_start, w_end
+            all_words.append({
+                'id': f'w{len(all_words):04d}',
+                'text': w['text'],
+                'start': w_start,
+                'end': w_end,
+            })
+        chapter_manifest.append({
+            'id': ch_id,
+            'path': ch_dest.relative_to(video).as_posix(),
+            'request_sha256': ch_hash,
+            'start_s': round(start_s, 4),
+            'end_s': round(start_s + decoded_dur, 4),
+            'duration_s': round(decoded_dur, 6),
+            'words': len(ch_words),
+        })
+
+    if not all_words:
+        raise ValueError('Stitched chapters produced no spoken words')
+    if all_words[-1]['start'] >= master_duration or all_words[-1]['end'] > master_duration + NATIVE_TAIL_TOLERANCE_S:
+        raise ValueError('Stitched word timings exceed the master recording duration')
+    all_words[-1]['end'] = round(min(all_words[-1]['end'], master_duration), 4)
+
+    agg_info = _aggregate_chapter_alignment_info([(ch_id, ch_res) for ch_id, _, _, _, _, _, ch_res, _ in resolved_chapters])
+    master_audio_sha = file_hash(master_dest)
+    master_alignment = {
+        'audio_sha256': master_audio_sha,
+        'chapter_pause_s': default_pause,
+        'chapters': chapter_manifest,
+        **agg_info,
+        'words': all_words,
+    }
+    write_json(master_alignment_path, master_alignment)
+
+    first_receipt = resolved_chapters[0][5]
+    provenance = {}
+    if first_receipt.get('transport') in adapter.valid_transports():
+        provenance['transport'] = first_receipt['transport']
+        for key in ('api', 'cli', 'mcp'):
+            if key in first_receipt:
+                provenance[key] = first_receipt[key]
+
+    master_receipt = {
+        'provider': master_payload['provider'],
+        'voice': master_payload['voice_id'],
+        'model': master_payload['model_id'],
+        'request_sha256': master_identity,
+        'path': master_summary['path'],
+        'chapters': chapter_manifest,
+        'total_chars': sum(len(cp['text']) for _, cp, _ in chapter_entries),
+        'chapter_pause_s': default_pause,
+        **provenance,
+        'voice_resolution': request.get('voice_resolution'),
+        'payload': master_payload,
+        'audio_sha256': master_audio_sha,
+        'alignment_sha256': file_hash(master_alignment_path),
+    }
+    write_json(master_receipt_path, master_receipt)
+
+    write_metadata(
+        video, request, master_payload, master_summary, all_words, master_duration, master_receipt,
+        alignment_info=master_alignment, chapters=chapter_manifest,
+    )
+    return {
+        **master_summary,
+        'status': 'ready',
+        'duration_s': master_duration,
+        'words': len(all_words),
+        'chapters': len(chapter_entries),
+    }
+
+
+def resolve_take(video: Path, root: Path, *, check: bool = False, mcp_receipt: Path | None = None,
+                 audio: Path | None = None, timings: Path | None = None, auto_align: bool = False,
+                 transport: str = 'auto', chapter: str | None = None) -> dict:
+    request = json.loads((video / 'audio_request.json').read_text(encoding='utf-8-sig'))
+    if is_chaptered_request(request):
+        return _resolve_chaptered_take(
+            video, root, request,
+            check=check, mcp_receipt=mcp_receipt, audio=audio, timings=timings,
+            auto_align=auto_align, transport=transport, chapter=chapter,
+        )
+    if chapter is not None:
+        raise ValueError('--chapter is only valid for chapter-segmented audio_request.json')
+    payload = generation_payload(request, root, board=production_board(video, root))
+    adapter = get_adapter(payload['provider'])
+    adapter.validate_transport(transport)
+    identity = fingerprint(payload)
+    dest = video / '.media/audio/voice' / f'narration-{identity[:20]}.mp3'
+    summary, words, duration, receipt, result = _resolve_single_unit(
+        video, root, request, payload, adapter, dest,
+        check=check, mcp_receipt=mcp_receipt, audio=audio, timings=timings,
+        auto_align=auto_align, transport=transport,
+    )
+    if check:
+        return summary
+    assert words is not None and duration is not None and receipt is not None
     write_metadata(video, request, payload, summary, words, duration, receipt, alignment_info=result)
     return {**summary, 'status': 'ready', 'duration_s': duration, 'words': len(words)}
 
@@ -547,6 +1018,8 @@ def main():
     parser.add_argument('--timings', type=Path, help='Measured timing JSON bound to the saved MP3 by audio_sha256')
     parser.add_argument('--auto-align', action='store_true',
                         help='Run local ASR script check + Wav2Vec2 CTC forced alignment when native timings are absent')
+    parser.add_argument('--chapter', default=None,
+                        help='Target a single chapter ID in a chapter-segmented audio_request.json (e.g. for --timings or --import-mcp)')
     args = parser.parse_args()
     try:
         if args.list_providers:
@@ -559,7 +1032,7 @@ def main():
             parser.error('--video is required unless --check-api or --list-providers is specified')
         print(json.dumps(synthesize(args.video.resolve(), args.project_root.resolve(), check=args.check,
                                     mcp_receipt=args.import_mcp, audio=args.audio, timings=args.timings,
-                                    auto_align=args.auto_align, transport=args.transport)))
+                                    auto_align=args.auto_align, transport=args.transport, chapter=args.chapter)))
     except Exception as error:
         # Provider exceptions can contain request headers. Report only their class/status.
         detail = str(error) if isinstance(error, ValueError) else type(error).__name__

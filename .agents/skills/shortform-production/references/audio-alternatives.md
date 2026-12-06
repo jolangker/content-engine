@@ -9,6 +9,9 @@ If `narration.py` reports a saved API or CLI take without valid native timing (i
 ```bash
 python .agents/skills/shortform-production/scripts/align_narration.py --audio <SAVED_MP3> --request productions/<slug>/video/audio_request.json --output productions/<slug>/video/timings.json
 python .agents/skills/shortform-production/scripts/narration.py --video productions/<slug>/video --timings productions/<slug>/video/timings.json
+# For a chapter-segmented long-form request, pass --chapter <id> to align and recover a specific chapter:
+python .agents/skills/shortform-production/scripts/align_narration.py --audio <CHAPTER_MP3> --request productions/<slug>/video/audio_request.json --chapter ch01 --output productions/<slug>/video/timings-ch01.json
+python .agents/skills/shortform-production/scripts/narration.py --video productions/<slug>/video --chapter ch01 --timings productions/<slug>/video/timings-ch01.json
 ```
 
 Or run `python .agents/skills/shortform-production/scripts/narration.py --video productions/<slug>/video --auto-align` directly. Alternatively, run `elevenlabs forced-alignment create` with the MP3 and approved spoken text (delivery tags removed). `align_narration.py` verifies numeric fidelity, checks that `[delivery tags]` were not read aloud, and aligns exact script words via `Wav2Vec2` CTC forced alignment.

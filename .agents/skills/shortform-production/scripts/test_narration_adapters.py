@@ -6,6 +6,8 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -339,6 +341,83 @@ class VoiceoverAdapterTests(unittest.TestCase):
         self.configure_board({'schema_version': 1, 'provider': 'fish_audio', 'tts_model': 'eleven_v4', 'voice_id': None})
         with self.assertRaisesRegex(ValueError, 'Unsupported tts_model'):
             resolve_voice(self.root, board='example')
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'Requires local FFmpeg tools')
+    @patch('narration.run_auto_alignment')
+    @patch('narration.api_response')
+    def test_fish_chapter_recovery_and_auto_align_stitching(self, api_mock, align_mock):
+        video = self.root / 'video'
+        video.mkdir()
+        req = {
+            'provider': 'fish_audio',
+            'voice': 'fish-default',
+            'tts_model': 's3-pro',
+            'lang': 'en',
+            'voice_resolution': {'source': 'project_env', 'key': 'FISH_AUDIO_VOICE_ID'},
+            'chapter_pause_s': 0.5,
+            'chapters': [
+                {'id': 'ch01', 'text': '[calm] First chapter.'},
+                {'id': 'ch02', 'text': '[serious] Second chapter.'},
+            ],
+        }
+        (video / 'audio_request.json').write_text(json.dumps(req), encoding='utf-8')
+
+        mp3_tmp = self.root / 'fish_tone.mp3'
+        subprocess.run(
+            ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'sine=frequency=500:sample_rate=44100:duration=1.0',
+             '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '128k', str(mp3_tmp)],
+            check=True,
+        )
+        mp3_bytes = mp3_tmp.read_bytes()
+
+        api_mock.side_effect = lambda payload, key: {
+            'api': {'endpoint': '/v1/tts', 'model': 's3-pro'},
+            'request_sha256': fingerprint(payload),
+            'response': {'audio_base64': base64.b64encode(mp3_bytes).decode(), 'format': 'mp3'},
+        }
+
+        # Without --auto-align, ch01 saves its pending take and stops before calling ch02.
+        with self.assertRaisesRegex(ValueError, 'does not return native word timings.*Saved API take'):
+            synthesize(video, self.root)
+        self.assertEqual(api_mock.call_count, 1)
+
+        ch1_check = synthesize(video, self.root, check=True, chapter='ch01')
+        self.assertEqual(ch1_check['status'], 'resume_api')
+        ch1_mp3 = video / ch1_check['chapters'][0]['path']
+
+        # Recover ch01 with explicit --chapter and --timings (without synthesizing ch02 yet).
+        ch1_timings = video / 'ch01-timings.json'
+        ch1_timings.write_text(json.dumps({
+            'audio_sha256': file_hash(ch1_mp3),
+            'alignment_method': 'ctc_wav2vec2_forced',
+            'asr_verification': {'passed': True, 'similarity': 0.99, 'tags_spoken': [], 'number_mismatches': []},
+            'words': [{'text': 'First', 'start': 0.1, 'end': 0.4}, {'text': 'chapter.', 'start': 0.5, 'end': 0.85}],
+        }), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, '--chapter'):
+            synthesize(video, self.root, timings=ch1_timings)
+        ch1_ready = synthesize(video, self.root, chapter='ch01', timings=ch1_timings)
+        self.assertEqual(ch1_ready['status'], 'chapter_ready')
+        self.assertEqual(ch1_ready['chapter'], 'ch01')
+        self.assertEqual(api_mock.call_count, 1)
+
+        # Resume full synthesis with --auto-align: reuses cached ch01, synthesizes+aligns ch02, stitches master.
+        align_mock.return_value = {
+            'alignment_method': 'ctc_wav2vec2_forced',
+            'asr_verification': {'passed': True, 'similarity': 0.96, 'tags_spoken': [], 'number_mismatches': []},
+            'words': [{'text': 'Second', 'start': 0.1, 'end': 0.45}, {'text': 'chapter.', 'start': 0.5, 'end': 0.88}],
+        }
+        ready = synthesize(video, self.root, auto_align=True)
+        self.assertEqual(ready['status'], 'ready')
+        self.assertEqual(ready['words'], 4)
+        self.assertEqual(api_mock.call_count, 2)
+        align_mock.assert_called_once()
+
+        meta = json.loads((video / 'audio_meta.json').read_text(encoding='utf-8'))
+        voice_entry = meta['voices'][0]
+        self.assertEqual([w['text'] for w in voice_entry['words']], ['First', 'chapter.', 'Second', 'chapter.'])
+        self.assertTrue(voice_entry['asr_verification']['passed'])
+        self.assertEqual(voice_entry['asr_verification']['similarity'], 0.96)
+        self.assertEqual(len(voice_entry['asr_verification']['chapters']), 2)
 
 
 if __name__ == '__main__':
