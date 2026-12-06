@@ -4,13 +4,24 @@ Use this branch for visual exploration, new style boards, and visual revisions o
 
 ## Establish the visual context
 
-Read HyperFrames' [look guidance](../../hyperframes/references/look.md) for visual-spec precedence and [composition numbers](../../hyperframes/references/spec.md#composition-numbers) for measurable rules. For 2D/2.5D illustrated or mechanical boards, read [procedural mark-making and cutaways](illustration-and-mechanisms.md) to define a physical mark-making hand (tapered strokes, washes, part-anchored hatching, risograph, cut-paper, or 3-layer split housings via [`assets/procedural-kit/mark-making.js`](../assets/procedural-kit/mark-making.js)) and [explainer grammars and motion presets](../../shortform-production/references/motion-and-grammars.md#4-emotion-to-motion-personality-presets-for-boards--episodes) to translate emotional character into concrete timing tokens. Use editable HTML/SVG/Canvas or another suitable local source for static studies. Reuse board-local font files and licenses; keep new required assets with the board.
+Read HyperFrames' [look guidance](../../hyperframes/references/look.md) for visual-spec precedence (treat its slide-deck presets as opt-in deck looks only, never as a default fallback for video boards), [composition numbers](../../hyperframes/references/spec.md#composition-numbers) and [banned defaults](../../hyperframes/references/spec.md#banned-by-default) for measurable rules and anti-slop guardrails, and—for vertical `9:16` boards—[platform safe zones](../../hyperframes/references/types/vertical.md#the-platforms-own-ui). For 2D/2.5D illustrated or mechanical boards, read [procedural mark-making and cutaways](illustration-and-mechanisms.md) to define a physical mark-making hand (tapered strokes, washes, part-anchored hatching, risograph, cut-paper, or 3-layer split housings via [`assets/procedural-kit/mark-making.js`](../assets/procedural-kit/mark-making.js)) and [explainer grammars and motion presets](../../shortform-production/references/motion-and-grammars.md#4-emotion-to-motion-personality-presets-for-boards--episodes) to translate emotional character into concrete timing tokens. Use editable HTML/SVG/Canvas or another suitable local source for static studies. Reuse board-local font files and licenses; keep new required assets with the board.
+
+### Clean-frame and text-restraint default
+
+New boards, direction peeks, and visual revamps default to a **picture-led, chrome-free stage** unless the user or an analyzed reference explicitly calls for persistent HUD or editorial chrome:
+
+- **Hero image first, bare frame by default:** Let the subject, environment, and physical action carry the beat and fill the frame (`>= 40%` width or height). Keep the video stage bare of top headers, footers, corner tags, numbered kickers (`01 / 02`), source/illustrative stamps, or decorative HUD overlays.
+- **Strict on-screen text budget:** Narrated video explains through voice and motion, not stacked text. Default to at most **1–2 active text elements on screen at once** (for example, one short caption line, or one brief focal number/label anchored to the active part plus the caption). Cut words instead of shrinking type.
+- **Respect platform safe zones:** On `9:16` (`1080x1920`), keep the top `168 px` and the bottom platform-UI zone free of headers, footers, or non-caption text; place captions only in the dedicated caption band.
+- **Minimal typography and annotations:** Select only the font roles the visual language genuinely uses—do not invent a monospace role by default. Add part annotations only when an object genuinely requires identification, and reveal one label at a time as its part acts rather than dumping a fully labeled diagram at once.
+- **No-text read test:** Hide all on-screen text while designing; if the subject and motion stop communicating the beat, strengthen the visual staging instead of adding more labels.
+- **Keep meta-notes off-canvas:** Place illustrative-copy disclaimers, provenance/source notes, board titles, and proxy-medium notes in the surrounding board sheet, info strip, or `DIRECTION.md`—never inside the sample video frame.
 
 For a chosen 3D direction, follow [reusable 3D treatment](#define-a-reusable-3d-treatment) below using the internal [Three.js craft guide](../../shortform-production/references/threejs.md) and [headless Blender 5.2 craft guide](../../shortform-production/references/blender.md).
 
 On a revision, inspect the current visual source, rendered samples, `frame.md`, and latest feedback first; record which aspects are being preserved or reworked. Broader visual replacement follows the user's requested scope. Preserve the approved version as required by [board files](board-files.md#revising-an-approved-board).
 
-Typography, palette, illustration, and medium must serve this board's audience and subject. Prefer measured readability; explanatory labels identify real relationships. Actual user feedback and approval come from the conversation.
+Typography, palette, illustration, and medium must serve this board's audience and subject. Keep frames clean and visual-first: use text sparingly with measured readability, and add labels only when a specific relationship cannot be read from the picture alone. Actual user feedback and approval come from the conversation.
 
 ## Develop a visual argument
 
@@ -34,7 +45,7 @@ Record the following decisions where they apply in the body of the board's canon
 | Materials | Surface families, color roles, roughness/reflection character, and how transparency preserves important relationships. |
 | Light and depth | Key/fill/rim intent, environment/background, contact shadows, contrast, and subject separation. |
 | Camera and movement | Framing, perspective, distance, camera versus object movement, pacing/easing character, and readable holds. |
-| Finishing and annotations | Depth-of-field/bloom restraint, image clarity, label anchors, caption clearance, and fixed board chrome. |
+| Finishing and annotations | Depth-of-field/bloom restraint, image clarity, caption clearance, minimal optional label anchors, and chrome-free framing unless the format requires fixed board chrome. |
 
 Use concrete values or ranges when they materially determine the intended look; tie dimensions to a stated scene scale. Distinguish identity rules from per-episode choices so the board supports varied compositions. The episode owns its objects, exact camera path, timings, runtime version, and performance budget.
 
@@ -49,9 +60,9 @@ Before handoff, reconcile the selected treatment in `frame.md`, rendered studies
 Inspect the actual exports at board scale and the sample compositions at phone viewing size. Assess:
 
 - **Specificity:** identify the visible decisions that connect the design to this subject and audience. Rework interchangeable motifs or layout habits where the brief leaves room.
-- **Communication:** the focal image, spatial relationship, or action carries the intended idea. Where visual storytelling is intended, briefly hide emphasis copy to check what the image communicates on its own.
+- **Communication:** the focal image, spatial relationship, or action carries the intended idea. Hide all on-screen text to verify the picture communicates the beat on its own; cut redundant titles, subtitles, or callouts rather than explaining the visual in prose.
 - **Range:** samples address distinct needs while sharing the same illustration, type, and material language. Similarity follows identity rather than duplication of one layout.
-- **Craft:** hierarchy, spacing, contrast, font rendering, annotation anchors, and intended overlaps remain readable at the viewing size. Refine the existing composition before adding elements to solve a weak focal point.
+- **Craft:** hierarchy, spacing, contrast, font rendering, safe-zone clearance, and intended overlaps remain readable at viewing size. Confirm the sample frames honor the [clean-frame default](#clean-frame-and-text-restraint-default) and HyperFrames' [banned defaults](../../hyperframes/references/spec.md#banned-by-default) (zero unrequested headers, footers, corner tags, `01/02` counters, or off-canvas metadata stamped inside the frame). Refine the existing composition before adding elements to solve a weak focal point.
 - **Fidelity:** source, exports, and `frame.md` agree, and the result respects the accepted constraints and requested revision scope.
 
 Fix observed weaknesses and inspect the affected export again. In the existing visual review notes in `DIRECTION.md`, record the inspected revision, specific findings, corrections, and any remaining limits. Present the result at `shortform-board`'s existing visual checkpoint; this review adds no separate approval gate. Colors, font names, or a checklist score alone do not establish visual quality.

@@ -27,7 +27,7 @@ For supplied URLs or references, inspect the actual material using the project's
 
 ## Explore distinct directions
 
-For visual exploration, a new visual package, or a visual revision/revamp, read [visual craft](references/visual-craft.md) before proposing or building the treatment. It guides art direction, static composition studies, and rendered critique. When the chosen direction uses 3D, follow its [reusable 3D treatment](references/visual-craft.md#define-a-reusable-3d-treatment) branch to develop the look, review rendered studies, and record production inheritance. Editorial-only discussions, narration-voice changes, and destination-account configuration do not need this branch.
+For visual exploration, a new visual package, or a visual revision/revamp, read [visual craft](references/visual-craft.md) before proposing or building the treatment. It governs art direction, the [clean-frame and text-restraint default](references/visual-craft.md#clean-frame-and-text-restraint-default) (picture-led stages, strict on-screen text budget, and zero unrequested headers/footers/meta-chrome from the first pitch onward), static composition studies, and rendered critique. When the chosen direction uses 3D, follow its [reusable 3D treatment](references/visual-craft.md#define-a-reusable-3d-treatment) branch to develop the look, review rendered studies, and record production inheritance. Editorial-only discussions, narration-voice changes, and destination-account configuration do not need this branch.
 
 For an open brief, first understand the audience experience, intended emotion, content purpose, and viewing surface. Ask only for missing information that materially changes the exploration. If the user has no picture in mind, offer a small number of clear starting choices instead of a long questionnaire.
 
@@ -55,7 +55,7 @@ Recommend a coherent combination after showing the meaningful alternatives. Conf
 
 ## Make the visual direction concrete
 
-Read HyperFrames' [look guidance](../hyperframes/references/look.md) before developing the visual package. It owns design-spec precedence, normative frontmatter tokens, typography/brand inheritance, and reference interpretation. Use the [spec guidance's composition numbers](../hyperframes/references/spec.md#composition-numbers) when turning a new direction into measurable rules, and record the board's rules in `frame.md`. Static board work uses these references directly.
+Read HyperFrames' [look guidance](../hyperframes/references/look.md) before developing the visual package (keep its slide-deck presets opt-in only, never as a default fallback for video boards). Apply [composition numbers](../hyperframes/references/spec.md#composition-numbers), [banned defaults](../hyperframes/references/spec.md#banned-by-default), and—for vertical boards—[platform safe zones](../hyperframes/references/types/vertical.md#the-platforms-own-ui) when turning a new direction into measurable rules, and record the board's rules in `frame.md`. Static board work uses these references directly.
 
 Translate the chosen direction into specific proposed tokens and rules: color values with roles, font families with expressive and functional roles, visual primitives, composition principles, meaningful movement, and audio direction. Explain why those choices fit the content. Keep these proposals distinct from accepted decisions.
 
@@ -63,7 +63,7 @@ Translate the chosen direction into specific proposed tokens and rules: color va
 
 When the user asks to see the direction, make a visual artifact, not just a written list. Use editable HTML/SVG or another suitable local source for typography and abstract geometry. Choose image-generation or design tools only when their capabilities fit the requested material.
 
-Show the palette, actual typefaces, key primitives, and a few independent sample compositions that exercise different communicative needs. Include a compact motion vocabulary as static poses when relevant. The samples demonstrate a reusable identity; label them as independent studies rather than an episode sequence. Identify sample copy as illustrative; verify factual claims before reusing it in production.
+Show the palette, actual typefaces, key primitives, and a few independent sample compositions that exercise different communicative needs. Include a compact motion vocabulary as static poses when relevant. Keep sample video frames clean per [visual craft's clean-frame default](references/visual-craft.md#clean-frame-and-text-restraint-default); place study labels (marking them as independent illustrative studies rather than an episode sequence) and caveats on the surrounding board sheet or in `DIRECTION.md` rather than stamped inside the sample frames. Verify factual claims before reusing any illustrative copy in production.
 
 Render the static board to a reviewable image, inspect it, and fix clipping, missing fonts, illegible text, or mismatched tokens. Preserve font files and licenses when needed for reliable viewing. Offer or produce PDF when useful or requested.
 

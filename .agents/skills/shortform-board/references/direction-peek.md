@@ -32,21 +32,20 @@ Produce **one self-contained HTML file under 512 KB** with all CSS, JS, and inli
 
 ## What each direction card shows
 
-Render each proposed direction as a **9:16 vertical phone frame** (or the brief's target aspect ratio if explicitly non-vertical) running a **4–6 second looping 1–2 beat animation**:
+Every direction stage follows [visual craft's clean-frame default](visual-craft.md#clean-frame-and-text-restraint-default) and HyperFrames' [banned defaults](../../hyperframes/references/spec.md#banned-by-default): build a **picture-led, chrome-free 9:16 vertical phone frame** (or the brief's target aspect ratio if explicitly non-vertical) running a **4–6 second looping 1–2 beat animation**:
 
-1. **Hook entrance:** opening subject and hook line enter with the direction's intended rhythm and energy.
-2. **Primary visual motion:** a brief-specific illustration, diagram, UI artifact, or mechanical/spatial graphic moving in a way that carries meaning.
+1. **Hero visual & hook entrance:** the main brief-specific subject fills the stage (`>= 40%` width or height) and moves within the first second with the direction's intended rhythm and energy. Include a short opening hook line (`<= 5` words) only when the direction uses an on-screen title.
+2. **Primary visual motion:** the illustration, object, cutaway, or spatial graphic performs a clear visual action that carries the idea without needing a wall of labels to explain it.
 3. **One short reveal or transition:** a beat shift, highlight, cutaway reveal, or framing move that previews how information unfolds.
-4. **Sample caption and type treatment:** illustrative copy set in the direction's proposed display/body font pairing and caption placement.
+4. **Restrained sample type:** at most **1–2 active text elements on screen at once** (for example, one short spoken-style caption line, or one focal figure/label anchored to the active part plus the caption). Leave the top `168 px` and bottom platform-UI zone free of headers, footers, kickers, `01 / 02` counters, or decorative HUD chrome unless the user or analyzed reference explicitly requests persistent chrome.
 
-Directly beneath each 9:16 stage, include a **compact info strip** with:
+Place **all metadata and caveats outside the 9:16 stage**, in a **compact info strip** directly beneath each stage:
 
 - Direction label/name (matching the chat summary).
 - Palette swatches (hex values with roles).
-- Font pairing (display + body/mono).
+- Font pairing (list only the faces the direction actually uses; do not invent a `mono` role unless the look genuinely uses monospace).
 - A short one-line motion and audio mood cue.
-
-Identify sample copy as illustrative; do not present unverified claims as episode facts.
+- **Illustrative-copy & proxy-medium note** (e.g., `Illustrative sample · stylized proxy for 3D cutaway`)—never stamp `ILLUSTRATIVE`, `SRC:`, `CASE:`, issue numbers, or proxy badges inside the 9:16 video stage.
 
 ## Layout, styling, and playback controls
 
@@ -66,13 +65,14 @@ Identify sample copy as illustrative; do not present unverified claims as episod
 - Build every direction in **pure code inside the HTML**: inline SVG, CSS, Canvas 2D, and—only when a direction genuinely proposes 3D—lightweight Three.js loaded from an allowed CDN (`cdn.jsdelivr.net`, `unpkg.com`, `cdnjs.cloudflare.com`, `esm.sh`).
 - Load proposed webfonts from `fonts.googleapis.com` / `fonts.gstatic.com` with clean fallback stacks.
 - Do **not** include `<audio>` or `<video>` elements, do **not** fetch external images or remote data at runtime, and do **not** run external image generation for direction peeks.
-- Use procedural gradients, grain, hatching, or layered vector geometry to express surface feel. Whenever a direction's real production medium would be richer (such as detailed 3D renders, painterly illustration, or photography), display a short badge or note on the card (for example, `Stylized proxy · final medium: 3D cutaway`) so the user judges structure, palette, typography, and motion rhythm accurately.
+- Use procedural gradients, grain, hatching, or layered vector geometry to express surface feel. Whenever a direction's real production medium would be richer (such as detailed 3D renders, painterly illustration, or photography), note it in the **compact info strip below the stage** (for example, `Stylized proxy · final medium: 3D cutaway`) rather than overlaying a badge inside the 9:16 frame, so the user judges framing, palette, typography, and motion rhythm cleanly.
 
 ## Craft bar and proportional verification
 
 - **Real differentiation:** vary visual structure, framing, typography, subject treatment, and motion physics across directions—never present the same layout with swapped colors or generic wireframe placeholder boxes.
-- **Brief specificity:** draw recognizable motifs, objects, or illustrative copy tied to the user's actual topic.
+- **Brief specificity & visual legibility:** draw recognizable, dominant motifs or objects tied to the user's actual topic so each stage communicates its beat even if all on-screen text is hidden. Do not compensate for missing audio or SVG simplicity by stuffing the frame with headers, footers, card grids, or extra annotations.
 - **Proportional verification before presenting:**
+  - **Clean-stage & text-budget check:** inspect every stage card's rendered text elements before delivery. Confirm zero unrequested top headers, footers, corner tags, `01 / 02` counters, or `ILLUSTRATIVE`/`SRC:` stamps inside the 9:16 stage, and verify at most 1–2 active text elements appear on screen per beat. Strip excess text and enlarge the hero visual if any card reads like a slide or dashboard.
   - Confirm the HTML is complete, syntactically valid, under 512 KB, and follows the CDN, media, and CSS fallback rules.
   - Check that timelines loop cleanly and that Play/Pause, Replay from 0s, and click-to-focus work without JS errors.
   - Run a quick headless Chrome console/render check **only when** the peek uses complex Canvas 2D or Three.js scenes where runtime errors or blank canvases are likely; skip heavy screenshot loops for straightforward SVG/CSS peeks to keep exploration fast.
