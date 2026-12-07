@@ -1,0 +1,19 @@
+{
+  "provider": "fish_audio",
+  "board": "bedah-sistem",
+  "lang": "id",
+  "voice": "a819cf68dbeb4a5a991954250bd5ab24",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "bedah-sistem",
+    "path": "boards/bedah-sistem/AUDIO.json",
+    "key": "voice_id"
+  },
+  "tts_model": "s3-pro-free",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "Kenapa dua minimarket besar selalu buka bersebelahan? Padahal mereka berebut pembeli yang sama. Tapi riset lokasi sendiri habis ratusan juta, sedangkan menempel lawan jauh lebih hemat. Inilah Hukum Hotelling: trafik terbukti selalu menarik pesaing ke tengah."
+    }
+  ]
+}

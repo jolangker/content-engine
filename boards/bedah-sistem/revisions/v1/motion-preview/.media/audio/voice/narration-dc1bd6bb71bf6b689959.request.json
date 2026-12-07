@@ -1,0 +1,31 @@
+{
+  "provider": "fish_audio",
+  "voice": "a819cf68dbeb4a5a991954250bd5ab24",
+  "model": "s3-pro-free",
+  "request_sha256": "dc1bd6bb71bf6b689959bfbbf4aba2cc37d4f3e3d3e7c03cbe1c5956134c6f9c",
+  "path": ".media/audio/voice/narration-dc1bd6bb71bf6b689959.mp3",
+  "cache_hit": false,
+  "transport": "fish_audio_api",
+  "api": {
+    "endpoint": "/v1/tts",
+    "model": "s3-pro-free"
+  },
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "bedah-sistem",
+    "path": "boards/bedah-sistem/AUDIO.json",
+    "key": "voice_id"
+  },
+  "payload": {
+    "provider": "fish_audio",
+    "voice_id": "a819cf68dbeb4a5a991954250bd5ab24",
+    "model_id": "s3-pro-free",
+    "text": "Kenapa dua minimarket besar selalu buka bersebelahan? Padahal mereka berebut pembeli yang sama. Tapi riset lokasi sendiri habis ratusan juta, sedangkan menempel lawan jauh lebih hemat. Inilah Hukum Hotelling: trafik terbukti selalu menarik pesaing ke tengah.",
+    "language_code": "id",
+    "output_format": "mp3_44100_128",
+    "latency": "normal",
+    "normalize": true
+  },
+  "audio_sha256": "a5c9a67122e7d03c2596e4bbe7e1c687f7638fb500eb7aab5338c491eabf8f44",
+  "alignment_sha256": "574241ad28d4d2948b72fbf2adf08b29d2e438f7e4c3daf37b9facd6dd7beec2"
+}

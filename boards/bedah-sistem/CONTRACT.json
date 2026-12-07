@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "bedah-sistem",
-  "revision": "editorial v1 / visual v1",
+  "revision": "editorial v2 / visual v2",
   "format": {
     "width": 1920,
     "height": 1080,
@@ -47,7 +47,7 @@
     "max_empty_frame_run": 3
   },
   "storyboard": {
-    "max_same_shot_run": 4
+    "max_same_shot_run": 3
   },
   "captions": {
     "region": null
@@ -105,60 +105,70 @@
   "judged": [
     {
       "id": "concrete-paradox-hook",
-      "rule": "Act 1 opens immediately on a populated visual anomaly without channel intros, lands its first spoken sentence within 6.0 s, pivots on a concrete paradox within 38.0 s, and poses one sharp central 'Kenapa/Bagaimana' thesis question.",
+      "rule": "Act 1 opens immediately on populated full-bleed B&W cinema or a concrete visual anomaly without channel intros, lands its first spoken sentence within 6.0 s, pivots on a concrete paradox within 38.0 s, and poses one sharp central 'Kenapa/Bagaimana' thesis question.",
       "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
+    },
+    {
+      "id": "anti-slide-deck-discipline",
+      "rule": "Scenes never relapse into sterile flat-white PowerPoint templates (centered top headline + floating rounded pill boxes + gray bottom subtitle); every beat inhabits a physical medium (desk, full-bleed B&W cinema, or 3D studio), holds at most 1-2 active text elements at once, and passes the no-text read test.",
+      "source": "frame.md#hard-anti-slide-deck--clean-frame-laws"
+    },
+    {
+      "id": "unified-multi-medium-mix",
+      "rule": "Long-form episodes purposefully balance tactile Meja Redaksi (~40-45%), full-bleed Sinema B&W (~25-30%, min 25% real-world photo/UI/archival grounding), architectural Diorama 3D (~15-20%, 4-8 tentpole beats), and Obsidian Dark-Flip/Split-Shutter (~10-15%), with at most 3 consecutive scenes in the same visual medium.",
+      "source": "frame.md#visual-thesis--anti-monotony-overhaul-v1--v2"
+    },
+    {
+      "id": "continuous-camera-and-organic-transitions",
+      "rule": "Visual progression uses deliberate camera movement and organic transitions (Ken Burns push-in, photo-to-desk pull-back match-cut, overhead desk whip-pan, 3D perspective orbit/dolly/crane, studio light-down, rapid 2-3 cut montages) rather than static fade-in slide chains.",
+      "source": "frame.md#camera-choreography--organic-transition-grammar"
     },
     {
       "id": "original-split-shutter-bumper",
-      "rule": "Act 1-to-2 and major chapter transitions use Bedah Sistem's original dual #A3E635 lime split-shutter over a #09090B title band with an audio drop/sting and fresh BGM bed — never copying Big A Story's coral-red single-logo bumper.",
-      "source": "frame.md#six-reusable-stage-modes"
+      "rule": "Act 1-to-2 and major chapter transitions use Bedah Sistem's live cross-scene composited dual #A3E635 lime split-shutter over a #09090B title band (zero black flash) paired with a cold silence drop/sting and fresh mood re-entry.",
+      "source": "frame.md#six-reusable-v2-stage-modes"
     },
     {
       "id": "zero-tiny-header-chrome",
-      "rule": "No miniature uppercase corner kickers, numbered slide counters (e.g. '01 // ...'), fake timecodes, or persistent channel watermarks appear inside video frames; every frame opens cleanly with its real headline, metric, or visual subject.",
-      "source": "frame.md#visual-thesis--anti-plagiarism-identity"
+      "rule": "No miniature uppercase corner kickers, numbered slide counters (e.g. '01 // ...'), fake timecodes, or persistent channel watermarks appear inside video frames.",
+      "source": "frame.md#hard-anti-slide-deck--clean-frame-laws"
     },
     {
-      "id": "seventy-twenty-ten-palette-balance",
-      "rule": "Long-form episodes sustain comfortable viewing with roughly 70% soft-paper light canvas (#F7F7F8 / #FFFFFF cards), 20% pitch-black dark-flip contrast scenes (#09090B), and 10% electric-lime (#A3E635, max one hero focus per screen) opposed semantically by coral red (#EF4444).",
-      "source": "frame.md#visual-thesis--anti-plagiarism-identity"
+      "id": "b3-tactile-palette-and-typography",
+      "rule": "Frames preserve canonical B3 visual identity (#F5F5F2/#F7F7F8 tactile paper & studio, #09090B obsidian, max one #A3E635 electric-lime hero focus per frame, semantic #EF4444 coral opposition), consistent paper/film grain, Sora (800/600/500) + Space Grotesk (700/500 tabular numerals), and zero burned-in spoken captions on the 1920x1080 master.",
+      "source": "frame.md#hard-anti-slide-deck--clean-frame-laws"
     },
     {
-      "id": "sora-space-grotesk-clean-master",
-      "rule": "All on-screen display and body copy uses Sora (800/600/500) while numbers, stats, percentages, and diagram indices use Space Grotesk (700/500, tabular numerals), with zero burned-in spoken captions on the 1920x1080 visual master.",
-      "source": "frame.md#typography-hierarchy-and-anti-clutter-rules"
+      "id": "dynamic-three-mood-audio-and-foley",
+      "rule": "Underscore shifts across distinct moods by act (investigative pulse, tactile evidence drive, spatial resolution — never one monotonous loop), inserts 1.5-2.5 s cold silence drops ahead of major plot twists and bumpers, and layers medium-matched foley SFX without masking spoken syllables.",
+      "source": "frame.md#dynamic-3-mood-audio--medium-matched-foley"
     },
     {
       "id": "therefore-but-pillar-escalation",
-      "rule": "Acts 2-4 anchor a clear baseline before unfolding 3-5 escalating structural pillars linked by causal 'therefore/but' hinges, pairing hard verified data artifacts with real-world case studies rather than a flat listicle.",
+      "rule": "Acts 2-4 anchor a clear baseline before unfolding 3-5 escalating structural pillars linked by causal 'therefore/but' hinges, pairing verified primary data artifacts with real-world case studies and 3D mechanism tentpoles rather than a flat listicle.",
       "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
     },
     {
-      "id": "bw-cutout-real-subject-integration",
-      "rule": "Real-world photography, archival clips, and subjects are integrated cleanly as high-contrast B&W frames/cutouts accented with #A3E635 lime or #EF4444 coral geometry rather than ungraded rainbow stock clutter.",
-      "source": "frame.md#six-reusable-stage-modes"
-    },
-    {
       "id": "circular-formula-synthesis-outro",
-      "rule": "Act 5 loops back explicitly to the opening paradox, distills the mechanism into one memorable conceptual formula on screen, and ends with one genuine open discussion prompt without hard-sell subscribe begging.",
+      "rule": "Act 5 loops back explicitly to the opening paradox, distills the mechanism into one memorable tactile formula on screen, and ends with one genuine open discussion prompt without hard-sell subscribe begging.",
       "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
     }
   ],
   "sources": {
-    "format": "frame.md#visual-thesis--anti-plagiarism-identity (references/ANALYSIS.md: 5/5 clips 1920x1080 @ 30fps)",
-    "duration_seconds": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 675.9s-958.2s across V1-V5; 600s-1080s window)",
-    "scene_count": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 119-166 segments at 5.68s-5.87s avg cadence)",
-    "narration.words": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 1,752-2,367 spoken Indonesian words at 2.27-2.63 wps)",
-    "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
-    "hook.first_sentence_max_seconds": "EDITORIAL.md#five-act-systemic-paradox-spine (references/ANALYSIS.md: 3.9s-9.5s; tightened to <= 6.0s)",
-    "hook.first_motion_max_seconds": "frame.md#motion-and-camera-grammar (references/ANALYSIS.md: 0.2s-0.8s, median 0.2s)",
-    "hook.turn": "EDITORIAL.md#five-act-systemic-paradox-spine (references/ANALYSIS.md: paradox turns at 8.8s-36.9s)",
-    "motion.max_static_seconds": "frame.md#motion-and-camera-grammar (tightened below reference 7.8s-11.0s holds to <= 4.5s)",
-    "motion.min_active_area": "frame.md#motion-and-camera-grammar (references/ANALYSIS.md: 0.217-0.357 active area)",
-    "storyboard.max_same_shot_run": "frame.md#six-reusable-stage-modes",
-    "captions.region": "frame.md#visual-thesis--anti-plagiarism-identity (references/ANALYSIS.md: 5/5 clips zero burned-in captions)",
-    "audio": "frame.md#audio-and-sound-design (normalized from reference -15.5 to -8.2 LUFS to safe YouTube -15.0 to -13.0 LUFS, <= -0.5 dBTP)",
-    "voice": "EDITORIAL.md#five-act-systemic-paradox-spine and EDITORIAL.md#voice-indonesian-register-and-epistemic-rigor",
+    "format": "frame.md#visual-thesis--anti-monotony-overhaul-v1--v2 (references/ANALYSIS.md: 5/5 clips 1920x1080 @ 30fps)",
+    "duration_seconds": "EDITORIAL.md#duration-rhythmic-contrast-and-pacing-v2 (600s-1080s window)",
+    "scene_count": "EDITORIAL.md#duration-rhythmic-contrast-and-pacing-v2 (90-185 beats)",
+    "narration.words": "EDITORIAL.md#duration-rhythmic-contrast-and-pacing-v2 (1,500-2,700 Indonesian words)",
+    "narration.max_words_per_scene": "EDITORIAL.md#duration-rhythmic-contrast-and-pacing-v2",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#five-act-systemic-paradox-spine (<= 6.0s)",
+    "hook.first_motion_max_seconds": "frame.md#camera-choreography--organic-transition-grammar (<= 0.8s)",
+    "hook.turn": "EDITORIAL.md#five-act-systemic-paradox-spine (<= 38.0s)",
+    "motion.max_static_seconds": "frame.md#camera-choreography--organic-transition-grammar (<= 4.5s)",
+    "motion.min_active_area": "frame.md#camera-choreography--organic-transition-grammar",
+    "storyboard.max_same_shot_run": "frame.md#hard-anti-slide-deck--clean-frame-laws (tightened to <= 3 in v2)",
+    "captions.region": "EDITORIAL.md#duration-rhythmic-contrast-and-pacing-v2 (null; sidecar .srt/.vtt only)",
+    "audio": "frame.md#dynamic-3-mood-audio--medium-matched-foley (-15.0 to -13.0 LUFS, <= -0.5 dBTP)",
+    "voice": "EDITORIAL.md#voice-identity--five-spoken-anchors",
     "packaging": "EDITORIAL.md#purpose-niche-and-audience-experience and ACCOUNTS.json"
   }
 }

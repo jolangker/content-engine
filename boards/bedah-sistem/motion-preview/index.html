@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="id">
+<html
+  lang="id"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Paper Desk","default":"#F5F5F2"},
+    {"id":"color-ink","type":"color","label":"Obsidian Ink","default":"#09090B"},
+    {"id":"color-accent","type":"color","label":"Electric Lime","default":"#A3E635"},
+    {"id":"color-coral","type":"color","label":"Merah Koral","default":"#EF4444"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Sora"}
+  ]'
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1920, initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Bedah Sistem — Motion Preview (19s Pilot)</title>
+    <title>Bedah Sistem v2 — Motion Preview (18s Unified Fusion Pilot)</title>
     <style>
       @font-face {
         font-family: "Sora";
@@ -32,8 +41,8 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #F7F7F8;
-        font-family: "Sora", sans-serif;
+        background: var(--color-ink, #09090B);
+        font-family: var(--font-display, "Sora"), sans-serif;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -42,34 +51,15 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: #F7F7F8;
+        background: var(--color-ink, #09090B);
       }
 
-      #stage-svg {
+      #stage-canvas {
         position: absolute;
         inset: 0;
         width: 1920px;
         height: 1080px;
         display: block;
-      }
-
-      .f-hd {
-        font-family: "Sora", sans-serif;
-        font-weight: 800;
-      }
-      .f-bd {
-        font-family: "Sora", sans-serif;
-        font-weight: 500;
-      }
-      .f-num {
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-      }
-      .f-num-m {
-        font-family: "Space Grotesk", sans-serif;
-        font-weight: 500;
-        font-variant-numeric: tabular-nums;
       }
     </style>
   </head>
@@ -79,228 +69,34 @@
       data-composition-id="main"
       data-no-timeline
       data-start="0"
-      data-duration="17.5"
+      data-duration="18.0"
       data-width="1920"
       data-height="1080"
       data-fps="30"
     >
-      <svg
-        id="stage-svg"
+      <canvas
+        id="stage-canvas"
         class="clip"
-        viewBox="0 0 1920 1080"
         width="1920"
         height="1080"
         data-start="0"
-        data-duration="17.5"
+        data-duration="18.0"
         data-track-index="0"
         data-track-kind="graphics"
         data-layout-allow-overflow
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <defs>
-          <clipPath id="clip1080">
-            <rect width="1920" height="1080" />
-          </clipPath>
-          <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#09090B" />
-          </marker>
-          <marker id="arrLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#65A30D" />
-          </marker>
-        </defs>
-
-        <g clip-path="url(#clip1080)">
-          <!-- BEAT 1 (0.00 - 6.25s): Paradox Hook on Kertas Halus (#F7F7F8) -->
-          <g id="sc1">
-            <rect width="1920" height="1080" fill="#F7F7F8" />
-
-            <!-- Animated Shopper Catchment Arcs (emerge in Beat 1B) -->
-            <g id="s1-catch" opacity="0">
-              <path d="M 380 784 Q 680 420 990 784" fill="#09090B" fill-opacity="0.06" />
-              <path d="M 930 784 Q 1240 420 1540 784" fill="#EF4444" fill-opacity="0.11" />
-              <path d="M 930 784 Q 960 660 990 784" fill="#EF4444" fill-opacity="0.28" />
-            </g>
-
-            <!-- Bold Centered Hook Headline (Zero tiny header!) -->
-            <rect id="s1-lime-hl" x="900" y="246" width="0" height="94" rx="14" fill="#A3E635" />
-            <text x="960" y="206" text-anchor="middle" class="f-hd" font-size="84" fill="#09090B" letter-spacing="-2.4">Kenapa 2 Minimarket Besar</text>
-            <text x="960" y="322" text-anchor="middle" class="f-hd" font-size="84" fill="#09090B" letter-spacing="-2.4">Selalu Buka Bersebelahan?</text>
-
-            <!-- Clean Street Horizon + Animated Shopper Dots -->
-            <line x1="180" y1="784" x2="1740" y2="784" stroke="#09090B" stroke-width="10" stroke-linecap="round" />
-            <g id="s1-dots">
-              <circle id="s1-d1" cx="300" cy="784" r="11" fill="#52525B" />
-              <circle id="s1-d2" cx="460" cy="784" r="11" fill="#52525B" />
-              <circle id="s1-d3" cx="1460" cy="784" r="11" fill="#52525B" />
-              <circle id="s1-d4" cx="1620" cy="784" r="11" fill="#52525B" />
-            </g>
-
-            <!-- Storefront A (Pitch Black) -->
-            <g id="s1-shopA" transform="translate(300, 480)">
-              <rect x="0" y="44" width="288" height="256" rx="20" fill="#09090B" />
-              <rect x="-16" y="24" width="320" height="48" rx="12" fill="#27272A" />
-              <rect x="44" y="108" width="200" height="84" rx="8" fill="#FFFFFF" />
-              <text x="144" y="166" text-anchor="middle" class="f-hd" font-size="44" fill="#09090B">GERAI A</text>
-              <rect x="104" y="220" width="80" height="80" rx="8" fill="#3F3F46" />
-            </g>
-
-            <!-- Storefront B (Electric Lime + Crisp Black Stroke) -->
-            <g id="s1-shopB" transform="translate(1332, 480)">
-              <rect x="0" y="44" width="288" height="256" rx="20" fill="#A3E635" stroke="#09090B" stroke-width="8" />
-              <rect x="-16" y="24" width="320" height="48" rx="12" fill="#09090B" />
-              <rect x="44" y="108" width="200" height="84" rx="8" fill="#FFFFFF" stroke="#09090B" stroke-width="4" />
-              <text x="144" y="166" text-anchor="middle" class="f-hd" font-size="44" fill="#09090B">GERAI B</text>
-              <rect x="104" y="220" width="80" height="80" rx="8" fill="#09090B" />
-            </g>
-
-            <!-- Coral Conflict Badge -->
-            <g id="s1-coral" transform="translate(1480, 566) scale(0)">
-              <rect x="-176" y="-44" width="352" height="88" rx="20" fill="#EF4444" />
-              <text y="14" text-anchor="middle" class="f-num" font-size="38" fill="#FFFFFF">REBUT 1 PASAR</text>
-            </g>
-
-            <!-- Distance Bracket -->
-            <g id="s1-dist" opacity="0">
-              <line x1="812" y1="842" x2="1108" y2="842" stroke="#52525B" stroke-width="4" />
-              <line x1="812" y1="826" x2="812" y2="858" stroke="#52525B" stroke-width="4" />
-              <line x1="1108" y1="826" x2="1108" y2="858" stroke="#52525B" stroke-width="4" />
-              <text x="960" y="906" text-anchor="middle" class="f-num" font-size="42" fill="#09090B">JARAK &lt; 15 METER</text>
-            </g>
-
-            <!-- Bottom Takeaway Line -->
-            <text id="s1-sub" x="960" y="992" text-anchor="middle" class="f-bd" font-size="36" fill="#52525B" opacity="0">Bukan kebetulan — keduanya berebut keramaian yang sama.</text>
-          </g>
-
-          <!-- BEAT 2 (6.25 - 12.25s): Data Breakdown + Elevated Pure-White Curve Card -->
-          <g id="sc2" transform="translate(1920, 0)">
-            <rect width="1920" height="1080" fill="#F7F7F8" />
-            <text x="128" y="190" class="f-hd" font-size="72" fill="#09090B" letter-spacing="-2">Biaya Riset Lokasi vs Menempel</text>
-
-            <!-- Bar 1: Coral Cost Bar (Riset Sendiri) -->
-            <rect id="s2-b1" x="128" y="288" width="0" height="140" rx="18" fill="#EF4444" />
-            <text id="s2-t1" x="176" y="374" class="f-hd" font-size="44" fill="#FFFFFF" opacity="0">Riset Sendiri</text>
-            <text id="s2-n1" x="980" y="376" text-anchor="end" class="f-num" font-size="50" fill="#FFFFFF" opacity="0">Rp420 Jt</text>
-
-            <!-- Bar 2: Pitch Black Comparison Bar (Menempel Lawan) -->
-            <rect id="s2-b2" x="128" y="472" width="0" height="140" rx="18" fill="#09090B" />
-            <text id="s2-t2" x="292" y="558" text-anchor="middle" class="f-hd" font-size="42" fill="#FFFFFF" opacity="0">Nempel</text>
-            <text id="s2-n2" x="496" y="560" class="f-num" font-size="54" fill="#09090B" opacity="0">Rp95 Jt</text>
-
-            <!-- Electric Lime Tilted Callout Stamp -->
-            <g id="s2-pill" transform="translate(468, 766) rotate(-2) scale(0)">
-              <rect x="-340" y="-68" width="680" height="136" rx="24" fill="#A3E635" />
-              <text y="18" text-anchor="middle" class="f-num" font-size="48" fill="#09090B">4.4x LEBIH HEMAT</text>
-            </g>
-
-            <!-- Right Elevated Pure-White Curve Card -->
-            <g transform="translate(1112, 288)">
-              <rect width="680" height="584" rx="30" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="4" />
-              <text x="48" y="84" class="f-hd" font-size="38" fill="#09090B">Balik Modal Gerai</text>
-              <line x1="48" y1="192" x2="632" y2="192" stroke="#E4E4E7" stroke-width="3" stroke-dasharray="8 8" />
-              <line x1="48" y1="316" x2="632" y2="316" stroke="#E4E4E7" stroke-width="3" stroke-dasharray="8 8" />
-              <line x1="48" y1="440" x2="632" y2="440" stroke="#09090B" stroke-width="4" />
-
-              <!-- Slow Coral Baseline Curve -->
-              <path id="s2-line1" d="M 72 420 C 206 412, 356 372, 600 310" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600" />
-              <!-- Fast Black Surge Curve -->
-              <path id="s2-line2" d="M 72 420 C 224 394, 360 242, 600 156" fill="none" stroke="#09090B" stroke-width="12" stroke-linecap="round" stroke-dasharray="680" stroke-dashoffset="680" />
-              <circle id="s2-dot" cx="600" cy="156" r="20" fill="#A3E635" stroke="#09090B" stroke-width="7" opacity="0" />
-              <text id="s2-yr" x="632" y="514" text-anchor="end" class="f-num" font-size="32" fill="#09090B" opacity="0">14 Bulan vs 38 Bulan</text>
-            </g>
-
-            <text id="s2-sub" x="128" y="974" class="f-bd" font-size="36" fill="#52525B" opacity="0">Pemain pertama menanggung biaya uji pasar, pesaing memanen datanya.</text>
-          </g>
-
-          <!-- BEAT 4 (13.70 - 15.65s): Dark-Flip Contrast (#09090B + #A3E635) -->
-          <g id="sc4" opacity="0">
-            <rect width="1920" height="1080" fill="#09090B" />
-            <text x="960" y="176" text-anchor="middle" class="f-hd" font-size="68" fill="#FFFFFF" letter-spacing="-1.6">Pangsa Pembeli Saat Lokasi Digeser</text>
-
-            <!-- Left Dark Muted Card -->
-            <rect x="128" y="256" width="784" height="556" rx="34" fill="#18181B" stroke="#27272A" stroke-width="4" />
-            <text x="200" y="364" class="f-bd" font-size="42" fill="#A1A1AA">Buka Berjauhan</text>
-            <text x="200" y="586" class="f-num" font-size="168" fill="#EF4444">35%</text>
-            <text x="200" y="724" class="f-bd" font-size="34" fill="#A1A1AA">Tengah jalan mudah direbut lawan</text>
-
-            <!-- Right Electric Lime Punch Card -->
-            <g id="s4-lime" transform="translate(1008, 288)">
-              <rect width="784" height="556" rx="34" fill="#A3E635" />
-              <text x="72" y="108" class="f-hd" font-size="42" fill="#09090B">Tempel di Titik Tengah</text>
-              <text id="s4-pct" x="72" y="330" class="f-num" font-size="168" fill="#09090B">50%+</text>
-              <text x="72" y="468" class="f-bd" font-size="34" fill="#18181B">Keseimbangan paling stabil</text>
-            </g>
-
-            <!-- Dynamic Equilibrium Bar -->
-            <rect x="128" y="888" width="1664" height="48" rx="24" fill="#27272A" />
-            <rect id="s4-meter" x="128" y="888" width="582" height="48" rx="24" fill="#A3E635" />
-            <line x1="960" y1="868" x2="960" y2="956" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="10 8" />
-            <text x="960" y="1014" text-anchor="middle" class="f-num" font-size="32" fill="#D4D4D8">GARIS IMBANG 50%</text>
-          </g>
-
-          <!-- BEAT 5 (15.65 - 19.00s): System Mechanism Loop + 1-Formula Synthesis on #F7F7F8 -->
-          <g id="sc5" transform="translate(0, 1080)">
-            <rect width="1920" height="1080" fill="#F7F7F8" />
-            <text x="960" y="144" text-anchor="middle" class="f-hd" font-size="64" fill="#09090B" letter-spacing="-1.6">Lingkaran Magnet Pasar</text>
-
-            <!-- Curved Causal Arrows -->
-            <path id="s5-p1" d="M 656 322 Q 960 202 1260 322" fill="none" stroke="#09090B" stroke-width="8" marker-end="url(#arrDark)" stroke-dasharray="760" stroke-dashoffset="760" />
-            <path id="s5-p2" d="M 1500 492 Q 1468 654 1260 668" fill="none" stroke="#09090B" stroke-width="8" marker-end="url(#arrDark)" stroke-dasharray="480" stroke-dashoffset="480" />
-            <path id="s5-p3" d="M 660 668 Q 452 654 420 492" fill="none" stroke="#65A30D" stroke-width="9" marker-end="url(#arrLime)" stroke-dasharray="480" stroke-dashoffset="480" />
-
-            <!-- Node 01: Pitch Black -->
-            <g id="s5-n1" transform="translate(128, 272)" opacity="0">
-              <rect width="528" height="204" rx="28" fill="#09090B" />
-              <text x="48" y="80" class="f-num" font-size="34" fill="#A3E635">01</text>
-              <text x="48" y="148" class="f-hd" font-size="40" fill="#FFFFFF">Uji Lokasi Ramai</text>
-            </g>
-
-            <!-- Node 02: Merah Koral -->
-            <g id="s5-n2" transform="translate(1264, 272)" opacity="0">
-              <rect width="528" height="204" rx="28" fill="#EF4444" />
-              <text x="48" y="80" class="f-num" font-size="34" fill="#FFFFFF">02</text>
-              <text x="48" y="148" class="f-hd" font-size="40" fill="#FFFFFF">Pesaing Menempel</text>
-            </g>
-
-            <!-- Node 03: Electric Lime Equilibrium -->
-            <g id="s5-n3" transform="translate(668, 560)" opacity="0">
-              <rect width="584" height="204" rx="32" fill="#A3E635" stroke="#09090B" stroke-width="8" />
-              <text x="292" y="82" text-anchor="middle" class="f-num" font-size="32" fill="#09090B">TITIK KESEIMBANGAN</text>
-              <text x="292" y="150" text-anchor="middle" class="f-hd" font-size="44" fill="#09090B">Terkunci di Tengah</text>
-            </g>
-
-            <!-- Orbiting Signal Dot -->
-            <circle id="s5-pulse" cx="960" cy="262" r="18" fill="#A3E635" stroke="#09090B" stroke-width="6" opacity="0" />
-
-            <!-- Closing 1-Formula Synthesis Bar -->
-            <g id="s5-formula" transform="translate(0, 60)" opacity="0">
-              <rect x="128" y="848" width="916" height="128" rx="24" fill="#FFFFFF" stroke="#09090B" stroke-width="5" />
-              <text x="586" y="928" text-anchor="middle" class="f-num" font-size="44" fill="#09090B">Trafik Terbukti − Biaya Riset</text>
-              <rect x="1080" y="848" width="712" height="128" rx="24" fill="#A3E635" />
-              <text x="1436" y="930" text-anchor="middle" class="f-hd" font-size="48" fill="#09090B">= Magnet Pembeli</text>
-            </g>
-          </g>
-
-          <!-- BEAT 3 (12.25 - 13.75s): Signature B3 Split-Shutter Bumper (renders cleanly atop beats 2 & 4) -->
-          <g id="sc3" opacity="0">
-            <rect id="s3-top" x="0" y="-540" width="1920" height="540" fill="#A3E635" />
-            <rect id="s3-bot" x="0" y="1080" width="1920" height="540" fill="#A3E635" />
-            <rect id="s3-band" x="0" y="368" width="1920" height="344" fill="#09090B" opacity="0" />
-            <text id="s3-txt" x="960" y="582" text-anchor="middle" class="f-hd" font-size="122" fill="#FFFFFF" letter-spacing="-3" opacity="0">HUKUM HOTELLING</text>
-            <rect id="s3-bar" x="960" y="640" width="0" height="16" rx="8" fill="#A3E635" />
-          </g>
-        </g>
-      </svg>
+      ></canvas>
 
       <audio
         id="mix"
         src="audio/pilot-mix.wav"
         data-start="0"
-        data-duration="17.5"
+        data-duration="18.0"
         data-track-index="1"
         data-volume="1"
       ></audio>
     </div>
 
+    <script src="assets/bedah-sistem-v2-kit.js"></script>
     <script type="module">
       import { createPilotController } from "./assets/pilot.js";
 
@@ -311,13 +107,16 @@
 
       window.__hf.buildReady.scene = (async () => {
         await Promise.all([
-          document.fonts.load('800 84px "Sora"'),
-          document.fonts.load('500 36px "Sora"'),
+          document.fonts.load('800 108px "Sora"'),
+          document.fonts.load('600 40px "Sora"'),
+          document.fonts.load('500 32px "Sora"'),
+          document.fonts.load('800 108px "Space Grotesk"'),
           document.fonts.load('700 48px "Space Grotesk"'),
           document.fonts.load('500 32px "Space Grotesk"'),
         ]);
         await document.fonts.ready;
-        controller = createPilotController(document);
+        const canvas = document.getElementById("stage-canvas");
+        controller = createPilotController(canvas);
         controller.renderAt(0);
       })();
 
