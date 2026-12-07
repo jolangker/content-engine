@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bedah Sistem — Multi-Platform Brand Kit (Draft · Visual v2)</title>
+<style>
+  @font-face {
+    font-family: "Sora";
+    src: url("../assets/fonts/Sora-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("../assets/fonts/SpaceGrotesk-Variable.ttf") format("truetype");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: block;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    overflow: hidden;
+  }
+  canvas {
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+
+<script src="../assets/bedah-sistem-v2-kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const K = window.BedahSistemV2;
+  const P = K.PALETTE;
+
+  // =========================================================================
+  // SHARED BRAND PRIMITIVES (Bedah Sistem v2 — B3 Taktil Identity)
+  // =========================================================================
+
+  function drawEyebrow(ctx, x, y, text, fontSize, barW, barH) {
+    ctx.save();
+    ctx.fillStyle = P.accentLime;
+    K.roundRect(ctx, x, y - barH * 0.5, barW, barH, 2);
+    ctx.fill();
+
+    ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+    ctx.fillStyle = P.accentLime;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    // Emulate crisp tracking
+    drawTrackedText(ctx, text, x + barW + Math.round(fontSize * 0.8), y + 1, fontSize * 0.08);
+    ctx.restore();
+  }
+
+  function drawTrackedText(ctx, text, x, y, letterSpacing) {
+    let cursor = x;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      ctx.fillText(ch, cursor, y);
+      cursor += ctx.measureText(ch).width + letterSpacing;
+    }
+    return cursor - x;
+  }
+
+  function measureTrackedText(ctx, text, letterSpacing) {
+    let total = 0;
+    for (let i = 0; i < text.length; i++) {
+      total += ctx.measureText(text[i]).width;
+      if (i < text.length - 1) total += letterSpacing;
+    }
+    return total;
+  }
+
+  function drawWordmarkDark(ctx, x, baselineY, sizePx, withShadow = true) {
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `800 ${sizePx}px "Sora", sans-serif`;
+    const tracking = -sizePx * 0.028;
+
+    if (withShadow) {
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+      ctx.shadowBlur = Math.round(sizePx * 0.22);
+      ctx.shadowOffsetY = Math.round(sizePx * 0.05);
+    }
+
+    ctx.fillStyle = '#FFFFFF';
+    const w1 = drawTrackedText(ctx, 'BEDAH', x, baselineY, tracking);
+    const wordGap = Math.round(sizePx * 0.26);
+
+    ctx.fillStyle = P.accentLime;
+    const w2 = drawTrackedText(ctx, 'SISTEM', x + w1 + wordGap, baselineY, tracking);
+    ctx.restore();
+    return w1 + wordGap + w2;
+  }
+
+  function drawWordmarkLight(ctx, x, baselineY, sizePx) {
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `800 ${sizePx}px "Sora", sans-serif`;
+    const tracking = -sizePx * 0.028;
+
+    const w1 = measureTrackedText(ctx, 'BEDAH', tracking);
+    const wordGap = Math.round(sizePx * 0.26);
+    const w2 = measureTrackedText(ctx, 'SISTEM', tracking);
+
+    // Wet Electric Lime highlighter behind SISTEM (high contrast #09090B on #A3E635 per frame.md)
+    const hlPadX = sizePx * 0.14;
+    const hlH = sizePx * 0.96;
+    const hlY = baselineY - sizePx * 0.80;
+    K.drawWetHighlighter(ctx, x + w1 + wordGap - hlPadX * 0.55, hlY, w2 + hlPadX * 1.15, hlH, 1.0, P.accentLime);
+
+    ctx.fillStyle = P.inkDark;
+    drawTrackedText(ctx, 'BEDAH', x, baselineY, tracking);
+    drawTrackedText(ctx, 'SISTEM', x + w1 + wordGap, baselineY, tracking);
+    ctx.restore();
+    return w1 + wordGap + w2;
+  }
+
+  function drawPillarChip(ctx, x, y, num, label, fontSize, padX, padY, pipColor) {
+    ctx.save();
+    ctx.font = `700 ${fontSize}px "Space Grotesk", sans-serif`;
+    const numW = ctx.measureText(num).width;
+    const gap = Math.round(fontSize * 0.55);
+    const lblW = ctx.measureText(label).width;
+    const w = padX * 2 + numW + gap + lblW + 6;
+    const h = Math.round(fontSize + padY * 2);
+
+    ctx.fillStyle = 'rgba(24, 24, 27, 0.92)';
+    K.roundRect(ctx, x, y, w, h, 8);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Left semantic color bar
+    ctx.fillStyle = pipColor;
+    K.roundRect(ctx, x + 2, y + 6, 3.5, h - 12, 2);
+    ctx.fill();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = pipColor;
+    ctx.fillText(num, x + padX + 4, y + h * 0.53);
+
+    ctx.fillStyle = '#F4F4F5';
+    ctx.fillText(label, x + padX + 4 + numW + gap, y + h * 0.53);
+    ctx.restore();
+    return w;
+  }
+
+  /**
+   * Architectural 3D Obsidian Diorama flank (uses BedahSistemV2 3D perspective engine)
+   */
+  function drawObsidianDioramaCluster(ctx, W, H, centerX, centerY, focalScale, opts) {
+    const o = opts || {};
+    ctx.save();
+    const az = o.az !== undefined ? o.az : -0.58;
+    const el = o.el !== undefined ? o.el : 0.44;
+    const dist = o.dist !== undefined ? o.dist : 17.5;
+    const eye = [
+      Math.sin(az) * Math.cos(el) * dist,
+      Math.sin(el) * dist + 0.9,
+      Math.cos(az) * Math.cos(el) * dist
+    ];
+    const cam = K.createCamera3D(eye, [0.2, 1.5, 0], 1450 * focalScale, centerX, centerY);
+
+    K.drawFloorGrid3D(ctx, cam, 7, 1.15, 1.0);
+
+    const boxes = [];
+    for (let gx = -3; gx <= 3; gx++) {
+      for (let gz = -3; gz <= 3; gz++) {
+        const isHero = (gx === 0 && gz === 0);
+        const isTwinHero = (gx === -1 && gz === 1);
+        const isCoral = (gx === 2 && gz === -1);
+        const seed = K.hash2(gx + 19, gz + 11);
+        let bh = 0.42 + seed * 1.15;
+        let kind = 'crowd';
+        if (isHero) { bh = o.heroH || 4.6; kind = 'lime'; }
+        else if (isTwinHero) { bh = 2.5; kind = 'ink'; }
+        else if (isCoral) { bh = 1.95; kind = 'coral'; }
+
+        boxes.push({
+          cx: gx * 1.06,
+          cz: gz * 1.06,
+          sx: isHero ? 0.84 : (isCoral ? 0.96 : 0.74),
+          sz: isHero ? 0.84 : (isCoral ? 0.96 : 0.74),
+          h: bh,
+          kind
+        });
+      }
+    }
+
+    K.renderBoxes3D(ctx, cam, boxes, 1.0, [0, 0, 0], W, H);
+    ctx.restore();
+  }
+
+  /**
+   * Signature Tactile Millimeter Ink Data Card sitting physically on the Meja Redaksi desk.
+   * Evergreen systemic visual grammar (zero fake episode stats).
+   */
+  function drawTactileSystemSheet(ctx, cx, cy, w, h, rot, scale) {
+    const s = scale || 1.0;
+    K.drawMillimeterSheet(ctx, cx, cy, w, h, rot);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rot);
+
+    // Top-left masking tape strip
+    ctx.save();
+    ctx.translate(-w * 0.34, -h * 0.48);
+    ctx.rotate(-0.28);
+    ctx.fillStyle = 'rgba(222, 220, 206, 0.88)';
+    ctx.fillRect(-w * 0.14, -14 * s, w * 0.28, 28 * s);
+    ctx.restore();
+
+    // Wet Electric Lime highlighter header strip
+    const hlX = -w * 0.40;
+    const hlY = -h * 0.39;
+    const hlW = w * 0.62;
+    const hlH = h * 0.165;
+    K.drawWetHighlighter(ctx, hlX, hlY, hlW, hlH, 1.0, P.accentLime);
+
+    ctx.fillStyle = P.inkDark;
+    ctx.font = `700 ${Math.round(25 * s)}px "Space Grotesk", sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    drawTrackedText(ctx, 'INSENTIF', hlX + 12 * s, hlY + hlH * 0.52, 0.8 * s);
+
+    // Subtle secondary micro-caption right of highlighter
+    ctx.fillStyle = P.inkMuted;
+    ctx.font = `700 ${Math.round(13.5 * s)}px "Space Grotesk", sans-serif`;
+    ctx.textAlign = 'right';
+    ctx.fillText('ANALISIS', w * 0.41, hlY + hlH * 0.52);
+
+    // Subtle axes
+    ctx.strokeStyle = 'rgba(9, 9, 11, 0.22)';
+    ctx.lineWidth = 2 * s;
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.39, -h * 0.14);
+    ctx.lineTo(-w * 0.39, h * 0.24);
+    ctx.lineTo(w * 0.40, h * 0.24);
+    ctx.stroke();
+
+    // Dashed Merah Koral systemic friction / equilibrium threshold
+    ctx.strokeStyle = P.accentCoral;
+    ctx.lineWidth = 3.6 * s;
+    ctx.setLineDash([9 * s, 7 * s]);
+    ctx.beginPath();
+    ctx.moveTo(-w * 0.37, h * 0.04);
+    ctx.lineTo(w * 0.39, -h * 0.03);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Tapered ink curve backed by Electric Lime highlighter ribbon breaking above threshold
+    const pts = [];
+    for (let i = 0; i <= 30; i++) {
+      const u = i / 30;
+      const px = K.lerp(-w * 0.36, w * 0.36, u);
+      const py = h * 0.18 - Math.pow(u, 1.82) * (h * 0.38);
+      pts.push([px, py]);
+    }
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = P.accentLime;
+    ctx.lineWidth = 17 * s;
+    ctx.beginPath();
+    pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt[0], pt[1] + 5 * s) : ctx.lineTo(pt[0], pt[1] + 5 * s)));
+    ctx.stroke();
+
+    ctx.strokeStyle = P.inkDark;
+    ctx.lineWidth = 5.5 * s;
+    ctx.beginPath();
+    pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
+    ctx.stroke();
+    ctx.restore();
+
+    // Hand-drawn Merah Koral anomaly circle around inflection crossing
+    K.drawRedMarkerLoop(ctx, w * 0.07, -h * 0.015, w * 0.14, h * 0.095, 1.0, 4.4 * s);
+
+    // Bottom physical tilted stamp (evergreen channel format)
+    K.drawTiltedStamp(ctx, w * 0.14, h * 0.355, '5 BABAK · 16:9', P.inkDark, P.accentLime, -0.024, 1.0, Math.round(16 * s));
+
+    // Left bottom label
+    ctx.fillStyle = P.inkMuted;
+    ctx.font = `700 ${Math.round(13.5 * s)}px "Space Grotesk", sans-serif`;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('POLA NYATA', -w * 0.39, h * 0.355);
+
+    ctx.restore();
+  }
+
+  /**
+   * Draws the split-world diagonal backdrop:
+   * Left side = Obsidian #09090B + subtle radial depth + 3D diorama flank
+   * Right side = Warm tactile Meja Redaksi #F5F5F2 cutting-mat desk
+   * Seam = Signature skewed Electric Lime #A3E635 split-shutter stripe
+   */
+  function drawSplitWorldBackdrop(ctx, W, H, seamCenterX, slopeDxPerDy, stripeW, drawRightDeskFn, drawLeftDioramaFn) {
+    // 1. Base Obsidian fill across full canvas
+    const bgGrad = ctx.createRadialGradient(W * 0.34, H * 0.5, 60, W * 0.36, H * 0.5, W * 0.72);
+    bgGrad.addColorStop(0, '#141418');
+    bgGrad.addColorStop(0.55, '#0B0B0E');
+    bgGrad.addColorStop(1, '#09090B');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle architectural grid on obsidian side
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.028)';
+    ctx.lineWidth = 1.2;
+    const gridStep = Math.max(48, Math.round(W * 0.032));
+    for (let gx = 0; gx < W; gx += gridStep) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+    }
+    for (let gy = 0; gy < H; gy += gridStep) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+    }
+    ctx.restore();
+
+    // Optional left 3D diorama flank
+    if (drawLeftDioramaFn) {
+      drawLeftDioramaFn(ctx);
+    }
+
+    // 2. Clipped right-hand Meja Redaksi cutting-mat world
+    const topX = seamCenterX + (H * 0.5) * slopeDxPerDy;
+    const botX = seamCenterX - (H * 0.5) * slopeDxPerDy;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(topX, 0);
+    ctx.lineTo(W, 0);
+    ctx.lineTo(W, H);
+    ctx.lineTo(botX, H);
+    ctx.closePath();
+    ctx.clip();
+
+    K.drawCuttingMat(ctx, Math.min(topX, botX) - 100, 0, W + 100, H, Math.max(44, Math.round(W * 0.032)));
+
+    // Subtle warm vignette around outer right edge of desk
+    const deskVig = ctx.createLinearGradient(Math.min(topX, botX), 0, W, 0);
+    deskVig.addColorStop(0, 'rgba(9, 9, 11, 0.08)');
+    deskVig.addColorStop(0.14, 'rgba(9, 9, 11, 0)');
+    deskVig.addColorStop(0.88, 'rgba(9, 9, 11, 0)');
+    deskVig.addColorStop(1, 'rgba(9, 9, 11, 0.08)');
+    ctx.fillStyle = deskVig;
+    ctx.fillRect(0, 0, W, H);
+
+    if (drawRightDeskFn) {
+      drawRightDeskFn(ctx);
+    }
+    K.drawPaperGrain(ctx, W, H, 0.72);
+    ctx.restore();
+
+    // 3. Signature Skewed Electric Lime Split-Shutter Seam
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetX = -6;
+
+    // Dark leading shutter rail
+    const railW = Math.max(4, Math.round(stripeW * 0.28));
+    ctx.fillStyle = P.inkDark;
+    ctx.beginPath();
+    ctx.moveTo(topX - railW, 0);
+    ctx.lineTo(topX + stripeW + railW, 0);
+    ctx.lineTo(botX + stripeW + railW, H);
+    ctx.lineTo(botX - railW, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+
+    // Vibrant Electric Lime shutter blade
+    const limeGrad = ctx.createLinearGradient(0, 0, 0, H);
+    limeGrad.addColorStop(0, '#BEF264');
+    limeGrad.addColorStop(0.5, '#A3E635');
+    limeGrad.addColorStop(1, '#84CC16');
+    ctx.fillStyle = limeGrad;
+    ctx.beginPath();
+    ctx.moveTo(topX, 0);
+    ctx.lineTo(topX + stripeW, 0);
+    ctx.lineTo(botX + stripeW, H);
+    ctx.lineTo(botX, H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  /**
+   * Reusable geometric BS Emblem Mark (used in Avatar, Watermark, and Wordmark Lockups)
+   */
+  function drawMonogramLetters(ctx, cx, cy, fontSize, opts) {
+    const o = opts || {};
+    ctx.save();
+    ctx.font = `800 ${fontSize}px "Sora", sans-serif`;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    const wB = ctx.measureText('B').width;
+    const wS = ctx.measureText('S').width;
+    const kern = -fontSize * 0.045;
+    const dotR = fontSize * 0.068;
+    const dotExtra = o.coralDot ? dotR * 2.15 : 0;
+    const totalLettersW = wB + wS + kern;
+    const opticalW = totalLettersW + dotExtra;
+    const startX = cx - opticalW * 0.5;
+    const baseY = cy + fontSize * 0.35;
+
+    if (o.shadow) {
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+      ctx.shadowBlur = Math.round(fontSize * 0.08);
+      ctx.shadowOffsetY = Math.round(fontSize * 0.025);
+    }
+
+    if (o.strokeWidth) {
+      ctx.lineWidth = o.strokeWidth;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = P.inkDark;
+      ctx.strokeText('B', startX, baseY);
+      ctx.strokeText('S', startX + wB + kern, baseY);
+    }
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('B', startX, baseY);
+
+    ctx.fillStyle = P.accentLime;
+    ctx.fillText('S', startX + wB + kern, baseY);
+
+    // Subtle Merah Koral editorial focal point dot (optically balanced inside totalW)
+    if (o.coralDot) {
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = P.accentCoral;
+      ctx.beginPath();
+      ctx.arc(startX + totalLettersW + dotR * 1.15, baseY - dotR * 0.95, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 1. PROFILE AVATAR (1080 x 1080 px, Circle-Safe & 32px-Legible)
+  // =========================================================================
+  function renderAvatar(canvas) {
+    const W = 1080, H = 1080;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const cx = W * 0.5, cy = H * 0.5;
+
+    // 1. Obsidian studio radial cyclorama
+    const bg = ctx.createRadialGradient(cx, cy - 30, 60, cx, cy, 620);
+    bg.addColorStop(0, '#1A1A20');
+    bg.addColorStop(0.55, '#0D0D11');
+    bg.addColorStop(1, '#09090B');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // 2. Subtle dimmed 3D architectural floor & monolith silhouette in lower zone
+    ctx.save();
+    ctx.globalAlpha = 0.42;
+    drawObsidianDioramaCluster(ctx, W, H, cx, cy + 165, 0.74, { az: -0.45, el: 0.42, dist: 16.0 });
+    ctx.restore();
+
+    // Radial focus scrim so foreground BS monogram stays 100% crisp at 32px
+    const scrim = ctx.createRadialGradient(cx, cy - 12, 130, cx, cy, 540);
+    scrim.addColorStop(0, 'rgba(9, 9, 11, 0.58)');
+    scrim.addColorStop(0.58, 'rgba(9, 9, 11, 0.72)');
+    scrim.addColorStop(1, 'rgba(9, 9, 11, 0.94)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft Electric Lime atmospheric bounce glow behind center
+    const glow = ctx.createRadialGradient(cx + 60, cy - 20, 20, cx + 40, cy - 10, 340);
+    glow.addColorStop(0, 'rgba(163, 230, 53, 0.22)');
+    glow.addColorStop(0.6, 'rgba(163, 230, 53, 0.06)');
+    glow.addColorStop(1, 'rgba(163, 230, 53, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    // 3. Subtle architectural cutting-mat crosshair hairlines
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, 110); ctx.lineTo(cx, H - 110);
+    ctx.moveTo(110, cy); ctx.lineTo(W - 110, cy);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4. Circle-Safe Architectural Frame (r = 452 inside r = 540 circle crop)
+    const ringR = 452;
+    ctx.save();
+    // Base hairline architectural ring (keeps dark circle crisp on YouTube Dark Mode!)
+    ctx.strokeStyle = 'rgba(228, 228, 231, 0.22)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Inner dashed drafting ring
+    ctx.strokeStyle = 'rgba(163, 230, 53, 0.18)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([8, 12]);
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR - 24, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Dual Opposing Electric Lime Split-Shutter Arc Brackets (signature Bedah Sistem motif!)
+    ctx.strokeStyle = P.accentLime;
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, -Math.PI * 0.42, -Math.PI * 0.08);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, ringR, Math.PI * 0.58, Math.PI * 0.92);
+    ctx.stroke();
+
+    // Cardinal cutting-mat registration ticks (N / E / S / W)
+    for (let deg = 0; deg < 360; deg += 90) {
+      const rad = (deg * Math.PI) / 180;
+      const rIn = ringR - 36;
+      const rOut = ringR + 10;
+      ctx.strokeStyle = deg === 0 || deg === 180 ? '#FFFFFF' : 'rgba(255,255,255,0.45)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(rad) * rIn, cy + Math.sin(rad) * rIn);
+      ctx.lineTo(cx + Math.cos(rad) * rOut, cy + Math.sin(rad) * rOut);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 5. Monumental BS. Monogram (Sora 800, optically centered & tuned for 32px legibility!)
+    drawMonogramLetters(ctx, cx, cy - 22, 404, {
+      shadow: true,
+      strokeWidth: 16,
+      coralDot: true
+    });
+
+    // 7. Bottom Tactile Micro-Pill (clean full-res brand signature, strictly inside circle)
+    ctx.save();
+    const pillW = 304, pillH = 54;
+    const px = cx - pillW * 0.5, py = cy + 236;
+    ctx.fillStyle = 'rgba(24, 24, 27, 0.94)';
+    K.roundRect(ctx, px, py, pillW, pillH, 999);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(163, 230, 53, 0.56)';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    ctx.font = '700 22px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#F4F4F5';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const labelText = 'BEDAH SISTEM';
+    const labelW = measureTrackedText(ctx, labelText, 2.8);
+    drawTrackedText(ctx, labelText, cx - labelW * 0.5, py + pillH * 0.53, 2.8);
+    ctx.restore();
+
+    K.drawPaperGrain(ctx, W, H, 0.55);
+  }
+
+  // =========================================================================
+  // 2. YOUTUBE CHANNEL BANNER (2560 x 1440 px)
+  //    All-Device Safe Area: x = 507..2053 (w=1546), y = 508..931 (h=423)
+  // =========================================================================
+  function renderYouTubeBanner(canvas, showGuides = false) {
+    const W = 2560, H = 1440;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const seamCenterX = 1615;
+    const slope = 0.25;
+
+    drawSplitWorldBackdrop(
+      ctx, W, H, seamCenterX, slope, 20,
+      // Right Meja Redaksi Desk World
+      (g) => {
+        // TV upper-right ambient taped B&W storefronts print (outside desktop strip, enriches 4K TV!)
+        K.drawTapedPhotoPrint(g, 2140, 238, 420, 290, 0.045, (ig, iw, ih) => {
+          K.drawArchivalStreetStorefronts(ig, iw, ih, { converge: 0.96, depthWord: '' });
+        }, 0.92);
+
+        // TV lower-right ambient torn dossier sheet with crisp editorial drafting notes
+        K.drawTornDossier(g, 1980, 1215, 410, 275, -0.036, 14);
+        g.save();
+        g.translate(1980, 1215);
+        g.rotate(-0.036);
+        K.drawWetHighlighter(g, -152, -88, 224, 36, 1.0, P.accentLime);
+        g.fillStyle = P.inkDark;
+        g.font = '700 21px "Space Grotesk", sans-serif';
+        g.textAlign = 'left';
+        g.textBaseline = 'middle';
+        g.fillText('MEJA REDAKSI', -140, -69);
+        // Subtle structured dossier rows
+        g.fillStyle = '#52525B';
+        g.font = '700 14px "Space Grotesk", sans-serif';
+        g.fillText('01  PARADOKS NYATA', -144, -18);
+        g.fillText('02  BUKTI & DATA PRIMER', -144, 14);
+        g.fillText('03  MODEL MEKANISME', -144, 46);
+        // Subtle red editorial check mark / underline on row 01
+        g.strokeStyle = P.accentCoral;
+        g.lineWidth = 3;
+        g.beginPath();
+        g.moveTo(-144, -4);
+        g.lineTo(18, -6);
+        g.stroke();
+        g.restore();
+
+        // Desktop right-flank taped B&W Highway photo print (x = 2070..2510, visible on Desktop & TV!)
+        K.drawTapedPhotoPrint(g, 2295, 720, 395, 340, -0.048, (ig, iw, ih) => {
+          K.drawArchivalHighwayTraffic(ig, iw, ih);
+        }, 1.0);
+
+        // Hero Tactile Millimeter Ink Data Sheet STRICTLY inside All-Device Safe Area (including tape: y = 516..918)
+        drawTactileSystemSheet(g, 1848, 728, 304, 304, 0.026, 0.93);
+      },
+      // Left Obsidian 3D Architectural Diorama Flank (calibrated so hero lime tower sits 100% inside Desktop 2560x423 strip!)
+      (g) => {
+        drawObsidianDioramaCluster(g, W, H, 265, 796, 0.80, { az: -0.58, el: 0.44, dist: 17.8, heroH: 3.9 });
+
+        // Smooth atmospheric scrim clearing center safe-area typography
+        const textScrim = g.createLinearGradient(260, 0, 1080, 0);
+        textScrim.addColorStop(0, 'rgba(9, 9, 11, 0)');
+        textScrim.addColorStop(0.32, 'rgba(9, 9, 11, 0.82)');
+        textScrim.addColorStop(1, 'rgba(9, 9, 11, 0.94)');
+        g.fillStyle = textScrim;
+        g.fillRect(260, 0, 1450, H);
+      }
+    );
+
+    // --- ALL-DEVICE SAFE AREA TYPOGRAPHY (x = 556..1510, y = 548..892) ---
+    const safeL = 556;
+
+    drawEyebrow(ctx, safeL, 586, 'VIDEO ESAI ANALITIS  ·  INDONESIA', 18, 44, 4.5);
+
+    drawWordmarkDark(ctx, safeL - 3, 712, 112);
+
+    ctx.save();
+    ctx.font = '500 28px "Sora", sans-serif';
+    ctx.fillStyle = '#E4E4E7';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 12;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Mekanisme tersembunyi di balik paradoks sehari-hari.', safeL, 768);
+    ctx.restore();
+
+    // Three Content Pillar Chips
+    let chipX = safeL;
+    const chipY = 816;
+    const pillars = [
+      ['01', 'BISNIS & RITEL', P.accentLime],
+      ['02', 'KOTA & INFRASTRUKTUR', '#FFFFFF'],
+      ['03', 'GAME & POP-CULTURE', P.accentCoral]
+    ];
+    pillars.forEach(([num, lbl, col]) => {
+      const cw = drawPillarChip(ctx, chipX, chipY, num, lbl, 14.5, 16, 11, col);
+      chipX += cw + 12;
+    });
+
+    // Subtle TV-only bottom editorial metadata (outside desktop crop)
+    ctx.save();
+    ctx.font = '500 14px "Space Grotesk", sans-serif';
+    ctx.fillStyle = 'rgba(161, 161, 170, 0.48)';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    drawTrackedText(ctx, 'EDITORIAL CINEMA & SPATIAL DESK  ·  SINEMA B&W  ·  MEJA REDAKSI  ·  DIORAMA 3D', 556, 1344, 1.4);
+    ctx.restore();
+
+    K.drawFilmGrain(ctx, W, H, 0.4, 0.25);
+
+    if (showGuides) {
+      ctx.save();
+      // Desktop 2560x423 guide
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([14, 10]);
+      ctx.strokeRect(2, 508, W - 4, 423);
+      // Mobile All-Device Safe 1546x423 guide
+      ctx.strokeStyle = '#EF4444';
+      ctx.lineWidth = 4;
+      ctx.setLineDash([14, 8]);
+      ctx.strokeRect(507, 508, 1546, 423);
+      ctx.setLineDash([]);
+
+      // Small legend pills outside safe area
+      ctx.fillStyle = 'rgba(9,9,11,0.88)';
+      K.roundRect(ctx, 514, 456, 360, 38, 8);
+      ctx.fill();
+      ctx.fillStyle = '#EF4444';
+      ctx.font = '700 18px "Space Grotesk", sans-serif';
+      ctx.fillText('ALL-DEVICE SAFE AREA (1546 × 423)', 530, 481);
+
+      ctx.fillStyle = 'rgba(9,9,11,0.88)';
+      K.roundRect(ctx, 28, 456, 270, 38, 8);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText('DESKTOP BAND (2560 × 423)', 44, 481);
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // 3. FACEBOOK PAGE COVER (1640 x 624 px, 2x Retina 820x312)
+  //    Safe from Desktop avatar (x < 380, y > 330) & Mobile side crop (180px each side)
+  // =========================================================================
+  function renderFacebookCover(canvas, showGuides = false) {
+    const W = 1640, H = 624;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const seamCenterX = 1148;
+    const slope = 0.24;
+
+    drawSplitWorldBackdrop(
+      ctx, W, H, seamCenterX, slope, 16,
+      (g) => {
+        // Tactile Millimeter Ink Data Sheet cleanly inside Mobile center-crop (x <= 1460) & Desktop!
+        drawTactileSystemSheet(g, 1320, 316, 250, 272, 0.028, 0.78);
+
+        // Right-edge peeking B&W photo print for desktop width richness
+        K.drawTapedPhotoPrint(g, 1626, 312, 232, 224, -0.06, (ig, iw, ih) => {
+          K.drawArchivalHighwayTraffic(ig, iw, ih);
+        }, 0.9);
+      },
+      (g) => {
+        drawObsidianDioramaCluster(g, W, H, 185, 326, 0.64, { az: -0.56, el: 0.44, dist: 16.5 });
+        const textScrim = g.createLinearGradient(170, 0, 720, 0);
+        textScrim.addColorStop(0, 'rgba(9, 9, 11, 0)');
+        textScrim.addColorStop(0.36, 'rgba(9, 9, 11, 0.84)');
+        textScrim.addColorStop(1, 'rgba(9, 9, 11, 0.95)');
+        g.fillStyle = textScrim;
+        g.fillRect(170, 0, 1080, H);
+      }
+    );
+
+    const startX = 408;
+    drawEyebrow(ctx, startX, 174, 'VIDEO ESAI ANALITIS  ·  INDONESIA', 15.5, 40, 4);
+    drawWordmarkDark(ctx, startX - 2, 288, 86);
+
+    ctx.save();
+    ctx.font = '500 23px "Sora", sans-serif';
+    ctx.fillStyle = '#E4E4E7';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 10;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Mekanisme tersembunyi di balik paradoks sehari-hari.', startX, 340);
+    ctx.restore();
+
+    let chipX = startX;
+    const chipY = 384;
+    [
+      ['01', 'BISNIS & RITEL', P.accentLime],
+      ['02', 'KOTA & INFRASTRUKTUR', '#FFFFFF'],
+      ['03', 'GAME & POP-CULTURE', P.accentCoral]
+    ].forEach(([num, lbl, col]) => {
+      const cw = drawPillarChip(ctx, chipX, chipY, num, lbl, 13, 13, 9, col);
+      chipX += cw + 10;
+    });
+
+    K.drawFilmGrain(ctx, W, H, 0.4, 0.22);
+
+    if (showGuides) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      // Mobile crop window
+      ctx.strokeRect(180, 3, 1280, H - 6);
+      // Desktop circular avatar overlap indicator
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+      ctx.beginPath();
+      ctx.arc(195, 515, 165, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // 4. X / TWITTER HEADER (1500 x 500 px, 3:1)
+  //    Safe from bottom-left circular avatar overlap (x < 360, y > 240)
+  // =========================================================================
+  function renderXHeader(canvas, showGuides = false) {
+    const W = 1500, H = 500;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const seamCenterX = 1095;
+    const slope = 0.24;
+
+    drawSplitWorldBackdrop(
+      ctx, W, H, seamCenterX, slope, 15,
+      (g) => {
+        drawTactileSystemSheet(g, 1296, 252, 248, 264, 0.028, 0.76);
+      },
+      (g) => {
+        drawObsidianDioramaCluster(g, W, H, 168, 260, 0.56, { az: -0.56, el: 0.44, dist: 16.8 });
+        const textScrim = g.createLinearGradient(160, 0, 680, 0);
+        textScrim.addColorStop(0, 'rgba(9, 9, 11, 0)');
+        textScrim.addColorStop(0.38, 'rgba(9, 9, 11, 0.85)');
+        textScrim.addColorStop(1, 'rgba(9, 9, 11, 0.95)');
+        g.fillStyle = textScrim;
+        g.fillRect(160, 0, 1000, H);
+      }
+    );
+
+    const startX = 392;
+    drawEyebrow(ctx, startX, 130, 'VIDEO ESAI ANALITIS  ·  INDONESIA', 14.5, 36, 3.5);
+    drawWordmarkDark(ctx, startX - 2, 232, 79);
+
+    ctx.save();
+    ctx.font = '500 21px "Sora", sans-serif';
+    ctx.fillStyle = '#E4E4E7';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+    ctx.shadowBlur = 10;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('Mekanisme tersembunyi di balik paradoks sehari-hari.', startX, 282);
+    ctx.restore();
+
+    let chipX = startX;
+    const chipY = 324;
+    [
+      ['01', 'BISNIS & RITEL', P.accentLime],
+      ['02', 'KOTA & INFRASTRUKTUR', '#FFFFFF'],
+      ['03', 'GAME & POP-CULTURE', P.accentCoral]
+    ].forEach(([num, lbl, col]) => {
+      const cw = drawPillarChip(ctx, chipX, chipY, num, lbl, 12, 12, 8.5, col);
+      chipX += cw + 9;
+    });
+
+    K.drawFilmGrain(ctx, W, H, 0.4, 0.22);
+
+    if (showGuides) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(239, 68, 68, 0.85)';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.16)';
+      ctx.beginPath();
+      ctx.arc(178, 418, 152, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // 5. YOUTUBE VIDEO WATERMARK (150 x 150 px, Transparent PNG)
+  // =========================================================================
+  function renderWatermark(canvas) {
+    const W = 150, H = 150;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const cx = 75, cy = 75, r = 64;
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(9, 9, 11, 0.88)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Subtle full perimeter hairline
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Dual opposing Electric Lime split-shutter arcs inset cleanly on circle rim
+    ctx.strokeStyle = P.accentLime;
+    ctx.lineWidth = 5.5;
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 1.5, -Math.PI * 0.42, -Math.PI * 0.08);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, r - 1.5, Math.PI * 0.58, Math.PI * 0.92);
+    ctx.stroke();
+
+    // Crisp optically centered BS. monogram
+    drawMonogramLetters(ctx, cx, cy - 1, 58, {
+      shadow: false,
+      strokeWidth: 0,
+      coralDot: true
+    });
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 6 & 7. HORIZONTAL TRANSPARENT WORDMARK LOCKUPS (1200 x 280 px)
+  // =========================================================================
+  function renderWordmarkLockup(canvas, mode) {
+    const W = 1200, H = 280;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, W, H);
+
+    // Compact rounded obsidian BS icon tile on left
+    const tileSize = 164;
+    const tileX = 52;
+    const tileY = (H - tileSize) * 0.5;
+
+    ctx.save();
+    ctx.fillStyle = P.inkDark;
+    K.roundRect(ctx, tileX, tileY, tileSize, tileSize, 34);
+    ctx.fill();
+
+    ctx.strokeStyle = mode === 'dark' ? 'rgba(163, 230, 53, 0.55)' : P.inkDark;
+    ctx.lineWidth = 4;
+    ctx.stroke();
+
+    // Top-right & bottom-left lime shutter ticks inside icon tile
+    ctx.fillStyle = P.accentLime;
+    ctx.fillRect(tileX + tileSize - 44, tileY + 14, 28, 6);
+    ctx.fillRect(tileX + 16, tileY + tileSize - 20, 28, 6);
+
+    drawMonogramLetters(ctx, tileX + tileSize * 0.5, tileY + tileSize * 0.5 - 2, 74, {
+      shadow: false,
+      strokeWidth: 0,
+      coralDot: true
+    });
+    ctx.restore();
+
+    const textX = tileX + tileSize + 44;
+    if (mode === 'dark') {
+      drawWordmarkDark(ctx, textX, 152, 92, false);
+      ctx.save();
+      ctx.font = '700 19px "Space Grotesk", sans-serif';
+      ctx.fillStyle = '#A1A1AA';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      drawTrackedText(ctx, 'MEKANISME TERSEMBUNYI DI BALIK PARADOKS SEHARI-HARI', textX + 2, 200, 1.1);
+      ctx.restore();
+    } else {
+      drawWordmarkLight(ctx, textX, 152, 92);
+      ctx.save();
+      ctx.font = '700 19px "Space Grotesk", sans-serif';
+      ctx.fillStyle = P.inkMuted;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      drawTrackedText(ctx, 'MEKANISME TERSEMBUNYI DI BALIK PARADOKS SEHARI-HARI', textX + 2, 200, 1.1);
+      ctx.restore();
+    }
+  }
+
+  // =========================================================================
+  // 8. EXECUTIVE DRAFT BRAND KIT OVERVIEW SHEET (1680 x 2260 px)
+  // =========================================================================
+  function renderOverviewSheet(canvas) {
+    const W = 1680, H = 2260;
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Warm archival sheet background
+    ctx.fillStyle = '#ECECE8';
+    ctx.fillRect(0, 0, W, H);
+
+    // Offscreen renders of live canonical assets
+    const cAv = document.createElement('canvas'); renderAvatar(cAv);
+    const cYt = document.createElement('canvas'); renderYouTubeBanner(cYt, true);
+    const cFb = document.createElement('canvas'); renderFacebookCover(cFb, true);
+    const cXh = document.createElement('canvas'); renderXHeader(cXh, true);
+    const cWm = document.createElement('canvas'); renderWatermark(cWm);
+    const cLd = document.createElement('canvas'); renderWordmarkLockup(cLd, 'dark');
+    const cLl = document.createElement('canvas'); renderWordmarkLockup(cLl, 'light');
+
+    const pad = 44;
+    const innerW = W - pad * 2;
+
+    // --- Masthead ---
+    const mhH = 144;
+    ctx.save();
+    K.roundRect(ctx, pad, pad, innerW, mhH, 20);
+    ctx.fillStyle = P.inkDark;
+    ctx.fill();
+    ctx.clip();
+
+    // Skewed lime shutter flourish on right
+    ctx.fillStyle = P.accentLime;
+    ctx.beginPath();
+    ctx.moveTo(W - pad - 180, pad);
+    ctx.lineTo(W - pad + 40, pad);
+    ctx.lineTo(W - pad + 40, pad + mhH);
+    ctx.lineTo(W - pad - 220, pad + mhH);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.font = '800 44px "Sora", sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textBaseline = 'alphabetic';
+    const mw1 = ctx.measureText('BEDAH ').width;
+    ctx.fillText('BEDAH ', pad + 38, pad + 72);
+    ctx.fillStyle = P.accentLime;
+    ctx.fillText('SISTEM', pad + 38 + mw1, pad + 72);
+    const mw2 = ctx.measureText('SISTEM').width;
+    ctx.fillStyle = '#A1A1AA';
+    ctx.font = '700 22px "Space Grotesk", sans-serif';
+    ctx.fillText('  ·  DRAFT BRAND KIT', pad + 38 + mw1 + mw2 + 6, pad + 69);
+
+    ctx.font = '500 17px "Sora", sans-serif';
+    ctx.fillStyle = '#D4D4D8';
+    ctx.fillText('Identitas Kanal Multi-Platform · Selaras Board v2 (Editorial Cinema & Spatial Desk) · Status: Draft Review', pad + 38, pad + 108);
+
+    // Right status pill
+    K.roundRect(ctx, W - pad - 348, pad + 34, 306, 76, 12);
+    ctx.fillStyle = 'rgba(9, 9, 11, 0.92)';
+    ctx.fill();
+    ctx.strokeStyle = '#27272A';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.font = '700 13.5px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#E4E4E7';
+    ctx.fillText('HANDLE:  @bedahsistem (rekomendasi)', W - pad - 328, pad + 63);
+    ctx.fillStyle = P.accentLime;
+    ctx.fillText('7 ASET SIAP UPLOAD · SIL OFL FONTS', W - pad - 328, pad + 90);
+    ctx.restore();
+
+    function drawPanel(x, y, w, h, title, sub) {
+      ctx.save();
+      K.roundRect(ctx, x, y, w, h, 18);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = P.borderLight;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = '800 19px "Sora", sans-serif';
+      ctx.fillStyle = P.inkDark;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(title, x + 24, y + 36);
+
+      if (sub) {
+        ctx.font = '500 13.5px "Space Grotesk", sans-serif';
+        ctx.fillStyle = P.inkMuted;
+        ctx.textAlign = 'right';
+        ctx.fillText(sub, x + w - 24, y + 35);
+      }
+      ctx.restore();
+    }
+
+    // --- Row 1: Avatar & Legibility Test (left) + Wordmark Lockups & Watermark (right) ---
+    const r1Y = pad + mhH + 22;
+    const r1H = 410;
+    const leftW = 730;
+    const rightX = pad + leftW + 22;
+    const rightW = innerW - leftW - 22;
+
+    drawPanel(pad, r1Y, leftW, r1H, 'Foto Profil (1080×1080) & Uji Circle-Crop', 'Light & Dark Mode');
+
+    // Full square avatar preview with circular dashed mask indicator
+    const avX = pad + 24, avY = r1Y + 56, avSz = 310;
+    ctx.save();
+    K.roundRect(ctx, avX, avY, avSz, avSz, 14);
+    ctx.clip();
+    ctx.drawImage(cAv, avX, avY, avSz, avSz);
+    ctx.restore();
+    ctx.save();
+    ctx.strokeStyle = 'rgba(239,68,68,0.75)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.arc(avX + avSz * 0.5, avY + avSz * 0.5, avSz * 0.5 - 2, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    // Small-scale tests on YouTube Light & Dark surfaces
+    const testX = avX + avSz + 26;
+    const testW = leftW - (avSz + 74);
+    [
+      { label: 'YOUTUBE LIGHT MODE · UJI SKALA KECIL', bg: '#FFFFFF', fg: '#52525B', border: '#E4E4E7', y: r1Y + 56 },
+      { label: 'YOUTUBE DARK MODE · UJI SKALA KECIL', bg: '#0F0F0F', fg: '#A1A1AA', border: '#27272A', y: r1Y + 218 }
+    ].forEach((row) => {
+      ctx.save();
+      K.roundRect(ctx, testX, row.y, testW, 148, 12);
+      ctx.fillStyle = row.bg;
+      ctx.fill();
+      ctx.strokeStyle = row.border;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.font = '700 11.5px "Space Grotesk", sans-serif';
+      ctx.fillStyle = row.fg;
+      ctx.textAlign = 'left';
+      ctx.fillText(row.label, testX + 16, row.y + 24);
+
+      const slots = [
+        { sz: 88, cx: testX + 68, lbl: '88 px' },
+        { sz: 56, cx: testX + 186, lbl: '56 px' },
+        { sz: 32, cx: testX + 278, lbl: '32 px' }
+      ];
+      slots.forEach(({ sz, cx: scx, lbl }) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(scx, row.y + 78, sz * 0.5, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.drawImage(cAv, scx - sz * 0.5, row.y + 78 - sz * 0.5, sz, sz);
+        ctx.restore();
+
+        ctx.font = '700 11px "Space Grotesk", sans-serif';
+        ctx.fillStyle = row.fg;
+        ctx.textAlign = 'center';
+        ctx.fillText(lbl, scx, row.y + 136);
+      });
+      ctx.restore();
+    });
+
+    // Right panel: Wordmark Lockups (Dark & Light) + Watermark
+    drawPanel(rightX, r1Y, rightW, r1H, 'Logo Lockup Transparan & Watermark', '1200×280 · 150×150 PNG');
+
+    // Dark lockup preview (vertically centered)
+    const lBoxX = rightX + 24, lBoxW = rightW - 216;
+    const lockW = lBoxW - 24;
+    const lockH = lockW * (280 / 1200);
+    ctx.save();
+    K.roundRect(ctx, lBoxX, r1Y + 56, lBoxW, 148, 12);
+    ctx.fillStyle = P.inkDark;
+    ctx.fill();
+    ctx.drawImage(cLd, lBoxX + 12, r1Y + 56 + (148 - lockH) * 0.5, lockW, lockH);
+
+    // Light lockup preview (vertically centered)
+    K.roundRect(ctx, lBoxX, r1Y + 218, lBoxW, 148, 12);
+    ctx.fillStyle = P.canvasPaper;
+    ctx.fill();
+    ctx.strokeStyle = P.borderLight;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.drawImage(cLl, lBoxX + 12, r1Y + 218 + (148 - lockH) * 0.5, lockW, lockH);
+
+    // Watermark preview box
+    const wmX = lBoxX + lBoxW + 18, wmW = 150;
+    K.roundRect(ctx, wmX, r1Y + 56, wmW, 310, 12);
+    ctx.fillStyle = '#27272A';
+    ctx.fill();
+    // Subtle checkerboard hint for transparency
+    ctx.fillStyle = '#323236';
+    for (let cy = r1Y + 86; cy < r1Y + 240; cy += 14) {
+      for (let cx = wmX + 12; cx < wmX + wmW - 12; cx += 14) {
+        if (((cx + cy) / 14) % 2 === 0) ctx.fillRect(cx, cy, 7, 7);
+      }
+    }
+    ctx.drawImage(cWm, wmX + 15, r1Y + 100, 120, 120);
+    ctx.font = '700 12px "Space Grotesk", sans-serif';
+    ctx.fillStyle = '#E4E4E7';
+    ctx.textAlign = 'center';
+    ctx.fillText('WATERMARK', wmX + wmW * 0.5, r1Y + 258);
+    ctx.fillStyle = '#A1A1AA';
+    ctx.font = '500 11.5px "Space Grotesk", sans-serif';
+    ctx.fillText('150×150 PNG', wmX + wmW * 0.5, r1Y + 278);
+    ctx.fillText('(Transparan)', wmX + wmW * 0.5, r1Y + 296);
+    ctx.restore();
+
+    // --- Row 2: Full YouTube Banner (2560x1440) with Safe-Zone Verification Overlay ---
+    const r2Y = r1Y + r1H + 22;
+    const ytDispW = innerW - 48;
+    const ytDispH = Math.round(ytDispW * (1440 / 2560));
+    const r2H = ytDispH + 78;
+
+    drawPanel(pad, r2Y, innerW, r2H, 'Banner Kanal YouTube (2560×1440) — Verifikasi Safe Zone TV / Desktop / Mobile', 'Garis merah = All-Device Safe 1546×423 (hanya di sheet review; file export bersih)');
+    ctx.save();
+    K.roundRect(ctx, pad + 24, r2Y + 54, ytDispW, ytDispH, 12);
+    ctx.clip();
+    ctx.drawImage(cYt, pad + 24, r2Y + 54, ytDispW, ytDispH);
+    ctx.restore();
+
+    // --- Row 3: Facebook Cover (left) + X Header (right) ---
+    const r3Y = r2Y + r2H + 22;
+    const halfW = (innerW - 22) * 0.5;
+    const fbDispW = halfW - 48;
+    const fbDispH = Math.round(fbDispW * (624 / 1640));
+    const xDispH = Math.round(fbDispW * (500 / 1500));
+    const r3H = Math.max(fbDispH, xDispH) + 86;
+
+    drawPanel(pad, r3Y, halfW, r3H, 'Sampul Facebook Page (1640×624)', 'Bebas avatar kiri-bawah + crop Mobile');
+    ctx.save();
+    K.roundRect(ctx, pad + 24, r3Y + 54, fbDispW, fbDispH, 10);
+    ctx.clip();
+    ctx.drawImage(cFb, pad + 24, r3Y + 54, fbDispW, fbDispH);
+    ctx.restore();
+
+    const r3RightX = pad + halfW + 22;
+    drawPanel(r3RightX, r3Y, halfW, r3H, 'Header X / Twitter (1500×500)', 'Bebas avatar kiri-bawah Desktop & Mobile');
+    ctx.save();
+    K.roundRect(ctx, r3RightX + 24, r3Y + 54 + Math.round((fbDispH - xDispH) * 0.5), fbDispW, xDispH, 10);
+    ctx.clip();
+    ctx.drawImage(cXh, r3RightX + 24, r3Y + 54 + Math.round((fbDispH - xDispH) * 0.5), fbDispW, xDispH);
+    ctx.restore();
+
+    // --- Row 4: Compact Brand Color Tokens & Typography Reference ---
+    const r4Y = r3Y + r3H + 22;
+    const r4H = 186;
+    drawPanel(pad, r4Y, innerW, r4H, 'Token Warna Kanonik (B3 Taktil) & Pasangan Tipografi Resmi', 'Selaras frame.md v2 · Bundled SIL OFL');
+
+    const swatches = [
+      { hex: '#09090B', name: 'Obsidian', role: 'Sinema & Dark-Flip', fg: '#FFFFFF' },
+      { hex: '#18181B', name: 'Arang 3D', role: 'Blok 3D & Kartu Gelap', fg: '#E4E4E7' },
+      { hex: '#F5F5F2', name: 'Kertas Taktil', role: 'Meja Redaksi & Grid', fg: '#09090B' },
+      { hex: '#FFFFFF', name: 'Kliping Putih', role: 'Kertas Milimeter & Foto', fg: '#09090B' },
+      { hex: '#A3E635', name: 'Electric Lime', role: '1 Fokus Hero / Stabilo', fg: '#09090B' },
+      { hex: '#EF4444', name: 'Merah Koral', role: 'Paradoks / Friksi / Spidol', fg: '#FFFFFF' }
+    ];
+    const swX0 = pad + 24;
+    const swGap = 12;
+    const swW = 148;
+    swatches.forEach((sw, idx) => {
+      const sx = swX0 + idx * (swW + swGap);
+      const sy = r4Y + 56;
+      ctx.save();
+      K.roundRect(ctx, sx, sy, swW, 58, 10);
+      ctx.fillStyle = sw.hex;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(9, 9, 11, 0.14)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.font = '700 13px "Space Grotesk", sans-serif';
+      ctx.fillStyle = sw.fg;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(sw.hex, sx + 10, sy + 46);
+
+      ctx.font = '800 13.5px "Sora", sans-serif';
+      ctx.fillStyle = P.inkDark;
+      ctx.fillText(sw.name, sx + 2, sy + 80);
+
+      ctx.font = '500 11.5px "Sora", sans-serif';
+      ctx.fillStyle = P.inkMuted;
+      ctx.fillText(sw.role, sx + 2, sy + 99);
+      ctx.restore();
+    });
+
+    // Right typography specimen box inside Row 4
+    const tyX = swX0 + 6 * (swW + swGap) + 12;
+    const tyW = pad + innerW - 24 - tyX;
+    ctx.save();
+    K.roundRect(ctx, tyX, r4Y + 56, tyW, 106, 12);
+    ctx.fillStyle = P.canvasPaper;
+    ctx.fill();
+    ctx.strokeStyle = P.borderLight;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    ctx.font = '700 11.5px "Space Grotesk", sans-serif';
+    ctx.fillStyle = P.inkMuted;
+    ctx.textAlign = 'left';
+    ctx.fillText('DISPLAY & BODY · SORA (800 / 500)', tyX + 18, r4Y + 80);
+    ctx.font = '800 22px "Sora", sans-serif';
+    ctx.fillStyle = P.inkDark;
+    ctx.fillText('BEDAH SISTEM · PARADOKS NYATA', tyX + 18, r4Y + 108);
+
+    ctx.font = '700 11.5px "Space Grotesk", sans-serif';
+    ctx.fillStyle = P.inkMuted;
+    ctx.fillText('DATA & TAG · SPACE GROTESK (700 / 500 TABULAR)', tyX + 18, r4Y + 132);
+    ctx.font = '700 18px "Space Grotesk", sans-serif';
+    ctx.fillStyle = P.inkDark;
+    ctx.fillText('01 BISNIS  ·  02 KOTA  ·  03 POP-CULTURE  ·  16:9', tyX + 18, r4Y + 154);
+    ctx.restore();
+
+    // Resize canvas height cleanly to fit bottom margin
+    const finalH = r4Y + r4H + pad;
+    if (finalH !== H) {
+      const snap = document.createElement('canvas');
+      snap.width = W;
+      snap.height = finalH;
+      snap.getContext('2d').drawImage(canvas, 0, 0);
+      canvas.height = finalH;
+      canvas.getContext('2d').drawImage(snap, 0, 0);
+    }
+  }
+
+  async function boot() {
+    await document.fonts.ready;
+    const params = new URLSearchParams(window.location.search);
+    const asset = params.get('asset') || 'sheet';
+    const stage = document.getElementById('stage');
+    const canvas = document.createElement('canvas');
+    stage.appendChild(canvas);
+
+    if (asset === 'avatar') renderAvatar(canvas);
+    else if (asset === 'youtube') renderYouTubeBanner(canvas, false);
+    else if (asset === 'facebook') renderFacebookCover(canvas, false);
+    else if (asset === 'x') renderXHeader(canvas, false);
+    else if (asset === 'watermark') renderWatermark(canvas);
+    else if (asset === 'wordmark-dark') renderWordmarkLockup(canvas, 'dark');
+    else if (asset === 'wordmark-light') renderWordmarkLockup(canvas, 'light');
+    else if (asset === 'sheet') renderOverviewSheet(canvas);
+    else renderAvatar(canvas);
+
+    window.__ready = true;
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
