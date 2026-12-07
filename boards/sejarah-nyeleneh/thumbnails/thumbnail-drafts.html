@@ -2,8 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=2200, initial-scale=1" />
-  <title>Sejarah Nyeleneh v2 (Antah Barata) — High-CTR Thumbnail Drafts</title>
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1" />
+  <title>Sejarah Nyeleneh v3 — Canonical Thumbnail Opsi #1 (Shock Freeze-Frame Impact)</title>
   <style>
     @font-face {
       font-family: "Bricolage Grotesque";
@@ -11,706 +11,135 @@
       font-weight: 700 800;
       font-display: block;
     }
-    @font-face {
-      font-family: "Plus Jakarta Sans";
-      src: url("../assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
-      font-weight: 400 800;
-      font-display: block;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body.sheet-mode {
-      width: 2200px;
-      background: #F7F3EA;
-      color: #1A1220;
-      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      padding: 40px 52px 46px;
-      -webkit-font-smoothing: antialiased;
-    }
-    body.single-mode {
+    html, body {
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #130016;
+      background: #468FC9;
     }
-    body.single-mode .sheet-wrap { display: none; }
-    body.sheet-mode .single-wrap { display: none; }
-    .single-wrap canvas {
+    .cover {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    canvas#bg {
       display: block;
       width: 1080px;
       height: 1920px;
     }
-
-    .sheet-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 32px;
-      padding-bottom: 22px;
-      border-bottom: 3px solid #130016;
-      margin-bottom: 30px;
+    .top-scrim {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 680px;
+      background: linear-gradient(180deg, rgba(25, 18, 32, 0.56) 0%, rgba(25, 18, 32, 0.18) 62%, rgba(25, 18, 32, 0) 100%);
+      pointer-events: none;
     }
-    .sheet-title {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 50px;
-      line-height: 1.04;
-      color: #130016;
-      letter-spacing: -0.02em;
+    .headline-wrap {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 410px;
+      text-align: center;
+      transform: rotate(-1.5deg);
+      pointer-events: none;
     }
-    .sheet-sub {
-      font-size: 17.5px;
-      color: #4A3F52;
-      margin-top: 8px;
-      font-weight: 500;
-    }
-    .sheet-meta {
-      text-align: right;
-      font-size: 14px;
-      color: #5C5065;
-      line-height: 1.5;
-      max-width: 580px;
-    }
-    .sheet-meta strong { color: #130016; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 32px;
-      margin-bottom: 28px;
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .thumb-frame {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 3px solid #130016;
-      box-shadow: 0 14px 30px rgba(19, 0, 22, 0.16);
-      background: #130016;
-    }
-    .thumb-frame canvas {
+    .hl-line {
       display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .card-info {
-      background: #FFFFFF;
-      border: 2.5px solid #130016;
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .card-info h3 {
       font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 19.5px;
-      color: #130016;
-      margin-bottom: 6px;
-    }
-    .pill-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .pill {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-weight: 800;
+      font-size: 118px;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
       text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: #F3EDE0;
-      border: 1.5px solid #130016;
-      color: #130016;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 24px #191220;
+      text-shadow: 0 12px 0 #191220, 0 20px 36px rgba(25, 18, 32, 0.45);
     }
-    .card-info p {
-      font-size: 13.3px;
-      line-height: 1.46;
-      color: #463B4E;
-    }
-    .card-info strong { color: #130016; }
-
-    /* Phone-grid miniature legibility test strip */
-    .grid-test {
-      background: #FFFFFF;
-      border: 2.5px solid #130016;
-      border-radius: 16px;
-      padding: 18px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-    }
-    .grid-test-copy {
-      max-width: 740px;
-    }
-    .grid-test-copy h2 {
-      font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 21px;
-      color: #130016;
-      margin-bottom: 6px;
-    }
-    .grid-test-copy p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #4B4053;
-    }
-    .mini-strip {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-    .mini-cell {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-    .mini-crop {
-      width: 132px;
-      height: 176px; /* Exact 3:4 IG Profile Grid center crop! */
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid #130016;
-      background: #130016;
-    }
-    .mini-crop canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-    .mini-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #4B4053;
-    }
+    .hl-1 { color: #FFFFFF; margin-bottom: 10px; }
+    .hl-2 { color: #FFE855; }
   </style>
 </head>
-<body class="sheet-mode">
-  <div class="single-wrap">
-    <canvas id="single-canvas" width="1080" height="1920"></canvas>
+<body>
+  <div class="cover">
+    <canvas id="bg" width="1080" height="1920"></canvas>
+    <div class="top-scrim"></div>
+    <div class="headline-wrap">
+      <span class="hl-line hl-1">GAPURA EMAS</span>
+      <span class="hl-line hl-2">JALAN BOLONG</span>
+    </div>
   </div>
-
-  <div class="sheet-wrap">
-    <header class="sheet-header">
-      <div>
-        <h1 class="sheet-title">Sejarah Nyeleneh v2 — 4 Draft Thumbnail High-CTR</h1>
-        <p class="sheet-sub">4 Arketipe Cover 9:16 untuk Kronik Antah Barata · Kontras Maksimal di Grid HP · ≤ 4 Kata per Cover (CONTRACT.json)</p>
-      </div>
-      <div class="sheet-meta">
-        <strong>Format:</strong> 1080 × 1920 (9:16) · Aman untuk <em>center-crop</em> 3:4 IG Profile Grid &amp; UI Shorts/TikTok<br />
-        <strong>Aturan Pairing:</strong> Teks cover melengkapi (bukan mengulang) judul · Nol watermark/stempel spam<br />
-        <strong>Aset:</strong> Dirender live dari Three.js 2.5D-in-3D + rig karakter bervolume v2 (<code>puppet-kit-v2.js</code>).
-      </div>
-    </header>
-
-    <section class="grid">
-      <article class="card">
-        <div class="thumb-frame"><canvas id="thumb-1" width="540" height="960"></canvas></div>
-        <div class="card-info">
-          <h3>1 · Shock Freeze-Frame Impact</h3>
-          <div class="pill-row"><span class="pill">4 Kata</span><span class="pill">Pilar 2 · Proyek</span></div>
-          <p><strong>Cover:</strong> "GAPURA EMAS, JALAN BOLONG!"<br /><strong>Mekanik CTR:</strong> Wajah Raja melotot + mahkota terpental + <em>starburst</em> kuning di atas lubang jalan raksasa. Kontras kaya-vs-bobrok terbaca &lt; 0,5 detik.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb-frame"><canvas id="thumb-2" width="540" height="960"></canvas></div>
-        <div class="card-info">
-          <h3>2 · Diagonal Split-Contrast</h3>
-          <div class="pill-row"><span class="pill">4 Kata</span><span class="pill">Pilar 3 · Istana</span></div>
-          <p><strong>Cover:</strong> "JALUR RAJA vs RAKYAT"<br /><strong>Mekanik CTR:</strong> Layar terbelah diagonal: kereta kencana emas mulus di atas vs jembatan rakyat ambruk &amp; cipratan air di bawah. Memicu emosi ketimpangan instan.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb-frame"><canvas id="thumb-3" width="540" height="960"></canvas></div>
-        <div class="card-info">
-          <h3>3 · Big Number + Smug Villain</h3>
-          <div class="pill-row"><span class="pill">4 Kata</span><span class="pill">Pilar 1 · Birokrasi</span></div>
-          <p><strong>Cover:</strong> "9 STEMPEL IZIN WARUNG?!"<br /><strong>Mekanik CTR:</strong> Angka raksasa "9" + Patih menyeringai memegang stempel di depan gunung berkas. Kontras skala besar vs urusan sepele bikin penasaran.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="thumb-frame"><canvas id="thumb-4" width="540" height="960"></canvas></div>
-        <div class="card-info">
-          <h3>4 · Symbolic Metaphor + Arrow</h3>
-          <div class="pill-row"><span class="pill">3 Kata</span><span class="pill">Pilar 5 · Hukum</span></div>
-          <p><strong>Cover:</strong> "HUKUM TEBANG PILIH!"<br /><strong>Mekanik CTR:</strong> Timbangan kuningan miring ekstrem (1 mangga kecil vs karung koin emas) + panah merah ke mangga &amp; Hakim tersenyum licik. Langsung memicu debat komentar.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="grid-test">
-      <div class="grid-test-copy">
-        <h2>Uji Keterbacaan Skala Kecil (Simulasi 3:4 Instagram Reels / Shorts Grid)</h2>
-        <p>Semua teks headline, ekspresi wajah utama, dan objek kontras ditempatkan di zona tengah aman (<code>y = 18%–76%</code>) sehingga saat terpotong menjadi rasio <strong>3:4</strong> di profil Instagram/TikTok atau tampil kecil di <em>Shorts shelf</em>, judul dan inti sarkasmenya tetap terbaca 100% utuh tanpa terpotong UI platform.</p>
-      </div>
-      <div class="mini-strip">
-        <div class="mini-cell"><div class="mini-crop"><canvas id="mini-1" width="264" height="352"></canvas></div><span class="mini-label">Draft 1 · 3:4</span></div>
-        <div class="mini-cell"><div class="mini-crop"><canvas id="mini-2" width="264" height="352"></canvas></div><span class="mini-label">Draft 2 · 3:4</span></div>
-        <div class="mini-cell"><div class="mini-crop"><canvas id="mini-3" width="264" height="352"></canvas></div><span class="mini-label">Draft 3 · 3:4</span></div>
-        <div class="mini-cell"><div class="mini-crop"><canvas id="mini-4" width="264" height="352"></canvas></div><span class="mini-label">Draft 4 · 3:4</span></div>
-      </div>
-    </section>
-  </div>
-
   <script type="module">
-    import * as THREE from "../assets/vendor/three.module.min.js";
-    import { createDynamicCharacter } from "../assets/puppet-kit-v2.js";
+    import { drawArticulatedCharacter, drawCrowdSilhouette } from "../assets/puppet-kit-v3.js";
     import {
-      createToonGradientMap, createPaintedTextures, createSkyAndHorizon, createNusantaraGround,
-      createCandiBentar, createPendopo, createBureaucracyTower, createVillageHouse,
-      createBeringinTree, createCoconutPalm, createUmbulUmbul, createPlankBridgeHalf,
-      createRoyalCarriage, createStoneLantern, createJusticeScale, createVolumetricCrowd,
-      createSubtleDoFComposer, drawComicImpactFX, makeToonMaterial, addInkOutline, addBoxEdges,
-    } from "../assets/toon-stage-v2.js";
+      STAGE_W, createTactilePatterns, createMultiplaneStage,
+      drawSkyBackdrop, drawVolcanoHorizon, drawAerialHaze, drawUmbulUmbul,
+      drawCandiBentarCutout, drawWoodenCart, drawGodRays, drawDustMotes,
+      drawForegroundFoliage, drawComicImpactFX, applyPaperGrainAndVignette,
+    } from "../assets/stage-25d-v3.js";
 
-    const params = new URLSearchParams(window.location.search);
-    const singleIdx = params.get("thumb") ? parseInt(params.get("thumb"), 10) : null;
-    const W = singleIdx ? 1080 : 540;
-    const H = singleIdx ? 1920 : 960;
+    const c = document.getElementById("bg");
+    const ctx = c.getContext("2d");
+    const pats = createTactilePatterns(ctx);
+    // Slight 1.5deg Dutch tilt & centered framing inside 3:4 IG profile center-crop (y = 18%..76%)
+    const { plane, screenSpace } = createMultiplaneStage(ctx, c.width, c.height, { camX: 0, camY: -12, zoom: 1.05, roll: 0.026 });
 
-    if (singleIdx) {
-      document.body.classList.remove("sheet-mode");
-      document.body.classList.add("single-mode");
-    }
+    screenSpace(() => drawSkyBackdrop(ctx, 0));
+    plane(0.16, 2.4, () => drawVolcanoHorizon(ctx, 3.0, 0, 520));
+    screenSpace(() => drawAerialHaze(ctx, 250, 520, 0));
 
-    await document.fonts.ready;
+    plane(0.45, 1.1, () => {
+      ctx.fillStyle = "#6A9D65";
+      ctx.beginPath(); ctx.moveTo(-140, 515); ctx.quadraticCurveTo(85, 420, 210, 465); ctx.quadraticCurveTo(330, 425, 520, 500); ctx.lineTo(520, 570); ctx.lineTo(-140, 570); ctx.closePath(); ctx.fill();
+      drawUmbulUmbul(ctx, 18, 502, 86, "#D94332", 3.0, 0);
+      drawUmbulUmbul(ctx, 326, 498, 92, "#ECB934", 3.0, 2.1);
+      [58, 92, 266, 304].forEach((cx, i) => drawCrowdSilhouette(ctx, cx, 512, 0.70, 3.0, i, 0.7, "#486854"));
+    });
 
-    const glCanvas = document.createElement("canvas");
-    glCanvas.width = W; glCanvas.height = H;
-    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
-    renderer.setPixelRatio(1);
-    renderer.setSize(W, H, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    plane(0.80, 0, () => {
+      ctx.fillStyle = "#5B8F52"; ctx.fillRect(-160, 498, STAGE_W + 340, 220);
+      ctx.fillStyle = pats.stone;
+      ctx.beginPath(); ctx.moveTo(85, 498); ctx.lineTo(275, 498); ctx.lineTo(420, 700); ctx.lineTo(-60, 700); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(202, 148, 86, 0.42)";
+      ctx.beginPath(); ctx.moveTo(85, 498); ctx.lineTo(275, 498); ctx.lineTo(420, 700); ctx.lineTo(-60, 700); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#734B2D"; ctx.beginPath(); ctx.ellipse(116, 560, 42, 14, -0.05, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6BA2BE"; ctx.beginPath(); ctx.ellipse(116, 562, 32, 9, -0.05, 0, Math.PI * 2); ctx.fill();
+      drawGodRays(ctx, 0, 0.22);
+      drawCandiBentarCutout(ctx, pats, 506, { scale: 1.0, moodMix: 0 });
+    });
 
-    const grad = createToonGradientMap(THREE);
-    const tex = createPaintedTextures(THREE);
-    const dof = createSubtleDoFComposer(THREE, renderer, W, H);
-
-    function addLights(scene, sunset = 0) {
-      scene.add(new THREE.HemisphereLight(0xd9ecff, 0xc9b97b, sunset > 0.5 ? 0.72 : 0.96));
-      const sun = new THREE.DirectionalLight(0xfff7e2, 1.38);
-      sun.position.set(sunset > 0.5 ? 18 : 10, sunset > 0.5 ? 6.5 : 18, sunset > 0.5 ? -10 : 12);
-      sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      sun.shadow.camera.near = 2; sun.shadow.camera.far = 55;
-      sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
-      sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
-      sun.shadow.bias = -0.001;
-      scene.add(sun);
-    }
-
-    // Crisp comic poster typography helper (scales cleanly for 540x960 or 1080x1920!)
-    function drawPosterText(ctx, text, x, y, opts = {}) {
-      const s = W / 1080;
-      const {
-        size = 112,
-        fill = "#FFFFFF",
-        stroke = "#130016",
-        strokeW = 24,
-        shadowOff = 14,
-        rot = 0,
-        align = "center",
-        font = "Bricolage Grotesque",
-      } = opts;
-      ctx.save();
-      ctx.translate(x * W, y * H);
-      ctx.rotate(rot);
-      ctx.font = `800 ${Math.round(size * s)}px "${font}", sans-serif`;
-      ctx.textAlign = align;
-      ctx.textBaseline = "middle";
-      ctx.lineJoin = "round";
-      ctx.miterLimit = 2;
-
-      // Hard comic drop shadow
-      ctx.fillStyle = "#130016";
-      ctx.strokeStyle = "#130016";
-      ctx.lineWidth = strokeW * s;
-      ctx.strokeText(text, shadowOff * 0.55 * s, shadowOff * s);
-      ctx.fillText(text, shadowOff * 0.55 * s, shadowOff * s);
-
-      // Thick plum-black contour + vivid fill
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = strokeW * s;
-      ctx.strokeText(text, 0, 0);
-      ctx.fillStyle = fill;
-      ctx.fillText(text, 0, 0);
-      ctx.restore();
-    }
-
-    function drawStickerRibbon(ctx, text, x, y, opts = {}) {
-      const s = W / 1080;
-      const {
-        size = 92, bg = "#D9342B", fg = "#FFFFFF", rot = -0.04, padX = 42, padY = 22
-      } = opts;
-      ctx.save();
-      ctx.translate(x * W, y * H);
-      ctx.rotate(rot);
-      ctx.font = `800 ${Math.round(size * s)}px "Bricolage Grotesque", sans-serif`;
-      const tw = ctx.measureText(text).width;
-      const bw = tw + padX * 2 * s;
-      const bh = (size + padY * 2) * s;
-
-      // Hard ink offset shadow
-      ctx.fillStyle = "#130016";
-      ctx.beginPath();
-      ctx.roundRect(-bw / 2 + 10 * s, -bh / 2 + 12 * s, bw, bh, 22 * s);
-      ctx.fill();
-
-      // Main vivid ribbon box
-      ctx.fillStyle = bg;
-      ctx.strokeStyle = "#130016";
-      ctx.lineWidth = 10 * s;
-      ctx.beginPath();
-      ctx.roundRect(-bw / 2, -bh / 2, bw, bh, 22 * s);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = fg;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(text, 0, 2 * s);
-      ctx.restore();
-    }
-
-    // =========================================================================
-    // THUMBNAIL 1: SHOCK FREEZE-FRAME IMPACT ("GAPURA EMAS, JALAN BOLONG!")
-    // =========================================================================
-    function renderThumb1(ctx) {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#E6C59E", 28, 72);
-      const camera = new THREE.PerspectiveCamera(39, W / H, 0.25, 160);
-      addLights(scene, 0.35);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x92a854, encodeSrgb: false });
-      sky.update(2.75, 0.38); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "countryside", grass: "#B5BE67", road: "#BC6626" });
-      scene.add(ground.group);
-
-      const gate = createCandiBentar(THREE, grad, tex, 3.6);
-      gate.group.position.set(0, 0, -2.5);
-      gate.crest.position.set(0.8, 2.75, 1.3); gate.crest.rotation.z = 2.4;
-      scene.add(gate.group);
-      const pendopo = createPendopo(THREE, grad, tex, 5.4, 4.2);
-      pendopo.position.set(3.4, 0, -11.5); pendopo.rotation.y = -0.22; scene.add(pendopo);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.15 }); b1.position.set(-4.9, 0, -4.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.1 }); b2.position.set(5.1, 0, -4.8); scene.add(b2);
-      const u1 = createUmbulUmbul(THREE, grad, 0xd43f30); u1.group.position.set(-3.5, 0, -1.6); scene.add(u1.group);
-      const u2 = createUmbulUmbul(THREE, grad, 0xe5b53b); u2.group.position.set(3.5, 0, -1.6); scene.add(u2.group);
-
-      // Broken ribbon tails
-      const rL = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
-      rL.position.set(-1.15, 0.72, -1.7); rL.rotation.z = -0.68; addBoxEdges(THREE, rL); scene.add(rL);
-      const rR = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
-      rR.position.set(1.15, 0.72, -1.7); rR.rotation.z = 0.68; addBoxEdges(THREE, rR); scene.add(rR);
-
-      // Tilted cart in giant muddy pothole foreground!
-      const cart = new THREE.Group();
-      const cBox = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.56, 0.9), makeToonMaterial(THREE, 0xb8763c, grad));
-      cBox.position.y = 0.55; cBox.castShadow = true; addBoxEdges(THREE, cBox); cart.add(cBox);
-      const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.14, 12), makeToonMaterial(THREE, 0x6e4120, grad));
-      wh.rotation.x = Math.PI / 2; wh.position.set(0, 0.32, 0.5); addInkOutline(THREE, wh, 0.1); cart.add(wh);
-      cart.position.set(0.85, -0.06, 4.1); cart.rotation.set(0, 0.18, -0.22); scene.add(cart);
-
-      // Hero Raja close-up shocked with crown flying + uncropped laughing citizen & visible pothole!
-      const raja = createDynamicCharacter(THREE, "raja", { heightM: 2.55 });
-      raja.position.set(0.15, 0, -0.35);
-      raja.updatePose({ expr: "shocked", sqX: 1.12, sqY: 0.9, lArmAng: 2.45, rArmAng: -2.45, hatPopY: -120, hatSpin: 0.55, capeWave: 0.9 });
-      scene.add(raja);
-
-      const rakyat = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95 });
-      rakyat.position.set(-1.12, 0, 3.35);
-      rakyat.updatePose({ expr: "laugh", lean: -0.1, lArmAng: 1.85, rArmAng: -1.85 });
-      scene.add(rakyat);
-
-      camera.position.set(0.05, 3.05, 13.4);
-      camera.lookAt(0, 1.95, -0.4);
-      camera.rotation.z = 0.025;
-
-      dof.render(scene, camera, { focusDist: 13.0, focusRange: 6.5, maxBlurPx: 3.4 });
-      ctx.drawImage(glCanvas, 0, 0);
-
-      // Crisp starburst & radial speed lines!
-      drawComicImpactFX(ctx, W, H, {
-        flash: 0.12, speedLines: 0.62,
-        burst: { x: 0.54, y: 0.43, p: 0.2, color: "#FFE855", ringCol: "#FFFFFF", scale: 1.0 }
+    plane(1.0, 0, () => {
+      drawWoodenCart(ctx, 68, 558, -0.24, 0.85);
+      // Expressive flanking Rakyat clearly uncropped inside 3:4 center band
+      drawArticulatedCharacter(ctx, 94, 520, {
+        role: "rakyat", scale: 1.08, facing: 1, jumpY: 16, torsoLean: -0.20, headTurn: 0.60,
+        lUpper: -1.5, lElbow: 0.9, lHand: "splay", rUpper: 1.5, rElbow: 0.95, rHand: "splay",
+        expr: "shocked", lookX: 0.7, hatPop: 18, hatTilt: -0.28, sweat: 0.9,
       });
-
-      // Top atmospheric darkening gradient (subtle, makes white/gold headline pop at tiny grid size)
-      const topGrad = ctx.createLinearGradient(0, 0, 0, H * 0.38);
-      topGrad.addColorStop(0, "rgba(19,0,22,0.52)");
-      topGrad.addColorStop(1, "rgba(19,0,22,0)");
-      ctx.fillStyle = topGrad; ctx.fillRect(0, 0, W, H * 0.38);
-
-      // 4-word cover headline strictly inside safe 3:4 center-crop zone (y = 22%..31%)
-      drawPosterText(ctx, "GAPURA EMAS,", 0.5, 0.225, { size: 116, fill: "#FFFFFF", rot: -0.025 });
-      drawPosterText(ctx, "JALAN BOLONG!", 0.5, 0.298, { size: 122, fill: "#FFE855", rot: -0.025 });
-    }
-
-    // =========================================================================
-    // THUMBNAIL 2: DIAGONAL SPLIT-CONTRAST ("JALUR RAJA vs RAKYAT")
-    // =========================================================================
-    function renderThumb2(ctx) {
-      // TOP HALF: Golden Royal Carriage & Smug Guard on pristine sunlit Palace Courtyard
-      const topScene = new THREE.Scene();
-      topScene.fog = new THREE.Fog("#C9E2F5", 28, 72);
-      const topCam = new THREE.PerspectiveCamera(36, W / H, 0.25, 160);
-      addLights(topScene, 0.0);
-      const skyTop = createSkyAndHorizon(THREE, grad, { hillColor: 0x628f4b, encodeSrgb: false });
-      skyTop.update(0.8, 0.0); topScene.add(skyTop.group);
-      const gTop = createNusantaraGround(THREE, { mode: "courtyard", seed: 222 }); topScene.add(gTop.group);
-      const pal = createPendopo(THREE, grad, tex, 6.8, 4.8); pal.position.set(0, 0, -8.5); topScene.add(pal);
-      const bA = createBeringinTree(THREE, grad, { scale: 1.2 }); bA.position.set(-5.2, 0, -5.0); topScene.add(bA);
-      const bB = createBeringinTree(THREE, grad, { scale: 1.2 }); bB.position.set(5.2, 0, -5.0); topScene.add(bB);
-      const car = createRoyalCarriage(THREE, grad); car.position.set(-1.05, 0, -1.8); car.rotation.y = 0.28; topScene.add(car);
-      const raja = createDynamicCharacter(THREE, "raja", { heightM: 2.35 });
-      raja.position.set(1.2, 0, -1.2);
-      raja.updatePose({ expr: "laugh", lArmAng: 1.4, rArmAng: -2.0, capeWave: 0.6 });
-      topScene.add(raja);
-      topCam.position.set(0, 3.0, 10.6); topCam.lookAt(0, 0.6, -1.5);
-      dof.render(topScene, topCam, { focusDist: 11.2, focusRange: 6.5, maxBlurPx: 3.0 });
-      const topBuf = document.createElement("canvas"); topBuf.width = W; topBuf.height = H;
-      topBuf.getContext("2d").drawImage(glCanvas, 0, 0);
-
-      // BOTTOM HALF: Collapsing Wooden Bridge + Water Splashes + Panicked Citizens at dramatic sunset!
-      const botScene = new THREE.Scene();
-      botScene.fog = new THREE.Fog("#EFA975", 26, 70);
-      const botCam = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      addLights(botScene, 1.0);
-      const skyBot = createSkyAndHorizon(THREE, grad, { hillColor: 0x558049, encodeSrgb: false });
-      skyBot.update(3.4, 1.0); botScene.add(skyBot.group);
-      const gBot = createNusantaraGround(THREE, { mode: "river", grass: "#6C9850", seed: 303 });
-      gBot.shadowMat.color.set("#343062"); botScene.add(gBot.group);
-      const brL = createPlankBridgeHalf(THREE, grad, 2.15); brL.position.y = -0.5; brL.rotation.x = 0.24; botScene.add(brL);
-      const brR = createPlankBridgeHalf(THREE, grad, 4.95); brR.position.y = -0.55; brR.rotation.x = -0.26; botScene.add(brR);
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2;
-        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.36, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xeaf8ff : 0x7fd2f2 }));
-        addInkOutline(THREE, sp, 0.08);
-        sp.position.set(Math.cos(a) * 1.25, 1.2 + (i % 3) * 0.55, 3.5 + Math.sin(a) * 0.7);
-        botScene.add(sp);
-      }
-      const rk1 = createDynamicCharacter(THREE, "rakyat", { heightM: 2.0, variant: 0 });
-      rk1.position.set(-0.96, 0.55, 6.8);
-      rk1.updatePose({ expr: "panic", lean: -0.12, lArmAng: 2.35, rArmAng: -2.35, hatPopY: -85, hatSpin: -0.45 });
-      botScene.add(rk1);
-      const rk2 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95, variant: 1 });
-      rk2.position.set(0.98, 0.48, 7.0);
-      rk2.updatePose({ expr: "shocked", lean: 0.12, lArmAng: 2.3, rArmAng: -2.3, hatPopY: -75, hatSpin: 0.4 });
-      botScene.add(rk2);
-      botCam.position.set(0, 3.4, 16.5); botCam.lookAt(0, 3.55, 3.5);
-      dof.render(botScene, botCam, { focusDist: 11.2, focusRange: 6.5, maxBlurPx: 3.0 });
-
-      // Composite diagonal split cleanly!
-      ctx.drawImage(glCanvas, 0, 0); // Bottom scene full
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, 0); ctx.lineTo(W, 0);
-      ctx.lineTo(W, H * 0.465); ctx.lineTo(0, H * 0.545);
-      ctx.closePath();
-      ctx.clip();
-      ctx.drawImage(topBuf, 0, 0);
+      // Giant center-right Panicking Raja + spinning crown inside 3:4 safe crop!
+      drawArticulatedCharacter(ctx, 218, 512, {
+        role: "raja", scale: 1.48, facing: -1, jumpY: 36, sqX: 0.94, sqY: 1.08, torsoLean: 0.14, headTurn: 0.35,
+        lThigh: 0.48, lKnee: -0.78, rThigh: -0.4, rKnee: -0.68,
+        lUpper: -2.05, lElbow: 0.82, lHand: "splay", rUpper: 2.0, rElbow: 0.86, rHand: "splay",
+        capeWave: 2.2, capeLift: 1.1, expr: "panic", lookX: 0.35, lookY: 0.15, mouthOpen: 0.9,
+        hatPop: 34, hatTilt: 0.48, sweat: 0.95,
+      });
+      // Fallen Golden Finial right in foreground contradiction zone
+      ctx.save(); ctx.translate(152, 542); ctx.rotate(0.32);
+      ctx.fillStyle = "#ECB934"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 2.8;
+      ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(36, 0); ctx.lineTo(-36, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "#FFF3B8"; ctx.beginPath(); ctx.moveTo(0, -58); ctx.lineTo(10, 0); ctx.lineTo(-6, 0); ctx.closePath(); ctx.fill();
       ctx.restore();
+      drawDustMotes(ctx, 3.0, 0);
+    });
 
-      // Bold comic diagonal divider seam
-      const s = W / 1080;
-      ctx.save();
-      ctx.strokeStyle = "#130016"; ctx.lineWidth = 24 * s;
-      ctx.beginPath(); ctx.moveTo(-20, H * 0.545); ctx.lineTo(W + 20, H * 0.465); ctx.stroke();
-      ctx.strokeStyle = "#FFE855"; ctx.lineWidth = 8 * s;
-      ctx.beginPath(); ctx.moveTo(-20, H * 0.545); ctx.lineTo(W + 20, H * 0.465); ctx.stroke();
-      ctx.restore();
-
-      // Splash burst on collapsing bridge bottom-center
-      drawComicImpactFX(ctx, W, H, {
-        burst: { x: 0.5, y: 0.67, p: 0.28, color: "#9CE4FF", ringCol: "#FFFFFF", scale: 0.85 }
-      });
-
-      // Center 4-word headline straddling the diagonal seam (100% safe inside 3:4 center crop!)
-      drawStickerRibbon(ctx, "JALUR RAJA", 0.34, 0.455, { size: 78, bg: "#E7BF31", fg: "#130016", rot: -0.075, padX: 30, padY: 16 });
-      drawPosterText(ctx, "VS", 0.52, 0.515, { size: 96, fill: "#FFFFFF", rot: -0.06 });
-      drawStickerRibbon(ctx, "RAKYAT!", 0.68, 0.555, { size: 84, bg: "#D9342B", fg: "#FFFFFF", rot: -0.075, padX: 34, padY: 16 });
-    }
-
-    // =========================================================================
-    // THUMBNAIL 3: BIG NUMBER + SMUG VILLAIN ("9 STEMPEL IZIN WARUNG?!")
-    // =========================================================================
-    function renderThumb3(ctx) {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#F2B17A", 30, 76);
-      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      addLights(scene, 0.85);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x628f4b, encodeSrgb: false });
-      sky.update(3.2, 0.88); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "plaza", grass: "#6C9A52", road: "#5A5F6B", seed: 202 });
-      ground.shadowMat.color.set("#3B3468"); scene.add(ground.group);
-
-      const tower = createBureaucracyTower(THREE, grad, tex);
-      tower.position.set(0, 0, -8.2); scene.add(tower);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.05, leafCol: 0x4f7e44, hiCol: 0x76a452 });
-      b1.position.set(-4.8, 0, -2.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.05, leafCol: 0x4f7e44, hiCol: 0x76a452 });
-      b2.position.set(4.8, 0, -2.5); scene.add(b2);
-
-      // Towering bound red-ribbon paper mountains framing the Patih!
-      const pMat = makeToonMaterial(THREE, 0xffffff, grad, { map: tex.papers });
-      [[-1.7, -1.8, 3.1], [1.7, -1.8, 3.3], [-1.3, -0.5, 2.2], [1.45, -0.4, 2.5], [0, -2.6, 3.5]].forEach(([x, z, h]) => {
-        const st = new THREE.Mesh(new THREE.BoxGeometry(0.95, h, 0.72), pMat);
-        st.position.set(x, h * 0.5, z); st.castShadow = true; addBoxEdges(THREE, st); scene.add(st);
-      });
-      // Flying papers swirling around
-      for (let i = 0; i < 18; i++) {
-        const a = (i / 18) * Math.PI * 2;
-        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.02, 0.46), new THREE.MeshBasicMaterial({ color: 0xfff8e6 }));
-        addBoxEdges(THREE, sh);
-        sh.position.set(Math.cos(a) * (1.35 + (i % 3) * 0.55), 1.9 + (i % 4) * 0.65, 0.2 + Math.sin(a) * 0.8);
-        sh.rotation.set(i * 0.7, i * 1.1, i * 0.5);
-        scene.add(sh);
-      }
-
-      // Huge low-angle smug Patih raising giant stamp!
-      const patih = createDynamicCharacter(THREE, "patih", { heightM: 2.75 });
-      patih.position.set(0.1, 0, 1.35);
-      patih.updatePose({ expr: "laugh", sqX: 1.06, sqY: 0.96, lean: -0.06, lArmAng: 1.1, rArmAng: -2.15, prop: "stamp", propState: 0.15, capeWave: 0.8 });
-      scene.add(patih);
-
-      // Shocked citizen fully inside left margin peering up at the Patih!
-      const rk = createDynamicCharacter(THREE, "rakyat", { heightM: 1.72 });
-      rk.position.set(-1.02, 0, 3.65);
-      rk.updatePose({ expr: "shocked", lArmAng: 2.05, rArmAng: -2.05, hatPopY: -40 });
-      scene.add(rk);
-
-      camera.position.set(-0.15, 2.75, 10.6);
-      camera.lookAt(0, 2.0, -0.5);
-      camera.rotation.z = -0.035;
-
-      dof.render(scene, camera, { focusDist: 9.4, focusRange: 5.8, maxBlurPx: 3.4 });
-      ctx.drawImage(glCanvas, 0, 0);
-
-      drawComicImpactFX(ctx, W, H, {
-        speedLines: 0.52,
-        burst: { x: 0.65, y: 0.43, p: 0.34, color: "#FF5244", ringCol: "#FFE855", scale: 0.76 }
-      });
-
-      const topG = ctx.createLinearGradient(0, 0, 0, H * 0.4);
-      topG.addColorStop(0, "rgba(19,0,22,0.56)");
-      topG.addColorStop(1, "rgba(19,0,22,0)");
-      ctx.fillStyle = topG; ctx.fillRect(0, 0, W, H * 0.4);
-
-      // Giant billboard number + 3 words = 4 words total (balanced lockup!)
-      drawPosterText(ctx, "9", 0.20, 0.242, { size: 220, fill: "#FFE855", strokeW: 28, rot: -0.06 });
-      drawPosterText(ctx, "STEMPEL", 0.60, 0.228, { size: 108, fill: "#FFFFFF", rot: -0.02 });
-      drawStickerRibbon(ctx, "IZIN WARUNG?!", 0.54, 0.322, { size: 78, bg: "#D9342B", fg: "#FFFFFF", rot: -0.025, padX: 34, padY: 16 });
-    }
-
-    // =========================================================================
-    // THUMBNAIL 4: SYMBOLIC METAPHOR + RED ARROW ("HUKUM TEBANG PILIH!")
-    // =========================================================================
-    function renderThumb4(ctx) {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#D6E4F0", 28, 72);
-      const camera = new THREE.PerspectiveCamera(36, W / H, 0.25, 160);
-      addLights(scene, 0.0);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x73984d, encodeSrgb: false });
-      sky.update(0.8, 0.0); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "courtyard", seed: 404 });
-      scene.add(ground.group);
-
-      const court = createPendopo(THREE, grad, tex, 7.6, 5.0); court.position.set(0, 0, -8.5); scene.add(court);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.2 }); b1.position.set(-5.6, 0, -5.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.2 }); b2.position.set(5.6, 0, -5.5); scene.add(b2);
-      const u1 = createUmbulUmbul(THREE, grad, 0xb9332a); u1.group.position.set(-3.2, 0, -3.5); scene.add(u1.group);
-      const u2 = createUmbulUmbul(THREE, grad, 0xe7bf31); u2.group.position.set(3.2, 0, -3.5); scene.add(u2.group);
-
-      // Giant focal brass Scales of Justice tilted heavily toward gold coin sack!
-      const scale = createJusticeScale(THREE, grad);
-      scale.group.position.set(0, 0.05, -0.8);
-      scale.group.scale.setScalar(1.06);
-      scale.setTilt(-0.34);
-      scene.add(scale.group);
-
-      // Smug Hakim slamming gavel + shocked citizen cleanly framed inside horizontal safe margins!
-      const hakim = createDynamicCharacter(THREE, "hakim", { heightM: 2.25 });
-      hakim.position.set(0.88, 0, 1.35);
-      hakim.updatePose({ expr: "smug", sqX: 1.08, sqY: 0.94, lean: 0.06, lArmAng: 1.1, rArmAng: -0.5, prop: "gavel", propState: 1 });
-      scene.add(hakim);
-
-      const rk = createDynamicCharacter(THREE, "rakyat", { heightM: 2.0 });
-      rk.position.set(-1.18, 0, 1.75);
-      rk.updatePose({ expr: "shocked", lean: -0.08, lArmAng: 2.1, rArmAng: -2.1, hatPopY: -50 });
-      scene.add(rk);
-
-      camera.position.set(0, 3.1, 13.6);
-      camera.lookAt(0, 2.25, -0.8);
-
-      dof.render(scene, camera, { focusDist: 13.2, focusRange: 6.5, maxBlurPx: 3.4 });
-      ctx.drawImage(glCanvas, 0, 0);
-
-      // Project exact 3D position of the tiny green mango (left-high pan) into screen pixels!
-      const mangoWorld = new THREE.Vector3(-1.55 * 1.06 * Math.cos(-0.34), 0.05 + 3.2 * 1.06 - 1.55 * 1.06 * Math.sin(-0.34) - 1.02 * 1.06, -0.8);
-      mangoWorld.project(camera);
-      const mx = (mangoWorld.x * 0.5 + 0.5) * W;
-      const my = (-mangoWorld.y * 0.5 + 0.5) * H;
-
-      const s = W / 1080;
-      ctx.save();
-      // Exact crimson highlight ring around the tiny green mango!
-      ctx.strokeStyle = "#130016"; ctx.lineWidth = 18 * s;
-      ctx.beginPath(); ctx.arc(mx, my, 68 * s, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = "#FF3B30"; ctx.lineWidth = 10 * s;
-      ctx.beginPath(); ctx.arc(mx, my, 68 * s, 0, Math.PI * 2); ctx.stroke();
-      // Crisp curved red arrow pointing down-left straight to the mango ring
-      const ax0 = mx + 185 * s, ay0 = my - 88 * s;
-      const ax1 = mx + 72 * s, ay1 = my - 46 * s;
-      ctx.strokeStyle = "#130016"; ctx.lineWidth = 22 * s; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(ax0, ay0); ctx.quadraticCurveTo(mx + 125 * s, ay0 - 10 * s, ax1, ay1); ctx.stroke();
-      ctx.strokeStyle = "#FF3B30"; ctx.lineWidth = 11 * s;
-      ctx.beginPath(); ctx.moveTo(ax0, ay0); ctx.quadraticCurveTo(mx + 125 * s, ay0 - 10 * s, ax1, ay1); ctx.stroke();
-      ctx.fillStyle = "#FF3B30"; ctx.strokeStyle = "#130016"; ctx.lineWidth = 6 * s;
-      ctx.beginPath();
-      ctx.moveTo(ax1 - 14 * s, ay1 + 8 * s);
-      ctx.lineTo(ax1 + 12 * s, ay1 - 24 * s);
-      ctx.lineTo(ax1 + 26 * s, ay1 + 12 * s);
-      ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.restore();
-
-      // Starburst cleanly on Hakim's gavel strike point (100% clear of Hakim's smug face!)
-      drawComicImpactFX(ctx, W, H, {
-        burst: { x: 0.87, y: 0.72, p: 0.30, color: "#FFE855", ringCol: "#FFFFFF", scale: 0.62 }
-      });
-
-      const topG = ctx.createLinearGradient(0, 0, 0, H * 0.36);
-      topG.addColorStop(0, "rgba(19,0,22,0.52)");
-      topG.addColorStop(1, "rgba(19,0,22,0)");
-      ctx.fillStyle = topG; ctx.fillRect(0, 0, W, H * 0.36);
-
-      // 3-word cover headline strictly inside safe 3:4 center-crop zone
-      drawPosterText(ctx, "HUKUM", 0.5, 0.215, { size: 128, fill: "#FFFFFF", rot: -0.02 });
-      drawStickerRibbon(ctx, "TEBANG PILIH!", 0.5, 0.292, { size: 90, bg: "#D9342B", fg: "#FFE855", rot: -0.025, padX: 38, padY: 16 });
-    }
-
-    const renderers = [null, renderThumb1, renderThumb2, renderThumb3, renderThumb4];
-
-    if (singleIdx && renderers[singleIdx]) {
-      renderers[singleIdx](document.getElementById("single-canvas").getContext("2d"));
-    } else {
-      for (let i = 1; i <= 4; i++) {
-        const c = document.getElementById(`thumb-${i}`);
-        renderers[i](c.getContext("2d"));
-        // Draw exact center 3:4 IG Profile Grid crop into miniature test strip!
-        // On 540x960 (9:16), a 3:4 center crop is 540 x 720 starting at y = 120!
-        const mCtx = document.getElementById(`mini-${i}`).getContext("2d");
-        mCtx.drawImage(c, 0, 120, 540, 720, 0, 0, 264, 352);
-      }
-    }
-    window.__thumbsReady = true;
+    plane(1.65, 4.4, () => drawForegroundFoliage(ctx, 0, "beringin"));
+    screenSpace(() => {
+      drawComicImpactFX(ctx, { speedLines: 0.62, burst: { x: 0.45, y: 0.72, p: 0.26, color: "#FFE855", ringCol: "#FF5244", scale: 1.15 } });
+      applyPaperGrainAndVignette(ctx, pats, 0.14);
+    });
+    window.__thumbV3Ready = true;
   </script>
 </body>
 </html>

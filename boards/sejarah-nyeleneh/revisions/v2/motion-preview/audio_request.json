@@ -1,0 +1,17 @@
+{
+  "provider": "fish_audio",
+  "board": "sejarah-nyeleneh",
+  "lang": "id",
+  "voice": "f74eaa8696fe42d8aa6fabdfe4f1a9fd",
+  "voice_resolution": {
+    "source": "project_env",
+    "key": "FISH_AUDIO_VOICE_ID"
+  },
+  "tts_model": "s3-pro-free",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[amused] Di Antah Barata, istana meresmikan gapura emas termegah — tepat di atas jalan berlubang. [energetic] Baru saja pita digunting, ornamen gerbangnya langsung jatuh menghantam mahkota raja. [deadpan] Solusi cepatnya? Patih menghantamkan stempel... lalu lahirlah tiga menara berkas panitia baru. [amused] Untungnya semua itu cuma kisah Kerajaan Antah Barata — mustahil ada di dunia nyata."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "sejarah-nyeleneh",
-  "revision": "editorial v2 / visual v2",
+  "revision": "editorial v2 / visual v3",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -123,34 +123,34 @@
     },
     {
       "id": "modern-analogy-and-physical-stat",
-      "rule": "The systemic explanation includes one relatable modern everyday cutaway analogy and turns at least one satirical ratio or statistic into falling, lining, or piling physical 3D objects with synced SFX.",
+      "rule": "The systemic explanation includes one relatable modern everyday cutaway analogy and turns at least one satirical ratio or statistic into falling, lining, or piling physical objects with synced SFX.",
       "source": "EDITORIAL.md#seven-beat-comedic-spine"
     },
     {
-      "id": "rich-nusantara-3d-and-volumetric-characters",
-      "rule": "Scenes use the painted-texture Three.js Nusantara toon diorama stage (plum-black #130016 outlines, THREE.NoToneMapping, tinted cast shadows, deterministic Z-buffer DoF) populated by upgraded volumetric 2D cutout characters (broad-shouldered caricature officials and expressive chibi/storybook citizens — zero stickmen) and InstancedMesh crowds for 8+ figures.",
-      "source": "frame.md#3d-treatment-tier-b-rich-textured-25d-in-3d-nusantara-diorama"
+      "id": "multiplane-cutout-depth-and-tactile-world",
+      "rule": "Every shot renders one unified full-screen 2.5D Cutout Multiplane Parallax scene (zero top/bottom split-screen cutaways) across 6 Z-depth layers with tactile painted textures, optical DoF blur on near foreground and far horizon, living Nusantara midground details (banners, crowds, birds, dust motes), and unified paper grain.",
+      "source": "frame.md#6-layer-multiplane-depth-stack-optical-dof"
     },
     {
-      "id": "dynamic-motion-snap-camera-and-impact-fx",
-      "rule": "Key comedic turns use continuous anticipation-action-overshoot character motion (not static loops), crisp snappy camera moves (whip-tilt crash-zoom, beat-locked Dutch-tilt, or whip-pan), and synchronized 3D particle + 2D comic impact FX (hitstop flash, radial speed lines, starbursts) with zero burned-in text.",
-      "source": "frame.md#camera-and-movement"
+      "id": "fluid-2bone-34-characters-and-angle-variety",
+      "rule": "Characters use the fluid 2-bone 3/4 articulated rig (bent elbows/knees, spherical headTurn, poseable hands, blinks, pupil darts, M1 squash-stretch, smear arcs, billowing capes/flying headgear), and scenes continuously rotate camera angles (low-angle looming, high-angle plaza/queue, ECU 3/4 face acting, sunset crane pull-back) with 0%-text comic impact FX.",
+      "source": "frame.md#camera-angle-variety-motion-grammar"
     },
     {
       "id": "clean-frame-and-ironic-button",
-      "rule": "Zero spoken captions, titles, [FIKSI] badges, or HUD chrome are burned into the 1080x1920 video frame (top ~30% open sky on standard eye-level shots), and the film closes on an absurd official aftermath plus an ironic present-day button with symmetrical crane pull-back and zero hard CTA.",
+      "rule": "Zero spoken captions, titles, [FIKSI] badges, or HUD chrome are burned into the 1080x1920 video frame, and the film closes on an absurd official aftermath plus an ironic present-day button with symmetrical crane pull-back and zero hard CTA.",
       "source": "EDITORIAL.md#endings-and-clean-frame-policy"
     }
   ],
   "sources": {
-    "format": "frame.md#camera-and-movement",
+    "format": "frame.md#camera-angle-variety-motion-grammar",
     "delivery.speed": "EDITORIAL.md#duration-and-pace",
     "duration_seconds": "EDITORIAL.md#duration-and-pace",
     "scene_count": "EDITORIAL.md#duration-and-pace",
     "narration.words": "EDITORIAL.md#duration-and-pace",
     "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-craft",
-    "hook.first_motion_max_seconds": "frame.md#camera-and-movement",
+    "hook.first_motion_max_seconds": "frame.md#camera-angle-variety-motion-grammar",
     "motion.max_static_seconds": "EDITORIAL.md#duration-and-pace",
     "motion.min_active_area": "EDITORIAL.md#duration-and-pace",
     "storyboard.max_same_shot_run": "EDITORIAL.md#duration-and-pace",
