@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "board": "sejarah-nyeleneh",
+  "revision": "editorial v2 / visual v2",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 55,
+    "max": 75
+  },
+  "scene_count": {
+    "min": 14,
+    "max": 38
+  },
+  "narration": {
+    "words": {
+      "min": 140,
+      "max": 225
+    },
+    "max_words_per_scene": 28
+  },
+  "hook": {
+    "first_sentence_max_seconds": 5.5,
+    "first_motion_max_seconds": 0.5
+  },
+  "motion": {
+    "max_static_seconds": 1.5,
+    "min_active_area": 0.14
+  },
+  "storyboard": {
+    "max_same_shot_run": 2
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.5,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "voice": {
+    "lang": "id",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "halo guys",
+      "halo teman-teman",
+      "hari ini kita bakal bahas",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa like",
+      "jangan lupa komen",
+      "jangan lupa subscribe",
+      "jangan lupa follow",
+      "fakta sejarah nyata",
+      "kisah nyata 100 persen"
+    ],
+    "wont_claim": [
+      "fakta sejarah asli",
+      "terjadi di dunia nyata",
+      "nama pejabat asli"
+    ],
+    "signature_phrases": [
+      "Di Antah Barata",
+      "ujung-ujungnya",
+      "cuma gara-gara",
+      "menurut arsip istana",
+      "untungnya itu cuma"
+    ]
+  },
+  "packaging": {
+    "shared": true,
+    "platforms": [
+      "instagram",
+      "youtube_shorts",
+      "tiktok",
+      "facebook"
+    ],
+    "require_chapters": false,
+    "max_title_chars": null,
+    "max_cover_words": 4
+  },
+  "judged": [
+    {
+      "id": "cold-open-antah-barata-hook",
+      "rule": "The video opens directly on kinetic action at frame 0, explicitly anchors the fictional Antah Barata universe in sentence 1 (<= 5.5 s), and lands an ironic governance reversal with zero greetings, meta-intros, or title cards.",
+      "source": "EDITORIAL.md#hook-craft"
+    },
+    {
+      "id": "systemic-allegory-no-defamation",
+      "rule": "The satire targets systemic governance patterns, bureaucracy, budgets, or selective enforcement strictly through fictional Antah Barata institutions and layered decoding clues—never naming real living officials, political parties, or real Indonesian agencies, and never mocking tragedy victims.",
+      "source": "EDITORIAL.md#satire-boundaries-and-fictional-integrity"
+    },
+    {
+      "id": "clause-to-action-visual-translation",
+      "rule": "Every spoken clause maps to a concrete literal or comedic physical visual action on screen with zero abstract talking-head or static filler stretches.",
+      "source": "EDITORIAL.md#voice-and-spoken-indonesian-craft"
+    },
+    {
+      "id": "rapid-visual-inventory",
+      "rule": "An early escalation beat enumerates concrete committees, rules, budget items, or stakes via rapid 1-to-1 visual cuts (roughly 0.6-1.2 s per item).",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "escalating-systemic-failures",
+      "rule": "The chronicle includes at least two escalating official fixes or decrees that backfire for concrete, visibly comical physical reasons.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "sunset-pivot-and-deadpan-sight-gag",
+      "rule": "A mid-story tonal pivot uses a smooth cross-dissolve into the board's warm apricot sunset and deep indigo cast-shadow lighting paired with one deadpan official report or visual sight gag.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "modern-analogy-and-physical-stat",
+      "rule": "The systemic explanation includes one relatable modern everyday cutaway analogy and turns at least one satirical ratio or statistic into falling, lining, or piling physical 3D objects with synced SFX.",
+      "source": "EDITORIAL.md#seven-beat-comedic-spine"
+    },
+    {
+      "id": "rich-nusantara-3d-and-volumetric-characters",
+      "rule": "Scenes use the painted-texture Three.js Nusantara toon diorama stage (plum-black #130016 outlines, THREE.NoToneMapping, tinted cast shadows, deterministic Z-buffer DoF) populated by upgraded volumetric 2D cutout characters (broad-shouldered caricature officials and expressive chibi/storybook citizens — zero stickmen) and InstancedMesh crowds for 8+ figures.",
+      "source": "frame.md#3d-treatment-tier-b-rich-textured-25d-in-3d-nusantara-diorama"
+    },
+    {
+      "id": "dynamic-motion-snap-camera-and-impact-fx",
+      "rule": "Key comedic turns use continuous anticipation-action-overshoot character motion (not static loops), crisp snappy camera moves (whip-tilt crash-zoom, beat-locked Dutch-tilt, or whip-pan), and synchronized 3D particle + 2D comic impact FX (hitstop flash, radial speed lines, starbursts) with zero burned-in text.",
+      "source": "frame.md#camera-and-movement"
+    },
+    {
+      "id": "clean-frame-and-ironic-button",
+      "rule": "Zero spoken captions, titles, [FIKSI] badges, or HUD chrome are burned into the 1080x1920 video frame (top ~30% open sky on standard eye-level shots), and the film closes on an absurd official aftermath plus an ironic present-day button with symmetrical crane pull-back and zero hard CTA.",
+      "source": "EDITORIAL.md#endings-and-clean-frame-policy"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#camera-and-movement",
+    "delivery.speed": "EDITORIAL.md#duration-and-pace",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace",
+    "scene_count": "EDITORIAL.md#duration-and-pace",
+    "narration.words": "EDITORIAL.md#duration-and-pace",
+    "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-craft",
+    "hook.first_motion_max_seconds": "frame.md#camera-and-movement",
+    "motion.max_static_seconds": "EDITORIAL.md#duration-and-pace",
+    "motion.min_active_area": "EDITORIAL.md#duration-and-pace",
+    "storyboard.max_same_shot_run": "EDITORIAL.md#duration-and-pace",
+    "captions.region": "EDITORIAL.md#endings-and-clean-frame-policy",
+    "audio": "frame.md#audio-direction-paired-with-visual-package",
+    "voice": "EDITORIAL.md#voice-and-spoken-indonesian-craft",
+    "packaging": "EDITORIAL.md#purpose-and-audience"
+  }
+}
