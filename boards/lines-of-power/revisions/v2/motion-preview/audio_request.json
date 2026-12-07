@@ -1,0 +1,19 @@
+{
+  "provider": "fish_audio",
+  "board": "lines-of-power",
+  "lang": "en",
+  "voice": "c3958f083c2d407982263c77cfa831e3",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lines-of-power",
+    "path": "boards/lines-of-power/AUDIO.json",
+    "key": "voice_id"
+  },
+  "tts_model": "s3-pro-free",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[calm] In 1683, the Ottoman Empire locked three continents from Vienna to the Persian Gulf. [measured] Yet in 1299, it began as one tiny border state beside unbreakable Constantinople. By crossing into Europe first, Mehmed the Second surrounded the walls, and hauled seventy warships overland across Galata Hill to take the city."
+    }
+  ]
+}

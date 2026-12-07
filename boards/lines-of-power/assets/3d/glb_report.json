@@ -1,0 +1,6254 @@
+{
+  "export": {
+    "path": "/content/ce/blender-lines-of-power-v3/boards/lines-of-power/revisions/v3-draft/assets/3d/theodosian-breach.glb",
+    "preset": "web",
+    "bytes": 263588,
+    "objects": [
+      "Plinth_Base",
+      "Plinth_BrassTrim",
+      "Terrain_Glacis",
+      "Terrain_Terrace1",
+      "Terrain_Terrace2",
+      "Moat_Water",
+      "Moat_BankNorth",
+      "Moat_BankSouth",
+      "Assault_Bridge_Deck",
+      "Assault_Bridge_Rail_-0.9",
+      "Assault_Bridge_Rail_+0.9",
+      "OuterWall_West",
+      "OuterMerlon_West_0",
+      "OuterMerlon_West_1",
+      "OuterMerlon_West_2",
+      "OuterMerlon_West_3",
+      "OuterMerlon_West_4",
+      "OuterMerlon_West_5",
+      "OuterMerlon_West_6",
+      "OuterMerlon_West_7",
+      "OuterWall_East",
+      "OuterMerlon_East_0",
+      "OuterMerlon_East_1",
+      "OuterMerlon_East_2",
+      "OuterMerlon_East_3",
+      "OuterMerlon_East_4",
+      "OuterMerlon_East_5",
+      "OuterMerlon_East_6",
+      "OuterMerlon_East_7",
+      "InnerWall_West",
+      "InnerWall_East",
+      "InnerMerlon_West_0",
+      "InnerMerlon_West_1",
+      "InnerMerlon_West_2",
+      "InnerMerlon_West_3",
+      "InnerMerlon_East_0",
+      "InnerMerlon_East_1",
+      "InnerMerlon_East_2",
+      "InnerMerlon_East_3",
+      "Breach_BaseWall",
+      "Breach_ShoulderW",
+      "Breach_ShoulderE",
+      "Breach_EmberCore",
+      "Breach_Rubble_00",
+      "Breach_Rubble_01",
+      "Breach_Rubble_02",
+      "Breach_Rubble_03",
+      "Breach_Rubble_04",
+      "Breach_Rubble_05",
+      "Breach_Rubble_06",
+      "Breach_Rubble_07",
+      "Breach_Rubble_08",
+      "Breach_Rubble_09",
+      "Breach_Rubble_10",
+      "Breach_Rubble_11",
+      "Breach_Rubble_12",
+      "Breach_Rubble_13",
+      "Breach_Rubble_14",
+      "Breach_Rubble_15",
+      "Breach_Rubble_16",
+      "Breach_Rubble_17",
+      "Breach_Rubble_18",
+      "Breach_Rubble_19",
+      "Breach_Rubble_20",
+      "Breach_Rubble_21",
+      "Breach_Rubble_22",
+      "Breach_Rubble_23",
+      "Tower_OuterW",
+      "Tower_OuterW_Cornice",
+      "Tower_OuterW_Slit_1.8",
+      "Tower_OuterW_Slit_3.1",
+      "Tower_OuterW_Merlon_-0.9_-0.9",
+      "Tower_OuterW_Merlon_+0.0_-0.9",
+      "Tower_OuterW_Merlon_+0.9_-0.9",
+      "Tower_OuterW_Merlon_+0.9_+0.0",
+      "Tower_OuterW_Merlon_+0.9_+0.9",
+      "Tower_OuterW_Merlon_+0.0_+0.9",
+      "Tower_OuterW_Merlon_-0.9_+0.9",
+      "Tower_OuterW_Merlon_-0.9_+0.0",
+      "Tower_OuterW_Cap",
+      "Tower_BreachW",
+      "Tower_BreachW_Cornice",
+      "Tower_BreachW_Slit_1.7",
+      "Tower_BreachW_Slit_2.9",
+      "Tower_BreachW_Merlon_-0.8_-0.8",
+      "Tower_BreachW_Merlon_+0.0_-0.8",
+      "Tower_BreachW_Merlon_+0.8_-0.8",
+      "Tower_BreachW_Merlon_+0.8_+0.0",
+      "Tower_BreachW_Merlon_+0.8_+0.8",
+      "Tower_BreachW_Merlon_+0.0_+0.8",
+      "Tower_BreachW_Merlon_-0.8_+0.8",
+      "Tower_BreachW_Merlon_-0.8_+0.0",
+      "Tower_BreachE",
+      "Tower_BreachE_Cornice",
+      "Tower_BreachE_Slit_1.7",
+      "Tower_BreachE_Slit_2.9",
+      "Tower_BreachE_Merlon_-0.8_-0.8",
+      "Tower_BreachE_Merlon_+0.0_-0.8",
+      "Tower_BreachE_Merlon_+0.8_-0.8",
+      "Tower_BreachE_Merlon_+0.8_+0.0",
+      "Tower_BreachE_Merlon_+0.8_+0.8",
+      "Tower_BreachE_Merlon_+0.0_+0.8",
+      "Tower_BreachE_Merlon_-0.8_+0.8",
+      "Tower_BreachE_Merlon_-0.8_+0.0",
+      "Tower_OuterE",
+      "Tower_OuterE_Cornice",
+      "Tower_OuterE_Slit_1.8",
+      "Tower_OuterE_Slit_3.1",
+      "Tower_OuterE_Merlon_-0.9_-0.9",
+      "Tower_OuterE_Merlon_+0.0_-0.9",
+      "Tower_OuterE_Merlon_+0.9_-0.9",
+      "Tower_OuterE_Merlon_+0.9_+0.0",
+      "Tower_OuterE_Merlon_+0.9_+0.9",
+      "Tower_OuterE_Merlon_+0.0_+0.9",
+      "Tower_OuterE_Merlon_-0.9_+0.9",
+      "Tower_OuterE_Merlon_-0.9_+0.0",
+      "Tower_OuterE_Cap",
+      "Cypress_Trunk_00",
+      "Cypress_Crown_00",
+      "Cypress_Trunk_01",
+      "Cypress_Crown_01",
+      "Cypress_Trunk_02",
+      "Cypress_Crown_02",
+      "Cypress_Trunk_03",
+      "Cypress_Crown_03",
+      "Cypress_Trunk_04",
+      "Cypress_Crown_04",
+      "Cypress_Trunk_05",
+      "Cypress_Crown_05",
+      "Cypress_Trunk_06",
+      "Cypress_Crown_06",
+      "Cypress_Trunk_07",
+      "Cypress_Crown_07",
+      "Cypress_Trunk_08",
+      "Cypress_Crown_08",
+      "Cypress_Trunk_09",
+      "Cypress_Crown_09",
+      "Regiment_W2_BrassTrim",
+      "Regiment_W2",
+      "Regiment_W2_Pole",
+      "Regiment_W2_Flag",
+      "Regiment_W1_BrassTrim",
+      "Regiment_W1",
+      "Regiment_W1_Pole",
+      "Regiment_W1_Flag",
+      "Regiment_E1_BrassTrim",
+      "Regiment_E1",
+      "Regiment_E1_Pole",
+      "Regiment_E1_Flag",
+      "Regiment_E2_BrassTrim",
+      "Regiment_E2",
+      "Regiment_E2_Pole",
+      "Regiment_E2_Flag",
+      "Battery_Plinth",
+      "Bombard_Cradle",
+      "Great_Bombard_Barrel",
+      "Bombard_Ring_-0.65",
+      "Bombard_Ring_-0.15",
+      "Bombard_Ring_+0.35",
+      "Bombard_Ring_+0.85",
+      "Stone_Shot_0",
+      "Stone_Shot_1",
+      "Stone_Shot_2",
+      "Stone_Shot_3"
+    ],
+    "packed_unsaved_images": [],
+    "skipped_settings": [],
+    "blender": "5.2.5 LTS",
+    "settings": {
+      "export_format": "GLB",
+      "use_selection": true,
+      "export_yup": true,
+      "export_apply": true,
+      "export_image_format": "WEBP",
+      "export_meshopt_compression_enable": true
+    }
+  },
+  "round_trip": {
+    "pass": false,
+    "diffs": [
+      "Plinth_Base: size [21.8806, 14.9186, 0.9946] became [21.875, 14.9219, 0.9922]",
+      "Plinth_BrassTrim: size [22.0, 15.038, 0.0597] became [22.0, 15.0312, 0.0625]",
+      "Terrain_Glacis: size [21.085, 14.123, 0.2984] became [21.0781, 14.125, 0.2969]",
+      "Terrain_Terrace1: size [20.6872, 8.1555, 0.4476] became [20.6875, 8.1484, 0.4531]",
+      "Terrain_Terrace2: size [20.0904, 5.3707, 0.4476] became [20.0938, 5.375, 0.4453]",
+      "Moat_Water: size [20.8861, 1.84, 0.1392] became [20.8906, 1.8438, 0.1406]",
+      "Moat_BankNorth: size [20.7866, 0.358, 0.2785] became [20.7812, 0.3594, 0.2812]",
+      "Moat_BankSouth: size [20.7866, 0.3183, 0.1989] became [20.7812, 0.3203, 0.1953]",
+      "Assault_Bridge_Rail_-0.9: size [0.1392, 2.1383, 0.1591] became [0.1406, 2.1387, 0.1602]",
+      "Assault_Bridge_Rail_+0.9: size [0.1392, 2.1383, 0.1591] became [0.1406, 2.1387, 0.1602]",
+      "OuterWall_West: size [7.5588, 0.7161, 1.3427] became [7.5605, 0.7188, 1.3428]",
+      "OuterMerlon_West_0: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3125]",
+      "OuterMerlon_West_1: size [0.4376, 0.2586, 0.3183] became [0.4414, 0.2578, 0.3203]",
+      "OuterMerlon_West_2: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_West_3: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_West_4: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterWall_East: size [7.5588, 0.7161, 1.3427] became [7.5605, 0.7188, 1.3428]",
+      "OuterMerlon_East_3: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_East_4: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_East_5: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_East_6: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3203]",
+      "OuterMerlon_East_7: size [0.4376, 0.2586, 0.3183] became [0.4375, 0.2578, 0.3125]",
+      "InnerWall_West: size [4.3761, 1.1438, 2.4367] became [4.375, 1.1445, 2.4375]",
+      "InnerWall_East: size [4.3761, 1.1438, 2.4367] became [4.375, 1.1445, 2.4375]",
+      "InnerMerlon_West_0: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "InnerMerlon_West_1: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "InnerMerlon_West_2: size [0.4774, 0.2984, 0.3978] became [0.4805, 0.2969, 0.3984]",
+      "InnerMerlon_West_3: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "InnerMerlon_East_0: size [0.4774, 0.2984, 0.3978] became [0.4805, 0.2969, 0.3984]",
+      "InnerMerlon_East_1: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "InnerMerlon_East_2: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "InnerMerlon_East_3: size [0.4774, 0.2984, 0.3978] became [0.4766, 0.2969, 0.3984]",
+      "Breach_BaseWall: size [3.0832, 1.1139, 0.915] became [3.082, 1.1133, 0.9141]",
+      "Breach_ShoulderW: size [0.9162, 1.0741, 0.747] became [0.916, 1.0742, 0.748]",
+      "Breach_Rubble_04: size [0.4132, 0.4265, 0.337] became [0.4121, 0.4277, 0.3379]",
+      "Breach_Rubble_07: size [0.3331, 0.3605, 0.2644] became [0.332, 0.3613, 0.2656]",
+      "Breach_Rubble_09: size [0.4383, 0.4763, 0.4133] became [0.4395, 0.4766, 0.4141]",
+      "Breach_Rubble_13: size [0.5371, 0.5357, 0.4051] became [0.5371, 0.5371, 0.4062]",
+      "Breach_Rubble_16: size [0.5015, 0.5716, 0.4308] became [0.5, 0.5723, 0.4316]",
+      "Breach_Rubble_17: size [0.4056, 0.4102, 0.2628] became [0.4062, 0.4102, 0.2617]",
+      "Breach_Rubble_19: size [0.409, 0.4053, 0.2924] became [0.4082, 0.4062, 0.291]",
+      "Breach_Rubble_22: size [0.443, 0.2868, 0.4092] became [0.4434, 0.2871, 0.4102]",
+      "Tower_OuterW: size [2.1881, 2.1881, 4.3264] became [2.1875, 2.1875, 4.3281]",
+      "Tower_OuterW_Cornice: size [2.3472, 2.3472, 0.1989] became [2.3438, 2.3477, 0.2031]",
+      "Tower_OuterW_Slit_1.8: size [0.2785, 0.1193, 0.7559] became [0.2812, 0.1172, 0.7578]",
+      "Tower_OuterW_Slit_3.1: size [0.2785, 0.1193, 0.7559] became [0.2812, 0.1172, 0.7578]",
+      "Tower_OuterW_Merlon_-0.9_-0.9: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4141, 0.4609]",
+      "Tower_OuterW_Merlon_+0.0_-0.9: size [0.4177, 0.4177, 0.4575] became [0.418, 0.4141, 0.4609]",
+      "Tower_OuterW_Merlon_+0.0_+0.9: size [0.4177, 0.4177, 0.4575] became [0.418, 0.4141, 0.4609]",
+      "Tower_OuterW_Merlon_-0.9_+0.9: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4141, 0.4609]",
+      "Tower_OuterW_Merlon_-0.9_+0.0: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4219, 0.4609]",
+      "Tower_OuterW_Cap: size [1.4628, 1.4628, 0.8861] became [1.4648, 1.4648, 0.8906]",
+      "Tower_BreachW: size [2.0886, 2.0886, 4.028] became [2.0898, 2.0898, 4.0273]",
+      "Tower_BreachW_Cornice: size [2.2477, 2.2477, 0.1989] became [2.2461, 2.2461, 0.1992]",
+      "Tower_BreachW_Slit_1.7: size [0.2785, 0.1193, 0.7559] became [0.2793, 0.1211, 0.7578]",
+      "Tower_BreachW_Slit_2.9: size [0.2785, 0.1193, 0.7559] became [0.2773, 0.1211, 0.7578]",
+      "Tower_BreachW_Merlon_-0.8_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_+0.0_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_+0.8_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_+0.8_+0.0: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_+0.8_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_+0.0_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_-0.8_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachW_Merlon_-0.8_+0.0: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE: size [2.0886, 2.0886, 4.028] became [2.0898, 2.0898, 4.0273]",
+      "Tower_BreachE_Cornice: size [2.2477, 2.2477, 0.1989] became [2.2461, 2.2461, 0.1992]",
+      "Tower_BreachE_Slit_1.7: size [0.2785, 0.1193, 0.7559] became [0.2793, 0.1211, 0.7578]",
+      "Tower_BreachE_Slit_2.9: size [0.2785, 0.1193, 0.7559] became [0.2773, 0.1211, 0.7578]",
+      "Tower_BreachE_Merlon_-0.8_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_+0.0_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_+0.8_-0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_+0.8_+0.0: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_+0.8_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_+0.0_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_-0.8_+0.8: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_BreachE_Merlon_-0.8_+0.0: size [0.4177, 0.4177, 0.4575] became [0.418, 0.418, 0.4609]",
+      "Tower_OuterE: size [2.1881, 2.1881, 4.3264] became [2.1875, 2.1875, 4.3281]",
+      "Tower_OuterE_Cornice: size [2.3472, 2.3472, 0.1989] became [2.3438, 2.3477, 0.2031]",
+      "Tower_OuterE_Slit_1.8: size [0.2785, 0.1193, 0.7559] became [0.2812, 0.1172, 0.7578]",
+      "Tower_OuterE_Slit_3.1: size [0.2785, 0.1193, 0.7559] became [0.2812, 0.1172, 0.7578]",
+      "Tower_OuterE_Merlon_+0.0_-0.9: size [0.4177, 0.4177, 0.4575] became [0.418, 0.4141, 0.4609]",
+      "Tower_OuterE_Merlon_+0.9_-0.9: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4141, 0.4609]",
+      "Tower_OuterE_Merlon_+0.9_+0.0: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4219, 0.4609]",
+      "Tower_OuterE_Merlon_+0.9_+0.9: size [0.4177, 0.4177, 0.4575] became [0.4141, 0.4141, 0.4609]",
+      "Tower_OuterE_Merlon_+0.0_+0.9: size [0.4177, 0.4177, 0.4575] became [0.418, 0.4141, 0.4609]",
+      "Tower_OuterE_Cap: size [1.4628, 1.4628, 0.8861] became [1.4648, 1.4648, 0.8906]",
+      "Cypress_Trunk_00: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_00: size [0.7492, 0.7877, 1.641] became [0.75, 0.7891, 1.6406]",
+      "Cypress_Trunk_01: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_01: size [0.8854, 0.9309, 1.9394] became [0.8906, 0.9297, 1.9375]",
+      "Cypress_Trunk_02: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_02: size [0.681, 0.7161, 1.4919] became [0.6836, 0.7188, 1.4922]",
+      "Cypress_Trunk_03: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_03: size [0.8173, 0.8593, 1.7902] became [0.8203, 0.8594, 1.7891]",
+      "Cypress_Trunk_04: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_04: size [0.7037, 0.74, 1.5416] became [0.7031, 0.7344, 1.5391]",
+      "Cypress_Trunk_05: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_05: size [0.7492, 0.7877, 1.641] became [0.75, 0.7852, 1.6406]",
+      "Cypress_Trunk_06: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_06: size [0.6583, 0.6922, 1.4421] became [0.6562, 0.6953, 1.4453]",
+      "Cypress_Trunk_07: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_07: size [0.5675, 0.5967, 1.2432] became [0.5625, 0.5938, 1.2422]",
+      "Cypress_Trunk_08: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_08: size [0.681, 0.7161, 1.4919] became [0.6797, 0.7188, 1.4922]",
+      "Cypress_Trunk_09: size [0.2188, 0.2188, 0.358] became [0.2188, 0.2188, 0.3594]",
+      "Cypress_Crown_09: size [0.5902, 0.6206, 1.2929] became [0.5938, 0.625, 1.2969]",
+      "Regiment_W2_BrassTrim: size [2.5362, 1.2432, 0.0995] became [2.5352, 1.2461, 0.0977]",
+      "Regiment_W2: size [2.4367, 1.1438, 0.557] became [2.4375, 1.1445, 0.5586]",
+      "Regiment_W2_Pole: size [0.0597, 0.0597, 1.3427] became [0.0586, 0.0586, 1.3438]",
+      "Regiment_W2_Flag: size [0.6348, 0.1138, 0.3382] became [0.6328, 0.1133, 0.3398]",
+      "Regiment_W1: size [2.6356, 1.1935, 0.5769] became [2.6367, 1.1914, 0.5781]",
+      "Regiment_W1_Pole: size [0.0597, 0.0597, 1.3427] became [0.0586, 0.0586, 1.3438]",
+      "Regiment_W1_Flag: size [0.6348, 0.1138, 0.3382] became [0.6367, 0.1133, 0.3398]",
+      "Regiment_E1_BrassTrim: size [2.6356, 1.2731, 0.0995] became [2.6367, 1.2715, 0.0996]",
+      "Regiment_E1: size [2.5362, 1.1736, 0.5769] became [2.5371, 1.1719, 0.5781]",
+      "Regiment_E1_Pole: size [0.0597, 0.0597, 1.3427] became [0.0586, 0.0586, 1.3438]",
+      "Regiment_E1_Flag: size [0.6348, 0.1138, 0.3382] became [0.6328, 0.1133, 0.3398]",
+      "Regiment_E2_BrassTrim: size [2.4367, 1.2134, 0.0995] became [2.4375, 1.2109, 0.0977]",
+      "Regiment_E2: size [2.3373, 1.1139, 0.557] became [2.3398, 1.1172, 0.5586]",
+      "Regiment_E2_Pole: size [0.0597, 0.0597, 1.3427] became [0.0586, 0.0625, 1.3438]",
+      "Regiment_E2_Flag: size [0.6348, 0.1138, 0.3382] became [0.6328, 0.1172, 0.3398]",
+      "Battery_Plinth: size [1.9394, 1.4421, 0.6365] became [1.9414, 1.4414, 0.6367]",
+      "Bombard_Cradle: size [0.9548, 1.641, 0.2785] became [0.9531, 1.6406, 0.2773]",
+      "Great_Bombard_Barrel: size [0.4973, 1.9922, 0.8507] became [0.4961, 1.9922, 0.8516]",
+      "Bombard_Ring_-0.65: size [0.5271, 0.2166, 0.5384] became [0.5273, 0.2188, 0.5391]",
+      "Bombard_Ring_-0.15: size [0.5271, 0.2166, 0.5384] became [0.5273, 0.2148, 0.5391]",
+      "Bombard_Ring_+0.35: size [0.5271, 0.2166, 0.5384] became [0.5273, 0.2188, 0.5391]",
+      "Bombard_Ring_+0.85: size [0.5271, 0.2166, 0.5384] became [0.5273, 0.2148, 0.5391]",
+      "Stone_Shot_0: size [0.2586, 0.2586, 0.2586] became [0.2617, 0.2578, 0.2578]",
+      "Stone_Shot_3: size [0.2586, 0.2586, 0.2586] became [0.2578, 0.2617, 0.2617]"
+    ],
+    "before": {
+      "objects": {
+        "Plinth_Base": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            21.8806,
+            14.9186,
+            0.9946
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Plinth": []
+          }
+        },
+        "Plinth_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            22.0,
+            15.038,
+            0.0597
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Terrain_Glacis": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            21.085,
+            14.123,
+            0.2984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Terrain_Terrace1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.6872,
+            8.1555,
+            0.4476
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Terrain_Terrace2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.0904,
+            5.3707,
+            0.4476
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Moat_Water": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.8861,
+            1.84,
+            0.1392
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_MoatWater": []
+          }
+        },
+        "Moat_BankNorth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.7866,
+            0.358,
+            0.2785
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Moat_BankSouth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.7866,
+            0.3183,
+            0.1989
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Assault_Bridge_Deck": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.9394,
+            2.2378,
+            0.179
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Assault_Bridge_Rail_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.1392,
+            2.1383,
+            0.1591
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Assault_Bridge_Rail_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.1392,
+            2.1383,
+            0.1591
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "OuterWall_West": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            7.5588,
+            0.7161,
+            1.3427
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_4": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_5": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_6": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterWall_East": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            7.5588,
+            0.7161,
+            1.3427
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_4": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_5": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_6": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4376,
+            0.2586,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "InnerWall_West": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            4.3761,
+            1.1438,
+            2.4367
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerWall_East": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            4.3761,
+            1.1438,
+            2.4367
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4774,
+            0.2984,
+            0.3978
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_BaseWall": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            3.0832,
+            1.1139,
+            0.915
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_ShoulderW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.9162,
+            1.0741,
+            0.747
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_ShoulderE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.9202,
+            1.0741,
+            0.7308
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_EmberCore": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4421,
+            0.6166,
+            0.3183
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BreachEmber": []
+          }
+        },
+        "Breach_Rubble_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3283,
+            0.3671,
+            0.3142
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4312,
+            0.4091,
+            0.3732
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3549,
+            0.4222,
+            0.4102
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4343,
+            0.4314,
+            0.3569
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4132,
+            0.4265,
+            0.337
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4024,
+            0.4265,
+            0.3007
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4603,
+            0.409,
+            0.3032
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3331,
+            0.3605,
+            0.2644
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5062,
+            0.5045,
+            0.3417
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4383,
+            0.4763,
+            0.4133
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_10": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4137,
+            0.4122,
+            0.3221
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_11": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.392,
+            0.3743,
+            0.2807
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_12": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3827,
+            0.3725,
+            0.2655
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_13": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5371,
+            0.5357,
+            0.4051
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_14": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3957,
+            0.4554,
+            0.4702
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_15": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4988,
+            0.4803,
+            0.416
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_16": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5015,
+            0.5716,
+            0.4308
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_17": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4056,
+            0.4102,
+            0.2628
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_18": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4164,
+            0.4176,
+            0.3904
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_19": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.409,
+            0.4053,
+            0.2924
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_20": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.501,
+            0.5459,
+            0.3478
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_21": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4638,
+            0.5255,
+            0.3804
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_22": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.443,
+            0.2868,
+            0.4092
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_23": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3672,
+            0.385,
+            0.2691
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_OuterW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.1881,
+            2.1881,
+            4.3264
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3472,
+            2.3472,
+            0.1989
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_OuterW_Slit_1.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterW_Slit_3.1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.0_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.0_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Cap": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4628,
+            1.4628,
+            0.8861
+          ],
+          "tris": 70,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terracotta": []
+          }
+        },
+        "Tower_BreachW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.0886,
+            2.0886,
+            4.028
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.2477,
+            2.2477,
+            0.1989
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_BreachW_Slit_1.7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachW_Slit_2.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.0_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.0_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.0886,
+            2.0886,
+            4.028
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.2477,
+            2.2477,
+            0.1989
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_BreachE_Slit_1.7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachE_Slit_2.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.0_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.0_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.1881,
+            2.1881,
+            4.3264
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3472,
+            2.3472,
+            0.1989
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_OuterE_Slit_1.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterE_Slit_3.1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2785,
+            0.1193,
+            0.7559
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.0_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.0_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4177,
+            0.4177,
+            0.4575
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Cap": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4628,
+            1.4628,
+            0.8861
+          ],
+          "tris": 70,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terracotta": []
+          }
+        },
+        "Cypress_Trunk_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7492,
+            0.7877,
+            1.641
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.8854,
+            0.9309,
+            1.9394
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.681,
+            0.7161,
+            1.4919
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.8173,
+            0.8593,
+            1.7902
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7037,
+            0.74,
+            1.5416
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7492,
+            0.7877,
+            1.641
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6583,
+            0.6922,
+            1.4421
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5675,
+            0.5967,
+            1.2432
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.681,
+            0.7161,
+            1.4919
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.358
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Crown_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5902,
+            0.6206,
+            1.2929
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Regiment_W2_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.5362,
+            1.2432,
+            0.0995
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.4367,
+            1.1438,
+            0.557
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W2_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0597,
+            0.0597,
+            1.3427
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W2_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6348,
+            0.1138,
+            0.3382
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W1_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.7351,
+            1.2929,
+            0.0995
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.6356,
+            1.1935,
+            0.5769
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W1_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0597,
+            0.0597,
+            1.3427
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W1_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6348,
+            0.1138,
+            0.3382
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E1_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.6356,
+            1.2731,
+            0.0995
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.5362,
+            1.1736,
+            0.5769
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E1_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0597,
+            0.0597,
+            1.3427
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E1_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6348,
+            0.1138,
+            0.3382
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E2_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.4367,
+            1.2134,
+            0.0995
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3373,
+            1.1139,
+            0.557
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E2_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0597,
+            0.0597,
+            1.3427
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E2_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6348,
+            0.1138,
+            0.3382
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Battery_Plinth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.9394,
+            1.4421,
+            0.6365
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Cradle": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.9548,
+            1.641,
+            0.2785
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Great_Bombard_Barrel": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4973,
+            1.9922,
+            0.8507
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_CastBronze": []
+          }
+        },
+        "Bombard_Ring_-0.65": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5271,
+            0.2166,
+            0.5384
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_-0.15": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5271,
+            0.2166,
+            0.5384
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_+0.35": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5271,
+            0.2166,
+            0.5384
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_+0.85": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5271,
+            0.2166,
+            0.5384
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Stone_Shot_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2586,
+            0.2586,
+            0.2586
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2586,
+            0.2586,
+            0.2586
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2586,
+            0.2586,
+            0.2586
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2586,
+            0.2586,
+            0.2586
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        }
+      },
+      "actions": []
+    },
+    "after": {
+      "objects": {
+        "Assault_Bridge_Deck": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.9395,
+            2.2373,
+            0.1797
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Assault_Bridge_Rail_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.1406,
+            2.1387,
+            0.1602
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Assault_Bridge_Rail_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.1406,
+            2.1387,
+            0.1602
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Battery_Plinth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.9414,
+            1.4414,
+            0.6367
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Cradle": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.9531,
+            1.6406,
+            0.2773
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Bombard_Ring_+0.35": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5273,
+            0.2188,
+            0.5391
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_+0.85": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5273,
+            0.2148,
+            0.5391
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_-0.15": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5273,
+            0.2148,
+            0.5391
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Bombard_Ring_-0.65": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5273,
+            0.2188,
+            0.5391
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Breach_BaseWall": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            3.082,
+            1.1133,
+            0.9141
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_EmberCore": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4414,
+            0.6172,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BreachEmber": []
+          }
+        },
+        "Breach_Rubble_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3281,
+            0.3672,
+            0.3145
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4316,
+            0.4082,
+            0.374
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3555,
+            0.4229,
+            0.4102
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4346,
+            0.4316,
+            0.3564
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4121,
+            0.4277,
+            0.3379
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4023,
+            0.4258,
+            0.3008
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4609,
+            0.4082,
+            0.3027
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.332,
+            0.3613,
+            0.2656
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5059,
+            0.5049,
+            0.3418
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4395,
+            0.4766,
+            0.4141
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_10": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4131,
+            0.4131,
+            0.3213
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_11": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3916,
+            0.374,
+            0.2803
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_12": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3828,
+            0.373,
+            0.2656
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_13": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5371,
+            0.5371,
+            0.4062
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_14": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3965,
+            0.4561,
+            0.4697
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_15": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.499,
+            0.4805,
+            0.416
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_16": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5,
+            0.5723,
+            0.4316
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_17": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4062,
+            0.4102,
+            0.2617
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_18": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.417,
+            0.418,
+            0.3906
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_19": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4082,
+            0.4062,
+            0.291
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_20": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.501,
+            0.5459,
+            0.3477
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_21": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4639,
+            0.5264,
+            0.3799
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_Rubble_22": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4434,
+            0.2871,
+            0.4102
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Breach_Rubble_23": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.3672,
+            0.3848,
+            0.2695
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_ShoulderE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.9199,
+            1.0742,
+            0.7305
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Breach_ShoulderW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.916,
+            1.0742,
+            0.748
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Cypress_Crown_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.75,
+            0.7891,
+            1.6406
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.8906,
+            0.9297,
+            1.9375
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6836,
+            0.7188,
+            1.4922
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.8203,
+            0.8594,
+            1.7891
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.7031,
+            0.7344,
+            1.5391
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.75,
+            0.7852,
+            1.6406
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6562,
+            0.6953,
+            1.4453
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5625,
+            0.5938,
+            1.2422
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6797,
+            0.7188,
+            1.4922
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Crown_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.5938,
+            0.625,
+            1.2969
+          ],
+          "tris": 36,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Cypress": []
+          }
+        },
+        "Cypress_Trunk_00": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_01": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_02": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_03": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_04": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_05": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_06": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_07": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_08": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Cypress_Trunk_09": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2188,
+            0.2188,
+            0.3594
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Timber": []
+          }
+        },
+        "Great_Bombard_Barrel": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4961,
+            1.9922,
+            0.8516
+          ],
+          "tris": 76,
+          "shape_keys": [],
+          "maps": {
+            "Mat_CastBronze": []
+          }
+        },
+        "InnerMerlon_East_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4805,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_East_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4805,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerMerlon_West_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4766,
+            0.2969,
+            0.3984
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerWall_East": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            4.375,
+            1.1445,
+            2.4375
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "InnerWall_West": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            4.375,
+            1.1445,
+            2.4375
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Moat_BankNorth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.7812,
+            0.3594,
+            0.2812
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Moat_BankSouth": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.7812,
+            0.3203,
+            0.1953
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Moat_Water": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.8906,
+            1.8438,
+            0.1406
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_MoatWater": []
+          }
+        },
+        "OuterMerlon_East_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_4": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_5": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_6": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_East_7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3125
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3125
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4414,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_4": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3203
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_5": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_6": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterMerlon_West_7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4375,
+            0.2578,
+            0.3184
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterWall_East": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            7.5605,
+            0.7188,
+            1.3428
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "OuterWall_West": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            7.5605,
+            0.7188,
+            1.3428
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Plinth_Base": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            21.875,
+            14.9219,
+            0.9922
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Plinth": []
+          }
+        },
+        "Plinth_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            22.0,
+            15.0312,
+            0.0625
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.5371,
+            1.1719,
+            0.5781
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E1_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.6367,
+            1.2715,
+            0.0996
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E1_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6328,
+            0.1133,
+            0.3398
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E1_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0586,
+            0.0586,
+            1.3438
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3398,
+            1.1172,
+            0.5586
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E2_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.4375,
+            1.2109,
+            0.0977
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_E2_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6328,
+            0.1172,
+            0.3398
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_E2_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0586,
+            0.0625,
+            1.3438
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.6367,
+            1.1914,
+            0.5781
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W1_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.7344,
+            1.293,
+            0.0996
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W1_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6367,
+            0.1133,
+            0.3398
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W1_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0586,
+            0.0586,
+            1.3438
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.4375,
+            1.1445,
+            0.5586
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W2_BrassTrim": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.5352,
+            1.2461,
+            0.0977
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Regiment_W2_Flag": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.6328,
+            0.1133,
+            0.3398
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_ImperialCrimson": []
+          }
+        },
+        "Regiment_W2_Pole": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.0586,
+            0.0586,
+            1.3438
+          ],
+          "tris": 28,
+          "shape_keys": [],
+          "maps": {
+            "Mat_BrushedBrass": []
+          }
+        },
+        "Stone_Shot_0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2617,
+            0.2578,
+            0.2578
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2578,
+            0.2578,
+            0.2578
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2578,
+            0.2578,
+            0.2578
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Stone_Shot_3": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2578,
+            0.2617,
+            0.2617
+          ],
+          "tris": 288,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Terrain_Glacis": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            21.0781,
+            14.125,
+            0.2969
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Terrain_Terrace1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.6875,
+            8.1484,
+            0.4531
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Terrain_Terrace2": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            20.0938,
+            5.375,
+            0.4453
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terrain": []
+          }
+        },
+        "Tower_BreachE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.0898,
+            2.0898,
+            4.0273
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.2461,
+            2.2461,
+            0.1992
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.0_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.0_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_+0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Merlon_-0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachE_Slit_1.7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2793,
+            0.1211,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachE_Slit_2.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2773,
+            0.1211,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.0898,
+            2.0898,
+            4.0273
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.2461,
+            2.2461,
+            0.1992
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.0_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.0_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_+0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_+0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Merlon_-0.8_-0.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_BreachW_Slit_1.7": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2793,
+            0.1211,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_BreachW_Slit_2.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2773,
+            0.1211,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterE": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.1875,
+            2.1875,
+            4.3281
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Cap": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4648,
+            1.4648,
+            0.8906
+          ],
+          "tris": 70,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terracotta": []
+          }
+        },
+        "Tower_OuterE_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3438,
+            2.3477,
+            0.2031
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.0_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.0_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4219,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_+0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Merlon_-0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterE_Slit_1.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2812,
+            0.1172,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterE_Slit_3.1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2812,
+            0.1172,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterW": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.1875,
+            2.1875,
+            4.3281
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Cap": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            1.4648,
+            1.4648,
+            0.8906
+          ],
+          "tris": 70,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Terracotta": []
+          }
+        },
+        "Tower_OuterW_Cornice": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            2.3438,
+            2.3477,
+            0.2031
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_DarkLimestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.0_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.0_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_+0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.418,
+            0.418,
+            0.457
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_+0.0": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4219,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_+0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Merlon_-0.9_-0.9": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.4141,
+            0.4141,
+            0.4609
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_Limestone": []
+          }
+        },
+        "Tower_OuterW_Slit_1.8": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2812,
+            0.1172,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        },
+        "Tower_OuterW_Slit_3.1": {
+          "type": "MESH",
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": [
+            0.2812,
+            0.1172,
+            0.7578
+          ],
+          "tris": 60,
+          "shape_keys": [],
+          "maps": {
+            "Mat_EmbrasureDark": []
+          }
+        }
+      },
+      "actions": [],
+      "file": "/content/ce/blender-lines-of-power-v3/boards/lines-of-power/revisions/v3-draft/assets/3d/theodosian-breach.glb",
+      "bytes": 263588
+    }
+  },
+  "summary": {
+    "bytes": 263588,
+    "extensions_used": [
+      "EXT_meshopt_compression",
+      "KHR_materials_clearcoat",
+      "KHR_materials_emissive_strength"
+    ],
+    "extensions_required": [
+      "EXT_meshopt_compression"
+    ],
+    "nodes": 164,
+    "meshes": 164,
+    "triangles": 10164,
+    "morph_targets": {},
+    "skins": [],
+    "animations": [],
+    "materials": 13,
+    "images": []
+  }
+}

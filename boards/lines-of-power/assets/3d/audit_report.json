@@ -1,0 +1,1671 @@
+{
+  "profile": "game",
+  "eps": 0.002764,
+  "tol": 0.055282,
+  "gap": 0.276411,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "Plinth_Base: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Plinth_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Terrain_Glacis: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Terrain_Terrace1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Terrain_Terrace2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Moat_Water: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Moat_BankNorth: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Moat_BankSouth: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Assault_Bridge_Deck: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Assault_Bridge_Rail_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Assault_Bridge_Rail_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterWall_West: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_4: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_5: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_6: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_West_7: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterWall_East: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_4: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_5: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_6: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "OuterMerlon_East_7: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerWall_West: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerWall_East: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_West_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_West_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_West_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_West_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_East_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_East_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_East_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "InnerMerlon_East_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_BaseWall: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_ShoulderW: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_ShoulderE: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_EmberCore: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_00: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_01: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_02: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_03: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_04: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_05: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_06: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_07: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_08: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_09: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_10: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_11: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_12: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_13: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_14: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_15: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_16: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_17: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_18: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_19: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_20: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_21: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_22: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Breach_Rubble_23: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Slit_1.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Slit_3.1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_-0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_+0.0_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_+0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_+0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_+0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_+0.0_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_-0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Merlon_-0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterW_Cap: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Slit_1.7: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Slit_2.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_-0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_+0.0_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_+0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_+0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_+0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_+0.0_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_-0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachW_Merlon_-0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Slit_1.7: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Slit_2.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_-0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_+0.0_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_+0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_+0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_+0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_+0.0_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_-0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_BreachE_Merlon_-0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Slit_1.8: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Slit_3.1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_-0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_+0.0_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_+0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_+0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_+0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_+0.0_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_-0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Merlon_-0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Tower_OuterE_Cap: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_00: 2 n-gons",
+    "Cypress_Trunk_00: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_00: 2 n-gons",
+    "Cypress_Crown_00: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_01: 2 n-gons",
+    "Cypress_Trunk_01: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_01: 2 n-gons",
+    "Cypress_Crown_01: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_02: 2 n-gons",
+    "Cypress_Trunk_02: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_02: 2 n-gons",
+    "Cypress_Crown_02: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_03: 2 n-gons",
+    "Cypress_Trunk_03: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_03: 2 n-gons",
+    "Cypress_Crown_03: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_04: 2 n-gons",
+    "Cypress_Trunk_04: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_04: 2 n-gons",
+    "Cypress_Crown_04: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_05: 2 n-gons",
+    "Cypress_Trunk_05: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_05: 2 n-gons",
+    "Cypress_Crown_05: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_06: 2 n-gons",
+    "Cypress_Trunk_06: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_06: 2 n-gons",
+    "Cypress_Crown_06: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_07: 2 n-gons",
+    "Cypress_Trunk_07: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_07: 2 n-gons",
+    "Cypress_Crown_07: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_08: 2 n-gons",
+    "Cypress_Trunk_08: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_08: 2 n-gons",
+    "Cypress_Crown_08: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Trunk_09: 2 n-gons",
+    "Cypress_Trunk_09: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Cypress_Crown_09: 2 n-gons",
+    "Cypress_Crown_09: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W2_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W2_Pole: 2 n-gons",
+    "Regiment_W2_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W2_Flag: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W1_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W1_Pole: 2 n-gons",
+    "Regiment_W1_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_W1_Flag: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E1_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E1_Pole: 2 n-gons",
+    "Regiment_E1_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E1_Flag: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E2_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E2_Pole: 2 n-gons",
+    "Regiment_E2_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Regiment_E2_Flag: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Battery_Plinth: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Bombard_Cradle: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Great_Bombard_Barrel: 2 n-gons",
+    "Great_Bombard_Barrel: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Bombard_Ring_-0.65: 2 n-gons",
+    "Bombard_Ring_-0.65: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Bombard_Ring_-0.15: 2 n-gons",
+    "Bombard_Ring_-0.15: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Bombard_Ring_+0.35: 2 n-gons",
+    "Bombard_Ring_+0.35: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Bombard_Ring_+0.85: 2 n-gons",
+    "Bombard_Ring_+0.85: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Stone_Shot_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Stone_Shot_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Stone_Shot_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Stone_Shot_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+    "Assault_Bridge_Deck <-> Assault_Bridge_Rail_+0.9: 4 back-to-back touching faces",
+    "Assault_Bridge_Deck <-> Assault_Bridge_Rail_-0.9: 4 back-to-back touching faces",
+    "Assault_Bridge_Deck <-> Moat_Water: 2 back-to-back touching faces",
+    "Battery_Plinth <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Cypress_Trunk_06 <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Cypress_Trunk_07 <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Cypress_Trunk_08 <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Cypress_Trunk_09 <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Moat_BankNorth <-> Terrain_Glacis: 1 back-to-back touching face",
+    "OuterMerlon_East_0 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_1 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_2 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_3 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_4 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_5 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_6 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_East_7 <-> OuterWall_East: 4 back-to-back touching faces",
+    "OuterMerlon_West_0 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_1 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_2 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_3 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_4 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_5 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_6 <-> OuterWall_West: 4 back-to-back touching faces",
+    "OuterMerlon_West_7 <-> OuterWall_West: 4 back-to-back touching faces",
+    "Plinth_Base <-> Terrain_Glacis: 4 back-to-back touching faces",
+    "Regiment_E1 <-> Regiment_E1_BrassTrim: 4 back-to-back touching faces",
+    "Regiment_E1 <-> Regiment_E1_Pole: 4 back-to-back touching faces",
+    "Regiment_E1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Regiment_E2 <-> Regiment_E2_BrassTrim: 4 back-to-back touching faces",
+    "Regiment_E2 <-> Regiment_E2_Pole: 4 back-to-back touching faces",
+    "Regiment_E2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Regiment_W1 <-> Regiment_W1_BrassTrim: 4 back-to-back touching faces",
+    "Regiment_W1 <-> Regiment_W1_Pole: 4 back-to-back touching faces",
+    "Regiment_W1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Regiment_W2 <-> Regiment_W2_BrassTrim: 4 back-to-back touching faces",
+    "Regiment_W2 <-> Regiment_W2_Pole: 4 back-to-back touching faces",
+    "Regiment_W2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+    "Breach_Rubble_02: not touching, 0.079 from the nearest part",
+    "Breach_Rubble_03: not touching, 0.0995 from the nearest part",
+    "Breach_Rubble_07: not touching, 0.0853 from the nearest part",
+    "Breach_Rubble_10: not touching, 0.11 from the nearest part",
+    "Breach_Rubble_14: not touching, 0.113 from the nearest part"
+  ],
+  "per_object": {
+    "Plinth_Base": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Plinth_Base: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Plinth_Base <-> Terrain_Glacis: 4 back-to-back touching faces"
+      ]
+    },
+    "Plinth_BrassTrim": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Plinth_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Terrain_Glacis": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Terrain_Glacis: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Battery_Plinth <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Cypress_Trunk_06 <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Cypress_Trunk_07 <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Cypress_Trunk_08 <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Cypress_Trunk_09 <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Moat_BankNorth <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Plinth_Base <-> Terrain_Glacis: 4 back-to-back touching faces",
+        "Regiment_E1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Regiment_E2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Regiment_W1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face",
+        "Regiment_W2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Terrain_Terrace1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Terrain_Terrace1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Terrain_Terrace2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Terrain_Terrace2: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Moat_Water": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Moat_Water: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Assault_Bridge_Deck <-> Moat_Water: 2 back-to-back touching faces"
+      ]
+    },
+    "Moat_BankNorth": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Moat_BankNorth: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Moat_BankNorth <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Moat_BankSouth": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Moat_BankSouth: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Assault_Bridge_Deck": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Assault_Bridge_Deck: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Assault_Bridge_Deck <-> Assault_Bridge_Rail_+0.9: 4 back-to-back touching faces",
+        "Assault_Bridge_Deck <-> Assault_Bridge_Rail_-0.9: 4 back-to-back touching faces",
+        "Assault_Bridge_Deck <-> Moat_Water: 2 back-to-back touching faces"
+      ]
+    },
+    "Assault_Bridge_Rail_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Assault_Bridge_Rail_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Assault_Bridge_Deck <-> Assault_Bridge_Rail_-0.9: 4 back-to-back touching faces"
+      ]
+    },
+    "Assault_Bridge_Rail_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Assault_Bridge_Rail_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Assault_Bridge_Deck <-> Assault_Bridge_Rail_+0.9: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterWall_West": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterWall_West: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_0 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_1 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_2 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_3 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_4 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_5 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_6 <-> OuterWall_West: 4 back-to-back touching faces",
+        "OuterMerlon_West_7 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_0 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_1 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_2 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_3": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_3 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_4": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_4: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_4 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_5": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_5: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_5 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_6": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_6: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_6 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_West_7": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_West_7: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_West_7 <-> OuterWall_West: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterWall_East": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterWall_East: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_0 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_1 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_2 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_3 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_4 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_5 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_6 <-> OuterWall_East: 4 back-to-back touching faces",
+        "OuterMerlon_East_7 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_0: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_0 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_1: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_1 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_2: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_2 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_3": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_3: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_3 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_4": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_4: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_4 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_5": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_5: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_5 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_6": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_6: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_6 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "OuterMerlon_East_7": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "OuterMerlon_East_7: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "OuterMerlon_East_7 <-> OuterWall_East: 4 back-to-back touching faces"
+      ]
+    },
+    "InnerWall_West": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerWall_West: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerWall_East": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerWall_East: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_West_0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_West_0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_West_1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_West_1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_West_2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_West_2: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_West_3": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_West_3: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_East_0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_East_0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_East_1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_East_1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_East_2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_East_2: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "InnerMerlon_East_3": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "InnerMerlon_East_3: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_BaseWall": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_BaseWall: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_ShoulderW": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_ShoulderW: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_ShoulderE": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_ShoulderE: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_EmberCore": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_EmberCore: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_00": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_00: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_01": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_01: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_02": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_02: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Breach_Rubble_02: not touching, 0.079 from the nearest part"
+      ]
+    },
+    "Breach_Rubble_03": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_03: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Breach_Rubble_03: not touching, 0.0995 from the nearest part"
+      ]
+    },
+    "Breach_Rubble_04": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_04: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_05": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_05: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_06": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_06: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_07": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_07: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Breach_Rubble_07: not touching, 0.0853 from the nearest part"
+      ]
+    },
+    "Breach_Rubble_08": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_08: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_09": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_09: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_10": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_10: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Breach_Rubble_10: not touching, 0.11 from the nearest part"
+      ]
+    },
+    "Breach_Rubble_11": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_11: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_12": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_12: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_13": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_13: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_14": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_14: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Breach_Rubble_14: not touching, 0.113 from the nearest part"
+      ]
+    },
+    "Breach_Rubble_15": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_15: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_16": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_16: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_17": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_17: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_18": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_18: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_19": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_19: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_20": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_20: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_21": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_21: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_22": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_22: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Breach_Rubble_23": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Breach_Rubble_23: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Cornice": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Slit_1.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Slit_1.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Slit_3.1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Slit_3.1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_-0.9_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_-0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_+0.0_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_+0.0_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_+0.9_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_+0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_+0.9_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_+0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_+0.9_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_+0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_+0.0_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_+0.0_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_-0.9_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_-0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Merlon_-0.9_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Merlon_-0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterW_Cap": {
+      "tris": 70,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterW_Cap: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Cornice": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Slit_1.7": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Slit_1.7: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Slit_2.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Slit_2.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_-0.8_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_-0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_+0.0_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_+0.0_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_+0.8_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_+0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_+0.8_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_+0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_+0.8_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_+0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_+0.0_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_+0.0_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_-0.8_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_-0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachW_Merlon_-0.8_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachW_Merlon_-0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Cornice": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Slit_1.7": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Slit_1.7: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Slit_2.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Slit_2.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_-0.8_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_-0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_+0.0_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_+0.0_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_+0.8_-0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_+0.8_-0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_+0.8_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_+0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_+0.8_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_+0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_+0.0_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_+0.0_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_-0.8_+0.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_-0.8_+0.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_BreachE_Merlon_-0.8_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_BreachE_Merlon_-0.8_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Cornice": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Cornice: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Slit_1.8": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Slit_1.8: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Slit_3.1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Slit_3.1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_-0.9_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_-0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_+0.0_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_+0.0_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_+0.9_-0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_+0.9_-0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_+0.9_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_+0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_+0.9_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_+0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_+0.0_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_+0.0_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_-0.9_+0.9": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_-0.9_+0.9: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Merlon_-0.9_+0.0": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Merlon_-0.9_+0.0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Tower_OuterE_Cap": {
+      "tris": 70,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Tower_OuterE_Cap: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_00": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_00: 2 n-gons",
+        "Cypress_Trunk_00: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_00": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_00: 2 n-gons",
+        "Cypress_Crown_00: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_01": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_01: 2 n-gons",
+        "Cypress_Trunk_01: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_01": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_01: 2 n-gons",
+        "Cypress_Crown_01: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_02": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_02: 2 n-gons",
+        "Cypress_Trunk_02: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_02": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_02: 2 n-gons",
+        "Cypress_Crown_02: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_03": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_03: 2 n-gons",
+        "Cypress_Trunk_03: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_03": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_03: 2 n-gons",
+        "Cypress_Crown_03: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_04": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_04: 2 n-gons",
+        "Cypress_Trunk_04: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_04": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_04: 2 n-gons",
+        "Cypress_Crown_04: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_05": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_05: 2 n-gons",
+        "Cypress_Trunk_05: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Crown_05": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_05: 2 n-gons",
+        "Cypress_Crown_05: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_06": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_06: 2 n-gons",
+        "Cypress_Trunk_06: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Cypress_Trunk_06 <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Cypress_Crown_06": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_06: 2 n-gons",
+        "Cypress_Crown_06: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_07": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_07: 2 n-gons",
+        "Cypress_Trunk_07: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Cypress_Trunk_07 <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Cypress_Crown_07": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_07: 2 n-gons",
+        "Cypress_Crown_07: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_08": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_08: 2 n-gons",
+        "Cypress_Trunk_08: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Cypress_Trunk_08 <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Cypress_Crown_08": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_08: 2 n-gons",
+        "Cypress_Crown_08: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Cypress_Trunk_09": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Trunk_09: 2 n-gons",
+        "Cypress_Trunk_09: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Cypress_Trunk_09 <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Cypress_Crown_09": {
+      "tris": 36,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Cypress_Crown_09: 2 n-gons",
+        "Cypress_Crown_09: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Regiment_W2_BrassTrim": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W2_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W2 <-> Regiment_W2_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_W2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Regiment_W2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W2: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W2 <-> Regiment_W2_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_W2 <-> Regiment_W2_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_W2_Pole": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W2_Pole: 2 n-gons",
+        "Regiment_W2_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W2 <-> Regiment_W2_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_W2_Flag": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W2_Flag: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Regiment_W1_BrassTrim": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W1_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W1 <-> Regiment_W1_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_W1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Regiment_W1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W1: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W1 <-> Regiment_W1_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_W1 <-> Regiment_W1_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_W1_Pole": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W1_Pole: 2 n-gons",
+        "Regiment_W1_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_W1 <-> Regiment_W1_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_W1_Flag": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_W1_Flag: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Regiment_E1_BrassTrim": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E1_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E1 <-> Regiment_E1_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_E1_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Regiment_E1": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E1: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E1 <-> Regiment_E1_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_E1 <-> Regiment_E1_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_E1_Pole": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E1_Pole: 2 n-gons",
+        "Regiment_E1_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E1 <-> Regiment_E1_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_E1_Flag": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E1_Flag: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Regiment_E2_BrassTrim": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E2_BrassTrim: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E2 <-> Regiment_E2_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_E2_BrassTrim <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Regiment_E2": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E2: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E2 <-> Regiment_E2_BrassTrim: 4 back-to-back touching faces",
+        "Regiment_E2 <-> Regiment_E2_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_E2_Pole": {
+      "tris": 28,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E2_Pole: 2 n-gons",
+        "Regiment_E2_Pole: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Regiment_E2 <-> Regiment_E2_Pole: 4 back-to-back touching faces"
+      ]
+    },
+    "Regiment_E2_Flag": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Regiment_E2_Flag: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Battery_Plinth": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Battery_Plinth: no UV map (fine for flat colors; textures and lightmaps need one)",
+        "Battery_Plinth <-> Terrain_Glacis: 1 back-to-back touching face"
+      ]
+    },
+    "Bombard_Cradle": {
+      "tris": 60,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Bombard_Cradle: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Great_Bombard_Barrel": {
+      "tris": 76,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Great_Bombard_Barrel: 2 n-gons",
+        "Great_Bombard_Barrel: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Bombard_Ring_-0.65": {
+      "tris": 76,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Bombard_Ring_-0.65: 2 n-gons",
+        "Bombard_Ring_-0.65: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Bombard_Ring_-0.15": {
+      "tris": 76,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Bombard_Ring_-0.15: 2 n-gons",
+        "Bombard_Ring_-0.15: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Bombard_Ring_+0.35": {
+      "tris": 76,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Bombard_Ring_+0.35: 2 n-gons",
+        "Bombard_Ring_+0.35: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Bombard_Ring_+0.85": {
+      "tris": 76,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Bombard_Ring_+0.85: 2 n-gons",
+        "Bombard_Ring_+0.85: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Stone_Shot_0": {
+      "tris": 288,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Stone_Shot_0: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Stone_Shot_1": {
+      "tris": 288,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Stone_Shot_1: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Stone_Shot_2": {
+      "tris": 288,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Stone_Shot_2: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    },
+    "Stone_Shot_3": {
+      "tris": 288,
+      "parts": 1,
+      "errors": [],
+      "warnings": [
+        "Stone_Shot_3: no UV map (fine for flat colors; textures and lightmaps need one)"
+      ]
+    }
+  },
+  "skipped": []
+}

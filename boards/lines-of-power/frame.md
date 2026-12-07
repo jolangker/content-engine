@@ -1,7 +1,7 @@
 ---
 name: Lines of Power
-version: 2
-status: approved
+version: 3
+status: draft
 colors:
   ocean: "#080C12"
   oceanShelf: "#132030"
@@ -9,8 +9,16 @@ colors:
   reliefMid: "#4A515B"
   reliefLight: "#768190"
   reliefShadow: "#252B33"
+  obsidianDesk: "#11161E"
+  vellum: "#ECE2CC"
+  vellumShade: "#DFD2B6"
+  ironGallInk: "#1C1915"
+  inkMuted: "#4A3F32"
+  prussianInk: "#2A4868"
   tacticalEarth: "#222B21"
   tacticalRidge: "#585641"
+  limestone: "#DFD7C5"
+  terracottaRoof: "#8E4A3A"
   frontier: "#F3F6FA"
   chronoBg: "#0B0F16"
   chronoGold: "#E8B93A"
@@ -30,6 +38,8 @@ typography:
   duelStat: { fontFamily: "JetBrains Mono", fontWeight: 700, fontSize: 32px, letterSpacing: -0.02em }
   epistemicTag: { fontFamily: "JetBrains Mono", fontWeight: 500, fontSize: 15px, letterSpacing: 0.06em }
   cardTitle: { fontFamily: "Barlow Condensed", fontWeight: 800, fontSize: 30px, letterSpacing: 0.03em }
+  chronicleQuote: { fontFamily: Newsreader, fontWeight: 600, fontStyle: italic, fontSize: 42px, letterSpacing: 0.0em }
+  diagramHeadline: { fontFamily: Newsreader, fontWeight: 600, fontSize: 44px, letterSpacing: -0.01em }
   waterLabel: { fontFamily: Newsreader, fontWeight: 400, fontStyle: italic, letterSpacing: 0.28em }
 spacing:
   frame: 1920x1080
@@ -38,80 +48,88 @@ spacing:
   chronometerBox: [850, 968, 220, 58]
   locatorMiniMapBox: [56, 824, 296, 180]
 components:
-  chronometerPill: smoked-glass brass-bezel capsule (rgba(11,15,22,0.94), 1.6px rgba(232,185,58,0.54) rim) at bottom-center carrying active year/era in JetBrains Mono #E8B93A, tagged data-board-chrome
+  chronometerPill: smoked-glass brass-bezel capsule (rgba(11,15,22,0.94), 1.6px rgba(232,185,58,0.54) rim) at bottom-center carrying active year/era in JetBrains Mono #E8B93A, tagged data-board-chrome (shown on map modes only; hidden on full-bleed cutaways, vellum plates, and 3D dioramas)
   territoryWash: satin semi-transparent polity fill (alpha 0.72-0.84 hard-light + tint) preserving sculpted DEM hillshade relief, framed by a subtle luminous inner border rim, crisp 2px #F3F6FA frontier stroke, and 45-degree hatching for vassal/contested zones
   duelWings: smoked-glass flank wing bezels (432x616px at x:68 and x:1420, y:176) preserving an open 920px center theater window, with circular brushed-brass commander medallions, JetBrains Mono epistemic force ranges, proportional strength bars, and a bottom force-ratio telemetry strip
   epistemicBadge: compact dark-slate telemetry stamp (rgba(11,15,22,0.88), 3px #E8B93A left rule, JetBrains Mono 500/700) surfacing scholarly range notes, coordinates, or illustrated-reconstruction disclosures without cluttering the map
-  tacticalDiorama: elevated 2.5D/3D topographic war-table close-up with stepped hypsometric contour bands, crenellated fortification walls casting directional shadows, volumetric miniature unit/fleet tokens, and vertical brass 3D spatial leader pins anchoring floating callout plaques
+  painterlyCutaway: full-bleed 16:9 eye-level chiaroscuro oil/archival painting staged in 2.5D depth parallax (background sky/landmark, midground architecture/crowd, foreground silhouette) with subtle drifting embers, atmospheric mist, and 1 restrained bottom-left brass-ruled anchor
+  chroniclePlate: full-bleed aged laid-paper Warm Archival Vellum (#ECE2CC) folio with fine double border rules, subtle center crease shadow, left copperplate ink engraving medallion, right Newsreader Italic primary-source quote with animated vermilion ink highlight (#C43140), JetBrains Mono attribution, and embossed crimson wax seal
+  systemDiagram: dual-tone off-map visual essay canvas—Warm Vellum (#ECE2CC) for graduated logistics/economy/scale comparisons with engraved ink silhouettes, or Obsidian Astrolabe Desk (#11161E) for brass-studded vellum charters, succession fracture trees, and institutional hierarchies
+  diorama3D: selective low-angle 3D battle/fortress war-table diorama authored in Blender 5.2 LTS / Three.js PBR (matte limestone masonry, weathered timber, olive-bronze terrain terraces, dark cypress groves, specular water moat, volumetric crimson/brass miniature force tokens, ballistic brass trajectories, and floating vertical brass spatial pins)
   parchmentMedallion: circular #EAE0CA token (68-84px diameter, dark ink rim) carrying trade, fleet, treasury, or numbered 1-2-3 synthesis icons, optionally struck by a bold #E03B36 blockade cross
   tacticalMiniMap: bottom-left smoked-glass locator frame (rgba(11,15,22,0.94), 1.6px brass-tinted rim, coordinate header, bright #E8B93A viewport box) active during tactical-zoom scenes, tagged data-board-chrome
 ---
 
-# Obsidian Elevation — Shaded-Relief DEM & Tactical Diorama (`16:9` global master, v2)
+# Chiaroscuro Living Atlas — Hybrid Documentary Visual System (`16:9` global master, v3 draft)
 
-## Cartographic medium
+## Dual-world visual philosophy
 
-Treat the `1920 × 1080` canvas as a precision dark-room topographic command table—combining deep bathymetric obsidian seas, crisp sculpted DEM hillshade relief, smoked-glass tactical telemetry, and elevated `2.5D/3D` tactical dioramas for decisive battles. Every map scene is built from six physical layers in strict paint order:
+Revision 3 evolves **Lines of Power** from a map-dominated presentation into a **50/50 Hybrid Historical Documentary** combining the cartographic authority of v2 (*Obsidian Elevation*) with the cinematic human scale of *Epic History TV*, the analytical clarity of off-map editorial diagrams, and selective low-angle 3D war-table dioramas for climax battles.
 
-1. **Bathymetric obsidian sea (`#080C12`)** stepped outward from coastlines in three crisp depth shelves (`#1D3047` coastal shoal -> `#132030` continental shelf -> `#080C12` abyss) overlaid with ultra-faint hydrographic graticule hairlines (`4.5%` cool slate) and subtle drifting sea currents.
-2. **Sculpted DEM neutral relief (`#4A515B`)** lit from upper-left (`315°`), pairing `Natural Earth` coastlines, islands, and lakes with high-definition directional mountain ridge carving (`#768190` lit windward crests, `#252B33` leeward valleys) and subtle hypsometric elevation contour rings (`5%` white) so mountain barriers (Alps, Taurus, Balkans, Caucasus, Zagros, Barisan) read as physical obstacles rather than flat grain.
-3. **Luminous satin imperial washes** (`#C43140` crimson, `#C7882C` amber, `#3C74C4` cobalt, `#824EB0` violet, `#3DA896` jade-teal) blended via `hard-light` + satin tint so mountain spines remain legible *through* the polity color. Each active territory carries a soft luminous inner rim glow plus a crisp `2 px` `#F3F6FA` frontier border; vassal states and contested zones use `45°` two-color diagonal hatching.
-4. **Tactical splines, medallions, and spatial pins** rendered via [cartography-kit.js](assets/map-kit/cartography-kit.js), [mark-making.js](assets/map-kit/mark-making.js), and [motion-kit.js](assets/map-kit/motion-kit.js): tapered curved campaign arrows (`#E8B93A` brass gold or `#F3F6FA` white with `#0B0F16` casing), rotated `45°` diamond heraldic standards, `#EAE0CA` parchment blockade/synthesis medallions, and vertical brass spatial leader pins on tactical close-ups.
-5. **Epistemic telemetry & smoked-glass overlays:** Clean `JetBrains Mono` coordinate stamps (`41°01'N · 28°58'E`), `[EST. · SCHOLARLY RANGE]` tags, and force-ratio bars that make historical uncertainty and geographic scale visibly part of the board's signature aesthetic.
-6. **Subtle `14–36%` radial corner vignette** (radial gradient only—never a full-screen linear gradient that bands under H.264) focusing the viewer's eye on the active theater.
+All seven stage modes unify under **two complementary tonal worlds** bound by one typography trio (`Barlow Condensed`, `Newsreader`, `JetBrains Mono`) and one disciplined accent hierarchy (`#C43140` imperial crimson, `#E8B93A` brushed brass, `#2A4868` Prussian ink):
 
-Use the bundled SIL OFL fonts under [assets/fonts](assets/fonts): [BarlowCondensed-SemiBold.ttf](assets/fonts/BarlowCondensed-SemiBold.ttf), [BarlowCondensed-Bold.ttf](assets/fonts/BarlowCondensed-Bold.ttf), [BarlowCondensed-ExtraBold.ttf](assets/fonts/BarlowCondensed-ExtraBold.ttf), [BarlowCondensed-ExtraBoldItalic.ttf](assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf) ([license](assets/fonts/BarlowCondensed-OFL.txt)), [JetBrainsMono-Variable.ttf](assets/fonts/JetBrainsMono-Variable.ttf) ([license](assets/fonts/JetBrainsMono-OFL.txt)), and [Newsreader.ttf](assets/fonts/Newsreader.ttf) / [Newsreader-Italic.ttf](assets/fonts/Newsreader-Italic.ttf) ([license](assets/fonts/Newsreader-OFL.txt)).
+1. **Dark War-Room & Cinema (`#080C12` / `#11161E`):** Governs strategic DEM maps, smoked-glass commander wing duels, eye-level chiaroscuro oil cutaways, low-angle 3D battle dioramas, and institutional astrolabe desks.
+2. **Warm Archival Vellum (`#ECE2CC` / `#DFD2B6`):** Governs primary-source Chronicle Plates and quantitative System Diagrams. Inserting Warm Vellum beats across Acts II–V acts as a deliberate **light-tonal palate cleanser** that breaks dark-screen fatigue across 10–22.5 minute runtimes while elevating epistemic credibility into a signature visual hook.
 
-## Six stage modes
+Use the bundled SIL OFL fonts under [assets/fonts](../../assets/fonts): `Barlow Condensed` (`600/700/800/800 Italic`), `JetBrains Mono` (`500/700` variable), and `Newsreader` (`400/600` upright & italic).
 
-Alternate deliberately among six framing modes so long-form episodes sustain spatial clarity and visual variety (`storyboard.max_same_shot_run: 4`):
+## Cartographic medium (`macro-map`, `theater-map`, `duel-overlay`)
 
-| Shot label | What fills the `1920 × 1080` stage | Required anchors |
-| --- | --- | --- |
-| `macro-map` | Continental or intercontinental DEM view establishing peak reach, maritime choke-points, or the closing `1–2–3` causal synthesis. | Active empire spans `≥ 45%` of frame width; bottom-center brass-bezel chronometer pill active. |
-| `theater-map` | Regional sea, frontier, or campaign corridor (`400–1,800 km` span) where borders shift, alliances flip, or parchment blockade medallions actuate. | Clear contrast between neutral slate DEM neighbors and `2–4` colored polities; optional corner epistemic/coordinate telemetry stamp; chronometer pill active. |
-| `tactical-zoom` | Elevated `2.5D/3D` topographic war-table close-up (`2–60 km` span) over olive-bronze hypsometric contour terrain (`#222B21` / `#585641`) with bathymetric harbor channels, shadowed architectural fortifications, volumetric unit/ship tokens, and floating brass spatial leader pins. | Bottom-left smoked-glass `tacticalMiniMap` (`[56, 824, 296, 180]`, `data-board-chrome`) + chronometer pill active. |
-| `portrait-map` | Vertical smoked-glass archival portrait frame (`[84, 168, 356, 610]`, `#0B0F16` card, `1.6 px` `#E8B93A` brass rim, `[SOURCE / ERA]` mono footer) docked on the left while the DEM map on the right (`x: 470–1860`) remains live. | Map side continues moving or pulsing; portrait holds `≥ 2.5 s`. |
-| `duel-overlay` | Left & right **Smoked-Glass Tactical Wing Bezels** (`432 × 616 px` at `x: 68` and `x: 1420`, `y: 176`) framing an open `920 px` illuminated center battlefield corridor—never covering the active strait or city—paired with a center clash reticle and a lower `Force-Ratio Telemetry Strip`. | Top faction bar + `45°` heraldic crest, tight-cropped circular brass portrait medallion, `Barlow Condensed 800` commander name, `JetBrains Mono 700` uncertainty-qualified force count (`≈` / `–` / `+`), individual strength bar, and `[EST. · SCHOLARLY RANGE]` badge. |
-| `archival-cutaway` | Full-bleed `4–8 s` dramatic cutaway at major turning points using a public-domain historical painting or chiaroscuro illustrated reconstruction with `2.5D` layered parallax and subtle atmospheric embers/mist. | Chronometer pill hidden during full-bleed cutaway; bottom-left mono epistemic tag `[ILLUSTRATED RECONSTRUCTION]` (`15 px`, `rgba(243,246,250,0.68)`) whenever reconstructed art is shown. |
+Cartographic scenes preserve v2's six-layer **Obsidian Elevation** dark-room topographic craft via [geo-theaters.js](../../assets/map-kit/geo-theaters.js) (`Natural Earth` CC0 coastlines & lakes), [cartography-kit.js](../../assets/map-kit/cartography-kit.js), [mark-making.js](../../assets/map-kit/mark-making.js), and [motion-kit.js](../../assets/map-kit/motion-kit.js):
 
-## Reusable 2.5D/3D tactical diorama rules
+1. **Bathymetric obsidian sea (`#080C12` -> `#132030` -> `#1D3047`)** with faint hydrographic graticule hairlines (`4.5%` cool slate) and compass-rose water accents.
+2. **Sculpted 315° DEM neutral relief (`#4A515B` / `#768190` / `#252B33`)** with subtle hypsometric elevation contours so mountain barriers read as physical constraints.
+3. **Luminous satin imperial washes** (`#C43140` crimson, `#C7882C` amber, `#3C74C4` cobalt, `#824EB0` violet, `#3DA896` jade-teal) preserving DEM hillshade through `hard-light` + inner rim glow + crisp `2 px` `#F3F6FA` frontier border (`45°` hatching for contested/vassal zones).
+4. **Tapered campaign splines, `45°` heraldic diamonds, and `#EAE0CA` parchment medallions** for routes, blockades, and Act VI `1–2–3` synthesis.
+5. **Smoked-glass telemetry & flank wing bezels** (`432 × 616 px` at `x: 68` & `x: 1420`, keeping an open `920 px` center corridor) for decisive commander matchups with scholarly force ranges.
+6. **Subtle `14–36%` radial corner vignette** (radial gradient only—never banded linear gradients).
 
-When a `tactical-zoom` scene is authored in `2.5D` Canvas relief (default for rapid episode production) or upgraded to real-time `Three.js` / headless `Blender` DEM (for flagship hero battles per `shortform-production/references/threejs.md`), preserve these shared spatial craft rules:
+## Seven stage modes and quota targets
+
+Every long-form episode balances **~40–50% Cartographic** against **~50–60% Non-Cartographic** runtime (`storyboard.max_same_shot_run: 2`; maximum **3 consecutive overhead map scenes** counting `macro-map` and `theater-map` together):
+
+| Rumpun | Shot label | Target share | What fills the `1920 × 1080` stage | Camera & tone |
+| --- | --- | --- | --- | --- |
+| Cartographic (`40–50%`) | `macro-map` | `~15%` | Continental/intercontinental DEM view for Act I peak hook, continental trade webs, and Act VI `1–2–3` synthesis/bookend. | Top-down · Dark (`chronoPill` active) |
+| Cartographic | `theater-map` | `~20%` | Regional sea, corridor, or border theater (`400–1,800 km`) with shifting washes, campaign arrows, and blockade medallions. | Top-down · Dark (`chronoPill` active) |
+| Cartographic | `portrait-map` / `duel-overlay` | `~10%` | Left-docked smoked-glass archival portrait (`[84, 168, 356, 610]`) or twin flank-docked Smoked-Glass Tactical Wing Bezels leaving an open `920 px` battlefield center. | Hybrid · Dark (`chronoPill` active) |
+| Non-Cartographic (`50–60%`) | `painterly-cutaway` | `~22%` | Full-bleed eye-level chiaroscuro oil painting or public-domain museum artwork staged with 2.5D depth parallax, subtle drifting embers/mist/dust, and at most 1 bottom-left brass-ruled display anchor (`chronoPill` hidden). | Eye-level · Dark Chiaroscuro |
+| Non-Cartographic | `chronicle-plate` | `~12%` | Full-bleed aged laid-paper **Warm Archival Vellum (`#ECE2CC`)** folio pairing a left-side copperplate engraving medallion with a right-side `Newsreader Italic` primary-source excerpt, animated vermilion ink highlight, `JetBrains Mono` citation, and embossed crimson wax seal (`chronoPill` hidden). | Flat Editorial · **Warm Vellum Light** |
+| Non-Cartographic | `system-diagram` | `~12%` | Dedicated off-map explainer via [editorial-kit.js](assets/editorial-kit.js) for logistics speed, army ratios, treasury/inflation, technology, or succession trees—rendered on **Warm Vellum (`#ECE2CC`)** for quantitative/scale comparisons or **Obsidian Astrolabe Desk (`#11161E`)** with brass-studded vellum charters for political/institutional structures. | Flat / Isometric · **Dual-Tone** |
+| Non-Cartographic | `diorama-3d` *(selective; minor battles may use `tactical-zoom`)* | `~8–10%` | **1–2 hero climax battle/fortress sets per episode** authored in headless Blender 5.2 LTS / Three.js PBR with low-angle banking camera over limestone walls, terraced terrain, moat/bridge, cypress groves, volumetric unit tokens, golden ballistic arcs, and vertical brass 3D spatial pins (`chronoPill` hidden). | Low-angle 3D · Dark Studio |
+
+## 2.5D painterly cutaway and Warm Vellum editorial craft
+
+- **`painterly-cutaway` treatment:** Source high-resolution public-domain historical paintings (Wikimedia Commons / museum collections) or bespoke chiaroscuro oil illustrations matching 19th-century European historical romanticism (deep indigo-obsidian shadows `#090D14`, warm ochre/crimson firelight `#C43140`/`#E8B93A`, visible canvas brushwork). Grade every cutaway through a consistent dark-warm shadow curve + `18–26%` radial vignette + subtle film grain so museum sources and bespoke illustrations sit seamlessly beside Obsidian DEM maps. Stage camera motion as slow `3–6%` parallax push/drift with optional foreground depth silhouette and sparse physical atmosphere (embers, mist, snow, rain—never decorative sparkles). Label synthetic reconstructions discreetly in bottom-left mono `[ILLUSTRATED RECONSTRUCTION]` (`15 px`, `rgba(243,246,250,0.68)`).
+- **`chronicle-plate` & `system-diagram` treatment ([editorial-kit.js](assets/editorial-kit.js)):**
+  - Ground Warm Vellum sheets with laid-paper horizontal fiber grain, soft warm edge darkening (`#ECE2CC` -> `#DFD2B6`), double hairline archival borders (`rgba(72,54,36,0.22)`), and a faint central book-fold crease.
+  - Render engravings in iron-gall ink (`#1C1915`) with at most one spot-color vermilion highlight (`#C43140`); animate key phrases with an organic tapered ink highlighter stroke rather than blinking boxes.
+  - Keep every off-map diagram clean and uncluttered: maximum **1–2 active text groups** per beat (`>= 28 px` readable body/figures at 1080p), letting proportional tracks, graduated rulers (`0–100 km`), engraved silhouettes, and brass-pinned vellum charters carry the argument without slide-deck bullet lists.
+
+## Reusable 3D treatment (`diorama-3d`)
+
+Applies to all selective hero climax battle/fortress sets (`1–2` sets per episode, each reusable across `3–4` camera angles for `40–60 s` of runtime) authored under [Three.js craft](../../.agents/skills/shortform-production/references/threejs.md) and [headless Blender 5.2 craft](../../.agents/skills/shortform-production/references/blender.md). Reference source & audited `.glb` kit live in [assets/3d/build_diorama_v3.py](assets/3d/build_diorama_v3.py) and [assets/3d/theodosian-breach.glb](assets/3d/theodosian-breach.glb).
 
 | Decision | Reusable direction |
 | --- | --- |
-| Form | Stepped hypsometric elevation contours (`20 m` / `40 m` / `60 m` visual bands) with extruded architectural fortification walls, bastions, and miniature volumetric fleet/regiment tokens rather than flat 2D icons. |
-| Materials | Matte olive-bronze hill terrain (`#222B21` -> `#585641`), limestone fortification masonry (`#C8C0AE`), deep bathymetric harbor water (`#08111A` -> `#1C3448`), crimson-and-brass miniature tokens (`#C43140` / `#E8B93A`). |
-| Light and depth | Consistent `315°` upper-left key light casting crisp southeast ground shadows (`rgba(4,7,12,0.62)`) beneath walls, bastions, timber tracks, and marching ship/army blocks. |
-| Camera and movement | High-velocity cross-scale zoom-dive into the harbor/pass, smooth tracking glide along the decisive maneuver (`±0.5°` subtle bank), and damped war-table micro-shake on artillery impacts. |
-| Finishing and annotations | Floating smoked-glass callout plaques anchored to exact terrain coordinates via vertical `#E8B93A` brass spatial leader pins (keeping the terrain immediately under the action uncluttered); `data-board-chrome` bottom-left locator mini-map and bottom-center chronometer remain clear of callout pins. |
+| Form | Real metric architectural diorama miniature (`1 unit = 1 m`, grounded at `y = 0`, board plinth width `~18–24 m` representing a `150–400 m` fortress/battlefield slice). Solid chamfered masonry blocks with recessed crenellations, arrow slits, stepped bastion towers, terracotta turret roofs, jagged breach openings with tumbled rubble piles, terraced hillside contours, and stylized conical cypress/woodland clusters. Zero paper-thin planes or un-beveled default boxes. |
+| Materials | Physically separated matte-and-metal miniature finishes: weathered warm limestone (`#DFD7C5`, roughness `0.86`, subtle procedural stone-course bump, metalness `0.0`), aged terracotta roofs (`#8E4A3A`, roughness `0.82`), matte olive-bronze hill terrain (`#313B32` / `#434E3F`, roughness `0.90`), dark obsidian-teal specular moat water (`#1A3E54`, roughness `0.14`, IOR `1.33`), brushed brass siege markers/pins (`#E8B93A`, metalness `0.85`, roughness `0.28`), satin imperial faction enamel blocks (`#C43140` / `#3C74C4`, roughness `0.42`, metalness `0.08`), and localized warm emissive breach glow (`#F59A38`, emission strength `4.5`). |
+| Light and depth | Dark studio void (`#0C1017`) with motivated 3-point + localized fire rig: `315°` upper-left warm-neutral key light (`Area`/`Sun`, crisp soft-edged shadows), cool slate sky fill (`#273852`) preserving shadow-side masonry legibility, subtle rear brass rim kicker separating stone silhouettes from the obsidian backdrop, and localized warm amber point light inside fortress breaches. Color management: Blender `AgX` (`AgX - Medium High Contrast`) or Three.js `AgXToneMapping` (`exposure: 1.0`, `SRGBColorSpace` output, single-pass). |
+| Camera and movement | Low-angle perspective lens (`38–48 mm` equiv / `fov: 32°–38°`, pitch `18°–28°` above horizon—never top-down orthographic) executing one smooth deterministic camera move per shot (slow orbital bank `12°–22°`, low tracking glide along walls/bridges, or gentle push-in toward a breach). All motion is a pure function of HyperFrames timeline time `t` (`renderAtTime(t)` for Three.js Route A, or 30 fps Cycles/EEVEE frame sequences for Route B). |
+| Finishing and annotations | Crisp clean miniature render with subtle vignette only (zero heavy bloom/haze that smears silhouettes). Composite minimal 2D vector overlays in screen/projected space: parabolic brass bombardment arcs (`#E8B93A`), impact shockwave rings, and at most **1–2 vertical brass 3D spatial leader pins** anchored clear of towers and action. Hide `chronoPill` during full-bleed `diorama-3d` scenes. Performance ceiling for Three.js Route A: `<= 150` draw calls, `<= 120,000` triangles per diorama `.glb` (meshopt + WebP `<= 1024 px`). |
 
-## Typography and labels
+## Typography, chrome, audio, and YouTube thumbnail
 
-- **Clean global visual master (`captionRegion: null`):** Never burn spoken narration subtitles into the video frame. Every label on screen is concise cartographic or evidentiary English; deliver timed subtitles separately as `.srt` / `.vtt`.
-- **Polity and region names:** `Barlow Condensed 800 Italic` uppercase (`28–48 px` scaled to territory width, `#F3F6FA` fill with tight dark halo shadow, `+0.05em` tracking).
-- **Leader and city callout ribbons:** Compact smoked-glass dark pill (`rgba(11,15,22,0.92)`, `1.4 px` brass rim, `#E8B93A` or `#F3F6FA` `Barlow Condensed 800` `22–26 px` uppercase) or crisp off-white contrast pill beside a `45°` heraldic diamond or city pin.
-- **Seas, straits, and oceans:** `Newsreader Italic` uppercase (`22–28 px`, `rgba(195,214,236,0.44)`, `+0.28em` tracking) across dark bathymetric water.
-- **Numbers, coordinates, and epistemic tags:** `JetBrains Mono 500/700` (`tabular-nums`), formatting thousands with thin/non-breaking spaces (`≈ 60 000 – 80 000`, `≈ 7 000 – 8 000`, `40 000+`). Keep non-chrome labels concise (`≤ 8 words`) and hold every readable label for at least `0.5 s + 0.28 s × words`.
-
-## Fixed board chrome
-
-Mark both persistent cartographic HUD elements with `data-board-chrome="true"` in DOM/HTML scenes:
-
-1. **Smoked-Glass Brass Chronometer Pill (`[850, 968, 220, 58]`):** Centered horizontally (`x = 960`), `54 px` clear of the bottom edge (`y = 968..1026`), `rgba(11, 15, 22, 0.94)` fill, `999 px` radius, `1.6 px` `rgba(232, 185, 58, 0.54)` rim, displaying the active year or date (`1299`, `331 BC`, `1453`, `22 APR 1453`) in `JetBrains Mono 700` `32–34 px` `#E8B93A`.
-2. **Smoked-Glass Tactical Locator Mini-Map (`[56, 824, 296, 180]`):** Shown only in `tactical-zoom` scenes at bottom-left, framed with a compact `JetBrains Mono` coordinate header bar (`41°01'N · 28°58'E`), `1.6 px` brass-tinted rim, regional DEM coastline, and bright `#E8B93A` viewport rectangle.
-
-Never add `01 / 06` slide counters, fake timecodes, or corner channel logos.
-
-## Motion, audio, and YouTube thumbnail system
-
-- **Motion & camera grammar:** Preserves v1's zero-static kinetic war-room choreography (immediate Frame-0 map presence, radial expansion surge within `≤ 0.6 s`, banked whip-pans, ballistic artillery volleys, marching 2.5D galley/unit convoys, and damped war-table impact shake), enhanced with **flank-docked smoked-glass wing bezel slams** (preserving the open live battlefield center) and **vertical spatial pin pops** on tactical dioramas.
-- **Audio & sound design:** Authoritative mature British documentary narration via **Fish Audio** (**Documentary (UK)**, `c3958f083c2d407982263c77cfa831e3`, `s3-pro-free`, `2.30–2.55 wps`, paired with `align_narration.py` forced word alignment), mixed at `-15.5` to `-13.0 LUFS` (`≤ -0.5 dBTP`) over the board's reusable 6-act orchestral BGM pool (`assets/bgm/`: `bgm-baseline-tension.mp3`, `bgm-campaign-march.mp3`, `bgm-siege-climax.mp3`, `bgm-clash-attrition.mp3`, `bgm-decline-elegy.mp3`, `bgm-causal-synthesis.mp3`, `bgm-imperial-siege.mp3`) and 20-cue historical/cartographic SFX kit (`assets/sfx/`, documented with raw loudness measurements and licenses in `assets/sfx/CREDITS.md`).
-- **Voice-first audio mixing discipline (mandatory calibrated stem levels):** Fish Audio `Documentary (UK)` outputs raw narration far quieter (`≈ -27.5 LUFS`) than the board's orchestral BGM tracks (`-11.1` to `-18.7 LUFS`, with `bgm-clash-attrition.mp3` peaking at `-11.1 LUFS`). **Never mix BGM with raw fixed dB attenuation (`volume=-13dB`) without per-stem loudness normalization**, or BGM will equal or drown out the voiceover. Every production mix (`video/audio/mix.py`) MUST enforce:
-  1. **Pre-normalize VO stem first:** Normalize narration to **`-14.5 LUFS`** (`TP ≤ -1.5 dBTP`, `highpass=f=75`, gentle presence `equalizer=f=3200:t=q:w=1.2:g=1.8`) *before* blending or sidechain keying.
-  2. **Pre-normalize every BGM segment individually:** Normalize each BGM track segment independently to **`-36.0` to `-38.0 LUFS`** (default target **`-37.0 LUFS`** — already `~22.5 dB` below VO before ducking), apply vocal-pocket EQ (`equalizer=f=1800:t=q:w=0.9:g=-3.5,lowpass=f=6500`) so orchestral brass/strings stay out of spoken consonant frequencies, and keep chapter-pause swells capped at `≤ -34.0 LUFS`.
-  3. **Sidechain ducking driven by normalized VO:** Duck the pre-leveled BGM bed beneath the `-14.5 LUFS` VO (`sidechaincompress=threshold=0.015:ratio=5.0:attack=20:release=350:level_sc=1.0:makeup=1.0`), yielding **`≥ 22–26 dB` net VO-over-BGM headroom** during speech so music remains a subtle atmospheric underscore and never competes with narration.
-  4. **Restrained SFX headroom:** Calibrate placed SFX against the `-14.5 LUFS` VO so routine map/transition cues sit `-14` to `-20 dB` below VO (`≈ -28` to `-34 LUFS`) and peak battle/siege accents stay `≥ 8 dB` below VO (`≈ -22` to `-24 LUFS`), placed in breaths or on low-masking beats.
-  5. **Mandatory loudness & listening verification:** Assert `vo_stem_lufs - bgm_ducked_lufs >= 20.0 dB` programmatically inside `mix.py` before final 2-pass EBU R128 loudnorm (`I=-14.0 LUFS`, `TP=-1.2 dBTP`), and natively listen to at least three rendered excerpts—including Act I hook and the loudest climax BGM (`bgm-clash-attrition.mp3` / `bgm-siege-climax.mp3`)—to confirm the narrator is effortlessly clear.
-- **YouTube `16:9` browse thumbnail (`exports/thumbnail.png`):** Brightened deep Prussian navy ocean (`#0F2744`, strictly reserved for `thumbnail.png`), sculpted high-contrast DEM relief, luminous crimson territory (`#D92B3A`) with `3 px` white borders and clean curved white arrows, right-third Venetian-style historical oil portrait (`height ≥ 92%`), and a bold bottom-left two-line `Barlow Condensed 800` uppercase headline (`WHITE` setup line 1 + `#F2BC2B` gold payoff line 2) anchored by a crisp `#E8B93A` top bar and `JetBrains Mono` year stamp.
+- **Clean global visual master (`captionRegion: null`):** Never burn spoken narration subtitles into the `1920 × 1080` master. Keep on-screen text restrained (`1–2` active text groups per beat, `<= 8` words for map/diagram callouts, held `>= 0.5 s + 0.28 s × words`), and deliver timed English subtitles as sidecar `.srt` / `.vtt`.
+- **Fixed board chrome (`data-board-chrome="true"`):**
+  1. `chronometerPill` (`[850, 968, 220, 58]`): Active on `macro-map`, `theater-map`, `portrait-map`, and `duel-overlay`; hidden on full-bleed `painterly-cutaway`, `chronicle-plate`, `system-diagram`, and `diorama-3d`.
+  2. `tacticalMiniMap` (`[56, 824, 296, 180]`): Active only on 2.5D `tactical-zoom` scenes.
+  Never add slide counters (`01 / 06`), corner channel logos, or decorative HUD frames.
+- **Audio & voice-first loudness discipline (preserved from v2):**
+  - **Narration:** Fish Audio **Documentary (UK)** (`c3958f083c2d407982263c77cfa831e3`, `s3-pro-free`, `2.30–2.55 wps`, Wav2Vec2 CTC forced word alignment).
+  - **Mandatory per-stem LUFS calibration:** Pre-normalize VO to **`-14.5 LUFS`** (`TP <= -1.5 dBTP`, `highpass=f=75`, gentle `3.2 kHz +1.8 dB` presence) before mixing; pre-normalize every orchestral BGM segment (`boards/lines-of-power/assets/bgm/`) independently to **`-36.0` to `-38.0 LUFS`** (default `-37.0 LUFS`) with vocal-pocket EQ (`-3.5 dB @ 1.8 kHz`, `lowpass 6.5 kHz`) and sidechain ducking driven by normalized VO (`VO - BGM_ducked >= 20.0 dB` verified programmatically); calibrate SFX (`assets/sfx/`, including `map-unfold.mp3` for vellum sheet wipes and `cannon-siege.mp3` for 3D bombard impacts) `-14` to `-20 dB` below VO (peak accents `>= 8 dB` below VO); master via 2-pass EBU R128 loudnorm (`-14.0 LUFS`, `TP <= -1.0 dBTP`).
+- **YouTube `16:9` High-CTR Thumbnail System (`1280 × 720`, 3-Slot Test & Compare):** Every long-form episode delivers **1 primary thumbnail (`exports/thumbnail.png`) plus 2 complementary A/B test variants (`exports/thumbnail-b.png`, `exports/thumbnail-c.png`)** engineered for YouTube Studio *Test & Compare*. All three obey strict browse-CTR rules: **`<= 4` words** (`max_cover_words: 4`), **zero verbatim title repetition** (hook states stakes, paradox, or force ratio rather than repeating the empire name), **full-canvas radial scrims** (`fillRect(0, 0, W, H)` so no clipped gradient bands appear), and total clearance of YouTube's bottom-right timestamp badge (`1110..1280 × 640..720`). Approved reference sheet: [assets/thumbnails/thumbnail-contact-sheet.png](assets/thumbnails/thumbnail-contact-sheet.png) ([source](assets/thumbnails/draft-thumbs.html)):
+  1. **Primary (`exports/thumbnail.png`) — Option A (`Chiaroscuro Split · Gaze-Cued Commander × Glowing Map`):** Left half uses a brightened Prussian Sapphire Natural Earth DEM theater map (`#0F2540` lift, thumbnail-only) with luminous crimson territory (`#D82638`), a blazing amber target beacon on the focal flashpoint, and crisp curved gold & white pincer arrows drawn above the scrim. Right half seamlessly fuses a firelit Rembrandt/Bellini-grade historical oil portrait (`height >= 100%`) whose **eyes gaze intently left toward the map flashpoint** (*gaze cueing*), linked across the seam by warm siege firelight and subtle floating embers. Bottom-left anchors a `#F5C542` brass rule and bold 2-line `Barlow Condensed 800` uppercase stakes hook (`WHITE` setup + `#F5C542` gold payoff, e.g., `1,000 YEARS` / `SHATTERED`). Reference: [thumb-A-chiaroscuro-split.png](assets/thumbnails/thumb-A-chiaroscuro-split.png).
+  2. **Companion Variant B (`exports/thumbnail-b.png`) — Option B (`Cinema Event Poster · Curiosity Paradox`):** Full-bleed high-contrast chiaroscuro oil painting of the episode's decisive battle, weapon, or turning point with boosted fiery focal warmth, one unmistakable curved gold trajectory/directional arrow connecting cause to impact, and a massive upper-left 2–4 word curiosity-paradox headline (`WHITE` + `#F5C542`, e.g., `ONE SHOT` / `ENDED ROME`) to maximize broad-audience browse CTR. Reference: [thumb-B-cinema-poster.png](assets/thumbnails/thumb-B-cinema-poster.png).
+  3. **Companion Variant C (`exports/thumbnail-c.png`) — Option C (`Warm Vellum Pattern-Interrupt · Ratio Clash`):** Light-mode feed hijacker built on bright Warm Archival Vellum (`#F2E7CF`) with a lithographed ink-and-crimson Natural Earth map, embossed crimson year wax seal, brushed-brass diagonal divider cutting into the dark firelit commander portrait on the right, and massive crimson-vs-ink numerical or underdog contrast bottom-left (`80,000 vs 7,000`) that leaps out of dark-mode YouTube grids. Reference: [thumb-C-vellum-interrupt.png](assets/thumbnails/thumb-C-vellum-interrupt.png).
+  4. **Optional Siege/Engineering Swap — Option D (`3D Tactical Diorama`):** For fortification, siege, or military-engineering episodes, Variant B or C may substitute a zoomed Cycles PBR 3D diorama thumbnail with lifted sapphire rim lighting behind silhouettes, glowing target reticle, pixel-locked ballistic strike arrow from weapon to target, and 2–3 word mystery hook (`THE WEAK` / `SPOT`). Reference: [thumb-D-3d-diorama.png](assets/thumbnails/thumb-D-3d-diorama.png).
