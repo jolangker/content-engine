@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1680, initial-scale=1" />
-  <title>Bedah Sistem — Style Board v1</title>
+  <title>Bedah Sistem — Style Board v2 (Editorial Cinema &amp; Spatial Desk)</title>
   <style>
     @font-face {
       font-family: "Sora";
@@ -23,7 +23,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 1680px;
-      background: #ECECEF;
+      background: #ECECE8;
       color: #09090B;
       font-family: "Sora", sans-serif;
       -webkit-font-smoothing: antialiased;
@@ -31,18 +31,18 @@
 
     .sheet {
       width: 1680px;
-      padding: 44px;
+      padding: 40px 44px 44px;
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
     }
 
-    /* Hero Masthead */
+    /* Masthead */
     .masthead {
       background: #09090B;
       color: #FFFFFF;
       border-radius: 20px;
-      padding: 36px 44px;
+      padding: 34px 42px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -53,639 +53,715 @@
     .masthead::after {
       content: "";
       position: absolute;
-      right: -40px;
+      right: -46px;
       top: 0;
-      width: 240px;
+      width: 245px;
       height: 100%;
       background: #A3E635;
       transform: skewX(-16deg);
     }
     .mast-left { position: relative; z-index: 2; max-width: 1060px; }
     .mast-title {
-      font-size: 52px;
+      font-size: 50px;
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.05;
+      line-height: 1.04;
     }
     .mast-title span { color: #A3E635; }
     .mast-sub {
-      margin-top: 10px;
-      font-size: 19px;
+      margin-top: 9px;
+      font-size: 18px;
       font-weight: 500;
       color: #D4D4D8;
       line-height: 1.45;
     }
-    .mast-right {
+    .mast-meta {
       position: relative;
       z-index: 2;
-      background: #09090B;
-      border: 2px solid #27272A;
+      background: rgba(9, 9, 11, 0.9);
+      border: 1.5px solid #27272A;
       border-radius: 14px;
       padding: 16px 22px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: #F4F4F5;
-      line-height: 1.7;
-      min-width: 290px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #E4E4E7;
+      min-width: 340px;
     }
-    .mast-right .lime { color: #A3E635; }
+    .mast-meta strong { color: #A3E635; font-weight: 700; }
 
-    /* Spec Row: Palette + Rhythm + Typography */
-    .spec-grid {
+    /* Top spec row */
+    .top-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
+      gap: 22px;
     }
     .panel {
       background: #FFFFFF;
       border: 1.5px solid #E4E4E7;
       border-radius: 18px;
-      padding: 28px 32px;
+      padding: 24px 26px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
     }
     .panel-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      border-bottom: 1.5px solid #F4F4F5;
-      padding-bottom: 12px;
+      align-items: baseline;
+      gap: 12px;
     }
     .panel-title {
       font-size: 20px;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    .panel-meta {
+    .panel-sub {
       font-family: "Space Grotesk", sans-serif;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 500;
       color: #52525B;
     }
 
-    /* Palette Swatches */
     .swatches {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
       gap: 12px;
     }
-    .sw {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .sw-card { display: flex; flex-direction: column; gap: 6px; }
     .sw-chip {
-      height: 76px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(9, 9, 11, 0.14);
-      position: relative;
+      height: 58px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(9, 9, 11, 0.1);
       display: flex;
       align-items: flex-end;
-      padding: 8px 10px;
+      padding: 6px 8px;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
-    .sw-name { font-size: 13px; font-weight: 800; color: #09090B; }
-    .sw-role { font-size: 12px; font-weight: 500; color: #52525B; line-height: 1.3; }
+    .sw-name { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .sw-role { font-size: 11.5px; color: #52525B; line-height: 1.3; }
 
-    /* 70/20/10 Balance Bar */
-    .rhythm-box {
-      background: #F7F7F8;
-      border: 1px solid #E4E4E7;
-      border-radius: 12px;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .rhythm-bar {
-      height: 22px;
-      border-radius: 8px;
+    /* Unified 4-medium mix bar */
+    .mix-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .mix-bar {
+      height: 18px;
+      border-radius: 999px;
       overflow: hidden;
       display: flex;
-      border: 1.5px solid #D4D4D8;
+      border: 1.5px solid #E4E4E7;
     }
-    .rhythm-legend {
+    .mix-labels {
       display: flex;
       justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: #27272A;
-    }
-    .rhythm-legend span { font-family: "Space Grotesk", sans-serif; font-weight: 700; }
-
-    /* Type Specimen */
-    .type-pair {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .type-row {
-      background: #F7F7F8;
-      border-radius: 12px;
-      padding: 16px 20px;
-      border: 1px solid #E4E4E7;
-    }
-    .type-tag {
       font-family: "Space Grotesk", sans-serif;
       font-size: 13px;
       font-weight: 700;
-      color: #52525B;
-      margin-bottom: 6px;
+      color: #27272A;
+    }
+
+    /* Typography specimens */
+    .type-box {
+      background: #F5F5F2;
+      border: 1.5px solid #E4E4E7;
+      border-radius: 12px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .type-meta {
       display: flex;
       justify-content: space-between;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #52525B;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
-    .type-sora-big {
+    .spec-sora {
       font-family: "Sora", sans-serif;
+      font-size: 29px;
       font-weight: 800;
-      font-size: 32px;
       letter-spacing: -0.03em;
       line-height: 1.15;
     }
-    .type-sora-body {
-      margin-top: 6px;
+    .spec-sora-bd {
       font-family: "Sora", sans-serif;
-      font-weight: 500;
       font-size: 15px;
-      color: #52525B;
+      font-weight: 500;
+      color: #3F3F46;
+      line-height: 1.4;
     }
-    .type-space-big {
+    .spec-sg {
       font-family: "Space Grotesk", sans-serif;
+      font-size: 31px;
       font-weight: 700;
-      font-size: 36px;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       line-height: 1.15;
     }
-    .type-space-sub {
-      margin-top: 6px;
-      font-family: "Space Grotesk", sans-serif;
-      font-weight: 500;
-      font-size: 15px;
-      color: #52525B;
-      font-variant-numeric: tabular-nums;
-    }
 
-    /* Section Header for Samples */
-    .sec-banner {
+    /* Section Header */
+    .sec-head {
       display: flex;
-      align-items: baseline;
       justify-content: space-between;
-      padding: 0 4px;
+      align-items: flex-end;
+      padding: 2px 4px 0;
     }
-    .sec-banner h2 {
+    .sec-title {
       font-size: 24px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
     }
-    .sec-banner p {
-      font-size: 14px;
-      font-weight: 500;
+    .sec-note {
+      font-size: 13.5px;
       color: #52525B;
+      max-width: 720px;
+      text-align: right;
     }
 
-    /* 2x2 Independent Sample Compositions */
+    /* 4 Independent 16:9 Studies Grid */
     .studies-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
     .study-card {
       background: #FFFFFF;
       border: 1.5px solid #E4E4E7;
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px 16px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
     .study-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(9, 9, 11, 0.12);
+      border: 1.5px solid #D4D4D8;
+      background: #09090B;
     }
-    .study-frame svg { width: 100%; height: 100%; display: block; }
+    .study-frame canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
     .study-foot {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
       padding: 0 4px;
+      gap: 12px;
     }
-    .study-name { font-size: 16px; font-weight: 800; color: #09090B; }
+    .study-name { font-size: 15.5px; font-weight: 800; letter-spacing: -0.015em; }
     .study-tag {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
+      color: #3F3F46;
+      background: #F4F4F5;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #F4F4F5;
-      color: #27272A;
+      white-space: nowrap;
     }
 
-    /* Bottom Strip: Motion Vocabulary (3 Poses) + YouTube Thumbnail Study */
+    /* Bottom row: Transition Grammar (3 poses) + YouTube Thumbnail Study */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 24px;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 22px;
+      align-items: stretch;
     }
-    .poses-row {
+    .strip-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
-    .pose-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .pose-item { display: flex; flex-direction: column; gap: 7px; }
     .pose-frame {
       width: 100%;
       aspect-ratio: 16 / 9;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid rgba(9, 9, 11, 0.14);
+      border: 1.5px solid #D4D4D8;
+      background: #09090B;
     }
-    .pose-frame svg { width: 100%; height: 100%; display: block; }
+    .pose-frame canvas { display: block; width: 100%; height: 100%; }
     .pose-cap {
       font-family: "Space Grotesk", sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: #27272A;
     }
 
-    /* SVG Typography Helpers */
-    .s-hd { font-family: "Sora", sans-serif; font-weight: 800; }
-    .s-bd { font-family: "Sora", sans-serif; font-weight: 500; }
-    .s-num { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-variant-numeric: tabular-nums; }
-    .s-num-m { font-family: "Space Grotesk", sans-serif; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .audio-pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .audio-pill {
+      background: #F5F5F2;
+      border: 1px solid #E4E4E7;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      line-height: 1.38;
+      color: #3F3F46;
+    }
+    .audio-pill strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 12px;
+      color: #09090B;
+      margin-bottom: 2px;
+    }
+
+    .thumb-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #27272A;
+      background: #09090B;
+    }
+    .thumb-frame canvas { display: block; width: 100%; height: 100%; }
+    .thumb-note {
+      font-size: 12px;
+      color: #52525B;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
-  <main class="sheet">
+<div class="sheet">
+  <!-- Masthead -->
+  <header class="masthead">
+    <div class="mast-left">
+      <h1 class="mast-title">BEDAH <span>SISTEM v2</span></h1>
+      <p class="mast-sub">Editorial Cinema &amp; Spatial Desk · Sinema B&amp;W + Meja Redaksi Taktil + Diorama 3D + Obsidian Dark-Flip · Nol Pola Slide PPT &amp; Nol Burned-In Captions</p>
+    </div>
+    <div class="mast-meta">
+      <div>FORMAT: <strong>1920 × 1080 @ 30 FPS (16:9)</strong></div>
+      <div>DURASI: <strong>10–18 MENIT · 5 BABAK · 3-MOOD BGM</strong></div>
+      <div>TIPOGRAFI: <strong>SORA + SPACE GROTESK (SIL OFL)</strong></div>
+      <div>REVISI: <strong>STYLE BOARD V2 (APPROVED)</strong></div>
+    </div>
+  </header>
 
-    <!-- 1. MASTHEAD -->
-    <header class="masthead">
-      <div class="mast-left">
-        <div class="mast-title">BEDAH <span>SISTEM</span></div>
-        <p class="mast-sub">Identitas Visual Long-Form 16:9 · Kertas Halus &amp; Hitam-Limau-Koral · 100% Orisinal, Nol Header Teks Kecil, Nol Burned-In Captions</p>
+  <!-- Palette + Typography Row -->
+  <section class="top-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Palet B3 Taktil &amp; Proporsi 4 Medium Terpadu</h2>
+        <span class="panel-sub">Kertas Taktil · Obsidian · Electric Lime · Merah Koral</span>
       </div>
-      <div class="mast-right">
-        <div>FORMAT: <span class="lime">1920 × 1080 @ 30 FPS</span></div>
-        <div>DURASI: <span class="lime">10–18 MENIT (5 BABAK)</span></div>
-        <div>TIPOGRAFI: <span class="lime">SORA + SPACE GROTESK</span></div>
-        <div>REVISI: <span class="lime">STYLE BOARD V1 (APPROVED)</span></div>
-      </div>
-    </header>
-
-    <!-- 2. PALETTE + RHYTHM + TYPOGRAPHY -->
-    <section class="spec-grid">
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Palet Kanonik &amp; Keseimbangan 70 / 20 / 10</div>
-          <div class="panel-meta">Kertas Halus · Hitam Pekat · Limau · Merah Koral</div>
+      <div class="swatches">
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#F5F5F2; color:#09090B;">#F5F5F2</div>
+          <div class="sw-name">Kertas Taktil</div>
+          <div class="sw-role">Meja redaksi &amp; grid potong halus</div>
         </div>
-        <div class="swatches">
-          <div class="sw">
-            <div class="sw-chip" style="background:#F7F7F8; color:#09090B;">#F7F7F8</div>
-            <div class="sw-name">Kertas Halus</div>
-            <div class="sw-role">Kanvas terang utama (~70% durasi)</div>
-          </div>
-          <div class="sw">
-            <div class="sw-chip" style="background:#FFFFFF; color:#09090B;">#FFFFFF</div>
-            <div class="sw-name">Kartu Data</div>
-            <div class="sw-role">Panel grafik terangkat + garis #E4E4E7</div>
-          </div>
-          <div class="sw">
-            <div class="sw-chip" style="background:#09090B; color:#FFFFFF;">#09090B</div>
-            <div class="sw-name">Hitam Pekat</div>
-            <div class="sw-role">Tinta utama &amp; dark-flip (~20% durasi)</div>
-          </div>
-          <div class="sw">
-            <div class="sw-chip" style="background:#18181B; color:#E4E4E7;">#18181B</div>
-            <div class="sw-name">Kartu Gelap</div>
-            <div class="sw-role">Panel pembanding &amp; bingkai foto B&amp;W</div>
-          </div>
-          <div class="sw">
-            <div class="sw-chip" style="background:#A3E635; color:#09090B;">#A3E635</div>
-            <div class="sw-name">Hijau Limau</div>
-            <div class="sw-role">1 sorotan utama / layar (~10%)</div>
-          </div>
-          <div class="sw">
-            <div class="sw-chip" style="background:#EF4444; color:#FFFFFF;">#EF4444</div>
-            <div class="sw-name">Merah Koral</div>
-            <div class="sw-role">Biaya, konflik, risiko &amp; oposisi</div>
-          </div>
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#FFFFFF; color:#09090B;">#FFFFFF</div>
+          <div class="sw-name">Kliping &amp; Studio</div>
+          <div class="sw-role">Cetakan foto, kertas milimeter, 3D</div>
         </div>
-        <div class="rhythm-box">
-          <div class="rhythm-bar">
-            <div style="width:70%; background:#F7F7F8;"></div>
-            <div style="width:20%; background:#09090B;"></div>
-            <div style="width:7%; background:#A3E635;"></div>
-            <div style="width:3%; background:#EF4444;"></div>
-          </div>
-          <div class="rhythm-legend">
-            <div><span>70%</span> Kertas Halus (#F7F7F8 / #FFFFFF)</div>
-            <div><span>20%</span> Dark-Flip (#09090B)</div>
-            <div><span>10%</span> Limau (#A3E635) + Koral (#EF4444)</div>
-          </div>
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#09090B; color:#FFFFFF;">#09090B</div>
+          <div class="sw-name">Obsidian</div>
+          <div class="sw-role">Sinema B&amp;W &amp; dark-flip spotlight</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#18181B; color:#E4E4E7;">#18181B</div>
+          <div class="sw-name">Arang 3D</div>
+          <div class="sw-role">Blok gelap diorama &amp; permukaan film</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#A3E635; color:#09090B;">#A3E635</div>
+          <div class="sw-name">Electric Lime</div>
+          <div class="sw-role">Maks 1 fokus hero/layar · stabilo</div>
+        </div>
+        <div class="sw-card">
+          <div class="sw-chip" style="background:#EF4444; color:#FFFFFF;">#EF4444</div>
+          <div class="sw-name">Merah Koral</div>
+          <div class="sw-role">Spidol koreksi, biaya, batas plafon</div>
         </div>
       </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Pasangan Tipografi (SIL OFL)</div>
-          <div class="panel-meta">Min. 22 px @ 1080p · Zero Tiny Headers</div>
+      <div class="mix-wrap">
+        <div class="mix-bar">
+          <div style="width:42%; background:#E8E8E3;"></div>
+          <div style="width:28%; background:#52525B;"></div>
+          <div style="width:18%; background:#A3E635;"></div>
+          <div style="width:12%; background:#09090B;"></div>
         </div>
-        <div class="type-pair">
-          <div class="type-row">
-            <div class="type-tag"><span>DISPLAY &amp; NARASI · SORA (800 / 600 / 500)</span><span>Sora-Variable.ttf</span></div>
-            <div class="type-sora-big">Kenapa Insentif Mengalahkan Niat?</div>
-            <div class="type-sora-body">Garis tubuh geometris modern, tegas di judul 64 px dan tetap lega di kalimat penjelas 26 px.</div>
-          </div>
-          <div class="type-row">
-            <div class="type-tag"><span>ANGKA, DATA &amp; INDEKS · SPACE GROTESK (700 / 500)</span><span>SpaceGrotesk-Variable.ttf</span></div>
-            <div class="type-space-big">Rp420 Jt · 4.4x · 50%+ · €120 Jt</div>
-            <div class="type-space-sub">01 · 02 · 03 · 1994–2026 · tabular-nums presisi untuk grafik, tabel, rasio, dan rumus.</div>
-          </div>
+        <div class="mix-labels">
+          <span>40–45% Meja Redaksi</span>
+          <span>25–30% Sinema B&amp;W</span>
+          <span>15–20% Diorama 3D</span>
+          <span>10–15% Dark-Flip &amp; Shutter</span>
         </div>
       </div>
-    </section>
-
-    <!-- 3. FOUR INDEPENDENT MULTI-PILLAR SAMPLE COMPOSITIONS -->
-    <div class="sec-banner">
-      <h2>Empat Studi Komposisi Independen (Lintas Pilar Topik)</h2>
-      <p>Setiap frame adalah studi terpisah dengan copy ilustratif (bukan urutan 1 episode) — tanpa header teks kecil &amp; tanpa subtitle bakar.</p>
     </div>
 
-    <section class="studies-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Tipografi &amp; Hukum Anti-Slide</h2>
+        <span class="panel-sub">Maks 1–2 Teks Aktif / Layar · Nol Header Kecil</span>
+      </div>
+      <div class="type-box">
+        <div class="type-meta"><span>Display &amp; Depth-Masked Cinema · Sora (800 / 500)</span><span>Sora-Variable.ttf</span></div>
+        <div class="spec-sora">SEBELAHAN · 2% PENOPANG</div>
+        <div class="spec-sora-bd">Teks selalu menempel ke dunia fisik (di belakang subjek foto, disorot stabilo di kliping, atau dipin ke objek 3D) — bukan pola judul atas + subjudul bawah.</div>
+      </div>
+      <div class="type-box">
+        <div class="type-meta"><span>Angka, Rasio &amp; Pin 3D · Space Grotesk (700 / 500)</span><span>SpaceGrotesk-Variable.ttf</span></div>
+        <div class="spec-sg">Rp420 Jt · 4.4x · 2% → 50%+ · +41%</div>
+        <div class="spec-sora-bd">Tabular numerals presisi untuk grafik tinta milimeter, rasio perbandingan, dan label pemimpin ruang 3D (min. 22 px @ 1080p).</div>
+      </div>
+    </div>
+  </section>
 
-      <!-- STUDY A: Bisnis & Ritel — paradox-stage -->
-      <article class="study-card">
-        <div class="study-frame">
-          <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-            <rect width="960" height="540" fill="#F7F7F8" />
-            <rect x="448" y="124" width="306" height="48" rx="8" fill="#A3E635" />
-            <text x="480" y="102" text-anchor="middle" class="s-hd" font-size="44" fill="#09090B" letter-spacing="-1.2">Kenapa 2 Pesaing Besar</text>
-            <text x="480" y="162" text-anchor="middle" class="s-hd" font-size="44" fill="#09090B" letter-spacing="-1.2">Selalu Buka Bersebelahan?</text>
+  <!-- 4 Independent 16:9 Studies -->
+  <div class="sec-head">
+    <h2 class="sec-title">Empat Studi Komposisi Independen (4 Medium Terpadu Lintas Topik)</h2>
+    <p class="sec-note">Setiap frame dirender langsung dari engine reusable v2 (copy ilustratif, bukan urutan 1 episode) — lolos uji baca tanpa teks, nol header kecil, nol subtitle bakar.</p>
+  </div>
 
-            <line x1="96" y1="392" x2="864" y2="392" stroke="#09090B" stroke-width="5" stroke-linecap="round" />
-            <!-- Storefront A -->
-            <g transform="translate(322, 240)">
-              <rect x="0" y="22" width="144" height="128" rx="10" fill="#09090B" />
-              <rect x="-8" y="12" width="160" height="24" rx="6" fill="#27272A" />
-              <rect x="22" y="54" width="100" height="42" rx="4" fill="#FFFFFF" />
-              <text x="72" y="83" text-anchor="middle" class="s-hd" font-size="22" fill="#09090B">GERAI A</text>
-              <rect x="52" y="110" width="40" height="40" rx="4" fill="#3F3F46" />
-            </g>
-            <!-- Storefront B -->
-            <g transform="translate(494, 240)">
-              <rect x="0" y="22" width="144" height="128" rx="10" fill="#A3E635" stroke="#09090B" stroke-width="4" />
-              <rect x="-8" y="12" width="160" height="24" rx="6" fill="#09090B" />
-              <rect x="22" y="54" width="100" height="42" rx="4" fill="#FFFFFF" stroke="#09090B" stroke-width="2" />
-              <text x="72" y="83" text-anchor="middle" class="s-hd" font-size="22" fill="#09090B">GERAI B</text>
-              <rect x="52" y="110" width="40" height="40" rx="4" fill="#09090B" />
-            </g>
-            <!-- Coral Conflict Callout Badge -->
-            <rect x="668" y="264" width="168" height="44" rx="10" fill="#EF4444" />
-            <text x="752" y="293" text-anchor="middle" class="s-num" font-size="20" fill="#FFFFFF">REBUT 1 PASAR</text>
+  <section class="studies-grid">
+    <article class="study-card">
+      <div class="study-frame"><canvas id="study-a" width="1280" height="720"></canvas></div>
+      <div class="study-foot">
+        <span class="study-name">Studi A · Bisnis &amp; Ritel (Sinema B&amp;W Full-Bleed + Depth Type)</span>
+        <span class="study-tag">cinema-fullbleed · V2C</span>
+      </div>
+    </article>
 
-            <line x1="406" y1="422" x2="554" y2="422" stroke="#52525B" stroke-width="2" />
-            <line x1="406" y1="414" x2="406" y2="430" stroke="#52525B" stroke-width="2" />
-            <line x1="554" y1="414" x2="554" y2="430" stroke="#52525B" stroke-width="2" />
-            <text x="480" y="454" text-anchor="middle" class="s-num" font-size="22" fill="#09090B">JARAK &lt; 15 METER</text>
-            <text x="480" y="498" text-anchor="middle" class="s-bd" font-size="20" fill="#52525B">Bukan kebetulan — keduanya terkunci oleh insentif lokasi yang sama.</text>
-          </svg>
+    <article class="study-card">
+      <div class="study-frame"><canvas id="study-b" width="1280" height="720"></canvas></div>
+      <div class="study-foot">
+        <span class="study-name">Studi B · Kota &amp; Infrastruktur (Meja Redaksi + Grafik Tinta)</span>
+        <span class="study-tag">editorial-desk · ink-data-sheet · V2A</span>
+      </div>
+    </article>
+
+    <article class="study-card">
+      <div class="study-frame"><canvas id="study-c" width="1280" height="720"></canvas></div>
+      <div class="study-foot">
+        <span class="study-name">Studi C · Ekonomi Game (Diorama Arsitektural 3D Matte)</span>
+        <span class="study-tag">diorama-3d · V2B</span>
+      </div>
+    </article>
+
+    <article class="study-card">
+      <div class="study-frame"><canvas id="study-d" width="1280" height="720"></canvas></div>
+      <div class="study-foot">
+        <span class="study-name">Studi D · Hukum Hotelling (Obsidian Dark-Flip Spotlight 3D × Arsip)</span>
+        <span class="study-tag">dark-flip-spotlight · V2B × V2C</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Bottom Row: Organic Transition Vocabulary + Audio Architecture + Thumbnail -->
+  <section class="bottom-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Tata Bahasa Transisi Organik &amp; Dinamika Audio 3-Mood</h2>
+        <span class="panel-sub">Menyatukan 3 Medium Tanpa Terasa Patah + Jeda Sunyi Plot Twist</span>
+      </div>
+      <div class="strip-grid">
+        <div class="pose-item">
+          <div class="pose-frame"><canvas id="trans-1" width="640" height="360"></canvas></div>
+          <div class="pose-cap">01 · Photo-to-Desk Match-Cut (V2C → V2A)</div>
         </div>
-        <div class="study-foot">
-          <div class="study-name">Studi A · Bisnis &amp; Ritel (Hook Paradoks)</div>
-          <div class="study-tag">paradox-stage · #F7F7F8</div>
+        <div class="pose-item">
+          <div class="pose-frame"><canvas id="trans-2" width="640" height="360"></canvas></div>
+          <div class="pose-cap">02 · Live Split-Shutter + Cold Silence (1.5 s)</div>
         </div>
-      </article>
-
-      <!-- STUDY B: Kota & Infrastruktur — data-breakdown -->
-      <article class="study-card">
-        <div class="study-frame">
-          <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-            <rect width="960" height="540" fill="#F7F7F8" />
-            <text x="64" y="94" class="s-hd" font-size="38" fill="#09090B" letter-spacing="-1">Tambah Lajur Tol Justru Makin Macet?</text>
-
-            <!-- Left Bars -->
-            <rect x="64" y="144" width="444" height="72" rx="10" fill="#EF4444" />
-            <text x="88" y="188" class="s-hd" font-size="22" fill="#FFFFFF">Setelah Pelebaran</text>
-            <text x="484" y="190" text-anchor="end" class="s-num" font-size="26" fill="#FFFFFF">96 mnt</text>
-
-            <rect x="64" y="238" width="268" height="72" rx="10" fill="#09090B" />
-            <text x="88" y="282" class="s-hd" font-size="22" fill="#FFFFFF">Sebelum Lebar</text>
-            <text x="352" y="284" class="s-num" font-size="28" fill="#09090B">68 mnt</text>
-
-            <g transform="translate(232, 386) rotate(-2)">
-              <rect x="-168" y="-34" width="336" height="68" rx="12" fill="#A3E635" />
-              <text y="9" text-anchor="middle" class="s-num" font-size="24" fill="#09090B">+41% WAKTU TEMPUH</text>
-            </g>
-
-            <!-- Right Elevated Pure-White Curve Card -->
-            <g transform="translate(556, 144)">
-              <rect width="340" height="292" rx="16" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="2" />
-              <text x="24" y="42" class="s-hd" font-size="19" fill="#09090B">Volume Mobil vs Kapasitas</text>
-              <line x1="24" y1="98" x2="316" y2="98" stroke="#E4E4E7" stroke-width="1.5" stroke-dasharray="4 4" />
-              <line x1="24" y1="160" x2="316" y2="160" stroke="#E4E4E7" stroke-width="1.5" stroke-dasharray="4 4" />
-              <line x1="24" y1="222" x2="316" y2="222" stroke="#09090B" stroke-width="2" />
-              <!-- Capacity step -->
-              <path d="M 36 168 L 136 168 L 144 114 L 304 114" fill="none" stroke="#52525B" stroke-width="3.5" stroke-dasharray="7 5" />
-              <!-- Induced traffic surge -->
-              <path d="M 36 174 C 110 170, 168 134, 304 78" fill="none" stroke="#EF4444" stroke-width="6" stroke-linecap="round" />
-              <circle cx="304" cy="78" r="10" fill="#A3E635" stroke="#09090B" stroke-width="3.5" />
-              <text x="316" y="258" text-anchor="end" class="s-num" font-size="16" fill="#09090B">Penuh lagi dalam 3–5 Thn</text>
-            </g>
-
-            <text x="64" y="490" class="s-bd" font-size="19" fill="#52525B">Jalan baru memancing pengemudi baru hingga titik jenuh kembali tercapai.</text>
-          </svg>
-        </div>
-        <div class="study-foot">
-          <div class="study-name">Studi B · Kota &amp; Infrastruktur (Grafik &amp; Data)</div>
-          <div class="study-tag">data-breakdown · #FFFFFF Card</div>
-        </div>
-      </article>
-
-      <!-- STUDY C: Ekonomi Olahraga — dark-flip-contrast -->
-      <article class="study-card">
-        <div class="study-frame">
-          <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-            <rect width="960" height="540" fill="#09090B" />
-            <text x="480" y="88" text-anchor="middle" class="s-hd" font-size="36" fill="#FFFFFF" letter-spacing="-0.8">Mengapa Klub Bayar Mahal Usia 19 Tahun?</text>
-
-            <!-- Left Dark Muted Card -->
-            <rect x="64" y="128" width="392" height="278" rx="18" fill="#18181B" stroke="#27272A" stroke-width="2" />
-            <text x="100" y="182" class="s-bd" font-size="22" fill="#A1A1AA">Bintang Jadi (27 Thn)</text>
-            <text x="100" y="294" class="s-num" font-size="82" fill="#EF4444">€65 Jt</text>
-            <text x="100" y="362" class="s-bd" font-size="18" fill="#A1A1AA">Sisa masa puncak tinggal 3 musim</text>
-
-            <!-- Right Electric Lime Punch Card -->
-            <rect x="504" y="128" width="392" height="278" rx="18" fill="#A3E635" />
-            <text x="540" y="182" class="s-hd" font-size="22" fill="#09090B">Talenta Muda (19 Thn)</text>
-            <text x="540" y="294" class="s-num" font-size="82" fill="#09090B">€120 Jt</text>
-            <text x="540" y="362" class="s-bd" font-size="18" fill="#18181B">Kontrol kontrak 7+ tahun + nilai jual</text>
-
-            <!-- Horizon Meter -->
-            <rect x="64" y="444" width="832" height="24" rx="12" fill="#27272A" />
-            <rect x="64" y="444" width="248" height="24" rx="12" fill="#EF4444" />
-            <rect x="322" y="444" width="474" height="24" rx="12" fill="#A3E635" />
-            <text x="480" y="506" text-anchor="middle" class="s-num" font-size="17" fill="#D4D4D8">HARGA HARI INI = KONTROL KARIER 7 TAHUN KE DEPAN</text>
-          </svg>
-        </div>
-        <div class="study-foot">
-          <div class="study-name">Studi C · Ekonomi Olahraga (Dark-Flip Kontras)</div>
-          <div class="study-tag">dark-flip-contrast · #09090B</div>
-        </div>
-      </article>
-
-      <!-- STUDY D: Ekonomi Platform — bw-cutout-synthesis + system-mechanism -->
-      <article class="study-card">
-        <div class="study-frame">
-          <svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="ht" width="8" height="8" patternUnits="userSpaceOnUse">
-                <circle cx="4" cy="4" r="1.4" fill="#09090B" fill-opacity="0.18" />
-              </pattern>
-              <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#09090B" />
-              </marker>
-            </defs>
-            <rect width="960" height="540" fill="#F7F7F8" />
-
-            <!-- Left: B&W Editorial Photo Cutout Proxy with Lime Backing -->
-            <g transform="translate(56, 74)">
-              <rect x="16" y="16" width="316" height="378" rx="18" fill="#A3E635" />
-              <rect width="316" height="378" rx="18" fill="#18181B" stroke="#09090B" stroke-width="4" />
-              <rect x="14" y="14" width="288" height="292" rx="10" fill="#27272A" />
-              <rect x="14" y="14" width="288" height="292" rx="10" fill="url(#ht)" />
-              <!-- Stylized Monochrome Smartphone / Courier Subject Silhouette -->
-              <rect x="86" y="44" width="144" height="240" rx="22" fill="#D4D4D8" stroke="#09090B" stroke-width="4" />
-              <rect x="102" y="68" width="112" height="170" rx="10" fill="#3F3F46" />
-              <rect x="116" y="96" width="84" height="32" rx="6" fill="#EF4444" />
-              <text x="158" y="118" text-anchor="middle" class="s-num" font-size="16" fill="#FFFFFF">-70% OFF</text>
-              <rect x="116" y="144" width="84" height="14" rx="4" fill="#A1A1AA" />
-              <rect x="116" y="168" width="60" height="14" rx="4" fill="#71717A" />
-              <circle cx="158" cy="258" r="9" fill="#09090B" />
-              <text x="24" y="346" class="s-bd" font-size="16" fill="#E4E4E7">Foto / Klip B&amp;W + Aksen Limau</text>
-            </g>
-
-            <!-- Right: Mini Causal Chain + 1-Formula Synthesis -->
-            <g transform="translate(426, 74)">
-              <text x="0" y="36" class="s-hd" font-size="34" fill="#09090B" letter-spacing="-0.8">Jebakan Subsidi Platform</text>
-
-              <!-- 2 Compact Mechanism Nodes -->
-              <rect x="0" y="66" width="222" height="86" rx="14" fill="#09090B" />
-              <text x="18" y="98" class="s-num" font-size="16" fill="#A3E635">01</text>
-              <text x="18" y="128" class="s-hd" font-size="18" fill="#FFFFFF">Bakar Uang Promo</text>
-
-              <line x1="228" y1="109" x2="254" y2="109" stroke="#09090B" stroke-width="4" marker-end="url(#arB)" />
-
-              <rect x="262" y="66" width="222" height="86" rx="14" fill="#EF4444" />
-              <text x="280" y="98" class="s-num" font-size="16" fill="#FFFFFF">02</text>
-              <text x="280" y="128" class="s-hd" font-size="18" fill="#FFFFFF">Pesaing Membalas</text>
-
-              <!-- 1-Formula Closing Card -->
-              <rect x="0" y="192" width="484" height="64" rx="12" fill="#FFFFFF" stroke="#09090B" stroke-width="2.5" />
-              <text x="24" y="232" class="s-num" font-size="22" fill="#09090B">Subsidi Awal − Loyalitas Semu</text>
-
-              <rect x="0" y="276" width="484" height="76" rx="12" fill="#A3E635" />
-              <text x="24" y="324" class="s-hd" font-size="28" fill="#09090B">= Perang Harga Permanen</text>
-
-              <text x="0" y="394" class="s-num-m" font-size="19" fill="#52525B">@bedahsistem</text>
-            </g>
-          </svg>
-        </div>
-        <div class="study-foot">
-          <div class="study-name">Studi D · Fenomena Platform (Foto B&amp;W + Rumus)</div>
-          <div class="study-tag">bw-cutout-synthesis · system-mechanism</div>
-        </div>
-      </article>
-
-    </section>
-
-    <!-- 4. MOTION VOCABULARY (3 POSES) + YOUTUBE THUMBNAIL STUDY -->
-    <section class="bottom-grid">
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Kosakata Gerak Khas: Split-Shutter Bumper (100% Orisinal)</div>
-          <div class="panel-meta">1.4 s · Pengganti Bumper Merah Tunggal Referensi</div>
-        </div>
-        <div class="poses-row">
-          <div class="pose-box">
-            <div class="pose-frame">
-              <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
-                <rect width="480" height="270" fill="#F7F7F8" />
-                <rect x="0" y="0" width="480" height="92" fill="#A3E635" />
-                <rect x="0" y="178" width="480" height="92" fill="#A3E635" />
-                <line x1="0" y1="92" x2="480" y2="92" stroke="#09090B" stroke-width="3" />
-                <line x1="0" y1="178" x2="480" y2="178" stroke="#09090B" stroke-width="3" />
-              </svg>
-            </div>
-            <div class="pose-cap">01 · Shutter Limau Menutup (0.3 s)</div>
-          </div>
-          <div class="pose-box">
-            <div class="pose-frame">
-              <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
-                <rect width="480" height="270" fill="#A3E635" />
-                <rect x="0" y="88" width="480" height="94" fill="#09090B" />
-                <text x="240" y="144" text-anchor="middle" class="s-hd" font-size="30" fill="#FFFFFF" letter-spacing="-0.8">HUKUM HOTELLING</text>
-                <rect x="130" y="160" width="220" height="5" rx="2.5" fill="#A3E635" />
-              </svg>
-            </div>
-            <div class="pose-cap">02 · Kunci Pita Hitam + Sting (0.8 s)</div>
-          </div>
-          <div class="pose-box">
-            <div class="pose-frame">
-              <svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg">
-                <rect width="480" height="270" fill="#F7F7F8" />
-                <rect x="0" y="0" width="480" height="36" fill="#A3E635" />
-                <rect x="0" y="234" width="480" height="36" fill="#A3E635" />
-                <rect x="86" y="96" width="124" height="78" rx="10" fill="#09090B" />
-                <rect x="270" y="96" width="124" height="78" rx="10" fill="#EF4444" />
-                <line x1="210" y1="135" x2="270" y2="135" stroke="#09090B" stroke-width="4" />
-              </svg>
-            </div>
-            <div class="pose-cap">03 · Membuka ke Babak Baru (0.3 s)</div>
-          </div>
+        <div class="pose-item">
+          <div class="pose-frame"><canvas id="trans-3" width="640" height="360"></canvas></div>
+          <div class="pose-cap">03 · Studio Light-Down ke Obsidian (V2B → Dark)</div>
         </div>
       </div>
-
-      <div class="panel">
-        <div class="panel-head">
-          <div class="panel-title">Thumbnail YouTube</div>
-          <div class="panel-meta">16:9 · Feed Terang &amp; Gelap</div>
-        </div>
-        <div class="pose-frame">
-          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-            <rect width="640" height="360" fill="#09090B" />
-            <polygon points="362,0 640,0 640,360 288,360" fill="#A3E635" />
-            <g transform="translate(388, 86)">
-              <rect x="0" y="34" width="96" height="142" rx="10" fill="#09090B" />
-              <rect x="16" y="64" width="64" height="32" rx="4" fill="#FFFFFF" />
-              <text x="48" y="88" text-anchor="middle" class="s-hd" font-size="22" fill="#09090B">A</text>
-              <rect x="114" y="34" width="96" height="142" rx="10" fill="#FFFFFF" stroke="#09090B" stroke-width="5" />
-              <rect x="130" y="64" width="64" height="32" rx="4" fill="#EF4444" />
-              <text x="162" y="88" text-anchor="middle" class="s-hd" font-size="22" fill="#FFFFFF">B</text>
-              <rect x="22" y="196" width="166" height="36" rx="18" fill="#09090B" />
-              <text x="105" y="220" text-anchor="middle" class="s-num" font-size="18" fill="#A3E635">4.4x HEMAT</text>
-            </g>
-            <text x="38" y="118" class="s-hd" font-size="44" fill="#FFFFFF" letter-spacing="-1">JEBAKAN</text>
-            <text x="38" y="174" class="s-hd" font-size="44" fill="#A3E635" letter-spacing="-1">LOKASI</text>
-            <text x="38" y="230" class="s-hd" font-size="44" fill="#FFFFFF" letter-spacing="-1">SEBELAH</text>
-            <rect x="556" y="318" width="68" height="28" rx="6" fill="#09090B" fill-opacity="0.88" />
-            <text x="590" y="337" text-anchor="middle" class="s-num" font-size="14" fill="#FFFFFF">14:20</text>
-          </svg>
-        </div>
+      <div class="audio-pill-row">
+        <div class="audio-pill"><strong>Mood 1 · Investigative Pulse</strong>96–106 BPM · sub-bass + Rhodes minor gelap untuk Hook &amp; Sinema B&amp;W + SFX shutter.</div>
+        <div class="audio-pill"><strong>Mood 2 · Tactile Evidence</strong>116–124 BPM · pizzicato/marimba kering + perkusi ringan untuk Meja Redaksi + SFX kertas/spidol.</div>
+        <div class="audio-pill"><strong>Cold Silence + Mood 3</strong>Hening total 1.5–2.5 dtk sebelum plot twist → pad spasial &amp; resolusi hangat di Diorama 3D/Outro.</div>
       </div>
-    </section>
+    </div>
 
-  </main>
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Thumbnail YouTube (T1)</h2>
+        <span class="panel-sub">16:9 · Sinema Paradoks</span>
+      </div>
+      <div class="thumb-frame"><canvas id="thumb-study" width="1280" height="720"></canvas></div>
+      <p class="thumb-note">Foto B&amp;W <em>full-bleed</em>, <strong>1–2 kata curiosity gap</strong> di langit gelap, <em>redaction strip</em> limau/koral, oval merah ke titik paradoks + panah limau; kanan-bawah bersih dari badge durasi.</p>
+    </div>
+  </section>
+</div>
+
+<script src="./assets/bedah-sistem-v2-kit.js"></script>
+<script>
+(() => {
+  const K = window.BedahSistemV2;
+
+  function renderAllStudies() {
+    // --- STUDY A: Full-Bleed B&W Dusk Storefronts + Depth-Masked "SEBELAHAN" ---
+    {
+      const c = document.getElementById('study-a');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.drawArchivalStreetStorefronts(ctx, w, h, {
+        depthWord: 'SEBELAHAN',
+        wordAlpha: 1,
+        wordSlide: 1,
+        converge: 0.96
+      });
+      K.drawFilmGrain(ctx, w, h, 1.2, 0.72);
+    }
+
+    // --- STUDY B: Tactile Editorial Desk + Taped B&W Highway Jam + Millimeter Ink Curve ---
+    {
+      const c = document.getElementById('study-b');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.drawCuttingMat(ctx, 0, 0, w, h, 64);
+
+      // Left taped archival highway traffic print
+      K.drawTapedPhotoPrint(ctx, w * 0.285, h * 0.505, w * 0.43, h * 0.65, -0.036, (g, iw, ih) => {
+        K.drawArchivalHighwayTraffic(g, iw, ih);
+      }, 1.0);
+
+      // Right overlapping millimeter-grid ink sheet
+      const sx = w * 0.72, sy = h * 0.505, sw = w * 0.45, sh = h * 0.68;
+      K.drawMillimeterSheet(ctx, sx, sy, sw, sh, 0.02);
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(0.02);
+      // Dashed coral capacity cap
+      ctx.strokeStyle = K.PALETTE.accentCoral;
+      ctx.lineWidth = 5;
+      ctx.setLineDash([12, 9]);
+      ctx.beginPath();
+      ctx.moveTo(-sw * 0.39, sh * 0.08);
+      ctx.lineTo(sw * 0.38, -sh * 0.02);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Self-drawn black/lime induced demand curve shooting past capacity
+      const pts = [];
+      for (let i = 0; i <= 32; i++) {
+        const u = i / 32;
+        pts.push([K.lerp(-sw * 0.39, sw * 0.36, u), sh * 0.20 - Math.pow(u, 1.85) * (sh * 0.52)]);
+      }
+      K.drawInkCurve(ctx, pts, 1.0);
+
+      // Wet highlighter & single focal figure (+41%) + hand-drawn red marker circle
+      K.drawWetHighlighter(ctx, -sw * 0.40, -sh * 0.41, sw * 0.52, sh * 0.20, 1.0);
+      ctx.fillStyle = K.PALETTE.inkDark;
+      ctx.font = '800 66px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('+41%', -sw * 0.36, -sh * 0.31);
+
+      ctx.fillStyle = K.PALETTE.inkMuted;
+      ctx.font = '700 26px "Space Grotesk", sans-serif';
+      ctx.fillText('WAKTU TEMPUH', -sw * 0.36, sh * 0.38);
+      K.drawRedMarkerLoop(ctx, -sw * 0.14, sh * 0.375, sw * 0.26, sh * 0.08, 1.0, 5.5);
+      ctx.restore();
+
+      K.drawPaperGrain(ctx, w, h, 0.85);
+    }
+
+    // --- STUDY C: Architectural 3D Diorama (Whale Plaza 3D from live kit!) ---
+    {
+      const c = document.getElementById('study-c');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.renderWhalePlaza3D(ctx, w, h, 2.25, 0.0);
+      // Single opposing red ceiling callout
+      ctx.save();
+      ctx.fillStyle = K.PALETTE.accentCoral;
+      ctx.font = '700 27px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('BATAS Rp1 JT', w * 0.725, h * 0.50);
+      ctx.restore();
+      K.drawPaperGrain(ctx, w, h, 0.35);
+    }
+
+    // --- STUDY D: Obsidian Dark-Flip Spotlight (Hotelling 3D Light-Down + Synthesis Formula) ---
+    {
+      const c = document.getElementById('study-d');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.renderHotellingStreet3D(ctx, w, h, 2.7, 1.0, { slideProgress: 1.0 });
+
+      const sx = w * 0.545;
+      ctx.fillStyle = K.PALETTE.accentLime;
+      ctx.fillRect(sx - 24, h * 0.31, 6, h * 0.36);
+
+      ctx.fillStyle = K.PALETTE.accentLime;
+      ctx.font = '800 108px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('50%+', sx, h * 0.41);
+
+      K.drawTiltedStamp(ctx, sx + 225, h * 0.60, 'TRAFIK − BIAYA RISET', '#F7F7F8', '#09090B', -0.018, 1.0, 27);
+      K.drawPaperGrain(ctx, w, h, 0.55);
+    }
+
+    // --- TRANSITION POSE 1: Photo-to-Desk Pull-Back Match-Cut ---
+    {
+      const c = document.getElementById('trans-1');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.drawCuttingMat(ctx, 0, 0, w, h, 36);
+      K.drawTornDossier(ctx, w * 0.76, h * 0.51, w * 0.38, h * 0.64, 0.024, 9);
+      ctx.save();
+      ctx.translate(w * 0.76, h * 0.51);
+      ctx.rotate(0.024);
+      K.drawWetHighlighter(ctx, -w * 0.13, -h * 0.15, w * 0.27, h * 0.16, 0.92);
+      ctx.fillStyle = '#09090B';
+      ctx.font = '800 31px "Space Grotesk", sans-serif';
+      ctx.fillText('< 15M', -w * 0.115, -h * 0.03);
+      ctx.restore();
+
+      // Mid-pullback cinema photo landing cleanly beside the clipping
+      K.drawTapedPhotoPrint(ctx, w * 0.30, h * 0.50, w * 0.52, h * 0.66, -0.035, (g, iw, ih) => {
+        K.drawArchivalStreetStorefronts(g, iw, ih, { depthWord: 'SEBELAHAN', wordAlpha: 0.45, converge: 0.92 });
+      }, 0.72);
+      K.drawPaperGrain(ctx, w, h, 0.75);
+    }
+
+    // --- TRANSITION POSE 2: Live Cross-Scene Split-Shutter Bumper ---
+    {
+      const c = document.getElementById('trans-2');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.renderHotellingStreet3D(ctx, w, h, 0.6, 0.0, { slideProgress: 0.2 });
+      K.drawSplitShutter(ctx, w, h, 0.45, 'HUKUM HOTELLING');
+    }
+
+    // --- TRANSITION POSE 3: Studio Light-Down Mid-Crossfade ---
+    {
+      const c = document.getElementById('trans-3');
+      const ctx = c.getContext('2d');
+      const w = c.width, h = c.height;
+      K.renderHotellingStreet3D(ctx, w, h, 2.3, 0.62, { slideProgress: 1.0 });
+      K.drawPaperGrain(ctx, w, h, 0.45);
+    }
+
+    // --- YOUTUBE 16:9 THUMBNAIL STUDY (Approved T1: Sinema Paradoks Full-Bleed) ---
+    {
+      const c = document.getElementById('thumb-study');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+
+      const drawT1Overlay = (photo) => {
+        ctx.clearRect(0, 0, W, H);
+        if (photo) {
+          const ir = photo.width / photo.height, r = W / H;
+          let sx = 0, sy = 0, sw = photo.width, sh = photo.height;
+          if (ir > r) { sw = photo.height * r; sx = (photo.width - sw) * 0.5; }
+          else { sh = photo.width / r; sy = (photo.height - sh) * 0.48; }
+          ctx.drawImage(photo, sx, sy, sw, sh, 0, 0, W, H);
+        } else {
+          K.drawArchivalStreetStorefronts(ctx, W, H, { converge: 0.98 });
+        }
+
+        const topV = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+        topV.addColorStop(0, 'rgba(9, 9, 11, 0.90)');
+        topV.addColorStop(0.58, 'rgba(9, 9, 11, 0.52)');
+        topV.addColorStop(1, 'rgba(9, 9, 11, 0)');
+        ctx.fillStyle = topV;
+        ctx.fillRect(0, 0, W, H * 0.5);
+
+        const botV = ctx.createLinearGradient(0, H * 0.68, 0, H);
+        botV.addColorStop(0, 'rgba(9, 9, 11, 0)');
+        botV.addColorStop(1, 'rgba(9, 9, 11, 0.78)');
+        ctx.fillStyle = botV;
+        ctx.fillRect(0, H * 0.68, W, H * 0.32);
+
+        // Color-coded investigative redaction strips over store signage
+        ctx.save();
+        ctx.translate(362, 214); ctx.rotate(-0.008);
+        ctx.shadowColor = 'rgba(163, 230, 53, 0.45)'; ctx.shadowBlur = 24;
+        ctx.fillStyle = '#A3E635';
+        K.roundRect(ctx, -236, -34, 472, 66, 6); ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#09090B';
+        ctx.font = '800 36px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('GERAI A', 0, 2);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(894, 218); ctx.rotate(0.01);
+        ctx.shadowColor = 'rgba(239, 68, 68, 0.45)'; ctx.shadowBlur = 24;
+        ctx.fillStyle = '#EF4444';
+        K.roundRect(ctx, -182, -32, 364, 62, 6); ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 34px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('GERAI B', 0, 2);
+        ctx.restore();
+
+        // Giant 1-word curiosity-gap headline
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 132px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('SENGAJA!', W * 0.5, 96);
+        ctx.restore();
+
+        // Crimson paradox glow + hand-drawn red marker oval on narrow alley gap
+        const gapGlow = ctx.createRadialGradient(644, 370, 8, 644, 370, 90);
+        gapGlow.addColorStop(0, 'rgba(239, 68, 68, 0.65)');
+        gapGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        ctx.fillStyle = gapGlow;
+        ctx.fillRect(540, 250, 210, 240);
+        K.drawRedMarkerLoop(ctx, 644, 372, 44, 128, 1.0, 10);
+
+        // Curved lime arrow + angled bottom-left proof pill (bottom-right duration zone 100% clear)
+        ctx.save();
+        ctx.strokeStyle = '#A3E635'; ctx.fillStyle = '#A3E635';
+        ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.moveTo(415, 588); ctx.quadraticCurveTo(535, 570, 616, 488); ctx.stroke();
+        const ang = Math.atan2(488 - 570, 616 - 535), hl = 37;
+        ctx.beginPath();
+        ctx.moveTo(616, 488);
+        ctx.lineTo(616 - hl * Math.cos(ang - 0.48), 488 - hl * Math.sin(ang - 0.48));
+        ctx.lineTo(616 - hl * Math.cos(ang + 0.48), 488 - hl * Math.sin(ang + 0.48));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        K.drawTiltedStamp(ctx, 248, 594, '< 15 METER', '#A3E635', '#09090B', -0.025, 1.0, 52);
+        K.drawFilmGrain(ctx, W, H, 1.2, 0.55);
+      };
+
+      const t1Img = new Image();
+      t1Img.onload = () => drawT1Overlay(t1Img);
+      t1Img.onerror = () => drawT1Overlay(null);
+      t1Img.src = './assets/thumb-t1-street-study.jpg';
+    }
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderAllStudies);
+  } else {
+    renderAllStudies();
+  }
+})();
+</script>
 </body>
 </html>

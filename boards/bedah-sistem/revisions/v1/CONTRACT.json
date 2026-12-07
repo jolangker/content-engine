@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "board": "bedah-sistem",
+  "revision": "editorial v1 / visual v1",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 600,
+    "max": 1080
+  },
+  "scene_count": {
+    "min": 90,
+    "max": 185
+  },
+  "narration": {
+    "words": {
+      "min": 1500,
+      "max": 2700
+    },
+    "max_words_per_scene": 32
+  },
+  "hook": {
+    "first_sentence_max_seconds": 6.0,
+    "first_motion_max_seconds": 0.8,
+    "turn": {
+      "markers": [
+        "tapi",
+        "padahal",
+        "kenapa",
+        "masalahnya",
+        "anehnya",
+        "justru"
+      ],
+      "max_seconds": 38.0
+    }
+  },
+  "motion": {
+    "max_static_seconds": 4.5,
+    "min_active_area": 0.015,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
+  "storyboard": {
+    "max_same_shot_run": 4
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.0,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
+  },
+  "voice": {
+    "lang": "id",
+    "address_mode": "auto",
+    "banned_phrases": [
+      "halo guys",
+      "balik lagi di channel",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa subscribe",
+      "aktifkan lonceng",
+      "game-changer",
+      "mind-blowing",
+      "wajib tahu"
+    ],
+    "wont_claim": [
+      "pasti kaya",
+      "dijamin sukses",
+      "rahasia terlarang"
+    ],
+    "signature_phrases": [
+      "Kita mundur sebentar",
+      "Akibatnya",
+      "Masalahnya",
+      "Padahal"
+    ]
+  },
+  "packaging": {
+    "shared": false,
+    "platforms": [
+      "youtube_long"
+    ],
+    "require_chapters": true,
+    "max_title_chars": 100,
+    "max_cover_words": 4
+  },
+  "judged": [
+    {
+      "id": "concrete-paradox-hook",
+      "rule": "Act 1 opens immediately on a populated visual anomaly without channel intros, lands its first spoken sentence within 6.0 s, pivots on a concrete paradox within 38.0 s, and poses one sharp central 'Kenapa/Bagaimana' thesis question.",
+      "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
+    },
+    {
+      "id": "original-split-shutter-bumper",
+      "rule": "Act 1-to-2 and major chapter transitions use Bedah Sistem's original dual #A3E635 lime split-shutter over a #09090B title band with an audio drop/sting and fresh BGM bed — never copying Big A Story's coral-red single-logo bumper.",
+      "source": "frame.md#six-reusable-stage-modes"
+    },
+    {
+      "id": "zero-tiny-header-chrome",
+      "rule": "No miniature uppercase corner kickers, numbered slide counters (e.g. '01 // ...'), fake timecodes, or persistent channel watermarks appear inside video frames; every frame opens cleanly with its real headline, metric, or visual subject.",
+      "source": "frame.md#visual-thesis--anti-plagiarism-identity"
+    },
+    {
+      "id": "seventy-twenty-ten-palette-balance",
+      "rule": "Long-form episodes sustain comfortable viewing with roughly 70% soft-paper light canvas (#F7F7F8 / #FFFFFF cards), 20% pitch-black dark-flip contrast scenes (#09090B), and 10% electric-lime (#A3E635, max one hero focus per screen) opposed semantically by coral red (#EF4444).",
+      "source": "frame.md#visual-thesis--anti-plagiarism-identity"
+    },
+    {
+      "id": "sora-space-grotesk-clean-master",
+      "rule": "All on-screen display and body copy uses Sora (800/600/500) while numbers, stats, percentages, and diagram indices use Space Grotesk (700/500, tabular numerals), with zero burned-in spoken captions on the 1920x1080 visual master.",
+      "source": "frame.md#typography-hierarchy-and-anti-clutter-rules"
+    },
+    {
+      "id": "therefore-but-pillar-escalation",
+      "rule": "Acts 2-4 anchor a clear baseline before unfolding 3-5 escalating structural pillars linked by causal 'therefore/but' hinges, pairing hard verified data artifacts with real-world case studies rather than a flat listicle.",
+      "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
+    },
+    {
+      "id": "bw-cutout-real-subject-integration",
+      "rule": "Real-world photography, archival clips, and subjects are integrated cleanly as high-contrast B&W frames/cutouts accented with #A3E635 lime or #EF4444 coral geometry rather than ungraded rainbow stock clutter.",
+      "source": "frame.md#six-reusable-stage-modes"
+    },
+    {
+      "id": "circular-formula-synthesis-outro",
+      "rule": "Act 5 loops back explicitly to the opening paradox, distills the mechanism into one memorable conceptual formula on screen, and ends with one genuine open discussion prompt without hard-sell subscribe begging.",
+      "source": "EDITORIAL.md#five-act-systemic-paradox-spine"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#visual-thesis--anti-plagiarism-identity (references/ANALYSIS.md: 5/5 clips 1920x1080 @ 30fps)",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 675.9s-958.2s across V1-V5; 600s-1080s window)",
+    "scene_count": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 119-166 segments at 5.68s-5.87s avg cadence)",
+    "narration.words": "EDITORIAL.md#duration-and-pace (references/ANALYSIS.md: 1,752-2,367 spoken Indonesian words at 2.27-2.63 wps)",
+    "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#five-act-systemic-paradox-spine (references/ANALYSIS.md: 3.9s-9.5s; tightened to <= 6.0s)",
+    "hook.first_motion_max_seconds": "frame.md#motion-and-camera-grammar (references/ANALYSIS.md: 0.2s-0.8s, median 0.2s)",
+    "hook.turn": "EDITORIAL.md#five-act-systemic-paradox-spine (references/ANALYSIS.md: paradox turns at 8.8s-36.9s)",
+    "motion.max_static_seconds": "frame.md#motion-and-camera-grammar (tightened below reference 7.8s-11.0s holds to <= 4.5s)",
+    "motion.min_active_area": "frame.md#motion-and-camera-grammar (references/ANALYSIS.md: 0.217-0.357 active area)",
+    "storyboard.max_same_shot_run": "frame.md#six-reusable-stage-modes",
+    "captions.region": "frame.md#visual-thesis--anti-plagiarism-identity (references/ANALYSIS.md: 5/5 clips zero burned-in captions)",
+    "audio": "frame.md#audio-and-sound-design (normalized from reference -15.5 to -8.2 LUFS to safe YouTube -15.0 to -13.0 LUFS, <= -0.5 dBTP)",
+    "voice": "EDITORIAL.md#five-act-systemic-paradox-spine and EDITORIAL.md#voice-indonesian-register-and-epistemic-rigor",
+    "packaging": "EDITORIAL.md#purpose-niche-and-audience-experience and ACCOUNTS.json"
+  }
+}
