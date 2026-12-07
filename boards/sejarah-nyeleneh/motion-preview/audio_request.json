@@ -1,17 +1,17 @@
 {
-  "provider": "elevenlabs",
+  "provider": "fish_audio",
   "board": "sejarah-nyeleneh",
   "lang": "id",
-  "voice": "CwhRBWXzGAHq8TQ4Fs17",
+  "voice": "f74eaa8696fe42d8aa6fabdfe4f1a9fd",
   "voice_resolution": {
     "source": "project_env",
-    "key": "ELEVENLABS_VOICE_ID"
+    "key": "FISH_AUDIO_VOICE_ID"
   },
-  "tts_model": "eleven_v4",
+  "tts_model": "s3-pro-free",
   "lines": [
     {
       "id": "narration",
-      "text": "[amused] Tahun 1325, dua kota Italia perang ribuan pasukan — cuma gara-gara satu ember kayu. [energetic] Bologna kerahkan tiga puluh ribu prajurit buat merebutnya, tapi barisan raksasa itu malah macet di bukit sempit. [deadpan] Sore harinya, pasukan besar itu mundur dengan harga diri hancur. [amused] Sampai sekarang, ember itu masih dipajang di balai kota Modena."
+      "text": "[amused] Di Antah Barata, istana meresmikan gapura emas termegah — tepat di atas jalan berlubang. [energetic] Baru saja pita digunting, ornamen gerbangnya langsung jatuh menghantam mahkota raja. [deadpan] Solusi cepatnya? Patih menghantamkan stempel... lalu lahirlah tiga menara berkas panitia baru. [amused] Untungnya semua itu cuma kisah Kerajaan Antah Barata — mustahil ada di dunia nyata."
     }
   ]
 }

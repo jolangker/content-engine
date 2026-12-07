@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "sejarah-nyeleneh",
-  "revision": "editorial v1 / visual v1",
+  "revision": "editorial v2 / visual v2",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -61,16 +61,21 @@
       "jangan lupa like",
       "jangan lupa komen",
       "jangan lupa subscribe",
-      "jangan lupa follow"
+      "jangan lupa follow",
+      "fakta sejarah nyata",
+      "kisah nyata 100 persen"
     ],
     "wont_claim": [
-      "fakta 100 persen pasti",
-      "terbukti mutlak"
+      "fakta sejarah asli",
+      "terjadi di dunia nyata",
+      "nama pejabat asli"
     ],
     "signature_phrases": [
+      "Di Antah Barata",
       "ujung-ujungnya",
       "cuma gara-gara",
-      "menurut catatan"
+      "menurut arsip istana",
+      "untungnya itu cuma"
     ]
   },
   "packaging": {
@@ -87,9 +92,14 @@
   },
   "judged": [
     {
-      "id": "cold-open-absurdity-hook",
-      "rule": "The video opens directly on kinetic action at frame 0 and lands an absurd historical premise plus deadpan reversal in the first sentence (<= 5.5 s) with zero greetings, meta-announcements, or title cards.",
+      "id": "cold-open-antah-barata-hook",
+      "rule": "The video opens directly on kinetic action at frame 0, explicitly anchors the fictional Antah Barata universe in sentence 1 (<= 5.5 s), and lands an ironic governance reversal with zero greetings, meta-intros, or title cards.",
       "source": "EDITORIAL.md#hook-craft"
+    },
+    {
+      "id": "systemic-allegory-no-defamation",
+      "rule": "The satire targets systemic governance patterns, bureaucracy, budgets, or selective enforcement strictly through fictional Antah Barata institutions and layered decoding clues—never naming real living officials, political parties, or real Indonesian agencies, and never mocking tragedy victims.",
+      "source": "EDITORIAL.md#satire-boundaries-and-fictional-integrity"
     },
     {
       "id": "clause-to-action-visual-translation",
@@ -98,60 +108,55 @@
     },
     {
       "id": "rapid-visual-inventory",
-      "rule": "An early escalation beat enumerates concrete forces, leaders, tools, or stakes via rapid 1-to-1 visual cuts (roughly 0.6-1.2 s per item).",
+      "rule": "An early escalation beat enumerates concrete committees, rules, budget items, or stakes via rapid 1-to-1 visual cuts (roughly 0.6-1.2 s per item).",
       "source": "EDITORIAL.md#seven-beat-comedic-spine"
     },
     {
-      "id": "escalating-comedic-failures",
-      "rule": "The story includes at least two escalating serious attempts that fail or backfire for concrete, visibly comical physical reasons.",
+      "id": "escalating-systemic-failures",
+      "rule": "The chronicle includes at least two escalating official fixes or decrees that backfire for concrete, visibly comical physical reasons.",
       "source": "EDITORIAL.md#seven-beat-comedic-spine"
     },
     {
-      "id": "sunset-pivot-and-sight-gag",
-      "rule": "A mid-story tonal pivot uses a smooth cross-dissolve into the board's warm apricot sunset and deep indigo cast-shadow lighting paired with one deadpan visual sight gag.",
+      "id": "sunset-pivot-and-deadpan-sight-gag",
+      "rule": "A mid-story tonal pivot uses a smooth cross-dissolve into the board's warm apricot sunset and deep indigo cast-shadow lighting paired with one deadpan official report or visual sight gag.",
       "source": "EDITORIAL.md#seven-beat-comedic-spine"
     },
     {
       "id": "modern-analogy-and-physical-stat",
-      "rule": "The causal explanation includes one relatable modern everyday cutaway analogy and turns at least one key statistic into falling, lining, or piling physical objects with synced SFX.",
+      "rule": "The systemic explanation includes one relatable modern everyday cutaway analogy and turns at least one satirical ratio or statistic into falling, lining, or piling physical 3D objects with synced SFX.",
       "source": "EDITORIAL.md#seven-beat-comedic-spine"
     },
     {
-      "id": "clean-cinema-frame",
-      "rule": "Zero spoken captions, titles, corner tags, or HUD chrome are burned into the 1080x1920 video frame; standard eye-level shots keep roughly the top 30% open sky/atmosphere clear for platform UI.",
-      "source": "EDITORIAL.md#endings-and-clean-frame-policy"
+      "id": "rich-nusantara-3d-and-volumetric-characters",
+      "rule": "Scenes use the painted-texture Three.js Nusantara toon diorama stage (plum-black #130016 outlines, THREE.NoToneMapping, tinted cast shadows, deterministic Z-buffer DoF) populated by upgraded volumetric 2D cutout characters (broad-shouldered caricature officials and expressive chibi/storybook citizens — zero stickmen) and InstancedMesh crowds for 8+ figures.",
+      "source": "frame.md#3d-treatment-tier-b-rich-textured-25d-in-3d-nusantara-diorama"
     },
     {
-      "id": "tier-b-25d-in-3d-look",
-      "rule": "Scenes use the Three.js cel-shaded 3D toon stage (plum-black #130016 outlines, THREE.NoToneMapping, violet/indigo cast shadows, deterministic Z-buffer subtle DoF) populated by articulated 2D stick-figure/animal puppets and InstancedMesh crowds when depicting 8 or more figures.",
-      "source": "frame.md#3d-treatment-tier-b-25d-in-3d"
+      "id": "dynamic-motion-snap-camera-and-impact-fx",
+      "rule": "Key comedic turns use continuous anticipation-action-overshoot character motion (not static loops), crisp snappy camera moves (whip-tilt crash-zoom, beat-locked Dutch-tilt, or whip-pan), and synchronized 3D particle + 2D comic impact FX (hitstop flash, radial speed lines, starbursts) with zero burned-in text.",
+      "source": "frame.md#camera-and-movement"
     },
     {
-      "id": "verified-history-deadpan-id",
-      "rule": "All historical dates, figures, and quotes are backed by verified sources in EPISODE.md, qualified honestly where debated, and delivered in natural conversational deadpan Indonesian without mocking tragedy victims.",
-      "source": "EDITORIAL.md#sourcing-and-historical-integrity"
-    },
-    {
-      "id": "ironic-button-no-hard-cta",
-      "rule": "The film closes on the pragmatic resolution and an ironic present-day button shot with symmetrical pull-back and musical cadence resolve, with zero spoken like, follow, or subscribe prompts.",
+      "id": "clean-frame-and-ironic-button",
+      "rule": "Zero spoken captions, titles, [FIKSI] badges, or HUD chrome are burned into the 1080x1920 video frame (top ~30% open sky on standard eye-level shots), and the film closes on an absurd official aftermath plus an ironic present-day button with symmetrical crane pull-back and zero hard CTA.",
       "source": "EDITORIAL.md#endings-and-clean-frame-policy"
     }
   ],
   "sources": {
-    "format": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 9:16 vertical, 30.0 fps; upscaled to 1080x1920 delivery)",
-    "delivery.speed": "EDITORIAL.md#duration-and-pace (1.0x natural pacing)",
-    "duration_seconds": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 70.12 s)",
-    "scene_count": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 37 shots / 14 narrative beats)",
-    "narration.words": "EDITORIAL.md#duration-and-pace (reference 3e6vsu.mp4: 200 written / ~214 spoken words at ~2.85-3.17 wps; accommodates 2.4-3.2 wps voices)",
+    "format": "frame.md#camera-and-movement",
+    "delivery.speed": "EDITORIAL.md#duration-and-pace",
+    "duration_seconds": "EDITORIAL.md#duration-and-pace",
+    "scene_count": "EDITORIAL.md#duration-and-pace",
+    "narration.words": "EDITORIAL.md#duration-and-pace",
     "narration.max_words_per_scene": "EDITORIAL.md#duration-and-pace",
-    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-craft (reference 3e6vsu.mp4: 4.6 s)",
-    "hook.first_motion_max_seconds": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.20 s; pilot motion-preview.mp4: 0.20 s)",
-    "motion.max_static_seconds": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.00 s; pilot motion-preview.mp4: 0.00 s)",
-    "motion.min_active_area": "frame.md#camera-and-movement (reference 3e6vsu.mp4: 0.3429 via clone_measure.py)",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-craft",
+    "hook.first_motion_max_seconds": "frame.md#camera-and-movement",
+    "motion.max_static_seconds": "EDITORIAL.md#duration-and-pace",
+    "motion.min_active_area": "EDITORIAL.md#duration-and-pace",
     "storyboard.max_same_shot_run": "EDITORIAL.md#duration-and-pace",
-    "captions.region": "EDITORIAL.md#endings-and-clean-frame-policy (reference 3e6vsu.mp4: 0% burned-in text)",
-    "audio": "frame.md#audio-direction-paired-with-visual-package (reference 3e6vsu.mp4: -14.22 LUFS / -0.87 dBTP; pilot motion-preview.mp4: -14.43 LUFS / -1.28 dBTP)",
-    "voice": "EDITORIAL.md#hook-craft, EDITORIAL.md#voice-and-spoken-indonesian-craft, and EDITORIAL.md#endings-and-clean-frame-policy",
-    "packaging": "EDITORIAL.md#purpose-and-audience and ACCOUNTS.json"
+    "captions.region": "EDITORIAL.md#endings-and-clean-frame-policy",
+    "audio": "frame.md#audio-direction-paired-with-visual-package",
+    "voice": "EDITORIAL.md#voice-and-spoken-indonesian-craft",
+    "packaging": "EDITORIAL.md#purpose-and-audience"
   }
 }
