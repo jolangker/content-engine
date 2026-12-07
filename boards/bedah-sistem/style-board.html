@@ -497,11 +497,11 @@
 
     <div class="panel">
       <div class="panel-head">
-        <h2 class="panel-title">Thumbnail YouTube</h2>
-        <span class="panel-sub">16:9 · Terang &amp; Gelap</span>
+        <h2 class="panel-title">Thumbnail YouTube (T1)</h2>
+        <span class="panel-sub">16:9 · Sinema Paradoks</span>
       </div>
-      <div class="thumb-frame"><canvas id="thumb-study" width="768" height="432"></canvas></div>
-      <p class="thumb-note">Split diagonal <strong>#09090B / #A3E635</strong>, judul kiri maks <strong>3–4 kata</strong>, bukti foto B&amp;W / miniatur 3D di kanan, zona durasi kanan-bawah bersih.</p>
+      <div class="thumb-frame"><canvas id="thumb-study" width="1280" height="720"></canvas></div>
+      <p class="thumb-note">Foto B&amp;W <em>full-bleed</em>, <strong>1–2 kata curiosity gap</strong> di langit gelap, <em>redaction strip</em> limau/koral, oval merah ke titik paradoks + panah limau; kanan-bawah bersih dari badge durasi.</p>
     </div>
   </section>
 </div>
@@ -658,54 +658,101 @@
       K.drawPaperGrain(ctx, w, h, 0.45);
     }
 
-    // --- YOUTUBE 16:9 THUMBNAIL STUDY ---
+    // --- YOUTUBE 16:9 THUMBNAIL STUDY (Approved T1: Sinema Paradoks Full-Bleed) ---
     {
       const c = document.getElementById('thumb-study');
       const ctx = c.getContext('2d');
-      const w = c.width, h = c.height;
+      const W = c.width, H = c.height;
 
-      ctx.fillStyle = '#09090B';
-      ctx.fillRect(0, 0, w, h);
+      const drawT1Overlay = (photo) => {
+        ctx.clearRect(0, 0, W, H);
+        if (photo) {
+          const ir = photo.width / photo.height, r = W / H;
+          let sx = 0, sy = 0, sw = photo.width, sh = photo.height;
+          if (ir > r) { sw = photo.height * r; sx = (photo.width - sw) * 0.5; }
+          else { sh = photo.width / r; sy = (photo.height - sh) * 0.48; }
+          ctx.drawImage(photo, sx, sy, sw, sh, 0, 0, W, H);
+        } else {
+          K.drawArchivalStreetStorefronts(ctx, W, H, { converge: 0.98 });
+        }
 
-      // Electric-lime diagonal right half
-      ctx.fillStyle = '#A3E635';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.52, 0);
-      ctx.lineTo(w, 0);
-      ctx.lineTo(w, h);
-      ctx.lineTo(w * 0.445, h);
-      ctx.closePath();
-      ctx.fill();
+        const topV = ctx.createLinearGradient(0, 0, 0, H * 0.48);
+        topV.addColorStop(0, 'rgba(9, 9, 11, 0.90)');
+        topV.addColorStop(0.58, 'rgba(9, 9, 11, 0.52)');
+        topV.addColorStop(1, 'rgba(9, 9, 11, 0)');
+        ctx.fillStyle = topV;
+        ctx.fillRect(0, 0, W, H * 0.5);
 
-      // Left stacked 3-word uppercase display
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'middle';
-      ctx.font = '800 52px "Sora", sans-serif';
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText('KENAPA', 34, h * 0.28);
-      ctx.fillStyle = '#A3E635';
-      ctx.fillText('SELALU', 34, h * 0.50);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillText('SEBELAH?', 34, h * 0.72);
+        const botV = ctx.createLinearGradient(0, H * 0.68, 0, H);
+        botV.addColorStop(0, 'rgba(9, 9, 11, 0)');
+        botV.addColorStop(1, 'rgba(9, 9, 11, 0.78)');
+        ctx.fillStyle = botV;
+        ctx.fillRect(0, H * 0.68, W, H * 0.32);
 
-      // Right B&W storefront cutout inside dark editorial frame + 1 proof pill (bottom-right duration zone clear!)
-      const fx = w * 0.535, fy = h * 0.11, fw = w * 0.415, fh = h * 0.54;
-      ctx.save();
-      ctx.shadowColor = 'rgba(9,9,11,0.34)';
-      ctx.shadowBlur = 18;
-      ctx.shadowOffsetY = 8;
-      K.roundRect(ctx, fx - 7, fy - 7, fw + 14, fh + 14, 16);
-      ctx.fillStyle = '#09090B';
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.beginPath();
-      K.roundRect(ctx, fx, fy, fw, fh, 11);
-      ctx.clip();
-      ctx.translate(fx, fy);
-      K.drawArchivalStreetStorefronts(ctx, fw, fh, { converge: 0.98 });
-      ctx.restore();
+        // Color-coded investigative redaction strips over store signage
+        ctx.save();
+        ctx.translate(362, 214); ctx.rotate(-0.008);
+        ctx.shadowColor = 'rgba(163, 230, 53, 0.45)'; ctx.shadowBlur = 24;
+        ctx.fillStyle = '#A3E635';
+        K.roundRect(ctx, -236, -34, 472, 66, 6); ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#09090B';
+        ctx.font = '800 36px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('GERAI A', 0, 2);
+        ctx.restore();
 
-      K.drawTiltedStamp(ctx, w * 0.675, h * 0.79, '4.4x LEBIH HEMAT', '#09090B', '#A3E635', -0.02, 1.0, 22);
+        ctx.save();
+        ctx.translate(894, 218); ctx.rotate(0.01);
+        ctx.shadowColor = 'rgba(239, 68, 68, 0.45)'; ctx.shadowBlur = 24;
+        ctx.fillStyle = '#EF4444';
+        K.roundRect(ctx, -182, -32, 364, 62, 6); ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 34px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('GERAI B', 0, 2);
+        ctx.restore();
+
+        // Giant 1-word curiosity-gap headline
+        ctx.save();
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 8;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 132px "Sora", sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('SENGAJA!', W * 0.5, 96);
+        ctx.restore();
+
+        // Crimson paradox glow + hand-drawn red marker oval on narrow alley gap
+        const gapGlow = ctx.createRadialGradient(644, 370, 8, 644, 370, 90);
+        gapGlow.addColorStop(0, 'rgba(239, 68, 68, 0.65)');
+        gapGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+        ctx.fillStyle = gapGlow;
+        ctx.fillRect(540, 250, 210, 240);
+        K.drawRedMarkerLoop(ctx, 644, 372, 44, 128, 1.0, 10);
+
+        // Curved lime arrow + angled bottom-left proof pill (bottom-right duration zone 100% clear)
+        ctx.save();
+        ctx.strokeStyle = '#A3E635'; ctx.fillStyle = '#A3E635';
+        ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.moveTo(415, 588); ctx.quadraticCurveTo(535, 570, 616, 488); ctx.stroke();
+        const ang = Math.atan2(488 - 570, 616 - 535), hl = 37;
+        ctx.beginPath();
+        ctx.moveTo(616, 488);
+        ctx.lineTo(616 - hl * Math.cos(ang - 0.48), 488 - hl * Math.sin(ang - 0.48));
+        ctx.lineTo(616 - hl * Math.cos(ang + 0.48), 488 - hl * Math.sin(ang + 0.48));
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+
+        K.drawTiltedStamp(ctx, 248, 594, '< 15 METER', '#A3E635', '#09090B', -0.025, 1.0, 52);
+        K.drawFilmGrain(ctx, W, H, 1.2, 0.55);
+      };
+
+      const t1Img = new Image();
+      t1Img.onload = () => drawT1Overlay(t1Img);
+      t1Img.onerror = () => drawT1Overlay(null);
+      t1Img.src = './assets/thumb-t1-street-study.jpg';
     }
   }
 

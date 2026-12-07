@@ -116,16 +116,19 @@ Productions inherit this architectural 3D direction under [Three.js craft](../..
 - **Medium-matched physical foley (`sfx: use`, 19 cues in [assets/sfx/](assets/sfx/)):** Pair the 8 audited CC0 physical foley recordings (`camera-shutter.mp3`, `projector-click.mp3`, `paper-slide.mp3`, `paper-tear.mp3`, `marker-stroke.mp3`, `stamp-thud.mp3`, `mech-lock.mp3`, `wood-settle.mp3`) with the 11 Pixabay/`media-use` transition cues (`whoosh-cinematic.mp3`, `impact-bass-1.mp3`, `ping.mp3`, `chime.mp3`, etc.) — strictly locked to visible actions without ever masking spoken syllables.
 - **Loudness target & attribution:** Integrated `-15.0` to `-13.0 LUFS`, true peak `≤ -0.5 dBTP`. Every episode `CONTENT_PACKAGE.md` must include the Kevin MacLeod CC BY 4.0 attribution block from [assets/sfx/CREDITS.md](assets/sfx/CREDITS.md) for the tracks used.
 
-## YouTube `16:9` thumbnail system
+## YouTube `16:9` thumbnail system (`T1 · Sinema Paradoks Full-Bleed`)
 
-Produce `exports/thumbnail.png` (`1920 × 1080` or `1280 × 720`) preserving the high-CTR B3 diagonal split contrast on Light and Dark YouTube feeds:
-- **Diagonal split stage:** Pitch-black `#09090B` left field cut sharply against `#A3E635` electric lime on the right.
-- **Left headline (`≤ 4 words` stacked max):** Oversized `Sora 800` uppercase (`100–120 px`), alternating `#FFFFFF` setup words with `#A3E635` hero word (or `#EF4444` alert word).
-- **Right visual proof:** One bold high-contrast B&W subject cutout or sunlit 3D miniature hero paired with one `#09090B` or `#EF4444` proof pill, keeping YouTube's bottom-right duration zone (`x > 1680, y > 940`) clear.
+Produce `exports/thumbnail.png` (`1280 × 720` or `1920 × 1080`) using the approved **T1 · Sinema Paradoks Full-Bleed** high-CTR documentary system (replacing v1's flat diagonal split template):
+
+- **Full-bleed real-world monochrome stage:** Fill 100% of the `16:9` frame with one unmistakable, moody high-contrast B&W photograph or cinematic 3D still of the real-world phenomenon (subtle documentary film grain, darkened upper-third gradient `rgba(9,9,11,0.90 → 0)` for effortless headline contrast, zero boxed borders or Canva splits).
+- **1–2 word curiosity-gap headline (`Sora 800` uppercase):** Place a massive `120–145 px` pure `#FFFFFF` (or `#A3E635`) punch word across the upper sky (`SENGAJA!`, `JEBAKAN!`, `CUMA 2%`) that **complements** rather than repeats the YouTube title.
+- **Investigative redaction / duality strips (when subjects carry logos or rival pairs):** Mask third-party signage cleanly with solid `#A3E635` (electric lime, `#09090B` text) vs `#EF4444` (merah koral, `#FFFFFF` text) editorial tape strips (`GERAI A` vs `GERAI B`) to sharpen duality without trademark clutter.
+- **Single paradox focal lock:** Circle or highlight **one exact physical contradiction** in the photo using a hand-drawn `#EF4444` coral marker loop + subtle crimson glow, connected by one curved `#A3E635` arrow to a tilted `#A3E635` proof pill (`< 15 METER`, `Rp0 → $113M`) on the bottom-left — keeping YouTube's bottom-right duration zone (`x > 84%, y > 84%`) 100% unobstructed.
 
 ## Reusable v2 kit & assets
 
 - [assets/bedah-sistem-v2-kit.js](assets/bedah-sistem-v2-kit.js) — deterministic reusable Canvas 2D + 3D perspective studio toolkit (procedural paper/film grain, cutting-mat desk, torn dossier & wet highlighter brush, hand-drawn red marker, millimeter ink chart, perspective 3D architectural box/street engine with contact shadows, halftone B&W cinema scenes, photo-to-desk pull-back match-cut, and live cross-scene split-shutter).
+- [assets/thumb-t1-street-study.jpg](assets/thumb-t1-street-study.jpg) — illustrative B&W street study image used solely by [style-board.html](style-board.html) to demonstrate the T1 thumbnail system (episodes supply their own topic-specific photography/stills).
 - [assets/bgm/](assets/bgm/) — reusable 7-track (`30m 27s`) royalty-free Incompetech CC BY 4.0 long-form BGM pool (`bgm-investigative-pulse.mp3`, `bgm-editorial-desk.mp3`, `bgm-data-breakdown.mp3`, `bgm-tension-escalation.mp3`, `bgm-dark-flip-tension.mp3`, `bgm-spatial-synthesis.mp3`, `bgm-reflective-outro.mp3`).
 - [assets/sfx/](assets/sfx/) — 8 audited Openverse/Freesound CC0 physical foley cues + 11 Pixabay/CC0 `media-use` transition SFX with SHA-256 & attribution details in [assets/sfx/CREDITS.md](assets/sfx/CREDITS.md).
 - [assets/fonts/](assets/fonts/) — bundled SIL OFL `Sora-Variable.ttf` and `SpaceGrotesk-Variable.ttf`.
