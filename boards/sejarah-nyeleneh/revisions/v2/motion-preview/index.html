@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="icon" href="data:," />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #66A4E3;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+      }
+      canvas#gl, canvas#fx {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      canvas#fx {
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-no-timeline data-start="0" data-duration="25.0" data-width="1080" data-height="1920">
+      <canvas id="gl" class="clip" width="1080" height="1920" data-start="0" data-duration="25.0" data-track-index="0" data-layout-allow-overflow></canvas>
+      <canvas id="fx" class="clip" width="1080" height="1920" data-start="0" data-duration="25.0" data-track-index="1" data-layout-allow-overflow></canvas>
+      <audio id="pilot-mix" src="audio/pilot-mix.wav" data-start="0" data-duration="25.0" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script type="module">
+      import { createPilotV2Controller } from "./assets/pilot-3d-v2.js";
+
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+
+      let controller = null;
+
+      window.__hf.buildReady.scene = (async () => {
+        controller = await createPilotV2Controller({
+          glCanvas: document.getElementById("gl"),
+          fxCanvas: document.getElementById("fx"),
+        });
+        controller.renderAt(0);
+      })();
+
+      window.addEventListener("hf-seek", (e) => {
+        if (controller) controller.renderAt(e.detail.time);
+      });
+      window.__renderAt = (t) => {
+        if (controller) controller.renderAt(t);
+      };
+      window.__getPerfStats = () => (controller ? controller.getPerfStats() : null);
+    </script>
+  </body>
+</html>

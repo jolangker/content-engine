@@ -2,54 +2,56 @@
 
 - **Board slug:** `sejarah-nyeleneh`
 - **Working name:** Sejarah Nyeleneh (*Kronik Antah Barata*)
-- **Status:** `approved` (**Visual Package v2, Editorial Framework v2, `CONTRACT.json` v2 & Canonical Thumbnail Spec Opsi #1** accepted 2026-12-07; previous approved v1 archived intact under [revisions/v1/](revisions/v1/) to preserve `perang-babi-1859`).
-- **Current phase:** Approved v2 & ready for episode production (`/shortform-production --board sejarah-nyeleneh`).
+- **Status:** `approved` (**Visual Package v3**, **Editorial Framework v2**, **`CONTRACT.json` (`editorial v2 / visual v3`)**, and **Canonical Thumbnail Spec Opsi #1 v3** accepted and promoted 2026-12-07; previous approved revisions archived intact under [revisions/v1/](revisions/v1/) and [revisions/v2/](revisions/v2/) to preserve historical productions `perang-babi-1859` and `panen-cat-hijau-antah-barata`).
+- **Current phase:** Approved (`editorial v2 / visual v3`) & ready for episode production (`/shortform-production --board sejarah-nyeleneh`).
 - **Last updated:** 2026-12-07
 
-## Accepted direction (v2 — *Kronik Antah Barata*, approved 2026-12-07)
+## Accepted direction (`editorial v2 / visual v3`, approved 2026-12-07)
 
-Full editorial and visual evolution of `sejarah-nyeleneh` from literal historical anecdotes (v1, archived in [revisions/v1/](revisions/v1/)) into **100% fictional satirical chronicles of Indonesian-style governance, bureaucracy, and public policy** set inside one consistent cross-era fictional Nusantara universe: **Antah Barata**.
+Visual revamp of `sejarah-nyeleneh` from v2's Three.js WebGL 3D block diorama into a **single-screen, tactile 6-layer 2.5D Cutout Multiplane Parallax** cinema language with a **fluid 2-bone 3/4 articulated character rig (M1 Snappy Cartoon physics)** while preserving Editorial Framework v2 (*Kronik Antah Barata*) intact:
 
-- **Accepted Editorial Framework v2:** [EDITORIAL.md](EDITORIAL.md) + [CONTRACT.json](CONTRACT.json) — cross-era fictional universe **Antah Barata** (named in sentence 1 for zero-watermark fictional cue), **5 recurring satirical governance pillars** (*Birokrasi & Stempel*, *Proyek Mercusuar & Anggaran*, *Drama Istana & Pencitraan*, *Pajak & Ekonomi Rakyat*, *Hukum Tebang Pilih*), 4-check decoding/systemic-satire litmus test (non-defamatory, zero real living officials/parties/agencies named), 5 concrete Indonesian spoken-voice anchors, 55–75 s runtime (`140–225` words), 7-beat comedic spine, and clean-frame `0%`-text ironic button endings.
-- **Accepted Visual Package v2:** [frame.md](frame.md), [style-board.png](style-board.png), [motion-preview.mp4](motion-preview.mp4) — **Tier B+: Painted-Texture Nusantara 2.5D-in-3D Toon Diorama** (`THREE.NoToneMapping`, `#130016` ink outlines, procedural painted `CanvasTexture` bricks/roof tiles/stone/papers, volumetric power-contrast 2D characters [broad-shouldered editorial caricature officials + expressive chibi/storybook citizens — zero stickmen], continuous anticipation-action-overshoot kinematics, 3-move snap camera grammar, hybrid 3D particle + 0%-text 2D comic impact FX, and deterministic Z-buffer subtle DoF).
+- **Accepted Editorial Framework v2:** [EDITORIAL.md](EDITORIAL.md) + [CONTRACT.json](CONTRACT.json) — 100% fictional Nusantara satirical governance universe **Antah Barata**, 5 recurring pillars (*Birokrasi & Stempel*, *Proyek Mercusuar & Anggaran*, *Drama Istana & Pencitraan*, *Pajak & Ekonomi Rakyat*, *Hukum Tebang Pilih*), 4-check systemic satire boundary (non-defamatory, zero real living officials/parties/agencies), 5 spoken Indonesian voice anchors, 55–75 s runtime (`140–225` words), 7-beat comedic spine, and `0%`-text clean cinema frame (`captions.region: null`).
+- **Accepted Visual Package v3:** [frame.md](frame.md), [style-board.png](style-board.png), [motion-preview.mp4](motion-preview.mp4) — **2.5D Cutout Multiplane Parallax (1 unified full-screen scene per shot, zero split-screen cutaways)**:
+  - **6 explicit Z-depth planes with optical DoF:** L1 Sky → L2 Far volcanoes/clouds/birds (`blur 2.0–3.2 px`) + aerial haze → L3 Living midground hills, fluttering *umbul-umbul*, market stalls & reacting citizen crowds (`blur 1.1–1.8 px`) → L4 Sharp lineless painted-texture Nusantara architecture (*Candi Bentar*, *Pendopo*, Bureaucracy Tower), stone plazas & god-rays → L5 Razor-sharp hero characters & active props → L6 Creamy out-of-focus foreground tropical fronds, balustrades & hurtling papers (`blur 4.2–5.0 px`), unified with subtle archival paper grain & warm vignette.
+  - **Fluid 2-bone 3/4 articulated character rig (`puppet-kit-v3.js`, M1 Snappy Cartoon):** True shoulder–elbow–hand & hip–knee–boot 2-bone limbs, continuous `headTurn: -1..+1` spherical 3/4 facial shift, 4 poseable hand silhouettes (`fist`, `point`, `open`, `splay`), natural blinks & directional pupil darts, 8 expressive states, elastic squash-and-stretch (`0.80–1.22`), smear arcs, billowing multi-curve capes, and delayed spinning headgear across all 5 roles (`raja`, `patih`, `hakim`, `rakyat`, `guard`).
+  - **Mandatory camera-angle variety:** Rotates between Low-Angle looming shots (~78% horizon), Elevated High-Angle plaza/queue shots (~26% horizon), Extreme Close-Up 3/4 facial acting, and Symmetrical Apricot Sunset Crane Pull-Back (`#3B3468` indigo cast shadows), linked by lateral parallax pans, whip-pans with speed streaks, and beat-locked Dutch-tilt impacts (`0%`-text comic starbursts & radial speed lines).
 - **Operational configurations (undecided stubs):**
   - Narration voice: [AUDIO.json](AUDIO.json) (`voice_id: null`, inheriting workspace default `fish_audio` `s3-pro-free` via `FISH_AUDIO_VOICE_ID`).
   - Publishing destinations: [ACCOUNTS.json](ACCOUNTS.json) (`accounts: []`).
 
-## Active v2 package deliverables
+## Active v3 package deliverables
 
-- **Editorial framework & contract:** [EDITORIAL.md](EDITORIAL.md), [CONTRACT.json](CONTRACT.json) (`revision: "editorial v2 / visual v2"`, validated via `episode_qa.py --contract boards/sejarah-nyeleneh` — exit code `0`, `10` board-specific `judged` rules + `6` standing gate rules, all anchors verified).
+- **Editorial framework & contract:** [EDITORIAL.md](EDITORIAL.md), [CONTRACT.json](CONTRACT.json) (`revision: "editorial v2 / visual v3"`, validated via `episode_qa.py --contract boards/sejarah-nyeleneh` — exit code `0`, `10` board-specific `judged` rules + `6` standing gate rules, all anchors verified).
 - **Canonical visual spec:** [frame.md](frame.md)
-- **Reusable v2 kits & runtime:** [assets/puppet-kit-v2.js](assets/puppet-kit-v2.js), [assets/toon-stage-v2.js](assets/toon-stage-v2.js), `assets/vendor/` (Three.js r170 ESM, MIT), `assets/fonts/` (`Bricolage Grotesque`, `Plus Jakarta Sans`, SIL OFL 1.1).
-- **Static style board v2:** [style-board.html](style-board.html) → [style-board.png](style-board.png) (4 independent live-rendered Three.js 9:16 *Antah Barata* studies across Pillars 1–5, canonical palette tokens, 5-character volumetric rig strip, snap camera & impact FX spec, live WebGL audit: `129` draw calls / `14,918` tris).
-- **Playable motion preview v2:** [motion-preview/](motion-preview/) → [motion-preview.mp4](motion-preview.mp4) (`25.0 s`, `1080 × 1920`, `30.0 fps`, `29.8 MB`, Fish Audio `s3-pro-free` Indonesian narration + comedic pizzicato BGM + 14 frame-synced bundled SFX).
-- **Approved canonical thumbnail / cover style (Opsi #1 — *Shock Freeze-Frame Impact*, accepted 2026-12-07):** [thumbnails/thumb-01-gapura-emas.png](thumbnails/thumb-01-gapura-emas.png) (editable generator: [thumbnails/thumbnail-drafts.html](thumbnails/thumbnail-drafts.html)`?thumb=1`; codified in [frame.md](frame.md#impact-fx--finishing)). Full 4-archetype exploration sheet remains archived for reference at [thumbnails/thumbnail-sheet.png](thumbnails/thumbnail-sheet.png).
-- **Google Drive v2 review folder:** `Content Engine Media/sejarah-nyeleneh/_board-preview-v2` (`https://drive.google.com/drive/folders/1Cd4rvMlN17-LHcU3WwFJ0_fwsiSTh700`).
+- **Reusable v3 kits & fonts:** [assets/puppet-kit-v3.js](assets/puppet-kit-v3.js), [assets/stage-25d-v3.js](assets/stage-25d-v3.js), `assets/fonts/` (`Bricolage Grotesque`, `Plus Jakarta Sans`, SIL OFL 1.1).
+- **Static style board v3:** [style-board.html](style-board.html) → [style-board.png](style-board.png) (4 independent live-rendered 9:16 *Antah Barata* studies across 4 distinct camera angles & Pillars 1/2/3/5, canonical v3 palette tokens, 5-character 2-bone 3/4 rig strip, 6-layer Z & DoF camera spec).
+- **Playable motion preview v3:** [motion-preview/](motion-preview/) → [motion-preview.mp4](motion-preview.mp4) (`25.0 s`, `1080 × 1920`, `30.0 fps`, `27.9 MB`, reusing verified Fish Audio `s3-pro-free` Indonesian narration + comedic pizzicato BGM + 14 frame-synced SFX in `motion-preview/audio/pilot-mix.wav`).
+- **Canonical thumbnail / cover v3 (Opsi #1 — *Shock Freeze-Frame Impact*):** [thumbnails/thumbnail-drafts.html](thumbnails/thumbnail-drafts.html) → [thumbnails/thumb-01-gapura-emas.png](thumbnails/thumb-01-gapura-emas.png) (`1080 × 1920`, 100% safe inside `3:4` IG profile center-crop).
 
-## Visual craft review & technical verification (v2)
+## Visual craft review & technical verification (v3)
 
 ### Inspection & fixes applied
-1. **Draw-call batching (`287 → 129/130` calls):** Added zero-dependency `optimizeStaticGroup()` in `toon-stage-v2.js` merging static same-material meshes and edge `LineSegments` per structure, keeping heaviest draw calls cleanly under `<= 150`.
-2. **Style Board v2 framing & sheet margin:** Pulled Study 4 camera (`z = 16.4`) and tightened character X spacing so all courtroom figures and Study 3 caping rims stay inside horizontal safe margins, placed Study 4's starburst strictly on the gavel clear of Hakim's face, and increased sheet height (`2200 × 1620`).
-3. **Thumbnail drafts framing & 3D-projected callouts:** Pulled camera distances across all 4 thumbnail drafts so flanking citizens sit 100% uncropped inside both `9:16` and `3:4` IG profile center-crops, projected the 3D world position of the green mango onto 2D screen space in Draft 4 so the crimson ring & arrow lock dead-center onto the mango, and shifted Hakim's gavel starburst completely clear of his face.
+1. **Bonk impact starburst clearance (`frame_9.7.png`):** Initial pilot render placed the yellow starburst (`y = 0.68`) overlapping Raja's panicked face; shifted starburst center cleanly to `{ x: 0.54, y: 0.80, scale: 0.96 }` onto the colliding golden finial so Raja's wide-eyed expression, sweat drop, and flying crown stay 100% unobstructed.
+2. **Patih stamp-podium z-order & flying paper arc (`frame_14.7.png` & Study 2):** Moved wooden podium render pass cleanly in front of Patih's lower body and fanned out-of-focus foreground decree papers toward left/right lens borders so Patih's laughing 3/4 face stays crystal clear throughout the Dutch-tilt slam.
+3. **Radial speed-line inner aperture (`stage-25d-v3.js`):** Widened radial speed-line inner radius (`135 → 172` logical px) across the pilot and thumbnail cover so center-frame faces remain completely uncrossed by dark border strokes.
 
-### Verification metrics (`motion-preview.mp4` v2)
+### Verification metrics (`motion-preview.mp4` v3)
 
-| Check / Metric | Board Pilot v2 (`motion-preview.mp4`) | Status |
+| Check / Metric | Board Pilot v3 (`motion-preview.mp4`) | Status |
 | --- | --- | --- |
-| `hyperframes check --json` (Colab `ce-cpu`) | `0` lint, `0` runtime, `0` layout (`9` samples, `23/23` overlap), `0` contrast, `0` craft (`121` samples / `200/200`), `0` audio | **Pass** |
-| Seek-identity proof (`threejs.md#6`) | `max_pixel_diff = 0` at `t = 9.7 s` (`9.7→18.0→0.2→9.7`) and `t = 14.7 s` (`14.7→0.2→24.0→14.7`) | **Pass** |
-| Heaviest-frame WebGL budget | Max `130` draw calls, `14,566` tris (`77` calls / `8,870` tris in Scene 2 crowd + flying papers) | **Pass** (`<= 150` calls / `<= 500k` tris) |
-| First picture motion / static holds | `first_motion = 0.20 s`, `longest_static = 0.00 s`, `held_share = 0.0%`, `mean_active_area = 0.3076` | **Pass** *(measured via FFmpeg + stdlib; system Python lacks `numpy`)* |
+| `hyperframes check --json` (Colab) | `ok: true` — `0` lint, `0` runtime, `0` layout (`9` samples, `23/23` overlap), `0` contrast, `0` craft (`200/200`), `0` audio | **Pass** |
+| Seek-identity proof | `t9_7_identical: true` (`9.7→18.0→0.2→9.7`) and `t14_7_identical: true` (`14.7→0.2→24.0→14.7`), `0` page errors | **Pass** |
+| Motion fingerprint (`episode_qa.py --fingerprint`) | `duration: 25.0 s`, `1080×1920 @ 30.0 fps`, `first_motion: 0.20 s`, `longest_static: 0.00 s`, `held_share: 0.0%` | **Pass** |
 | Integrated loudness / true peak | `-13.72 LUFS` / `-0.98 dBTP` | **Pass** (`-15.5..-13.0 LUFS`, `<= -0.5 dBTP`) |
-| Native playback & listening review | Full `25.0 s` MP4 watched & heard natively (`agent`); crisp Fish Audio `s3-pro-free` ID delivery, zero read-aloud tags, tight SFX sync | **Pass** |
-| Cleanup (preview servers & Colab) | Ephemeral local HTTP servers closed in `finally`; all Colab sessions stopped/unassigned (`0` live sessions / `0` active assignments) | **Clean** |
+| Visual export & keyframe inspection | Inspected `style-board.png`, `thumb-01-gapura-emas.png`, and decoded frames (`1.2 s`, `9.7 s`, `14.7 s`, `21.8 s`) after craft fixes | **Pass** |
+| Cleanup (preview servers & Colab) | Ephemeral HTTP servers closed in `finally`; Colab session torn down via `--teardown` (`0` live sessions / `0` active assignments) | **Clean** |
 
-## Archived previous revision (`v1`)
+## Archived previous revisions
 
-Previous approved Visual Package v1 + Editorial Framework v1 (derived via `/video-to-board` from `3e6vsu.mp4`, with quantitative provenance in [references/ANALYSIS.md](references/ANALYSIS.md) and Drive review folder `https://drive.google.com/drive/folders/1PbFE-k9l7cs2zYLGnodOdY7jYmeU_10Q`) is preserved intact under [revisions/v1/](revisions/v1/) so existing production `perang-babi-1859` retains its recorded v1 direction.
+- **v1 (`revisions/v1/`):** Original `video-to-board` literal-history board (preserved for `perang-babi-1859`).
+- **v2 (`revisions/v2/`):** Approved *Kronik Antah Barata* Three.js 2.5D-in-3D toon diorama visual package + thumbnails (preserved for `panen-cat-hijau-antah-barata`).
 
 ## Next action
 
-- **v2 (`Kronik Antah Barata`) is `approved` and active** (including canonical Thumbnail Spec Opsi #1) for new episodes via `/shortform-production --board sejarah-nyeleneh`.
+- **Visual v3 + Editorial v2 (`Kronik Antah Barata`) is `approved` and active** for new episodes via `/shortform-production --board sejarah-nyeleneh`.
 - Optional operational updates (non-breaking): assign a dedicated narrator voice in [AUDIO.json](AUDIO.json) or destination handles in [ACCOUNTS.json](ACCOUNTS.json) whenever ready.

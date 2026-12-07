@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=2200, initial-scale=1" />
+  <title>Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</title>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("./assets/fonts/BricolageGrotesque-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+      font-weight: 400 800;
+      font-display: block;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 2200px;
+      background: #F7F3EA;
+      color: #1A1220;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: 44px 52px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      padding-bottom: 24px;
+      border-bottom: 3px solid #130016;
+      margin-bottom: 32px;
+    }
+    .sheet-title {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 52px;
+      line-height: 1.04;
+      color: #130016;
+      letter-spacing: -0.02em;
+    }
+    .sheet-sub {
+      font-size: 18px;
+      color: #4A3F52;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+    .sheet-meta {
+      text-align: right;
+      font-size: 14px;
+      color: #5C5065;
+      line-height: 1.5;
+      max-width: 600px;
+    }
+    .sheet-meta strong { color: #130016; }
+
+    .studies-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      margin-bottom: 34px;
+    }
+    .study-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .frame-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #130016;
+      box-shadow: 0 14px 30px rgba(19, 0, 22, 0.16);
+      background: #66A4E3;
+    }
+    .frame-wrap canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .study-caption { padding: 0 4px; }
+    .study-caption h3 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 20.5px;
+      color: #130016;
+      margin-bottom: 4px;
+    }
+    .study-caption p {
+      font-size: 13.8px;
+      line-height: 1.46;
+      color: #4B4053;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.32fr 0.98fr;
+      gap: 28px;
+    }
+    .spec-panel {
+      background: #FFFFFF;
+      border: 2.5px solid #130016;
+      border-radius: 18px;
+      padding: 22px 24px;
+    }
+    .spec-panel h2 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 22px;
+      color: #130016;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spec-tag {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6B5B78;
+    }
+    .swatch-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #6B5B78;
+      margin: 10px 0 8px;
+    }
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .swatch-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .swatch-box {
+      height: 36px;
+      border-radius: 8px;
+      border: 2px solid #130016;
+    }
+    .swatch-hex {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #130016;
+    }
+    .swatch-role {
+      font-size: 11px;
+      color: #5C5065;
+      line-height: 1.2;
+    }
+    .char-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .char-cell {
+      background: #F7F3EA;
+      border: 2px solid #130016;
+      border-radius: 12px;
+      padding: 8px 4px 6px;
+      text-align: center;
+    }
+    .char-cell canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+    }
+    .char-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #130016;
+      margin-top: 2px;
+    }
+    .char-sub {
+      font-size: 10.5px;
+      color: #5C5065;
+    }
+    .panel-note {
+      font-size: 12.6px;
+      line-height: 1.48;
+      color: #4A3F52;
+    }
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12.8px;
+      line-height: 1.45;
+      color: #352B3D;
+    }
+    .rule-list strong { color: #130016; }
+    .perf-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F7F3EA;
+      border: 1.5px dashed #8B7C97;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #3E3347;
+    }
+  </style>
+</head>
+<body>
+  <header class="sheet-header">
+    <div>
+      <h1 class="sheet-title">Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</h1>
+      <p class="sheet-sub">Tier B+: Painted-Texture Nusantara 2.5D-in-3D Toon Diorama · Karakter Bervolume (Karikatur + Chibi) · Snap Camera &amp; Hybrid Impact FX</p>
+    </div>
+    <div class="sheet-meta">
+      <strong>Format:</strong> 1080 × 1920 (9:16) · 30 fps · Clean Cinema Frame (0% Teks)<br />
+      <strong>Status:</strong> <strong>Approved Visual &amp; Editorial v2</strong> (2026-12-07; arsip v1 tersimpan di <code>revisions/v1/</code>)<br />
+      Studi di bawah adalah <strong>4 sampel ilustratif independen</strong> lintas pilar fiksi satir <em>Antah Barata</em>.
+    </div>
+  </header>
+
+  <section class="studies-grid">
+    <article class="study-card">
+      <div class="frame-wrap"><canvas id="study-1" width="540" height="960"></canvas></div>
+      <div class="study-caption">
+        <h3>1 · Proyek Mercusuar &amp; Crash-Zoom Impact</h3>
+        <p><em>Gapura Emas di Jalan Berlubang</em> (Pilar 2) — Candi Bentar bata bertekstur, ornamen jatuh, <em>crash-zoom</em>, <em>starburst</em>, <em>speed-lines</em>, debu 3D &amp; mahkota terpental.</p>
+      </div>
+    </article>
+
+    <article class="study-card">
+      <div class="frame-wrap"><canvas id="study-2" width="540" height="960"></canvas></div>
+      <div class="study-caption">
+        <h3>2 · Alun-Alun Birokrasi &amp; Dutch-Tilt Slam</h3>
+        <p><em>Sumpah Sembilan Stempel</em> (Pilar 1) — Patih karikatur bahu lebar menghantamkan stempel raksasa, hujan berkas 3D, menara berkas pita merah &amp; kerumunan <em>InstancedMesh</em>.</p>
+      </div>
+    </article>
+
+    <article class="study-card">
+      <div class="frame-wrap"><canvas id="study-3" width="540" height="960"></canvas></div>
+      <div class="study-caption">
+        <h3>3 · Senja Istana &amp; Whip-Pan Jembatan</h3>
+        <p><em>Jembatan Retak &amp; Kereta Kencana</em> (Pilar 3) — Pivot senja aprikot + bayangan nila, Pendopo sirap genteng, kereta raja melaju mulus sementara jembatan ambruk mencipratkan air.</p>
+      </div>
+    </article>
+
+    <article class="study-card">
+      <div class="frame-wrap"><canvas id="study-4" width="540" height="960"></canvas></div>
+      <div class="study-caption">
+        <h3>4 · Balai Sidang Timbangan Miring</h3>
+        <p><em>Hukum Tebang Pilih</em> (Pilar 5 &amp; 4) — Halaman Pendopo karpet merah, timbangan kuningan berat sebelah (mangga vs karung koin), Hakim mengetuk palu dengan <em>impact ring</em>.</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="spec-grid">
+    <div class="spec-panel">
+      <h2>Palet Warna Kanonik v2 <span class="spec-tag">NoToneMapping · sRGB</span></h2>
+      <div class="swatch-group-label">Langit, Alam Tropis &amp; Arsitektur Nusantara</div>
+      <div class="swatch-row">
+        <div class="swatch-chip"><div class="swatch-box" style="background:#66A4E3"></div><span class="swatch-hex">#66A4E3</span><span class="swatch-role">Langit siang</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#528044"></div><span class="swatch-hex">#528044</span><span class="swatch-role">Beringin tropis</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#B84D30"></div><span class="swatch-hex">#B84D30</span><span class="swatch-role">Bata Candi</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#5A5F6B"></div><span class="swatch-hex">#5A5F6B</span><span class="swatch-role">Aspal kota</span></div>
+      </div>
+      <div class="swatch-group-label">Karakter, Senja Dramatis &amp; Impact FX</div>
+      <div class="swatch-row">
+        <div class="swatch-chip"><div class="swatch-box" style="background:#130016"></div><span class="swatch-hex">#130016</span><span class="swatch-role">Tinta kontur</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#E7BF31"></div><span class="swatch-hex">#E7BF31</span><span class="swatch-role">Emas istana</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#FECF91"></div><span class="swatch-hex">#FECF91</span><span class="swatch-role">Horizon senja</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#3B3468"></div><span class="swatch-hex">#3B3468</span><span class="swatch-role">Bayangan nila</span></div>
+      </div>
+      <p class="panel-note">Semua mesh 3D memakai <code>MeshToonMaterial</code> 3-step + tekstur permukaan dilukis-tangan (bata, genteng sirap, batu istana, berkas pita merah) agar dunia kaya detail tanpa merusak kontras siluet.</p>
+    </div>
+
+    <div class="spec-panel">
+      <h2>Rig Karakter Bervolume v2 <span class="spec-tag">puppet-kit-v2.js</span></h2>
+      <div class="char-strip">
+        <div class="char-cell"><canvas id="ch-raja" width="256" height="320"></canvas><div class="char-label">Raja</div><div class="char-sub">karikatur · smug</div></div>
+        <div class="char-cell"><canvas id="ch-patih" width="256" height="320"></canvas><div class="char-label">Patih</div><div class="char-sub">stempel · laugh</div></div>
+        <div class="char-cell"><canvas id="ch-hakim" width="256" height="320"></canvas><div class="char-label">Hakim</div><div class="char-sub">palu · deadpan</div></div>
+        <div class="char-cell"><canvas id="ch-rakyat" width="256" height="320"></canvas><div class="char-label">Rakyat</div><div class="char-sub">caping · panic</div></div>
+        <div class="char-cell"><canvas id="ch-guard" width="256" height="320"></canvas><div class="char-label">Aparat</div><div class="char-sub">seragam · deadpan</div></div>
+      </div>
+      <p class="panel-note"><strong>Kontras kuasa tanpa teks:</strong> Pejabat (Raja, Patih, Hakim) memakai siluet bahu lebar ala karikatur editorial lengkap dengan jubah, selempang &amp; kumis; rakyat &amp; aparat memakai proporsi ramping-ekspresif bersarung batik/caping. Dianimasikan penuh (<em>anticipation → action → squash-stretch → flying headgear</em>).</p>
+    </div>
+
+    <div class="spec-panel">
+      <h2>Kamera Snap &amp; Impact FX <span class="spec-tag">frame.md v2</span></h2>
+      <ul class="rule-list">
+        <li><strong>Clean Frame (0% Teks):</strong> Nol <em>burned-in caption</em>, judul, atau lencana <code>[FIKSI]</code>; top ~30% langit terbuka aman dari UI vertikal.</li>
+        <li><strong>3 Gerakan Kamera Snap:</strong> (1) <em>Whip-Tilt + Crash-Zoom</em> + guncangan teredam, (2) <em>Beat-Locked Snap Zoom + Dutch-Tilt</em> (±4°), (3) <em>Tracking Pan + Whip-Pan</em> (speed streaks).</li>
+        <li><strong>Hybrid 3D + 2D Impact FX:</strong> Konfeti, hujan kertas, debu &amp; cipratan air 3D balistik dikunci ke <em>2-frame hitstop flash</em>, <em>radial speed lines</em>, &amp; <em>starburst</em> bebas teks.</li>
+        <li><strong>Audio &amp; Mix:</strong> Narasi <em>deadpan</em> Antah Barata (2.4–3.2 wps) + BGM pizzicato/marimba 122 BPM + SFX sinkron (-15.5 s/d -13.0 LUFS).</li>
+      </ul>
+      <div class="perf-box" id="perfBox">Menghitung metrik WebGL live...</div>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from "./assets/vendor/three.module.min.js";
+    import { renderAntahBarataCharacter, createDynamicCharacter } from "./assets/puppet-kit-v2.js";
+    import {
+      createToonGradientMap, createPaintedTextures, createSkyAndHorizon, createNusantaraGround,
+      createCandiBentar, createPendopo, createBureaucracyTower, createVillageHouse,
+      createBeringinTree, createCoconutPalm, createUmbulUmbul, createPlankBridgeHalf,
+      createRoyalCarriage, createStoneLantern, createJusticeScale, createVolumetricCrowd,
+      createSubtleDoFComposer, drawComicImpactFX, makeToonMaterial, addInkOutline, addBoxEdges,
+    } from "./assets/toon-stage-v2.js";
+
+    const W = 540, H = 960;
+    const glCanvas = document.createElement("canvas");
+    glCanvas.width = W; glCanvas.height = H;
+    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.info.autoReset = false;
+
+    const grad = createToonGradientMap(THREE);
+    const tex = createPaintedTextures(THREE);
+    const dof = createSubtleDoFComposer(THREE, renderer, W, H);
+
+    function addLights(scene, sunset = 0) {
+      const hemi = new THREE.HemisphereLight(0xd9ecff, 0xc9b97b, sunset > 0.5 ? 0.72 : 0.94);
+      scene.add(hemi);
+      const sun = new THREE.DirectionalLight(0xfff7e2, 1.35);
+      sun.position.set(sunset > 0.5 ? 18 : 10, sunset > 0.5 ? 6.2 : 18, sunset > 0.5 ? -10 : 12);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.near = 2; sun.shadow.camera.far = 55;
+      sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+      sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
+      sun.shadow.bias = -0.001;
+      scene.add(sun);
+    }
+
+    let maxCalls = 0, maxTris = 0;
+
+    function renderStudy(canvasId, buildFn, dofOpts, fxOpts) {
+      const { scene, camera } = buildFn();
+      renderer.info.reset();
+      dof.render(scene, camera, dofOpts);
+      maxCalls = Math.max(maxCalls, renderer.info.render.calls);
+      maxTris = Math.max(maxTris, renderer.info.render.triangles);
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      ctx.drawImage(glCanvas, 0, 0);
+      if (fxOpts) drawComicImpactFX(ctx, W, H, fxOpts);
+    }
+
+    // STUDY 1: Gapura Emas & Crash-Zoom Impact (Pillar 2)
+    renderStudy("study-1", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#E6C59E", 28, 72);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 0.35);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x92a854, encodeSrgb: false });
+      sky.update(2.75, 0.35); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "countryside", grass: "#B5BE67", road: "#BC6626" });
+      scene.add(ground.group);
+
+      const gate = createCandiBentar(THREE, grad, tex, 3.5);
+      gate.group.position.set(0, 0, -2.5);
+      gate.crest.position.set(0.65, 2.55, 1.35); gate.crest.rotation.z = 2.4;
+      scene.add(gate.group);
+      const pendopo = createPendopo(THREE, grad, tex, 5.4, 4.2);
+      pendopo.position.set(3.4, 0, -11.8); pendopo.rotation.y = -0.22; scene.add(pendopo);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.15 }); b1.position.set(-4.9, 0, -4.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.1 }); b2.position.set(5.1, 0, -4.8); scene.add(b2);
+      const u1 = createUmbulUmbul(THREE, grad, 0xd43f30); u1.group.position.set(-3.5, 0, -1.6); scene.add(u1.group);
+      const u2 = createUmbulUmbul(THREE, grad, 0xe5b53b); u2.group.position.set(3.5, 0, -1.6); scene.add(u2.group);
+
+      const rL = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
+      rL.position.set(-1.15, 0.72, -1.7); rL.rotation.z = -0.68; addBoxEdges(THREE, rL); scene.add(rL);
+      const rR = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
+      rR.position.set(1.15, 0.72, -1.7); rR.rotation.z = 0.68; addBoxEdges(THREE, rR); scene.add(rR);
+
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf7eed8 }));
+        addInkOutline(THREE, puff, 0.08);
+        puff.position.set(Math.cos(ang) * 1.45, 0.35, -1.0 + Math.sin(ang) * 0.85);
+        scene.add(puff);
+      }
+
+      const raja = createDynamicCharacter(THREE, "raja", { heightM: 2.25 });
+      raja.position.set(0, 0, -1.0);
+      raja.updatePose({ expr: "shocked", sqX: 1.16, sqY: 0.86, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -125, hatSpin: 0.65, capeWave: 0.8 });
+      scene.add(raja);
+      [-1.7, 1.7].forEach((gx) => {
+        const g = createDynamicCharacter(THREE, "patih", { heightM: 1.85 });
+        g.position.set(gx, 0, -4.1);
+        g.updatePose({ expr: "shocked", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -50 });
+        scene.add(g);
+      });
+      const rakyat = createDynamicCharacter(THREE, "rakyat", { heightM: 2.0 });
+      rakyat.position.set(-1.45, 0, 3.3);
+      rakyat.updatePose({ expr: "laugh", lean: -0.12, lArmAng: 1.8, rArmAng: -1.8 });
+      scene.add(rakyat);
+
+      camera.position.set(0.15, 2.55, 11.4);
+      camera.lookAt(0, 2.0, -1.6);
+      camera.rotation.z = 0.045;
+      return { scene, camera };
+    }, { focusDist: 12.2, focusRange: 6.5, maxBlurPx: 3.6 }, {
+      flash: 0.35, speedLines: 0.72, burst: { x: 0.5, y: 0.44, p: 0.22, color: "#FFE855", ringCol: "#FFFFFF", scale: 1.05 }
+    });
+
+    // STUDY 2: Alun-Alun Birokrasi & Beat-Snap Slam (Pillar 1)
+    renderStudy("study-2", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#BFE0F5", 30, 76);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 0.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x628f4b, encodeSrgb: false });
+      sky.update(1.4, 0.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "plaza", grass: "#6C9A52", road: "#5A5F6B", seed: 202 });
+      scene.add(ground.group);
+
+      const tower = createBureaucracyTower(THREE, grad, tex);
+      tower.position.set(0, 0, -7.8); scene.add(tower);
+      [[-6.8, -5.5, 1.0, 0.2], [6.8, -5.2, 1.0, -0.2]].forEach(([x, z, sc, ry]) => {
+        const h = createVillageHouse(THREE, grad, tex, sc); h.position.set(x, 0, z); h.rotation.y = ry; scene.add(h);
+      });
+      [[-4.7, -2.4, 1.0], [4.7, -2.4, 1.0]].forEach(([x, z, sc]) => {
+        const b = createBeringinTree(THREE, grad, { scale: sc, leafCol: 0x4f7e44, hiCol: 0x76a452 }); b.position.set(x, 0, z); scene.add(b);
+      });
+
+      const pMat = makeToonMaterial(THREE, 0xffffff, grad, { map: tex.papers });
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const h = 1.6 + ((i * 5) % 3) * 0.65;
+        const st = new THREE.Mesh(new THREE.BoxGeometry(0.88, h, 0.65), pMat);
+        st.position.set((col - 1) * 1.45, h * 0.5, -2.4 + row * 0.9);
+        st.castShadow = true; addBoxEdges(THREE, st); scene.add(st);
+      }
+
+      // Flying 3D decree sheets
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.44), new THREE.MeshBasicMaterial({ color: 0xfff8e6 }));
+        addBoxEdges(THREE, sh);
+        sh.position.set(Math.cos(a) * (1.2 + (i % 3) * 0.6), 2.3 + (i % 4) * 0.55, 0.2 + Math.sin(a) * 0.8);
+        sh.rotation.set(i * 0.6, i * 0.9, i * 0.4);
+        scene.add(sh);
+      }
+
+      const patih = createDynamicCharacter(THREE, "patih", { heightM: 2.35 });
+      patih.position.set(0, 0, 0.2);
+      patih.updatePose({ expr: "laugh", sqX: 1.12, sqY: 0.9, lean: 0.12, lArmAng: 1.4, rArmAng: -0.45, prop: "stamp", propState: 1 });
+      scene.add(patih);
+
+      const crowd = createVolumetricCrowd(THREE, 28, "rakyat", { width: 1.5, height: 1.88 });
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 28; i++) {
+        const col = i % 4, row = Math.floor(i / 4);
+        dummy.position.set((col - 1.5) * 1.25 + Math.sin(row) * 0.35, 0, 3.2 + row * 1.15);
+        dummy.rotation.set(-0.2, 0, 0);
+        dummy.updateMatrix(); crowd.setMatrixAt(i, dummy.matrix);
+      }
+      crowd.instanceMatrix.needsUpdate = true;
+      scene.add(crowd);
+
+      camera.position.set(-0.25, 4.8, 12.6);
+      camera.lookAt(0, 2.1, -1.6);
+      camera.rotation.z = -0.055;
+      return { scene, camera };
+    }, { focusDist: 12.8, focusRange: 7.0, maxBlurPx: 3.4 }, {
+      speedLines: 0.5, burst: { x: 0.5, y: 0.52, p: 0.34, color: "#FF5244", ringCol: "#FFE855", scale: 1.0 }
+    });
+
+    // STUDY 3: Jembatan Retak & Istana Senja (Pillar 3)
+    renderStudy("study-3", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#EFA975", 26, 70);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 1.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x558049, encodeSrgb: false });
+      sky.update(3.4, 1.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "river", grass: "#6C9850", seed: 303 });
+      ground.shadowMat.color.set("#343062");
+      scene.add(ground.group);
+
+      const gate = createCandiBentar(THREE, grad, tex, 3.4); gate.group.position.set(0, 0, -4.6); scene.add(gate.group);
+      const palace = createPendopo(THREE, grad, tex, 6.6, 4.8); palace.position.set(0, 0, -11.4); scene.add(palace);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.25, leafCol: 0x487440, hiCol: 0x6f9e4f }); b1.position.set(-5.0, 0, -2.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.2, leafCol: 0x487440, hiCol: 0x6f9e4f }); b2.position.set(5.0, 0, -2.8); scene.add(b2);
+      const p1 = createCoconutPalm(THREE, grad, 1.15, -0.28); p1.position.set(-4.3, 0, 6.2); scene.add(p1);
+      [[-2.2, 0.2], [2.2, 0.2], [-2.2, 6.8], [2.2, 6.8]].forEach(([lx, lz]) => {
+        const l = createStoneLantern(THREE, grad, tex); l.position.set(lx, 0, lz); scene.add(l);
+      });
+
+      const brL = createPlankBridgeHalf(THREE, grad, 2.15); brL.position.y = -0.45; brL.rotation.x = 0.2; scene.add(brL);
+      const brR = createPlankBridgeHalf(THREE, grad, 4.95); brR.position.y = -0.5; brR.rotation.x = -0.22; scene.add(brR);
+
+      // 3D water splash plumes + splinters
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xeaf8ff : 0x7fd2f2 }));
+        addInkOutline(THREE, sp, 0.08);
+        sp.position.set(Math.cos(a) * 1.1, 1.15 + (i % 3) * 0.55, 3.55 + Math.sin(a) * 0.65);
+        scene.add(sp);
+      }
+
+      const carriage = createRoyalCarriage(THREE, grad);
+      carriage.position.set(0.6, 0.05, -1.6); scene.add(carriage);
+
+      const rk1 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95, variant: 0 });
+      rk1.position.set(-0.98, 0.58, 7.2);
+      rk1.updatePose({ expr: "panic", lean: -0.14, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -90, hatSpin: -0.5 });
+      scene.add(rk1);
+      const rk2 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.9, variant: 1 });
+      rk2.position.set(1.0, 0.48, 7.4);
+      rk2.updatePose({ expr: "shocked", lean: 0.12, lArmAng: 2.3, rArmAng: -2.3, hatPopY: -75, hatSpin: 0.45 });
+      scene.add(rk2);
+      const gd = createDynamicCharacter(THREE, "guard", { heightM: 2.0 });
+      gd.position.set(2.1, 0, -0.7); gd.updatePose({ expr: "smug", rArmAng: -2.2 });
+      scene.add(gd);
+
+      camera.position.set(0.45, 3.85, 17.8);
+      camera.lookAt(0, 2.25, -1.8);
+      return { scene, camera };
+    }, { focusDist: 15.5, focusRange: 7.5, maxBlurPx: 3.5 }, {
+      burst: { x: 0.5, y: 0.63, p: 0.25, color: "#9CE4FF", ringCol: "#FFFFFF", scale: 0.95 }
+    });
+
+    // STUDY 4: Balai Sidang Timbangan Miring (Pillar 5 + 4)
+    renderStudy("study-4", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#D6E4F0", 28, 72);
+      const camera = new THREE.PerspectiveCamera(36, W / H, 0.25, 160);
+      addLights(scene, 0.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x73984d, encodeSrgb: false });
+      sky.update(0.8, 0.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "courtyard", seed: 404 });
+      scene.add(ground.group);
+
+      const court = createPendopo(THREE, grad, tex, 7.8, 5.2); court.position.set(0, 0, -8.5); scene.add(court);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.25 }); b1.position.set(-5.8, 0, -5.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.2 }); b2.position.set(5.8, 0, -5.5); scene.add(b2);
+      const u1 = createUmbulUmbul(THREE, grad, 0xb9332a); u1.group.position.set(-3.4, 0, -3.5); scene.add(u1.group);
+      const u2 = createUmbulUmbul(THREE, grad, 0xe7bf31); u2.group.position.set(3.4, 0, -3.5); scene.add(u2.group);
+
+      // Giant tilted brass Scales of Justice!
+      const scale = createJusticeScale(THREE, grad);
+      scale.group.position.set(0, 0, -2.4);
+      scale.setTilt(-0.34);
+      scene.add(scale.group);
+
+      // Judge Hakim slamming gavel + smug official + shocked citizen safely inside 9:16 margins!
+      const hakim = createDynamicCharacter(THREE, "hakim", { heightM: 2.2 });
+      hakim.position.set(-0.15, 0, 0.35);
+      hakim.updatePose({ expr: "smug", sqX: 1.08, sqY: 0.94, lean: 0.08, lArmAng: 1.15, rArmAng: -0.45, prop: "gavel", propState: 1 });
+      scene.add(hakim);
+
+      const rk = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95 });
+      rk.position.set(-1.75, 0, 2.1);
+      rk.updatePose({ expr: "shocked", lean: -0.08, lArmAng: 2.1, rArmAng: -2.1, hatPopY: -50 });
+      scene.add(rk);
+
+      const official = createDynamicCharacter(THREE, "patih", { heightM: 2.0 });
+      official.position.set(1.85, 0, 2.0);
+      official.updatePose({ expr: "laugh", lArmAng: 0.8, rArmAng: -1.55 });
+      scene.add(official);
+
+      camera.position.set(0, 3.35, 16.4);
+      camera.lookAt(0, 2.2, -2.0);
+      return { scene, camera };
+    }, { focusDist: 16.2, focusRange: 7.5, maxBlurPx: 3.4 }, {
+      burst: { x: 0.62, y: 0.65, p: 0.30, color: "#FFE855", ringCol: "#FFFFFF", scale: 0.72 }
+    });
+
+    // Render 5-character strip in bottom center panel
+    function drawCharCell(id, opts) {
+      const c = document.getElementById(id);
+      const tmp = document.createElement("canvas");
+      tmp.width = 512; tmp.height = 640;
+      renderAntahBarataCharacter(tmp.getContext("2d"), opts);
+      c.getContext("2d").drawImage(tmp, 0, 0, c.width, c.height);
+    }
+    drawCharCell("ch-raja", { role: "raja", expr: "smug", prop: "scissors", propState: 0.2, rArmAng: -1.0 });
+    drawCharCell("ch-patih", { role: "patih", expr: "laugh", prop: "stamp", propState: 0.5, rArmAng: -1.1 });
+    drawCharCell("ch-hakim", { role: "hakim", expr: "deadpan", prop: "gavel", propState: 0.25, rArmAng: -1.0 });
+    drawCharCell("ch-rakyat", { role: "rakyat", expr: "panic", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -65, hatSpin: -0.35 });
+    drawCharCell("ch-guard", { role: "guard", expr: "deadpan", lArmAng: 0.5, rArmAng: -0.5 });
+
+    document.getElementById("perfBox").innerHTML =
+      `<strong>Audit WebGL Live (4 Studi):</strong> Maks <code>${maxCalls}</code> draw calls · <code>${maxTris.toLocaleString("id-ID")}</code> tris per frame (batas: ≤ 150 calls / ≤ 500k tris) · <code>0</code> teks di dalam frame 9:16.`;
+    window.__styleBoardReady = true;
+  </script>
+</body>
+</html>

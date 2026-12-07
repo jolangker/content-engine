@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=2200, initial-scale=1" />
-  <title>Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</title>
+  <title>Sejarah Nyeleneh — Style Board v3 (2.5D Cutout Multiplane Parallax)</title>
   <style>
     @font-face {
       font-family: "Bricolage Grotesque";
@@ -21,7 +21,7 @@
     body {
       width: 2200px;
       background: #F7F3EA;
-      color: #1A1220;
+      color: #191220;
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
       padding: 44px 52px 48px;
       -webkit-font-smoothing: antialiased;
@@ -32,14 +32,14 @@
       align-items: flex-end;
       gap: 32px;
       padding-bottom: 24px;
-      border-bottom: 3px solid #130016;
+      border-bottom: 3px solid #191220;
       margin-bottom: 32px;
     }
     .sheet-title {
       font-family: "Bricolage Grotesque", sans-serif;
       font-size: 52px;
       line-height: 1.04;
-      color: #130016;
+      color: #191220;
       letter-spacing: -0.02em;
     }
     .sheet-sub {
@@ -53,9 +53,9 @@
       font-size: 14px;
       color: #5C5065;
       line-height: 1.5;
-      max-width: 600px;
+      max-width: 650px;
     }
-    .sheet-meta strong { color: #130016; }
+    .sheet-meta strong { color: #191220; }
 
     .studies-grid {
       display: grid;
@@ -73,9 +73,9 @@
       aspect-ratio: 9 / 16;
       border-radius: 18px;
       overflow: hidden;
-      border: 3px solid #130016;
-      box-shadow: 0 14px 30px rgba(19, 0, 22, 0.16);
-      background: #66A4E3;
+      border: 3px solid #191220;
+      box-shadow: 0 14px 30px rgba(25, 18, 32, 0.16);
+      background: #468FC9;
     }
     .frame-wrap canvas {
       display: block;
@@ -86,7 +86,7 @@
     .study-caption h3 {
       font-family: "Bricolage Grotesque", sans-serif;
       font-size: 20.5px;
-      color: #130016;
+      color: #191220;
       margin-bottom: 4px;
     }
     .study-caption p {
@@ -97,19 +97,19 @@
 
     .spec-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.32fr 0.98fr;
+      grid-template-columns: 1.15fr 1.35fr 0.96fr;
       gap: 28px;
     }
     .spec-panel {
       background: #FFFFFF;
-      border: 2.5px solid #130016;
+      border: 2.5px solid #191220;
       border-radius: 18px;
       padding: 22px 24px;
     }
     .spec-panel h2 {
       font-family: "Bricolage Grotesque", sans-serif;
       font-size: 22px;
-      color: #130016;
+      color: #191220;
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
@@ -121,108 +121,102 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #6B5B78;
+      color: #6B5C76;
     }
     .swatch-group-label {
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #6B5B78;
-      margin: 10px 0 8px;
+      color: #6B5C76;
+      margin-bottom: 8px;
+      margin-top: 4px;
     }
     .swatch-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 14px;
     }
+    .swatch { display: flex; flex-direction: column; gap: 4px; }
     .swatch-chip {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .swatch-box {
       height: 36px;
       border-radius: 8px;
-      border: 2px solid #130016;
+      border: 2px solid #191220;
     }
     .swatch-hex {
       font-size: 11.5px;
       font-weight: 700;
-      color: #130016;
+      color: #191220;
     }
     .swatch-role {
       font-size: 11px;
       color: #5C5065;
-      line-height: 1.2;
     }
-    .char-strip {
+
+    .rig-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 12px;
     }
-    .char-cell {
-      background: #F7F3EA;
-      border: 2px solid #130016;
+    .rig-card {
+      background: #FAF7F0;
+      border: 2px solid #191220;
       border-radius: 12px;
-      padding: 8px 4px 6px;
+      padding: 8px 6px 10px;
       text-align: center;
     }
-    .char-cell canvas {
-      display: block;
+    .rig-card canvas {
       width: 100%;
-      height: auto;
-      aspect-ratio: 4 / 5;
+      height: 150px;
+      display: block;
+      margin: 0 auto 4px;
     }
-    .char-label {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #130016;
-      margin-top: 2px;
+    .rig-card strong {
+      display: block;
+      font-size: 13px;
+      color: #191220;
     }
-    .char-sub {
+    .rig-card span {
+      display: block;
       font-size: 10.5px;
       color: #5C5065;
     }
-    .panel-note {
-      font-size: 12.6px;
-      line-height: 1.48;
-      color: #4A3F52;
-    }
-    .rule-list {
+
+    .spec-bullets {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      font-size: 12.8px;
-      line-height: 1.45;
-      color: #352B3D;
+      font-size: 13.4px;
+      line-height: 1.46;
+      color: #382E40;
     }
-    .rule-list strong { color: #130016; }
-    .perf-box {
-      margin-top: 12px;
+    .spec-bullets strong { color: #191220; }
+
+    .audit-box {
+      margin-top: 14px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: #F7F3EA;
-      border: 1.5px dashed #8B7C97;
+      background: #F4EFE4;
+      border: 1.5px dashed #7A6B84;
       font-size: 12px;
+      color: #42374A;
       line-height: 1.45;
-      color: #3E3347;
     }
   </style>
 </head>
 <body>
   <header class="sheet-header">
     <div>
-      <h1 class="sheet-title">Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</h1>
-      <p class="sheet-sub">Tier B+: Painted-Texture Nusantara 2.5D-in-3D Toon Diorama · Karakter Bervolume (Karikatur + Chibi) · Snap Camera &amp; Hybrid Impact FX</p>
+      <h1 class="sheet-title">Sejarah Nyeleneh — Style Board v3 (Kronik Antah Barata)</h1>
+      <p class="sheet-sub">2.5D Cutout Multiplane Parallax (6 Lapis Z + Optical DoF) · Rig 2-Tulang 3/4 Ekspresif (M1) · 1 Layar Penuh per Shot</p>
     </div>
     <div class="sheet-meta">
-      <strong>Format:</strong> 1080 × 1920 (9:16) · 30 fps · Clean Cinema Frame (0% Teks)<br />
-      <strong>Status:</strong> <strong>Approved Visual &amp; Editorial v2</strong> (2026-12-07; arsip v1 tersimpan di <code>revisions/v1/</code>)<br />
-      Studi di bawah adalah <strong>4 sampel ilustratif independen</strong> lintas pilar fiksi satir <em>Antah Barata</em>.
+      <strong>Format:</strong> 1080 × 1920 (9:16) · 30 fps · Clean Cinema Frame (0% Teks)<br/>
+      <strong>Status:</strong> Approved Visual v3 &amp; Editorial v2 (2026-12-07; arsip v1 &amp; v2 di <code>revisions/</code>)<br/>
+      <em>Studi di bawah adalah 4 sampel ilustratif independen lintas pilar &amp; sudut kamera Antah Barata.</em>
     </div>
   </header>
 
@@ -230,372 +224,365 @@
     <article class="study-card">
       <div class="frame-wrap"><canvas id="study-1" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>1 · Proyek Mercusuar &amp; Crash-Zoom Impact</h3>
-        <p><em>Gapura Emas di Jalan Berlubang</em> (Pilar 2) — Candi Bentar bata bertekstur, ornamen jatuh, <em>crash-zoom</em>, <em>starburst</em>, <em>speed-lines</em>, debu 3D &amp; mahkota terpental.</p>
+        <h3>1 · Low-Angle Gapura Emas &amp; Bonk Impact</h3>
+        <p><em>Proyek Mercusuar (Pillar 2)</em> — Horizon rendah (~78%) menatap gapura bata bertekstur + <em>god-rays</em>, umbul-umbul &amp; kerumunan warga, Raja lompat panik 3/4 dengan mahkota terpental &amp; daun depan buram (DoF).</p>
       </div>
     </article>
-
     <article class="study-card">
       <div class="frame-wrap"><canvas id="study-2" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>2 · Alun-Alun Birokrasi &amp; Dutch-Tilt Slam</h3>
-        <p><em>Sumpah Sembilan Stempel</em> (Pilar 1) — Patih karikatur bahu lebar menghantamkan stempel raksasa, hujan berkas 3D, menara berkas pita merah &amp; kerumunan <em>InstancedMesh</em>.</p>
+        <h3>2 · High-Angle Antrean &amp; Dutch-Tilt Stempel</h3>
+        <p><em>Birokrasi &amp; Stempel (Pillar 1)</em> — Horizon tinggi (~26%) menampilkan antrean ular warga ber-caping di alun-alun batu, Patih 3/4 menghantam stempel raksasa + <em>starburst</em> &amp; kertas buram melesat di dekat lensa.</p>
       </div>
     </article>
-
     <article class="study-card">
       <div class="frame-wrap"><canvas id="study-3" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>3 · Senja Istana &amp; Whip-Pan Jembatan</h3>
-        <p><em>Jembatan Retak &amp; Kereta Kencana</em> (Pilar 3) — Pivot senja aprikot + bayangan nila, Pendopo sirap genteng, kereta raja melaju mulus sementara jembatan ambruk mencipratkan air.</p>
+        <h3>3 · ECU 3/4 Senja Ironis &amp; Crane Pull-Back</h3>
+        <p><em>Drama Istana &amp; Pencitraan (Pillar 3)</em> — Pivot senja aprikot + bayangan nila (<code>#3B3468</code>), ekspresi 3/4 Raja melirik gugup sambil meluruskan mahkota di depan ornamen emas yang jatuh di kubangan.</p>
       </div>
     </article>
-
     <article class="study-card">
       <div class="frame-wrap"><canvas id="study-4" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>4 · Balai Sidang Timbangan Miring</h3>
-        <p><em>Hukum Tebang Pilih</em> (Pilar 5 &amp; 4) — Halaman Pendopo karpet merah, timbangan kuningan berat sebelah (mangga vs karung koin), Hakim mengetuk palu dengan <em>impact ring</em>.</p>
+        <h3>4 · Balai Sidang Pendopo &amp; Timbangan Miring</h3>
+        <p><em>Hukum Tebang Pilih (Pillar 5)</em> — Pendopo genteng sirap bertekstur, Hakim berkacamata mengetuk palu (<em>smear + starburst</em>), timbangan kuningan miring berat sebelah (mangga vs karung koin istana).</p>
       </div>
     </article>
   </section>
 
   <section class="spec-grid">
+    <!-- PALETTE PANEL -->
     <div class="spec-panel">
-      <h2>Palet Warna Kanonik v2 <span class="spec-tag">NoToneMapping · sRGB</span></h2>
-      <div class="swatch-group-label">Langit, Alam Tropis &amp; Arsitektur Nusantara</div>
+      <h2>Palet Warna Kanonik v3 <span class="spec-tag">TACTILE · PAPER GRAIN</span></h2>
+      <div class="swatch-group-label">Langit, Alam &amp; Arsitektur Nusantara</div>
       <div class="swatch-row">
-        <div class="swatch-chip"><div class="swatch-box" style="background:#66A4E3"></div><span class="swatch-hex">#66A4E3</span><span class="swatch-role">Langit siang</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#528044"></div><span class="swatch-hex">#528044</span><span class="swatch-role">Beringin tropis</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#B84D30"></div><span class="swatch-hex">#B84D30</span><span class="swatch-role">Bata Candi</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#5A5F6B"></div><span class="swatch-hex">#5A5F6B</span><span class="swatch-role">Aspal kota</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#468FC9"></div><span class="swatch-hex">#468FC9</span><span class="swatch-role">Langit siang</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#6A9D65"></div><span class="swatch-hex">#6A9D65</span><span class="swatch-role">Bukit &amp; beringin</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#BD4B2E"></div><span class="swatch-hex">#BD4B2E</span><span class="swatch-role">Bata Candi</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#CFC3A8"></div><span class="swatch-hex">#CFC3A8</span><span class="swatch-role">Batu alun-alun</span></div>
       </div>
       <div class="swatch-group-label">Karakter, Senja Dramatis &amp; Impact FX</div>
       <div class="swatch-row">
-        <div class="swatch-chip"><div class="swatch-box" style="background:#130016"></div><span class="swatch-hex">#130016</span><span class="swatch-role">Tinta kontur</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#E7BF31"></div><span class="swatch-hex">#E7BF31</span><span class="swatch-role">Emas istana</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#FECF91"></div><span class="swatch-hex">#FECF91</span><span class="swatch-role">Horizon senja</span></div>
-        <div class="swatch-chip"><div class="swatch-box" style="background:#3B3468"></div><span class="swatch-hex">#3B3468</span><span class="swatch-role">Bayangan nila</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#191220"></div><span class="swatch-hex">#191220</span><span class="swatch-role">Tinta karakter</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#ECB934"></div><span class="swatch-hex">#ECB934</span><span class="swatch-role">Emas istana</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#F0A465"></div><span class="swatch-hex">#F0A465</span><span class="swatch-role">Senja aprikot</span></div>
+        <div class="swatch"><div class="swatch-chip" style="background:#3B3468"></div><span class="swatch-hex">#3B3468</span><span class="swatch-role">Bayangan nila</span></div>
       </div>
-      <p class="panel-note">Semua mesh 3D memakai <code>MeshToonMaterial</code> 3-step + tekstur permukaan dilukis-tangan (bata, genteng sirap, batu istana, berkas pita merah) agar dunia kaya detail tanpa merusak kontras siluet.</p>
+      <p style="font-size:12.4px; color:#53475C; line-height:1.45;">
+        Latar arsitektur menggunakan <em>lineless paper-cutout</em> dengan pola bata, genteng sirap, batu alun-alun, <em>warm rim-light</em>, dan <em>paper grain</em> halus; kontur tinta <code>#191220</code> khusus menjaga keterbacaan wajah &amp; gestur karakter.
+      </p>
     </div>
 
+    <!-- RIG PANEL -->
     <div class="spec-panel">
-      <h2>Rig Karakter Bervolume v2 <span class="spec-tag">puppet-kit-v2.js</span></h2>
-      <div class="char-strip">
-        <div class="char-cell"><canvas id="ch-raja" width="256" height="320"></canvas><div class="char-label">Raja</div><div class="char-sub">karikatur · smug</div></div>
-        <div class="char-cell"><canvas id="ch-patih" width="256" height="320"></canvas><div class="char-label">Patih</div><div class="char-sub">stempel · laugh</div></div>
-        <div class="char-cell"><canvas id="ch-hakim" width="256" height="320"></canvas><div class="char-label">Hakim</div><div class="char-sub">palu · deadpan</div></div>
-        <div class="char-cell"><canvas id="ch-rakyat" width="256" height="320"></canvas><div class="char-label">Rakyat</div><div class="char-sub">caping · panic</div></div>
-        <div class="char-cell"><canvas id="ch-guard" width="256" height="320"></canvas><div class="char-label">Aparat</div><div class="char-sub">seragam · deadpan</div></div>
+      <h2>Rig 2-Tulang 3/4 Ekspresif v3 <span class="spec-tag">PUPPET-KIT-V3.JS</span></h2>
+      <div class="rig-strip">
+        <div class="rig-card"><canvas id="rig-raja" width="180" height="225"></canvas><strong>Raja</strong><span>3/4 · smug · point</span></div>
+        <div class="rig-card"><canvas id="rig-patih" width="180" height="225"></canvas><strong>Patih</strong><span>3/4 · laugh · stamp</span></div>
+        <div class="rig-card"><canvas id="rig-hakim" width="180" height="225"></canvas><strong>Hakim</strong><span>3/4 · deadpan · gavel</span></div>
+        <div class="rig-card"><canvas id="rig-rakyat" width="180" height="225"></canvas><strong>Rakyat</strong><span>3/4 · shocked · splay</span></div>
+        <div class="rig-card"><canvas id="rig-guard" width="180" height="225"></canvas><strong>Aparat</strong><span>3/4 · lookUp · open</span></div>
       </div>
-      <p class="panel-note"><strong>Kontras kuasa tanpa teks:</strong> Pejabat (Raja, Patih, Hakim) memakai siluet bahu lebar ala karikatur editorial lengkap dengan jubah, selempang &amp; kumis; rakyat &amp; aparat memakai proporsi ramping-ekspresif bersarung batik/caping. Dianimasikan penuh (<em>anticipation → action → squash-stretch → flying headgear</em>).</p>
+      <p style="font-size:12.4px; color:#53475C; line-height:1.45;">
+        <strong>Fisika M1 Snappy Cartoon:</strong> Sendi 2-tulang (bahu–siku–tangan &amp; pinggul–lutut–sepatu), rotasi kepala 3/4 penuh (<code>headTurn: -1..+1</code>), 4 pose tangan (<code>fist</code>/<code>point</code>/<code>open</code>/<code>splay</code>), kedipan mata, lirikan pupil, <em>squash-stretch</em> (0.80–1.22), <em>smear arc</em>, dan <em>follow-through</em> jubah/mahkota.
+      </p>
     </div>
 
+    <!-- CAMERA & DEPTH PANEL -->
     <div class="spec-panel">
-      <h2>Kamera Snap &amp; Impact FX <span class="spec-tag">frame.md v2</span></h2>
-      <ul class="rule-list">
-        <li><strong>Clean Frame (0% Teks):</strong> Nol <em>burned-in caption</em>, judul, atau lencana <code>[FIKSI]</code>; top ~30% langit terbuka aman dari UI vertikal.</li>
-        <li><strong>3 Gerakan Kamera Snap:</strong> (1) <em>Whip-Tilt + Crash-Zoom</em> + guncangan teredam, (2) <em>Beat-Locked Snap Zoom + Dutch-Tilt</em> (±4°), (3) <em>Tracking Pan + Whip-Pan</em> (speed streaks).</li>
-        <li><strong>Hybrid 3D + 2D Impact FX:</strong> Konfeti, hujan kertas, debu &amp; cipratan air 3D balistik dikunci ke <em>2-frame hitstop flash</em>, <em>radial speed lines</em>, &amp; <em>starburst</em> bebas teks.</li>
-        <li><strong>Audio &amp; Mix:</strong> Narasi <em>deadpan</em> Antah Barata (2.4–3.2 wps) + BGM pizzicato/marimba 122 BPM + SFX sinkron (-15.5 s/d -13.0 LUFS).</li>
+      <h2>6 Lapis Z, DoF &amp; Kamera <span class="spec-tag">FRAME.MD V3</span></h2>
+      <ul class="spec-bullets">
+        <li><strong>Clean Frame (0% Teks):</strong> Nol burned-in caption, judul, atau lencana <code>[FIKSI]</code> di dalam 1080×1920; 1 layar penuh per adegan.</li>
+        <li><strong>6 Lapis Z + Optical DoF:</strong> L2 gunung jauh (blur 2.4–3.2 px) → L3 umbul-umbul &amp; kerumunan (1.1–1.8 px) → L4–L5 arsitektur &amp; karakter tajam → L6 daun/kertas depan (4.2–5.0 px).</li>
+        <li><strong>4 Sudut Kamera Wajib:</strong> <em>Low-angle</em> (~78% horizon), <em>High-angle</em> (~26% horizon), <em>ECU 3/4</em> wajah, &amp; <em>Crane pull-back</em> senja.</li>
+        <li><strong>Audio &amp; Mix:</strong> Narasi <em>deadpan</em> Antah Barata (2.4–3.2 wps) + BGM pizzicato 122 BPM + SFX foley (-15.5 s/d -13.0 LUFS).</li>
       </ul>
-      <div class="perf-box" id="perfBox">Menghitung metrik WebGL live...</div>
+      <div class="audit-box" id="audit-box">
+        <strong>Audit Render v3:</strong> 100% deterministik <code>renderAt(t)</code> · Canvas 2D multiplane native (0 WebGL driver drift) · 0 teks di dalam 4 sampel 9:16.
+      </div>
     </div>
   </section>
 
   <script type="module">
-    import * as THREE from "./assets/vendor/three.module.min.js";
-    import { renderAntahBarataCharacter, createDynamicCharacter } from "./assets/puppet-kit-v2.js";
+    import { drawArticulatedCharacter, drawCrowdSilhouette } from "./assets/puppet-kit-v3.js";
     import {
-      createToonGradientMap, createPaintedTextures, createSkyAndHorizon, createNusantaraGround,
-      createCandiBentar, createPendopo, createBureaucracyTower, createVillageHouse,
-      createBeringinTree, createCoconutPalm, createUmbulUmbul, createPlankBridgeHalf,
-      createRoyalCarriage, createStoneLantern, createJusticeScale, createVolumetricCrowd,
-      createSubtleDoFComposer, drawComicImpactFX, makeToonMaterial, addInkOutline, addBoxEdges,
-    } from "./assets/toon-stage-v2.js";
+      STAGE_W, STAGE_H, createTactilePatterns, createMultiplaneStage,
+      drawSkyBackdrop, drawVolcanoHorizon, drawAerialHaze, drawUmbulUmbul,
+      drawCandiBentarCutout, drawPendopoCutout, drawWoodenCart,
+      drawGodRays, drawDustMotes, drawForegroundFoliage, drawComicImpactFX,
+      applyPaperGrainAndVignette,
+    } from "./assets/stage-25d-v3.js";
 
-    const W = 540, H = 960;
-    const glCanvas = document.createElement("canvas");
-    glCanvas.width = W; glCanvas.height = H;
-    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
-    renderer.setSize(W, H, false);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.NoToneMapping;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.info.autoReset = false;
+    // Study 1: Low-Angle Gapura Emas & Bonk Impact (Pillar 2)
+    {
+      const c = document.getElementById("study-1");
+      const ctx = c.getContext("2d");
+      const pats = createTactilePatterns(ctx);
+      const { plane, screenSpace } = createMultiplaneStage(ctx, c.width, c.height, { camX: 6, camY: -4, zoom: 1.06 });
 
-    const grad = createToonGradientMap(THREE);
-    const tex = createPaintedTextures(THREE);
-    const dof = createSubtleDoFComposer(THREE, renderer, W, H);
+      screenSpace(() => drawSkyBackdrop(ctx, 0));
+      plane(0.16, 2.4, () => drawVolcanoHorizon(ctx, 3.2, 0, 520));
+      screenSpace(() => drawAerialHaze(ctx, 260, 520, 0));
 
-    function addLights(scene, sunset = 0) {
-      const hemi = new THREE.HemisphereLight(0xd9ecff, 0xc9b97b, sunset > 0.5 ? 0.72 : 0.94);
-      scene.add(hemi);
-      const sun = new THREE.DirectionalLight(0xfff7e2, 1.35);
-      sun.position.set(sunset > 0.5 ? 18 : 10, sunset > 0.5 ? 6.2 : 18, sunset > 0.5 ? -10 : 12);
-      sun.castShadow = true;
-      sun.shadow.mapSize.set(1024, 1024);
-      sun.shadow.camera.near = 2; sun.shadow.camera.far = 55;
-      sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
-      sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
-      sun.shadow.bias = -0.001;
-      scene.add(sun);
+      plane(0.45, 1.1, () => {
+        ctx.fillStyle = "#6A9D65";
+        ctx.beginPath(); ctx.moveTo(-140, 515); ctx.quadraticCurveTo(85, 420, 210, 465); ctx.quadraticCurveTo(330, 425, 520, 500); ctx.lineTo(520, 570); ctx.lineTo(-140, 570); ctx.closePath(); ctx.fill();
+        drawUmbulUmbul(ctx, 18, 502, 86, "#D94332", 3.2, 0);
+        drawUmbulUmbul(ctx, 326, 498, 92, "#ECB934", 3.2, 2.1);
+        [58, 92, 124, 250, 282, 312].forEach((cx, i) => drawCrowdSilhouette(ctx, cx, 512, 0.72, 3.2, i, 0.7, "#486854"));
+      });
+
+      plane(0.80, 0, () => {
+        ctx.fillStyle = "#5B8F52"; ctx.fillRect(-160, 498, STAGE_W + 340, 220);
+        ctx.fillStyle = pats.stone;
+        ctx.beginPath(); ctx.moveTo(85, 498); ctx.lineTo(275, 498); ctx.lineTo(420, 700); ctx.lineTo(-60, 700); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(202, 148, 86, 0.42)";
+        ctx.beginPath(); ctx.moveTo(85, 498); ctx.lineTo(275, 498); ctx.lineTo(420, 700); ctx.lineTo(-60, 700); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#734B2D"; ctx.beginPath(); ctx.ellipse(128, 574, 38, 12, -0.05, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#6BA2BE"; ctx.beginPath(); ctx.ellipse(128, 576, 30, 8, -0.05, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#BD352B";
+        ctx.beginPath(); ctx.moveTo(175, 498); ctx.lineTo(260, 498); ctx.lineTo(280, 566); ctx.lineTo(166, 566); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#ECB934"; ctx.fillRect(166, 562, 114, 4);
+        drawGodRays(ctx, 0, 0.22);
+        drawCandiBentarCutout(ctx, pats, 506, { scale: 1.0, moodMix: 0 });
+      });
+
+      plane(1.0, 0, () => {
+        drawWoodenCart(ctx, 64, 562, -0.22, 0.85);
+        drawArticulatedCharacter(ctx, 88, 566, {
+          role: "rakyat", scale: 1.15, facing: 1, jumpY: 22, torsoLean: -0.24, headTurn: 0.55,
+          lThigh: 0.52, lKnee: -0.75, rThigh: -0.45, rKnee: -0.65,
+          lUpper: -1.65, lElbow: 0.9, lHand: "splay", rUpper: 1.65, rElbow: 1.05, rHand: "splay",
+          expr: "shocked", lookX: 0.65, lookY: 0.15, hatPop: 22, hatTilt: -0.32, sweat: 0.9,
+        });
+        drawArticulatedCharacter(ctx, 248, 554, {
+          role: "raja", scale: 1.22, facing: -1, jumpY: 46, sqX: 0.92, sqY: 1.10, torsoLean: 0.16, headTurn: 0.45,
+          lThigh: 0.55, lKnee: -0.85, rThigh: -0.45, rKnee: -0.75,
+          lUpper: -2.05, lElbow: 0.85, lHand: "splay", rUpper: 2.0, rElbow: 0.9, rHand: "splay",
+          capeWave: 2.2, capeLift: 1.1, expr: "panic", lookX: 0.45, lookY: 0.2, mouthOpen: 0.85,
+          hatPop: 36, hatTilt: 0.55, sweat: 0.95,
+        });
+        // Fallen golden finial crashing center-stage
+        ctx.save(); ctx.translate(178, 554); ctx.rotate(0.32);
+        ctx.fillStyle = "#ECB934"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(34, 0); ctx.lineTo(-34, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#FFF3B8"; ctx.beginPath(); ctx.moveTo(0, -56); ctx.lineTo(10, 0); ctx.lineTo(-6, 0); ctx.closePath(); ctx.fill();
+        ctx.restore();
+        drawDustMotes(ctx, 3.2, 0);
+      });
+
+      plane(1.65, 4.4, () => drawForegroundFoliage(ctx, 0, "beringin"));
+      screenSpace(() => {
+        drawComicImpactFX(ctx, { speedLines: 0.55, burst: { x: 0.50, y: 0.78, p: 0.28, color: "#FFE855", ringCol: "#FF5244", scale: 1.05 } });
+        applyPaperGrainAndVignette(ctx, pats, 0.15);
+      });
     }
 
-    let maxCalls = 0, maxTris = 0;
+    // Study 2: High-Angle Antrean & Dutch-Tilt Stamp Slam (Pillar 1)
+    {
+      const c = document.getElementById("study-2");
+      const ctx = c.getContext("2d");
+      const pats = createTactilePatterns(ctx);
+      const { plane, screenSpace } = createMultiplaneStage(ctx, c.width, c.height, { camX: 6, camY: 8, zoom: 1.12, roll: 0.055 });
 
-    function renderStudy(canvasId, buildFn, dofOpts, fxOpts) {
-      const { scene, camera } = buildFn();
-      renderer.info.reset();
-      dof.render(scene, camera, dofOpts);
-      maxCalls = Math.max(maxCalls, renderer.info.render.calls);
-      maxTris = Math.max(maxTris, renderer.info.render.triangles);
-      const ctx = document.getElementById(canvasId).getContext("2d");
-      ctx.drawImage(glCanvas, 0, 0);
-      if (fxOpts) drawComicImpactFX(ctx, W, H, fxOpts);
+      screenSpace(() => {
+        const sky = ctx.createLinearGradient(0, 0, 0, 230);
+        sky.addColorStop(0, "#62A3CD"); sky.addColorStop(1, "#DCE8E4");
+        ctx.fillStyle = sky; ctx.fillRect(0, 0, STAGE_W, 240);
+      });
+      plane(0.25, 2.0, () => {
+        ctx.fillStyle = "#97B7C2";
+        ctx.beginPath(); ctx.moveTo(-120, 210); ctx.quadraticCurveTo(95, 110, 220, 210); ctx.quadraticCurveTo(340, 95, 500, 210); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#B85A3F";
+        [[44, 185, 72], [308, 178, 80]].forEach(([rx, ry, rw]) => {
+          ctx.beginPath(); ctx.moveTo(rx - rw / 2, ry); ctx.lineTo(rx, ry - 32); ctx.lineTo(rx + rw / 2, ry); ctx.closePath(); ctx.fill();
+        });
+      });
+      plane(0.72, 0, () => {
+        ctx.fillStyle = pats.stone; ctx.fillRect(-160, 176, STAGE_W + 340, 560);
+        ctx.strokeStyle = "rgba(72, 58, 44, 0.14)"; ctx.lineWidth = 1.4;
+        for (let i = -4; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(180 + i * 28, 176); ctx.lineTo(180 + i * 110, 720); ctx.stroke(); }
+        for (let r = 0; r < 9; r++) { const y = 192 + r * r * 7.2; ctx.beginPath(); ctx.moveTo(-160, y); ctx.lineTo(STAGE_W + 180, y); ctx.stroke(); }
+        ctx.strokeStyle = "#9C6234"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(30, 240); ctx.bezierCurveTo(280, 245, 290, 325, 80, 355); ctx.bezierCurveTo(10, 370, 30, 440, 150, 455); ctx.stroke();
+        [
+          [45, 232, 0.42], [78, 238, 0.44], [112, 245, 0.46], [148, 252, 0.48], [186, 260, 0.50], [220, 274, 0.54],
+          [232, 298, 0.58], [198, 318, 0.62], [156, 330, 0.66], [114, 342, 0.70], [74, 360, 0.74], [52, 390, 0.80],
+        ].forEach(([qx, qy, qsc], i) => drawCrowdSilhouette(ctx, qx, qy, qsc, 1.9, i, 0.5, i % 2 === 0 ? "#4B745B" : "#4C6886"));
+        ctx.fillStyle = pats.brick; ctx.fillRect(246, 146, 134, 210);
+        ctx.fillStyle = "#8A331E"; ctx.fillRect(246, 146, 12, 210);
+        for (let i = 0; i < 8; i++) {
+          ctx.fillStyle = "#FAF4E3"; ctx.fillRect(272 + (i % 2) * 4, 496 - i * 16, 68, 14);
+          ctx.fillStyle = "#D8CEB6"; ctx.fillRect(322 + (i % 2) * 4, 496 - i * 16, 18, 14);
+          ctx.fillStyle = "#C94630"; ctx.fillRect(298 + (i % 2) * 4, 496 - i * 16, 9, 14);
+        }
+      });
+      plane(1.0, 0, () => {
+        drawArticulatedCharacter(ctx, 214, 514, {
+          role: "patih", scale: 1.32, facing: -1, hipY: 6, sqX: 1.12, sqY: 0.88, torsoLean: 0.22, headTurn: 0.35,
+          lUpper: -0.65, lElbow: 0.85, lHand: "point", rUpper: 0.28, rElbow: 0.4, rHand: "fist",
+          expr: "laugh", lookX: 0.35, headTilt: 0.08, mouthOpen: 0.75, prop: "stamp", smear: 0.5,
+        });
+        ctx.fillStyle = "#8F5830"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 2.4;
+        ctx.fillRect(150, 482, 118, 60); ctx.strokeRect(150, 482, 118, 60);
+        ctx.fillStyle = "#B87747"; ctx.fillRect(150, 482, 118, 15); ctx.strokeRect(150, 482, 118, 15);
+        drawArticulatedCharacter(ctx, 88, 550, {
+          role: "rakyat", scale: 1.18, facing: 1, jumpY: 36, sqX: 0.92, sqY: 1.1, torsoLean: -0.30, headTurn: 0.55,
+          lThigh: 0.55, lKnee: -0.85, rThigh: -0.5, rKnee: -0.75,
+          lUpper: -1.8, lElbow: 0.9, lHand: "splay", rUpper: 1.8, rElbow: 0.9, rHand: "splay",
+          expr: "shocked", lookX: 0.65, hatPop: 24, hatTilt: -0.32, sweat: 0.9,
+        });
+      });
+      plane(1.68, 4.0, () => {
+        [
+          [82, 340, 0.35, 1.35], [264, 305, -0.42, 1.5], [140, 260, 0.6, 1.1], [295, 420, 0.25, 1.6], [56, 445, -0.55, 1.25],
+        ].forEach(([px, py, rot, sc]) => {
+          ctx.save(); ctx.translate(px, py); ctx.rotate(rot); ctx.scale(sc, sc);
+          ctx.fillStyle = "#FFFDF5"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 1.6;
+          ctx.fillRect(-16, -11, 32, 22); ctx.strokeRect(-16, -11, 32, 22);
+          ctx.fillStyle = "#C94630"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+        drawForegroundFoliage(ctx, 0, "balustrade");
+      });
+      screenSpace(() => {
+        drawComicImpactFX(ctx, { speedLines: 0.42, burst: { x: 0.51, y: 0.74, p: 0.24, color: "#FF5244", ringCol: "#FFE855", scale: 1.1 } });
+        applyPaperGrainAndVignette(ctx, pats, 0.15);
+      });
     }
 
-    // STUDY 1: Gapura Emas & Crash-Zoom Impact (Pillar 2)
-    renderStudy("study-1", () => {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#E6C59E", 28, 72);
-      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      addLights(scene, 0.35);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x92a854, encodeSrgb: false });
-      sky.update(2.75, 0.35); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "countryside", grass: "#B5BE67", road: "#BC6626" });
-      scene.add(ground.group);
+    // Study 3: ECU 3/4 Sunset Irony (Pillar 3)
+    {
+      const c = document.getElementById("study-3");
+      const ctx = c.getContext("2d");
+      const pats = createTactilePatterns(ctx);
+      const { plane, screenSpace } = createMultiplaneStage(ctx, c.width, c.height, { camX: -4, camY: 36, zoom: 1.38 });
 
-      const gate = createCandiBentar(THREE, grad, tex, 3.5);
-      gate.group.position.set(0, 0, -2.5);
-      gate.crest.position.set(0.65, 2.55, 1.35); gate.crest.rotation.z = 2.4;
-      scene.add(gate.group);
-      const pendopo = createPendopo(THREE, grad, tex, 5.4, 4.2);
-      pendopo.position.set(3.4, 0, -11.8); pendopo.rotation.y = -0.22; scene.add(pendopo);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.15 }); b1.position.set(-4.9, 0, -4.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.1 }); b2.position.set(5.1, 0, -4.8); scene.add(b2);
-      const u1 = createUmbulUmbul(THREE, grad, 0xd43f30); u1.group.position.set(-3.5, 0, -1.6); scene.add(u1.group);
-      const u2 = createUmbulUmbul(THREE, grad, 0xe5b53b); u2.group.position.set(3.5, 0, -1.6); scene.add(u2.group);
-
-      const rL = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
-      rL.position.set(-1.15, 0.72, -1.7); rL.rotation.z = -0.68; addBoxEdges(THREE, rL); scene.add(rL);
-      const rR = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
-      rR.position.set(1.15, 0.72, -1.7); rR.rotation.z = 0.68; addBoxEdges(THREE, rR); scene.add(rR);
-
-      for (let i = 0; i < 8; i++) {
-        const ang = (i / 8) * Math.PI * 2;
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf7eed8 }));
-        addInkOutline(THREE, puff, 0.08);
-        puff.position.set(Math.cos(ang) * 1.45, 0.35, -1.0 + Math.sin(ang) * 0.85);
-        scene.add(puff);
-      }
-
-      const raja = createDynamicCharacter(THREE, "raja", { heightM: 2.25 });
-      raja.position.set(0, 0, -1.0);
-      raja.updatePose({ expr: "shocked", sqX: 1.16, sqY: 0.86, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -125, hatSpin: 0.65, capeWave: 0.8 });
-      scene.add(raja);
-      [-1.7, 1.7].forEach((gx) => {
-        const g = createDynamicCharacter(THREE, "patih", { heightM: 1.85 });
-        g.position.set(gx, 0, -4.1);
-        g.updatePose({ expr: "shocked", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -50 });
-        scene.add(g);
+      screenSpace(() => drawSkyBackdrop(ctx, 1));
+      plane(0.18, 3.0, () => drawVolcanoHorizon(ctx, 6.2, 1, 470));
+      plane(0.48, 1.8, () => {
+        ctx.fillStyle = "rgba(78, 36, 56, 0.72)";
+        ctx.fillRect(36, 224, 64, 240); ctx.fillRect(260, 224, 64, 240); ctx.fillRect(84, 266, 192, 24);
+        [54, 86, 118, 294, 326].forEach((cx, i) => drawCrowdSilhouette(ctx, cx, 464, 0.68, 0.5, i, 0, "rgba(59, 40, 74, 0.78)"));
       });
-      const rakyat = createDynamicCharacter(THREE, "rakyat", { heightM: 2.0 });
-      rakyat.position.set(-1.45, 0, 3.3);
-      rakyat.updatePose({ expr: "laugh", lean: -0.12, lArmAng: 1.8, rArmAng: -1.8 });
-      scene.add(rakyat);
-
-      camera.position.set(0.15, 2.55, 11.4);
-      camera.lookAt(0, 2.0, -1.6);
-      camera.rotation.z = 0.045;
-      return { scene, camera };
-    }, { focusDist: 12.2, focusRange: 6.5, maxBlurPx: 3.6 }, {
-      flash: 0.35, speedLines: 0.72, burst: { x: 0.5, y: 0.44, p: 0.22, color: "#FFE855", ringCol: "#FFFFFF", scale: 1.05 }
-    });
-
-    // STUDY 2: Alun-Alun Birokrasi & Beat-Snap Slam (Pillar 1)
-    renderStudy("study-2", () => {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#BFE0F5", 30, 76);
-      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      addLights(scene, 0.0);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x628f4b, encodeSrgb: false });
-      sky.update(1.4, 0.0); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "plaza", grass: "#6C9A52", road: "#5A5F6B", seed: 202 });
-      scene.add(ground.group);
-
-      const tower = createBureaucracyTower(THREE, grad, tex);
-      tower.position.set(0, 0, -7.8); scene.add(tower);
-      [[-6.8, -5.5, 1.0, 0.2], [6.8, -5.2, 1.0, -0.2]].forEach(([x, z, sc, ry]) => {
-        const h = createVillageHouse(THREE, grad, tex, sc); h.position.set(x, 0, z); h.rotation.y = ry; scene.add(h);
+      plane(0.82, 0, () => {
+        ctx.fillStyle = "#6A4C47"; ctx.fillRect(-160, 444, STAGE_W + 340, 260);
+        ctx.fillStyle = pats.stone;
+        ctx.beginPath(); ctx.moveTo(85, 444); ctx.lineTo(275, 444); ctx.lineTo(420, 690); ctx.lineTo(-60, 690); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(184, 110, 64, 0.52)";
+        ctx.beginPath(); ctx.moveTo(85, 444); ctx.lineTo(275, 444); ctx.lineTo(420, 690); ctx.lineTo(-60, 690); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "rgba(59, 52, 104, 0.52)";
+        ctx.beginPath(); ctx.ellipse(135, 536, 95, 16, 0.08, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#5E3828"; ctx.beginPath(); ctx.ellipse(276, 536, 42, 13, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.save(); ctx.translate(274, 536); ctx.rotate(0.42);
+        ctx.fillStyle = "#E0A82C"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(0, -54); ctx.lineTo(32, 0); ctx.lineTo(-32, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
       });
-      [[-4.7, -2.4, 1.0], [4.7, -2.4, 1.0]].forEach(([x, z, sc]) => {
-        const b = createBeringinTree(THREE, grad, { scale: sc, leafCol: 0x4f7e44, hiCol: 0x76a452 }); b.position.set(x, 0, z); scene.add(b);
+      plane(1.0, 0, () => {
+        drawArticulatedCharacter(ctx, 174, 524, {
+          role: "raja", scale: 1.38, facing: 1, torsoLean: -0.05, headTilt: -0.04, headTurn: -0.58,
+          lUpper: -0.45, lElbow: 0.65, lHand: "open", rUpper: 2.05, rElbow: 1.35, rHand: "open",
+          capeWave: 3.1, capeLift: 0.22, expr: "guilty", lookX: 0.85, lookY: 0.1, hatTilt: 0.24, sweat: 0.88,
+          rimColor: "rgba(255, 224, 152, 0.78)", shadowColor: "rgba(59, 52, 104, 0.55)",
+        });
+        ctx.save(); ctx.translate(92, 322); ctx.rotate(0.32);
+        ctx.fillStyle = "#FFF4D4"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 1.4;
+        ctx.fillRect(-10, -7, 20, 14); ctx.strokeRect(-10, -7, 20, 14); ctx.restore();
+        drawDustMotes(ctx, 4.1, 1);
       });
-
-      const pMat = makeToonMaterial(THREE, 0xffffff, grad, { map: tex.papers });
-      for (let i = 0; i < 9; i++) {
-        const col = i % 3, row = Math.floor(i / 3);
-        const h = 1.6 + ((i * 5) % 3) * 0.65;
-        const st = new THREE.Mesh(new THREE.BoxGeometry(0.88, h, 0.65), pMat);
-        st.position.set((col - 1) * 1.45, h * 0.5, -2.4 + row * 0.9);
-        st.castShadow = true; addBoxEdges(THREE, st); scene.add(st);
-      }
-
-      // Flying 3D decree sheets
-      for (let i = 0; i < 16; i++) {
-        const a = (i / 16) * Math.PI * 2;
-        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.44), new THREE.MeshBasicMaterial({ color: 0xfff8e6 }));
-        addBoxEdges(THREE, sh);
-        sh.position.set(Math.cos(a) * (1.2 + (i % 3) * 0.6), 2.3 + (i % 4) * 0.55, 0.2 + Math.sin(a) * 0.8);
-        sh.rotation.set(i * 0.6, i * 0.9, i * 0.4);
-        scene.add(sh);
-      }
-
-      const patih = createDynamicCharacter(THREE, "patih", { heightM: 2.35 });
-      patih.position.set(0, 0, 0.2);
-      patih.updatePose({ expr: "laugh", sqX: 1.12, sqY: 0.9, lean: 0.12, lArmAng: 1.4, rArmAng: -0.45, prop: "stamp", propState: 1 });
-      scene.add(patih);
-
-      const crowd = createVolumetricCrowd(THREE, 28, "rakyat", { width: 1.5, height: 1.88 });
-      const dummy = new THREE.Object3D();
-      for (let i = 0; i < 28; i++) {
-        const col = i % 4, row = Math.floor(i / 4);
-        dummy.position.set((col - 1.5) * 1.25 + Math.sin(row) * 0.35, 0, 3.2 + row * 1.15);
-        dummy.rotation.set(-0.2, 0, 0);
-        dummy.updateMatrix(); crowd.setMatrixAt(i, dummy.matrix);
-      }
-      crowd.instanceMatrix.needsUpdate = true;
-      scene.add(crowd);
-
-      camera.position.set(-0.25, 4.8, 12.6);
-      camera.lookAt(0, 2.1, -1.6);
-      camera.rotation.z = -0.055;
-      return { scene, camera };
-    }, { focusDist: 12.8, focusRange: 7.0, maxBlurPx: 3.4 }, {
-      speedLines: 0.5, burst: { x: 0.5, y: 0.52, p: 0.34, color: "#FF5244", ringCol: "#FFE855", scale: 1.0 }
-    });
-
-    // STUDY 3: Jembatan Retak & Istana Senja (Pillar 3)
-    renderStudy("study-3", () => {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#EFA975", 26, 70);
-      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      addLights(scene, 1.0);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x558049, encodeSrgb: false });
-      sky.update(3.4, 1.0); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "river", grass: "#6C9850", seed: 303 });
-      ground.shadowMat.color.set("#343062");
-      scene.add(ground.group);
-
-      const gate = createCandiBentar(THREE, grad, tex, 3.4); gate.group.position.set(0, 0, -4.6); scene.add(gate.group);
-      const palace = createPendopo(THREE, grad, tex, 6.6, 4.8); palace.position.set(0, 0, -11.4); scene.add(palace);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.25, leafCol: 0x487440, hiCol: 0x6f9e4f }); b1.position.set(-5.0, 0, -2.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.2, leafCol: 0x487440, hiCol: 0x6f9e4f }); b2.position.set(5.0, 0, -2.8); scene.add(b2);
-      const p1 = createCoconutPalm(THREE, grad, 1.15, -0.28); p1.position.set(-4.3, 0, 6.2); scene.add(p1);
-      [[-2.2, 0.2], [2.2, 0.2], [-2.2, 6.8], [2.2, 6.8]].forEach(([lx, lz]) => {
-        const l = createStoneLantern(THREE, grad, tex); l.position.set(lx, 0, lz); scene.add(l);
-      });
-
-      const brL = createPlankBridgeHalf(THREE, grad, 2.15); brL.position.y = -0.45; brL.rotation.x = 0.2; scene.add(brL);
-      const brR = createPlankBridgeHalf(THREE, grad, 4.95); brR.position.y = -0.5; brR.rotation.x = -0.22; scene.add(brR);
-
-      // 3D water splash plumes + splinters
-      for (let i = 0; i < 10; i++) {
-        const a = (i / 10) * Math.PI * 2;
-        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xeaf8ff : 0x7fd2f2 }));
-        addInkOutline(THREE, sp, 0.08);
-        sp.position.set(Math.cos(a) * 1.1, 1.15 + (i % 3) * 0.55, 3.55 + Math.sin(a) * 0.65);
-        scene.add(sp);
-      }
-
-      const carriage = createRoyalCarriage(THREE, grad);
-      carriage.position.set(0.6, 0.05, -1.6); scene.add(carriage);
-
-      const rk1 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95, variant: 0 });
-      rk1.position.set(-0.98, 0.58, 7.2);
-      rk1.updatePose({ expr: "panic", lean: -0.14, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -90, hatSpin: -0.5 });
-      scene.add(rk1);
-      const rk2 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.9, variant: 1 });
-      rk2.position.set(1.0, 0.48, 7.4);
-      rk2.updatePose({ expr: "shocked", lean: 0.12, lArmAng: 2.3, rArmAng: -2.3, hatPopY: -75, hatSpin: 0.45 });
-      scene.add(rk2);
-      const gd = createDynamicCharacter(THREE, "guard", { heightM: 2.0 });
-      gd.position.set(2.1, 0, -0.7); gd.updatePose({ expr: "smug", rArmAng: -2.2 });
-      scene.add(gd);
-
-      camera.position.set(0.45, 3.85, 17.8);
-      camera.lookAt(0, 2.25, -1.8);
-      return { scene, camera };
-    }, { focusDist: 15.5, focusRange: 7.5, maxBlurPx: 3.5 }, {
-      burst: { x: 0.5, y: 0.63, p: 0.25, color: "#9CE4FF", ringCol: "#FFFFFF", scale: 0.95 }
-    });
-
-    // STUDY 4: Balai Sidang Timbangan Miring (Pillar 5 + 4)
-    renderStudy("study-4", () => {
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.Fog("#D6E4F0", 28, 72);
-      const camera = new THREE.PerspectiveCamera(36, W / H, 0.25, 160);
-      addLights(scene, 0.0);
-      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x73984d, encodeSrgb: false });
-      sky.update(0.8, 0.0); scene.add(sky.group);
-      const ground = createNusantaraGround(THREE, { mode: "courtyard", seed: 404 });
-      scene.add(ground.group);
-
-      const court = createPendopo(THREE, grad, tex, 7.8, 5.2); court.position.set(0, 0, -8.5); scene.add(court);
-      const b1 = createBeringinTree(THREE, grad, { scale: 1.25 }); b1.position.set(-5.8, 0, -5.5); scene.add(b1);
-      const b2 = createBeringinTree(THREE, grad, { scale: 1.2 }); b2.position.set(5.8, 0, -5.5); scene.add(b2);
-      const u1 = createUmbulUmbul(THREE, grad, 0xb9332a); u1.group.position.set(-3.4, 0, -3.5); scene.add(u1.group);
-      const u2 = createUmbulUmbul(THREE, grad, 0xe7bf31); u2.group.position.set(3.4, 0, -3.5); scene.add(u2.group);
-
-      // Giant tilted brass Scales of Justice!
-      const scale = createJusticeScale(THREE, grad);
-      scale.group.position.set(0, 0, -2.4);
-      scale.setTilt(-0.34);
-      scene.add(scale.group);
-
-      // Judge Hakim slamming gavel + smug official + shocked citizen safely inside 9:16 margins!
-      const hakim = createDynamicCharacter(THREE, "hakim", { heightM: 2.2 });
-      hakim.position.set(-0.15, 0, 0.35);
-      hakim.updatePose({ expr: "smug", sqX: 1.08, sqY: 0.94, lean: 0.08, lArmAng: 1.15, rArmAng: -0.45, prop: "gavel", propState: 1 });
-      scene.add(hakim);
-
-      const rk = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95 });
-      rk.position.set(-1.75, 0, 2.1);
-      rk.updatePose({ expr: "shocked", lean: -0.08, lArmAng: 2.1, rArmAng: -2.1, hatPopY: -50 });
-      scene.add(rk);
-
-      const official = createDynamicCharacter(THREE, "patih", { heightM: 2.0 });
-      official.position.set(1.85, 0, 2.0);
-      official.updatePose({ expr: "laugh", lArmAng: 0.8, rArmAng: -1.55 });
-      scene.add(official);
-
-      camera.position.set(0, 3.35, 16.4);
-      camera.lookAt(0, 2.2, -2.0);
-      return { scene, camera };
-    }, { focusDist: 16.2, focusRange: 7.5, maxBlurPx: 3.4 }, {
-      burst: { x: 0.62, y: 0.65, p: 0.30, color: "#FFE855", ringCol: "#FFFFFF", scale: 0.72 }
-    });
-
-    // Render 5-character strip in bottom center panel
-    function drawCharCell(id, opts) {
-      const c = document.getElementById(id);
-      const tmp = document.createElement("canvas");
-      tmp.width = 512; tmp.height = 640;
-      renderAntahBarataCharacter(tmp.getContext("2d"), opts);
-      c.getContext("2d").drawImage(tmp, 0, 0, c.width, c.height);
+      plane(1.72, 4.8, () => drawForegroundFoliage(ctx, 1, "sunsetPart"));
+      screenSpace(() => applyPaperGrainAndVignette(ctx, pats, 0.16));
     }
-    drawCharCell("ch-raja", { role: "raja", expr: "smug", prop: "scissors", propState: 0.2, rArmAng: -1.0 });
-    drawCharCell("ch-patih", { role: "patih", expr: "laugh", prop: "stamp", propState: 0.5, rArmAng: -1.1 });
-    drawCharCell("ch-hakim", { role: "hakim", expr: "deadpan", prop: "gavel", propState: 0.25, rArmAng: -1.0 });
-    drawCharCell("ch-rakyat", { role: "rakyat", expr: "panic", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -65, hatSpin: -0.35 });
-    drawCharCell("ch-guard", { role: "guard", expr: "deadpan", lArmAng: 0.5, rArmAng: -0.5 });
 
-    document.getElementById("perfBox").innerHTML =
-      `<strong>Audit WebGL Live (4 Studi):</strong> Maks <code>${maxCalls}</code> draw calls · <code>${maxTris.toLocaleString("id-ID")}</code> tris per frame (batas: ≤ 150 calls / ≤ 500k tris) · <code>0</code> teks di dalam frame 9:16.`;
-    window.__styleBoardReady = true;
+    // Study 4: Balai Sidang Pendopo & Timbangan Miring (Pillar 5)
+    {
+      const c = document.getElementById("study-4");
+      const ctx = c.getContext("2d");
+      const pats = createTactilePatterns(ctx);
+      const { plane, screenSpace } = createMultiplaneStage(ctx, c.width, c.height, { camX: 0, camY: -4, zoom: 1.04 });
+
+      screenSpace(() => drawSkyBackdrop(ctx, 0));
+      plane(0.18, 2.2, () => drawVolcanoHorizon(ctx, 1.5, 0, 480));
+      plane(0.45, 1.2, () => {
+        ctx.fillStyle = "#6A9D65";
+        ctx.beginPath(); ctx.moveTo(-140, 480); ctx.quadraticCurveTo(90, 390, 210, 430); ctx.quadraticCurveTo(320, 395, 500, 470); ctx.lineTo(500, 560); ctx.lineTo(-140, 560); ctx.closePath(); ctx.fill();
+      });
+      plane(0.78, 0, () => {
+        ctx.fillStyle = pats.stone; ctx.fillRect(-160, 456, STAGE_W + 340, 260);
+        ctx.fillStyle = "#B8342B";
+        ctx.beginPath(); ctx.moveTo(95, 456); ctx.lineTo(265, 456); ctx.lineTo(355, 680); ctx.lineTo(5, 680); ctx.closePath(); ctx.fill();
+        drawPendopoCutout(ctx, pats, 180, 466, 1.04);
+
+        // Giant Tilted Brass Scales of Justice (tiny mango vs royal coin sack!)
+        ctx.save(); ctx.translate(180, 394);
+        ctx.fillStyle = "#B5851C"; ctx.fillRect(-7, -96, 14, 152);
+        ctx.fillStyle = "#ECB934"; ctx.fillRect(-5, -96, 8, 152);
+        ctx.save(); ctx.translate(0, -90); ctx.rotate(0.28);
+        ctx.fillStyle = "#ECB934"; ctx.strokeStyle = "#191220"; ctx.lineWidth = 2.2;
+        ctx.fillRect(-94, -5, 188, 10); ctx.strokeRect(-94, -5, 188, 10);
+        // Left high pan: tiny green mango
+        ctx.save(); ctx.translate(-86, 5); ctx.rotate(-0.28);
+        ctx.strokeStyle = "#191220"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-18, 42); ctx.moveTo(0, 0); ctx.lineTo(18, 42); ctx.stroke();
+        ctx.fillStyle = "#ECB934"; ctx.beginPath(); ctx.arc(0, 42, 24, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#6FB84B"; ctx.beginPath(); ctx.ellipse(0, 35, 9, 12, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        // Right low heavy pan: giant bulging gold coin sack
+        ctx.save(); ctx.translate(86, 5); ctx.rotate(-0.28);
+        ctx.strokeStyle = "#191220"; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-22, 42); ctx.moveTo(0, 0); ctx.lineTo(22, 42); ctx.stroke();
+        ctx.fillStyle = "#ECB934"; ctx.beginPath(); ctx.arc(0, 42, 28, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#D9A434"; ctx.beginPath(); ctx.ellipse(0, 26, 22, 24, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#C9382E"; ctx.fillRect(-10, 4, 20, 5);
+        ctx.restore();
+        ctx.restore();
+        ctx.restore();
+      });
+      plane(1.0, 0, () => {
+        // Hakim slamming gavel center-stage
+        drawArticulatedCharacter(ctx, 180, 526, {
+          role: "hakim", scale: 1.24, facing: 1, torsoLean: 0.14, headTurn: -0.25,
+          lUpper: -0.45, lElbow: 0.7, lHand: "point", rUpper: 0.35, rElbow: 0.45, rHand: "fist",
+          expr: "smug", lookX: -0.35, prop: "gavel", smear: 0.45,
+        });
+        // Shocked Rakyat on left
+        drawArticulatedCharacter(ctx, 74, 558, {
+          role: "rakyat", scale: 1.12, facing: 1, torsoLean: -0.18, headTurn: 0.65,
+          lUpper: -1.35, lElbow: 0.85, lHand: "splay", rUpper: 1.25, rElbow: 0.85, rHand: "splay",
+          expr: "shocked", lookX: 0.6, hatPop: 10, hatTilt: -0.18, sweat: 0.85,
+        });
+        // Deadpan Guard on right
+        drawArticulatedCharacter(ctx, 290, 558, {
+          role: "guard", scale: 1.12, facing: -1, headTurn: 0.55,
+          lUpper: -0.35, lElbow: 0.6, lHand: "open", rUpper: 0.35, rElbow: 0.6, rHand: "fist",
+          expr: "deadpan", lookX: 0.4,
+        });
+      });
+      plane(1.65, 4.2, () => drawForegroundFoliage(ctx, 0, "beringin"));
+      screenSpace(() => {
+        drawComicImpactFX(ctx, { burst: { x: 0.61, y: 0.72, p: 0.26, color: "#FFE855", ringCol: "#FF5244", scale: 0.88 } });
+        applyPaperGrainAndVignette(ctx, pats, 0.14);
+      });
+    }
+
+    // Render 5-Character 2-Bone 3/4 Rig Strip
+    const rigSpecs = [
+      { id: "rig-raja", role: "raja", expr: "smug", headTurn: 0.45, rUpper: 0.95, rElbow: 0.75, rHand: "point", lUpper: -0.5, lElbow: 0.8, lHand: "open", prop: null },
+      { id: "rig-patih", role: "patih", expr: "laugh", headTurn: -0.45, rUpper: 1.15, rElbow: 0.65, rHand: "fist", lUpper: -0.55, lElbow: 0.75, lHand: "point", prop: "stamp" },
+      { id: "rig-hakim", role: "hakim", expr: "deadpan", headTurn: 0.35, rUpper: 0.85, rElbow: 0.55, rHand: "fist", lUpper: -0.4, lElbow: 0.7, lHand: "open", prop: "gavel" },
+      { id: "rig-rakyat", role: "rakyat", expr: "shocked", headTurn: 0.55, jumpY: 8, rUpper: 1.55, rElbow: 0.95, rHand: "splay", lUpper: -1.55, lElbow: 0.95, lHand: "splay", hatPop: 12, hatTilt: -0.22, sweat: 0.85 },
+      { id: "rig-guard", role: "guard", expr: "lookUp", headTurn: -0.45, lookY: -0.85, rUpper: 0.45, rElbow: 0.75, rHand: "open", lUpper: -0.45, lElbow: 0.75, lHand: "open" },
+    ];
+    rigSpecs.forEach((sp) => {
+      const c = document.getElementById(sp.id);
+      const ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      drawArticulatedCharacter(ctx, c.width / 2, c.height - 20, { ...sp, scale: 1.55, facing: 1 });
+    });
+
+    window.__styleBoardV3Ready = true;
   </script>
 </body>
 </html>

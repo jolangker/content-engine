@@ -1,102 +1,113 @@
 ---
 name: Sejarah Nyeleneh — Kronik Antah Barata
-version: 2
+version: 3
 status: approved
-medium: 2.5d-in-3d-threejs-toon-dynamic
-provenance: Visual v2 evolution of Sejarah Nyeleneh v1 (Three.js 2.5D-in-3D Toon Diorama), upgraded with rich painted-texture Nusantara environments, volumetric caricature + expressive chibi/storybook 2D cutout characters, continuous dynamic action kinematics, snap camera grammar, and hybrid 3D + 2D comic impact FX.
+medium: 2.5d-cutout-multiplane-parallax
+provenance: Visual v3 evolution of Sejarah Nyeleneh (upgraded from v2 Three.js 2.5D-in-3D toon diorama, archived under revisions/v2/) into a tactile 6-layer 2.5D Cutout Multiplane Parallax cinema stage with optical Depth of Field, painted Nusantara textures, living midground worlds, 3-angle camera variety, and a fluid 2-bone 3/4 articulated expressive character rig (M1 Snappy Cartoon physics).
 colors:
-  ink: "#130016"
-  skinWarm: "#F3DBC2"
-  skinShade: "#DFC0A6"
-  skyDayTop: "#66A4E3"
-  skyDayMid: "#9BC7F0"
-  skySunsetTop: "#D5825B"
-  skySunsetHorizon: "#FECF91"
-  grassWarm: "#B5BE67"
-  grassTropical: "#6C9A52"
-  foliageBeringin: "#528044"
-  foliageSunlit: "#7BA853"
-  roadTerracotta: "#BC6626"
-  roadAsphalt: "#5A5F6B"
-  brickCandi: "#B84D30"
-  roofTerracotta: "#C45434"
-  stonePalace: "#DCD2BF"
-  riverBlue: "#4A8FB5"
-  shadowDayViolet: "#3E2A42"
+  ink: "#191220"
+  skinWarm: "#F5DBC0"
+  skinShade: "#E2BF9F"
+  skyDayTop: "#468FC9"
+  skyDayMid: "#9FD0EA"
+  skyDayHorizon: "#F6ECD4"
+  skySunsetTop: "#C26444"
+  skySunsetMid: "#F0A465"
+  skySunsetHorizon: "#FDE2A0"
+  grassMid: "#6A9D65"
+  grassNear: "#5B8F52"
+  foliageForeground: "#182E1C"
+  brickCandi: "#BD4B2E"
+  roofTerracotta: "#C65435"
+  stonePlaza: "#CFC3A8"
+  shadowDay: "#261C30"
   shadowSunsetIndigo: "#3B3468"
-  royalCrimson: "#B9332A"
-  patihNavy: "#2D3C5C"
+  royalCrimson: "#BD342B"
+  patihNavy: "#2E4366"
+  hakimMaroon: "#63263B"
   rakyatTeal: "#4E7C60"
-  brassGold: "#E7BF31"
-  woodWarm: "#9B6434"
+  brassGold: "#ECB934"
+  woodWarm: "#9C6234"
   impactYellow: "#FFE855"
   impactRed: "#FF5244"
-  impactSplash: "#9CE4FF"
+  sweatBlue: "#8FE0FF"
 typography:
-  sheetTitle: { fontFamily: "Bricolage Grotesque", fontWeight: 700, fontSize: 44px, role: "off-canvas board sheet only" }
+  sheetTitle: { fontFamily: "Bricolage Grotesque", fontWeight: 700, fontSize: 48px, role: "off-canvas board sheet & external cover only" }
   sheetBody: { fontFamily: "Plus Jakarta Sans", fontWeight: 500, fontSize: 16px, role: "off-canvas board sheet only" }
   onScreenVideoText: { role: "none", note: "0% burned-in captions, titles, watermarks, or HUD chrome inside the 1080x1920 video frame" }
 spacing:
   frame: 1080x1920
+  logicalCanvas: 360x640
   topSkyClearancePct: 30
   captionRegion: null
-  outlineInkPxAtMedium: 7
 ---
 
-# Sejarah Nyeleneh — visual specification v2 (Kronik Antah Barata)
+# Sejarah Nyeleneh — visual specification v3 (2.5D Cutout Multiplane Parallax)
 
-Upgraded reusable 2.5D-in-3D Nusantara diorama engine and volumetric dynamic 2D cutout character rig live in [assets/toon-stage-v2.js](assets/toon-stage-v2.js) and [assets/puppet-kit-v2.js](assets/puppet-kit-v2.js) (using vendored Three.js r170 ESM and board fonts under `assets/`). Static rendered studies live in [style-board.html](style-board.html) / [style-board.png](style-board.png); playable pilot scene lives in [motion-preview/](motion-preview/) / [motion-preview.mp4](motion-preview.mp4).
+Reusable 6-layer 2.5D Cutout Multiplane Parallax stage engine and fluid 2-bone 3/4 articulated character kit live in [assets/stage-25d-v3.js](assets/stage-25d-v3.js) and [assets/puppet-kit-v3.js](assets/puppet-kit-v3.js) (using board SIL OFL fonts under `assets/fonts/`). Static rendered studies live in [style-board.html](style-board.html) / [style-board.png](style-board.png); playable 25.0 s pilot scene lives in [motion-preview/](motion-preview/) / [motion-preview.mp4](motion-preview.mp4).
 
-## 3D treatment (Tier B+: Rich Textured 2.5D-in-3D Nusantara Diorama)
+## Visual thesis & craft principles (v2 → v3)
 
-### Form
-- **Rich 4-layer Nusantara 3D diorama (`1 unit = 1 m`, ground plane at `y = 0`):** Upgrades v1's sparse savannah stage into densely layered Indonesian-satire architecture and landscapes with uniform `#130016` plum-black ink outlines (inverted-hull `BackSide` shells on organic forms and crisp `EdgesGeometry` lines on architectural geometry):
-  - **Horizon layer:** Twin atmospheric tropical volcanoes, terraced foothill mounds, and drifting matte cel clouds.
-  - **Modular Nusantara architecture:** Multi-tiered red-brick *Candi Bentar* split gates with gold lintels and detachable crests, *Joglo/Limasan* Pendopo halls with timber columns and gold *mustaka* finials, 3-tier Civic Bureaucracy Towers, terracotta-roofed village houses, stone river lanterns, plank-and-railing wooden bridges, market awning stalls, and fluttering *umbul-umbul* banners.
-  - **Tropical vegetation & satirical props:** Aerial-rooted *beringin* trees, leaning coconut palms, patched asphalt boulevards, terracotta potholed roads with water puddles, bound decree-paper stacks, wooden carts, gilded royal carriages, oversized scales of justice, and giant wooden stamps.
-- **Upgraded volumetric dynamic 2D cutout characters (`puppet-kit-v2.js` — ZERO stickmen):** Characters are rendered deterministically per frame onto high-resolution `512 × 640` `CanvasTexture` upright planes (`alphaTest: 0.45`, `transparent: false`) planted cleanly at `y = 0` so they cast real directional 3D shadows while displaying fluid 2D animation:
-  - **Power-contrast silhouette hierarchy (Hybrid Editorial Caricature + Expressive Chibi/Storybook):**
-    - **Officials / Raja / Patih:** Broad-shouldered, top-heavy satirical caricature silhouettes (`shoulderW` emphasized, pompous jaw/mustache, crimson royal *beskap* or navy official blazer with gold epaulettes, diagonal royal sash, fluttering cape, medals, chunky boots, crown or gold-trimmed *peci*).
-    - **Citizens (*Rakyat*) & Guards:** Leaner, nimble expressive chibi/storybook proportions with layered Nusantara clothing (tapered sleeves, woven plaid/batik sarong waist wraps, neck scarves, detailed ribbed bamboo *caping* hats, chunky sandals/shoes, ears, cheeks, and expressive half-lidded cartoon eyes).
-  - **Dynamic continuous action kinematics (no static loops):** Characters animate smoothly every frame through **anticipation → action → overshoot → settle**, driven by closed-form functions of time `t`: full volumetric arm/leg stride cycles, torso lean, elastic `squash & stretch` (`sqX` / `sqY`), fluttering capes, eye-dart anticipation (`lookUp`), 2-frame explosive `shocked`/`panic` jaw-drops, and independent flying headgear (`hatPopY` / `hatSpin`) on impact.
-  - **Crowd instancing:** Queues and crowds of `>= 8` citizens/guards use `THREE.InstancedMesh` upgraded with volumetric character sprites (`1–2` draw calls for `40–150+` animated figures, staying cleanly under `<= 150` draw calls total per frame).
-- **Optional complex 3D hero props:** Multi-part vehicles or mechanisms requiring full 3D camera orbit can be authored headlessly in Blender 5.2 (`blender_kit`) as lightweight `.glb` assets dressed with the same toon gradient + `#130016` outline pipeline.
+Visual v3 replaces v2's WebGL 3D block diorama and front-facing sprite cutouts with a **single-screen, tactile 6-layer 2.5D Cutout Multiplane Parallax** cinema language built specifically for satirical Nusantara storytelling:
 
-### Materials
-- **Painted-surface cel shading (V2-C standard):** Combines `MeshToonMaterial` 3-step nearest-neighbor `gradientMap` (`THREE.NearestFilter`, `NoColorSpace`) with crisp **procedural painted `CanvasTexture` surface maps** (`SRGBColorSpace`): staggered *Candi* red-brick courses (`TEX_BRICK`), scalloped terracotta roof tiles (`TEX_TILES`), chiseled palace stone blocks (`TEX_STONE`), stacked red-ribboned decree paper edges (`TEX_PAPERS`), and textured ground presets (warm countryside potholed road, patched-asphalt Alun-Alun plaza, and stone terrace + rippling blue river).
-- **Flat-swatch color fidelity:** Renderer uses `THREE.SRGBColorSpace` with `THREE.NoToneMapping` so vibrant Nusantara swatches (`#66A4E3`, `#B84D30`, `#528044`, `#E7BF31`, `#FECF91`, `#5A5F6B`) stay vivid and crisp without ACES darkening.
-- **Tinted cast shadows (never muddy grey):** Dedicated ground `ShadowMaterial` shifts smoothly from `#3E2A42` cool violet in daylight to `#3B3468` deep indigo at sunset.
+- **One unified full-screen scene per shot (zero split-screen cutaways):** Every shot fills the full `1080 × 1920` portrait canvas as one cohesive environment. Scene or perspective shifts happen through decisive full-screen cuts, horizontal whip-pans, or sunset cross-dissolves—never dual top/bottom split screens.
+- **Tactile lineless Nusantara architecture + crisp expressive characters:** Backgrounds, terrain, and monumental Nusantara architecture (*Candi Bentar*, *Joglo/Pendopo*, 3-tier Civic Bureaucracy Towers) use **lineless layered paper-cutout depth** enriched with procedural painted textures (staggered terracotta bricks, scalloped roof tiles, weathered plaza stone), soft layered drop shadows, and warm directional rim-lights. Characters retain clean `#191220` ink contours so facial expressions read instantaneously at phone scale.
+- **Unified paper grain & lens polish:** Every frame finishes with a subtle procedural archival paper grain overlay and warm edge vignette (`<= 16%`) so all 6 depth planes feel printed on the same physical medium.
 
-### Light and depth
-- **Two canonical lighting moods (smoothly cross-faded via `moodMix: 0 → 1`):**
-  1. **Tropical Daylight (`moodMix = 0`, default):** Vertical sky dome `#66A4E3 → #9BC7F0 → #DCEAF5`, drifting opaque clouds, high-elevation sun `DirectionalLight` (`2048 × 2048` shadow map, `normalBias: 0.02`, tight shadow frustum), warm-cool `HemisphereLight`, and cool violet cast shadows (`#3E2A42`).
-  2. **Dramatic Sunset Pivot (`moodMix = 1`, ironic aftermath & punchline beats):** Warm apricot sky `#D5825B → #F3A46B → #FECF91` with glowing low sun disc, raking low-angle sun casting long deep-indigo shadows (`#3B3468`), and warm lantern glow accents.
-- **Deterministic Z-buffer subtle depth of field (`createSubtleDoFComposer`):** 12-tap Poisson disc GLSL shader driven purely by `focusDist(t)` and `focusRange`. Keeps midground heroes razor-sharp while gently softening horizon volcanoes/clouds (`2–4 px`) and close foreground edges (`4–7 px`).
+## 6-layer multiplane depth stack & optical DoF
 
-### Camera and movement
-- **Format & lens:** `1080 × 1920` (`9:16`), `30 fps`, `PerspectiveCamera` with `fov: 35°–40°` (`near: 0.25`, `far: 160`).
-- **Portrait framing discipline:** Pull camera distances cleanly (`z = 11–20` wide, `z = 8.5–11` impact punch-in) so full architecture, flanking banners, and characters sit comfortably inside horizontal safe margins while preserving `~30%` open sky clearance at the top of standard eye-level shots.
-- **Snappy comedic camera grammar (v2 signature):** Replaces slow linear drifts with crisp exponential & overshoot curves (`easeInOutExpo`, `easeOutExpo`, `easeOutBack`) across three reusable signature moves:
-  1. **Whip-Tilt + Crash-Zoom:** Fast exponential tilt up to a hazard (e.g., wobbling ornament) → snap back → high-speed crash-zoom punch-in (`0.22–0.28 s`) with damped rotational recoil shake on impact.
-  2. **Beat-Locked Snap Zooms + Dutch-Tilt Jolt:** Multi-step rhythmic crane punch-ins synced to visual enumerations, accented by brief `±3°–5°` Dutch-angle camera roll jolts on heavy slams.
-  3. **Fast Tracking Pan + Whip-Pan Reveal:** Dynamic horizontal tracking alongside sprinting characters → high-speed whip-pan (`0.25 s`, paired with subtle screen-space horizontal speed streaks) to an ironic contrasting subject.
-- **Deterministic clock:** Every camera transform, character pose, particle trajectory, DoF focus distance, and impact FX frame derives purely from explicit HyperFrames seek time `t` (`renderAtTime(t)`). Zero `requestAnimationFrame` drift or unseeded `Math.random()`.
+Every scene distributes geometry across six explicit Z-depth planes driven by `createMultiplaneStage(ctx, pixelW, pixelH, { camX, camY, zoom, roll })`. Both parallax speed (`z`) and optical Depth-of-Field blur (`ctx.filter = blur(...)`, scaled automatically to `pixelW / 360`) separate near, hero, and far layers:
 
-### Impact FX & finishing
-- **Hybrid 3D + 2D Comic Impact FX (zero text):** Every major comedic collision, stamp slam, or structural collapse layers synchronized physical 3D particles with crisp screen-space comic punch overlays (`drawComicImpactFX`):
-  - **3D world-space particles:** Tumbling confetti, exploding decree paper sheets, expanding 3D shockwave dust rings, wooden bridge splinters, and water splash plumes—all computed via closed-form ballistic equations `pos(localT)`.
-  - **Screen-space 2D comic overlay (`0%` text):** Brief 2-frame warm **hitstop flash** (`<= 34%` alpha so scene color contrast stays vivid), **radial speed lines** around frame borders during crash-zooms, **jagged comic starbursts & concentric shockwave rings** anchored to the projected impact point, and **horizontal speed streaks** during whip-pans.
-- **Clean cinema frame (`0%` text default):** Zero burned-in captions, titles, `[FIKSI]` tags, corner badges, or HUD overlays inside the `1080 × 1920` video master. Subtle warm edge vignette (`<= 16%`).
+| Layer | Z-Depth | Optical DoF Blur (at `360×640` logical) | Contents & visual role |
+| --- | --- | --- | --- |
+| **L1 · Sky** | `0.00` | `0 px` | Smooth vertical gradient cross-fading between Tropical Daylight (`#468FC9 → #9FD0EA → #F6ECD4`) and Apricot Sunset (`#C26444 → #F0A465 → #FDE2A0`). |
+| **L2 · Far Horizon** | `0.16–0.25` | `2.0–3.2 px` | Twin Nusantara volcanoes, low glowing sunset disc, drifting matte clouds, gliding distant birds, and soft aerial haze veil. |
+| **L3 · Living Midground** | `0.45–0.52` | `1.1–1.8 px` | Rolling hills, distant Joglo roofs, fluttering *umbul-umbul* banners, market awning stalls, and animated caping-wearing citizen crowd silhouettes reacting in unison. |
+| **L4 · Architecture & Ground** | `0.72–0.82` | `0 px` *(sharp)* | Tactile painted-brick *Candi Bentar*, scalloped-tile *Pendopo* / Bureaucracy Tower, weathered stone plazas, potholed roads, tilting carts, red carpets, volumetric god-rays, and tinted cast shadows. |
+| **L5 · Hero Action Plane** | `1.00` | `0 px` *(razor-sharp)* | 2-bone 3/4 articulated *Antah Barata* characters, active props (giant scissors, oversized stamp, gavel, scales of justice), comic impact starbursts, and drifting sunlit dust motes. |
+| **L6 · Near Foreground Lens** | `1.65–1.72` | `4.2–5.0 px` | Creamy out-of-focus foreground tropical beringin fronds, stone balustrades, or hurtling decree papers sweeping fast across lens edges during camera pans/dollies. |
+
+## Fluid 2-bone 3/4 articulated character rig (`puppet-kit-v3.js`)
+
+Replaces rigid single-segment arms and front-locked heads with **M1 Snappy Cartoon Physics**:
+
+- **2-bone articulated limbs (`draw2BoneLimb`):** Every character has shoulder → elbow → wrist → hand and hip → knee → shin → articulated boot segments, enabling genuine full-body sprint cycles, leaning skids, crouching anticipation coils, mid-air panic leaps with kicking legs, and elastic landing rebounds.
+- **Continuous 3/4 head rotation (`headTurn: -1..+1`):** Eyes (foreshortened asymmetrically), eyebrows, sculpted nose contour, rosy cheeks, mustaches, mouths, far-ear tuck, and headgear all shift in spherical perspective as characters turn to run, peer at hazards, or dart suspicious glances.
+- **Poseable hands (`drawHandPose`):** Four explicit hand silhouettes (`fist`, `point`, `open`, `splay`) so boasting officials point dramatically, gripping hands hold scissors/stamps/gavels cleanly, and panicked characters throw splayed fingers into the air.
+- **Living facial acting & delayed secondary motion:** Natural blinks, directional pupil look-targets (`lookX`, `lookY`) for eye-dart anticipation, 8 expressive states (`smug`, `laugh`, `deadpan`, `lookUp`, `shocked`, `panic`, `guilty`, `strain`), elastic squash-and-stretch (`0.80–1.22`), 2–3 frame motion smear arcs on fast snips/slams, multi-curve billowing capes, independent spinning/popping headgear, and dynamic air-scaled ground shadows.
+- **5 canonical *Antah Barata* roles:** Broad-shouldered editorial caricatures (**Raja**, **Patih**, **Hakim**) paired with nimble expressive storybook silhouettes (**Rakyat**, **Aparat/Guard**).
+
+## Camera-angle variety & motion grammar
+
+Never chain repetitive eye-level horizons across consecutive beats (`storyboard.max_same_shot_run: 2`). Episodes continuously rotate four distinct portrait camera grammars:
+
+1. **Low-Angle Looming Shot (`horizon ~76–80%`):** Tilts upward at towering painted-brick gates, monuments, or pompous officials backed by volumetric god-rays to satirize official grandiosity.
+2. **Elevated High-Angle Plaza/Crowd Shot (`horizon ~24–30%`):** Looks down across expansive textured stone courtyards, winding citizen queues, or sprawling paper stacks before dollying smoothly down onto the active bureaucrat.
+3. **Extreme Close-Up 3/4 Facial Acting (`zoom 1.75–1.95×`):** Fills the frame with one expressive character face so subtle 3/4 head turns, guilty eye darts, sweat drops, and eyebrow twitches land comedic reversals without a single burned-in word.
+4. **Symmetrical Sunset Crane Pull-Back:** Smooth cross-dissolve (`0.55–0.65 s`) into warm apricot sunset + deep indigo cast shadows (`#3B3468`) pulling steadily backward through parting foreground foliage to expose ironic aftermath.
+
+**Signature camera moves & impact accents:**
+- **Lateral Parallax Pan & Dolly-In** across all 6 Z-layers.
+- **Whip-Pan Transition** (`0.25–0.30 s`) paired with subtle screen-space horizontal speed streaks.
+- **Beat-Locked Dutch-Tilt Jolt (`±3.5°–4.5°`) & Crash-Zoom** paired with damped camera recoil shake, brief warm hitstop flash (`<= 34%` alpha), radial speed lines, and 0%-text comic starbursts (`drawComicImpactFX`).
+- **Deterministic clock (`renderAt(t)`):** Every camera transform, character joint, 3/4 head turn, particle trajectory, and transition derives strictly from explicit seek time `t` (`0` pixel diff on arbitrary forward/backward HyperFrames seeks).
+
+## Clean frame & canonical cover / thumbnail spec
+
+- **Clean cinema video master (`captions.region: null`):** `0%` burned-in spoken captions, title cards, `[FIKSI]` watermarks, or HUD chrome inside the `1080 × 1920` video frame.
 - **Canonical Thumbnail / Cover Spec (Approved Opsi #1 — *Shock Freeze-Frame Impact*, external `exports/thumbnail.png` only):**
-  - **Staging:** Live-rendered Three.js 2.5D-in-3D peak-impact freeze-frame (`1080 × 1920`, `fov: 38°–40°`, subtle `~1.5°` camera roll) pairing one wide-eyed `shocked` hero character (with flying crown/hat, `#FFE855` comic starburst, and radial speed lines) with an unmistakable foreground physical contradiction prop + contrasting bystander, keeping 100% of key faces and headline inside the safe `3:4` IG profile center-crop band (`y = 18%–76%`).
-  - **Cover typography (`<= 4` words per `CONTRACT.json` `packaging.max_cover_words`):** Two-line stacked `Bricolage Grotesque` 800 (`~116–122 px` on `1080 × 1920`), slight `-1.5°` tilt, thick `#130016` ink contour (`24 px`) + hard offset drop shadow, **Line 1 `#FFFFFF`** (grand premise) + **Line 2 `#FFE855`** (ironic reversal) placed at `y = 22%–30%` over a soft top scrim (`rgba(19, 0, 22, 0.52) → 0`). Zero watermarks or title-echoing filler.
-  - **Template reference:** [thumbnails/thumbnail-drafts.html](thumbnails/thumbnail-drafts.html) (`?thumb=1`) → [thumbnails/thumb-01-gapura-emas.png](thumbnails/thumb-01-gapura-emas.png).
+  - **Staging:** Live-rendered v3 2.5D Multiplane peak-impact freeze-frame (`1080 × 1920`, subtle `1.5°` Dutch roll) featuring a large 3/4 `panic`/`shocked` Raja (with flying crown, splayed hands, `#FFE855` comic starburst, and radial speed lines) framed against the looming painted-brick *Candi Bentar*, fallen golden finial, and blurred foreground fronds—keeping 100% of faces and cover typography safely inside the `3:4` IG profile center-crop band (`y = 18%–76%`).
+  - **Cover typography (`<= 4` words per `CONTRACT.json` `packaging.max_cover_words`):** Two-line stacked `Bricolage Grotesque` 800 (`~116–122 px` on `1080 × 1920`), slight `-1.5°` tilt, thick `#191220` ink contour (`24 px`) + hard offset drop shadow, **Line 1 `#FFFFFF`** (grand premise) + **Line 2 `#FFE855`** (ironic reversal) over a soft top scrim (`rgba(25, 18, 32, 0.52) → 0`).
+  - **Template reference:** [thumbnails/thumbnail-drafts.html](thumbnails/thumbnail-drafts.html) → [thumbnails/thumb-01-gapura-emas.png](thumbnails/thumb-01-gapura-emas.png).
 
 ## Audio direction (paired with visual package)
-- **Voice-led Indonesian narration:** Brisk, conversational, deadpan mock-archival storyteller (`~2.4–3.2 wps`) with `0.3–0.5 s` comedic breaths before ironic punchlines; resolved via [AUDIO.json](AUDIO.json) (inheriting workspace default `fish_audio` `s3-pro-free` or configured voice).
-- **BGM:** Playful `118–128 BPM` comedic pizzicato/marimba/brass orchestral bed, smoothly ducked under speech with micro-dips on snap/impact beats and a cheeky brass fanfare resolve at the closing button.
-- **SFX:** Dense, frame-synced comic & physical cues on camera snaps (`whoosh-short`), ribbon snips/reveals (`pop`, `sparkle`), heavy slams/bonks/collapses (`impact-bass-1`), flying papers/splashes, and finale cadence (`chime`). Mix target: `-15.5` to `-13.0 LUFS`, true peak `<= -0.5 dBTP`.
+
+- **Voice-led Indonesian narration:** Brisk, conversational, deadpan mock-archival storyteller (`~2.4–3.2 wps`) with `0.3–0.5 s` comedic breaths before ironic punchlines; resolved via [AUDIO.json](AUDIO.json) (`fish_audio` `s3-pro-free` default).
+- **BGM:** Playful `118–128 BPM` comedic pizzicato/marimba/brass orchestral bed, smoothly ducked under speech with micro-dips on impact beats and a playful brass cadence resolve at the closing button.
+- **SFX:** Dense, frame-synced comic & physical cues on camera whip-pans (`whoosh-short`), ribbon snips/reveals (`pop`, `sparkle`), heavy slams/bonks (`impact-bass-1`), flying papers, and finale cadence (`chime`). Mix target: `-15.5` to `-13.0 LUFS`, true peak `<= -0.5 dBTP`.
 
 ## Assets & provenance
-- **3D Runtime & Fonts:** Vendored Three.js r170 ESM (`assets/vendor/`) and SIL OFL 1.1 sheet fonts (`assets/fonts/BricolageGrotesque-Bold.ttf`, `assets/fonts/PlusJakartaSans-Variable.ttf`).
-- **Upgraded v2 Kits:** [assets/puppet-kit-v2.js](assets/puppet-kit-v2.js) (volumetric caricature + chibi/storybook dynamic character engine) and [assets/toon-stage-v2.js](assets/toon-stage-v2.js) (painted-texture Nusantara 3D architecture/landscape builders, snap camera curves, Z-buffer DoF composer, and screen-space comic impact FX overlay).
+
+- **Sheet & Cover Fonts (SIL OFL 1.1):** `assets/fonts/BricolageGrotesque-Bold.ttf`, `assets/fonts/PlusJakartaSans-Variable.ttf`.
+- **Reusable v3 Kits:** [assets/puppet-kit-v3.js](assets/puppet-kit-v3.js) (fluid 2-bone 3/4 articulated Nusantara character engine) and [assets/stage-25d-v3.js](assets/stage-25d-v3.js) (6-layer multiplane parallax & optical DoF camera, procedural tactile painted textures, Nusantara cutout architecture builders, lighting moods, and 0%-text comic impact FX).
+- **Archived Previous Revisions:** v1 (`video-to-board` original) under [revisions/v1/](revisions/v1/) and v2 (Three.js 2.5D-in-3D toon diorama) under [revisions/v2/](revisions/v2/).
