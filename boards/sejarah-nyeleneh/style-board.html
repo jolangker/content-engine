@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=2200, initial-scale=1" />
-  <title>Sejarah Nyeleneh — Style Board v1</title>
+  <title>Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</title>
   <style>
     @font-face {
       font-family: "Bricolage Grotesque";
@@ -37,7 +37,7 @@
     }
     .sheet-title {
       font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 54px;
+      font-size: 52px;
       line-height: 1.04;
       color: #130016;
       letter-spacing: -0.02em;
@@ -53,11 +53,10 @@
       font-size: 14px;
       color: #5C5065;
       line-height: 1.5;
-      max-width: 560px;
+      max-width: 600px;
     }
     .sheet-meta strong { color: #130016; }
 
-    /* 4 Independent 9:16 Three.js Study Frames */
     .studies-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -76,32 +75,29 @@
       overflow: hidden;
       border: 3px solid #130016;
       box-shadow: 0 14px 30px rgba(19, 0, 22, 0.16);
-      background: #86B9EB;
+      background: #66A4E3;
     }
     .frame-wrap canvas {
       display: block;
       width: 100%;
       height: 100%;
     }
-    .study-caption {
-      padding: 0 4px;
-    }
+    .study-caption { padding: 0 4px; }
     .study-caption h3 {
       font-family: "Bricolage Grotesque", sans-serif;
-      font-size: 21px;
+      font-size: 20.5px;
       color: #130016;
       margin-bottom: 4px;
     }
     .study-caption p {
-      font-size: 14px;
-      line-height: 1.45;
+      font-size: 13.8px;
+      line-height: 1.46;
       color: #4B4053;
     }
 
-    /* Bottom Spec Grid (Palette · Puppet Rig · Technical Contract) */
     .spec-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1.25fr 0.95fr;
+      grid-template-columns: 1.15fr 1.32fr 0.98fr;
       gap: 28px;
     }
     .spec-panel {
@@ -119,486 +115,487 @@
       justify-content: space-between;
       align-items: center;
     }
-    .spec-panel h2 span {
+    .spec-tag {
       font-family: "Plus Jakarta Sans", sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #6B5B76;
+      color: #6B5B78;
     }
-    .swatch-group-title {
-      font-size: 12px;
+    .swatch-group-label {
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #6B5B76;
+      color: #6B5B78;
       margin: 10px 0 8px;
     }
     .swatch-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      margin-bottom: 8px;
     }
-    .swatch-item {
+    .swatch-chip {
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .swatch-chip {
+    .swatch-box {
       height: 36px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 2px solid #130016;
     }
     .swatch-hex {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #130016;
     }
     .swatch-role {
       font-size: 11px;
       color: #5C5065;
+      line-height: 1.2;
     }
-
-    .expr-strip {
+    .char-strip {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 10px;
       margin-bottom: 12px;
     }
-    .expr-item {
-      text-align: center;
-      background: #FAF6EE;
-      border: 1.5px solid #DDD3C2;
+    .char-cell {
+      background: #F7F3EA;
+      border: 2px solid #130016;
       border-radius: 12px;
       padding: 8px 4px 6px;
+      text-align: center;
     }
-    .expr-item canvas {
+    .char-cell canvas {
       display: block;
       width: 100%;
       height: auto;
-      margin: 0 auto 4px;
+      aspect-ratio: 4 / 5;
     }
-    .expr-label {
-      font-size: 12px;
+    .char-label {
+      font-size: 11.5px;
       font-weight: 700;
       color: #130016;
+      margin-top: 2px;
     }
-    .rig-notes {
-      font-size: 13px;
-      line-height: 1.5;
+    .char-sub {
+      font-size: 10.5px;
+      color: #5C5065;
+    }
+    .panel-note {
+      font-size: 12.6px;
+      line-height: 1.48;
       color: #4A3F52;
     }
-
-    .rules-list {
+    .rule-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      font-size: 13.5px;
+      gap: 9px;
+      font-size: 12.8px;
       line-height: 1.45;
-      color: #3D3344;
+      color: #352B3D;
     }
-    .rules-list li strong {
-      color: #130016;
-    }
-    .pill-note {
+    .rule-list strong { color: #130016; }
+    .perf-box {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      background: #F4EDE0;
-      border: 1.5px dashed #A38B4B;
-      font-size: 12.5px;
-      color: #4A3F52;
+      background: #F7F3EA;
+      border: 1.5px dashed #8B7C97;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #3E3347;
     }
   </style>
 </head>
 <body>
   <header class="sheet-header">
     <div>
-      <h1 class="sheet-title">Sejarah Nyeleneh — Style Board v1</h1>
-      <p class="sheet-sub">Tier B: 2.5D-in-3D Three.js Toon Diorama + 2D Articulated Cutout Puppets · Subtle Z-Buffer DoF · 0% On-Screen Text</p>
+      <h1 class="sheet-title">Sejarah Nyeleneh — Style Board v2 (Kronik Antah Barata)</h1>
+      <p class="sheet-sub">Tier B+: Painted-Texture Nusantara 2.5D-in-3D Toon Diorama · Karakter Bervolume (Karikatur + Chibi) · Snap Camera &amp; Hybrid Impact FX</p>
     </div>
     <div class="sheet-meta">
-      <div><strong>Format:</strong> 1080 × 1920 (9:16) · 30 fps · Clean Cinema Master</div>
-      <div><strong>Referensi:</strong> <code>3e6vsu.mp4</code> (Great Emu War) · Status: <strong>Visual Draft v1</strong></div>
-      <div>Studi di bawah adalah <strong>sampel ilustratif independen</strong> (bukan urutan satu episode); fakta diverifikasi di tahap produksi.</div>
+      <strong>Format:</strong> 1080 × 1920 (9:16) · 30 fps · Clean Cinema Frame (0% Teks)<br />
+      <strong>Status:</strong> <strong>Approved Visual &amp; Editorial v2</strong> (2026-12-07; arsip v1 tersimpan di <code>revisions/v1/</code>)<br />
+      Studi di bawah adalah <strong>4 sampel ilustratif independen</strong> lintas pilar fiksi satir <em>Antah Barata</em>.
     </div>
   </header>
 
   <section class="studies-grid">
     <article class="study-card">
-      <div class="frame-wrap"><canvas id="study1" width="540" height="960"></canvas></div>
+      <div class="frame-wrap"><canvas id="study-1" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>1 · Daylight Action Hook</h3>
-        <p><em>Perang Ember Kayu (1325)</em> — Jalan terakota diagonal, prajurit <em>deadpan</em>, pencuri berlari di tengah dengan debu kartun, &amp; <em>subtle DoF</em> menara jauh.</p>
+        <h3>1 · Proyek Mercusuar &amp; Crash-Zoom Impact</h3>
+        <p><em>Gapura Emas di Jalan Berlubang</em> (Pilar 2) — Candi Bentar bata bertekstur, ornamen jatuh, <em>crash-zoom</em>, <em>starburst</em>, <em>speed-lines</em>, debu 3D &amp; mahkota terpental.</p>
       </div>
     </article>
+
     <article class="study-card">
-      <div class="frame-wrap"><canvas id="study2" width="540" height="960"></canvas></div>
+      <div class="frame-wrap"><canvas id="study-2" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>2 · Animal Gag &amp; Shock Reaction</h3>
-        <p><em>Perang Babi (1859)</em> — Membuktikan fleksibilitas era &amp; satwa: petani terkejut (<em>O-face</em> + keringat) melihat babi santai mengunyah kentang di balik pagar.</p>
+        <h3>2 · Alun-Alun Birokrasi &amp; Dutch-Tilt Slam</h3>
+        <p><em>Sumpah Sembilan Stempel</em> (Pilar 1) — Patih karikatur bahu lebar menghantamkan stempel raksasa, hujan berkas 3D, menara berkas pita merah &amp; kerumunan <em>InstancedMesh</em>.</p>
       </div>
     </article>
+
     <article class="study-card">
-      <div class="frame-wrap"><canvas id="study3" width="540" height="960"></canvas></div>
+      <div class="frame-wrap"><canvas id="study-3" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>3 · Overhead Tactical Crowd</h3>
-        <p><em>Skala Pasukan (InstancedMesh)</em> — Kamera tinggi menyapu 110 prajurit dalam 1 <em>draw call</em> yang menyempit masuk ke celah bukit berbatu.</p>
+        <h3>3 · Senja Istana &amp; Whip-Pan Jembatan</h3>
+        <p><em>Jembatan Retak &amp; Kereta Kencana</em> (Pilar 3) — Pivot senja aprikot + bayangan nila, Pendopo sirap genteng, kereta raja melaju mulus sementara jembatan ambruk mencipratkan air.</p>
       </div>
     </article>
+
     <article class="study-card">
-      <div class="frame-wrap"><canvas id="study4" width="540" height="960"></canvas></div>
+      <div class="frame-wrap"><canvas id="study-4" width="540" height="960"></canvas></div>
       <div class="study-caption">
-        <h3>4 · Sunset Shift &amp; Indigo Shadows</h3>
-        <p><em>Titik Balik Dramatis (moodMix = 1.0)</em> — Langit aprikot, bayangan panjang biru nila <code>#424A83</code>, komandan tajam di depan &amp; pasukan buram halus di belakang.</p>
+        <h3>4 · Balai Sidang Timbangan Miring</h3>
+        <p><em>Hukum Tebang Pilih</em> (Pilar 5 &amp; 4) — Halaman Pendopo karpet merah, timbangan kuningan berat sebelah (mangga vs karung koin), Hakim mengetuk palu dengan <em>impact ring</em>.</p>
       </div>
     </article>
   </section>
 
   <section class="spec-grid">
-    <!-- Palette Tokens -->
     <div class="spec-panel">
-      <h2>Palet Warna Kanonik <span>NoToneMapping · sRGB</span></h2>
-      <div class="swatch-group-title">Siang Hari &amp; Alam (Daylight)</div>
+      <h2>Palet Warna Kanonik v2 <span class="spec-tag">NoToneMapping · sRGB</span></h2>
+      <div class="swatch-group-label">Langit, Alam Tropis &amp; Arsitektur Nusantara</div>
       <div class="swatch-row">
-        <div class="swatch-item"><div class="swatch-chip" style="background:#86B9EB"></div><span class="swatch-hex">#86B9EB</span><span class="swatch-role">Langit atas</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#C6BA77"></div><span class="swatch-hex">#C6BA77</span><span class="swatch-role">Rumput kering</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#BC6626"></div><span class="swatch-hex">#BC6626</span><span class="swatch-role">Jalan terakota</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#E4BB41"></div><span class="swatch-hex">#E4BB41</span><span class="swatch-role">Gandum / emas</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#66A4E3"></div><span class="swatch-hex">#66A4E3</span><span class="swatch-role">Langit siang</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#528044"></div><span class="swatch-hex">#528044</span><span class="swatch-role">Beringin tropis</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#B84D30"></div><span class="swatch-hex">#B84D30</span><span class="swatch-role">Bata Candi</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#5A5F6B"></div><span class="swatch-hex">#5A5F6B</span><span class="swatch-role">Aspal kota</span></div>
       </div>
-      <div class="swatch-group-title">Karakter, Kontur &amp; Senja (Sunset Pivot)</div>
+      <div class="swatch-group-label">Karakter, Senja Dramatis &amp; Impact FX</div>
       <div class="swatch-row">
-        <div class="swatch-item"><div class="swatch-chip" style="background:#130016"></div><span class="swatch-hex">#130016</span><span class="swatch-role">Tinta plum</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#F1DCC5"></div><span class="swatch-hex">#F1DCC5</span><span class="swatch-role">Kepala krem</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#FDBD81"></div><span class="swatch-hex">#FDBD81</span><span class="swatch-role">Horizon senja</span></div>
-        <div class="swatch-item"><div class="swatch-chip" style="background:#424A83"></div><span class="swatch-hex">#424A83</span><span class="swatch-role">Bayangan nila</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#130016"></div><span class="swatch-hex">#130016</span><span class="swatch-role">Tinta kontur</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#E7BF31"></div><span class="swatch-hex">#E7BF31</span><span class="swatch-role">Emas istana</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#FECF91"></div><span class="swatch-hex">#FECF91</span><span class="swatch-role">Horizon senja</span></div>
+        <div class="swatch-chip"><div class="swatch-box" style="background:#3B3468"></div><span class="swatch-hex">#3B3468</span><span class="swatch-role">Bayangan nila</span></div>
       </div>
+      <p class="panel-note">Semua mesh 3D memakai <code>MeshToonMaterial</code> 3-step + tekstur permukaan dilukis-tangan (bata, genteng sirap, batu istana, berkas pita merah) agar dunia kaya detail tanpa merusak kontras siluet.</p>
     </div>
 
-    <!-- Articulated Puppet Rig -->
     <div class="spec-panel">
-      <h2>Rig Boneka 2D Bersendi <span>puppet-kit.js</span></h2>
-      <div class="expr-strip" id="exprStrip"></div>
-      <p class="rig-notes">
-        <strong>Proporsi &amp; shading:</strong> Kepala bundar krem (<code>#F1DCC5</code> + bayangan bulan sabit <code>#E1C7B5</code>), kontur seragam plum-gelap <code>#130016</code>, badan kapsul dengan sabuk kulit &amp; gesper kuningan, kaki/lengan stik bersendi dengan tangan titik. Dirender sebagai <code>CanvasTexture</code> (<code>alphaTest: 0.5</code>) di ruang 3D agar melempar bayangan siluet nyata ke lantai.
-      </p>
+      <h2>Rig Karakter Bervolume v2 <span class="spec-tag">puppet-kit-v2.js</span></h2>
+      <div class="char-strip">
+        <div class="char-cell"><canvas id="ch-raja" width="256" height="320"></canvas><div class="char-label">Raja</div><div class="char-sub">karikatur · smug</div></div>
+        <div class="char-cell"><canvas id="ch-patih" width="256" height="320"></canvas><div class="char-label">Patih</div><div class="char-sub">stempel · laugh</div></div>
+        <div class="char-cell"><canvas id="ch-hakim" width="256" height="320"></canvas><div class="char-label">Hakim</div><div class="char-sub">palu · deadpan</div></div>
+        <div class="char-cell"><canvas id="ch-rakyat" width="256" height="320"></canvas><div class="char-label">Rakyat</div><div class="char-sub">caping · panic</div></div>
+        <div class="char-cell"><canvas id="ch-guard" width="256" height="320"></canvas><div class="char-label">Aparat</div><div class="char-sub">seragam · deadpan</div></div>
+      </div>
+      <p class="panel-note"><strong>Kontras kuasa tanpa teks:</strong> Pejabat (Raja, Patih, Hakim) memakai siluet bahu lebar ala karikatur editorial lengkap dengan jubah, selempang &amp; kumis; rakyat &amp; aparat memakai proporsi ramping-ekspresif bersarung batik/caping. Dianimasikan penuh (<em>anticipation → action → squash-stretch → flying headgear</em>).</p>
     </div>
 
-    <!-- Technical & Audio Rules -->
     <div class="spec-panel">
-      <h2>Aturan Panggung &amp; Audio <span>frame.md v1</span></h2>
-      <ul class="rules-list">
-        <li><strong>Clean Frame (0% Teks):</strong> Tanpa <em>burned-in caption</em>, judul, atau HUD di dalam frame 9:16; top ~30% langit terbuka menjaga zona aman UI platform.</li>
-        <li><strong>Subtle Z-Buffer DoF:</strong> <em>12-tap Poisson disc</em> deterministik—karakter tengah <code>0 px</code> tajam, awan/latar jauh &amp; rumput dekat lensa melembut alami.</li>
-        <li><strong>Gerak &amp; Pemotongan:</strong> Gerak pertama <code>&le; 0,5 dtk</code>, nyaris nol jeda statis; <em>hard cut</em> untuk aksi, <em>cross-dissolve</em> khusus transisi waktu/senja.</li>
-        <li><strong>Audio:</strong> Narasi Indonesia akrab &amp; gesit (<code>~2,8–3,2 wps</code>), BGM komedi pizzicato/marimba <code>~122 BPM</code>, &amp; SFX kartun sinkron tiap gag.</li>
+      <h2>Kamera Snap &amp; Impact FX <span class="spec-tag">frame.md v2</span></h2>
+      <ul class="rule-list">
+        <li><strong>Clean Frame (0% Teks):</strong> Nol <em>burned-in caption</em>, judul, atau lencana <code>[FIKSI]</code>; top ~30% langit terbuka aman dari UI vertikal.</li>
+        <li><strong>3 Gerakan Kamera Snap:</strong> (1) <em>Whip-Tilt + Crash-Zoom</em> + guncangan teredam, (2) <em>Beat-Locked Snap Zoom + Dutch-Tilt</em> (±4°), (3) <em>Tracking Pan + Whip-Pan</em> (speed streaks).</li>
+        <li><strong>Hybrid 3D + 2D Impact FX:</strong> Konfeti, hujan kertas, debu &amp; cipratan air 3D balistik dikunci ke <em>2-frame hitstop flash</em>, <em>radial speed lines</em>, &amp; <em>starburst</em> bebas teks.</li>
+        <li><strong>Audio &amp; Mix:</strong> Narasi <em>deadpan</em> Antah Barata (2.4–3.2 wps) + BGM pizzicato/marimba 122 BPM + SFX sinkron (-15.5 s/d -13.0 LUFS).</li>
       </ul>
-      <div class="pill-note">
-        <strong>Performa terukur:</strong> 33–105 <em>draw calls</em> &amp; &le;10.500 segitiga per frame (<em>InstancedMesh</em> 110 figur = 1 <em>draw call</em>); 0 selisih piksel pada uji <em>seek-identity</em>.
-      </div>
+      <div class="perf-box" id="perfBox">Menghitung metrik WebGL live...</div>
     </div>
   </section>
 
   <script type="module">
     import * as THREE from "./assets/vendor/three.module.min.js";
-    import { PALETTE, createPuppetPlane, renderStickPuppet, renderPigPuppet } from "./assets/puppet-kit.js";
+    import { renderAntahBarataCharacter, createDynamicCharacter } from "./assets/puppet-kit-v2.js";
     import {
-      createToonGradientMap,
-      makeToonMaterial,
-      addInkOutline,
-      createDioramaGround,
-      createSkyAndClouds,
-      createToonTree,
-      createMedievalTower,
-      createFenceRow,
-      createWheatField,
-      createInstancedSoldierCrowd,
-      createToonDoFStage,
-      createTwoMoodLighting,
-      mulberry32,
-    } from "./assets/toon-stage.js";
+      createToonGradientMap, createPaintedTextures, createSkyAndHorizon, createNusantaraGround,
+      createCandiBentar, createPendopo, createBureaucracyTower, createVillageHouse,
+      createBeringinTree, createCoconutPalm, createUmbulUmbul, createPlankBridgeHalf,
+      createRoyalCarriage, createStoneLantern, createJusticeScale, createVolumetricCrowd,
+      createSubtleDoFComposer, drawComicImpactFX, makeToonMaterial, addInkOutline, addBoxEdges,
+    } from "./assets/toon-stage-v2.js";
 
     const W = 540, H = 960;
-    const gradMap = createToonGradientMap(THREE, [152, 224, 255]);
+    const glCanvas = document.createElement("canvas");
+    glCanvas.width = W; glCanvas.height = H;
+    const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.info.autoReset = false;
 
-    function renderStudy1() {
-      const stage = createToonDoFStage(THREE, document.getElementById("study1"), W, H);
-      const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(36, W / H, 0.25, 150);
-      const ground = createDioramaGround(THREE, { roadCurve: "curve-s", seed: 101 });
-      ground.group.rotation.y = 0.72;
-      scene.add(ground.group);
+    const grad = createToonGradientMap(THREE);
+    const tex = createPaintedTextures(THREE);
+    const dof = createSubtleDoFComposer(THREE, renderer, W, H);
 
-      const sky = createSkyAndClouds(THREE);
-      sky.update(1.8, 0);
-      scene.add(sky.skyMesh, sky.cloudsGroup);
-
-      const lights = createTwoMoodLighting(THREE, scene, ground.shadowMat);
-      lights.setMood(0);
-
-      const wheat = createWheatField(THREE, gradMap, { width: 46, depth: 8, height: 1.05 });
-      wheat.position.set(0, 0, -10.5);
-      scene.add(wheat);
-
-      const fence = createFenceRow(THREE, gradMap, { count: 14, spacing: 1.8, height: 1.02 });
-      fence.position.set(0, 0, -5.8);
-      scene.add(fence);
-
-      const tower = createMedievalTower(THREE, gradMap, { height: 6.8, width: 2.1 });
-      tower.position.set(2.5, 0, -19.5);
-      scene.add(tower);
-
-      [[-3.8, -11.5, 1.28], [4.9, -13.0, 1.38], [-0.4, -22.5, 1.4]].forEach(([tx, tz, ts]) => {
-        const tr = createToonTree(THREE, gradMap, { scale: ts });
-        tr.group.position.set(tx, 0, tz);
-        scene.add(tr.group);
-      });
-
-      cam.position.set(0.1, 2.05, 11.2);
-      cam.lookAt(0, 1.48, -1.0);
-
-      const gL = createPuppetPlane(THREE, {
-        width: 1.72, height: 2.15,
-        initialOpts: { t: 1.8, tunic: PALETTE.uniformCrimson, helmetStyle: "kettle", expr: "deadpan", facing: 1, armPose: "spear" }
-      });
-      gL.mesh.position.set(-1.12, 0, 0.3);
-      gL.faceCameraY(cam);
-      scene.add(gL.mesh);
-
-      const gR = createPuppetPlane(THREE, {
-        width: 1.74, height: 2.18,
-        initialOpts: { t: 1.8, tunic: PALETTE.uniformCrimson, helmetStyle: "plume", expr: "deadpan", facing: -1, armPose: "spear", mustache: true }
-      });
-      gR.mesh.position.set(1.12, 0, 0.45);
-      gR.faceCameraY(cam);
-      scene.add(gR.mesh);
-
-      const thief = createPuppetPlane(THREE, {
-        width: 1.65, height: 2.06,
-        initialOpts: { t: 1.8, tunic: PALETTE.uniformCobalt, helmetStyle: "kettle", expr: "smug", facing: -1, stridePhase: 2.1, armPose: "carry-bucket" }
-      });
-      thief.mesh.position.set(0.05, 0, -1.75);
-      thief.faceCameraY(cam);
-      scene.add(thief.mesh);
-
-      const dustMat = makeToonMaterial(THREE, 0xe8d0a9, gradMap);
-      [[0.9, 0.28, -1.65, 0.24], [1.4, 0.44, -1.7, 0.18]].forEach(([dx, dy, dz, dr]) => {
-        const m = new THREE.Mesh(new THREE.SphereGeometry(dr, 10, 8), dustMat);
-        m.position.set(dx, dy, dz);
-        addInkOutline(THREE, m, 0.08);
-        scene.add(m);
-      });
-
-      stage.render(scene, cam, { focusDist: 11.0, focusRange: 5.2, maxBlurPx: 3.6, vignette: 0.14 });
+    function addLights(scene, sunset = 0) {
+      const hemi = new THREE.HemisphereLight(0xd9ecff, 0xc9b97b, sunset > 0.5 ? 0.72 : 0.94);
+      scene.add(hemi);
+      const sun = new THREE.DirectionalLight(0xfff7e2, 1.35);
+      sun.position.set(sunset > 0.5 ? 18 : 10, sunset > 0.5 ? 6.2 : 18, sunset > 0.5 ? -10 : 12);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(1024, 1024);
+      sun.shadow.camera.near = 2; sun.shadow.camera.far = 55;
+      sun.shadow.camera.left = -16; sun.shadow.camera.right = 16;
+      sun.shadow.camera.top = 16; sun.shadow.camera.bottom = -16;
+      sun.shadow.bias = -0.001;
+      scene.add(sun);
     }
 
-    function renderStudy2() {
-      const stage = createToonDoFStage(THREE, document.getElementById("study2"), W, H);
-      const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(35, W / H, 0.25, 150);
-      const ground = createDioramaGround(THREE, { roadCurve: "straight-z", seed: 1859 });
-      ground.group.rotation.y = 1.25;
-      scene.add(ground.group);
+    let maxCalls = 0, maxTris = 0;
 
-      const sky = createSkyAndClouds(THREE);
-      sky.update(3.2, 0);
-      scene.add(sky.skyMesh, sky.cloudsGroup);
-
-      const lights = createTwoMoodLighting(THREE, scene, ground.shadowMat);
-      lights.setMood(0);
-
-      const wheat = createWheatField(THREE, gradMap, { width: 42, depth: 12, height: 1.15 });
-      wheat.position.set(0, 0, -7.2);
-      scene.add(wheat);
-
-      const fence = createFenceRow(THREE, gradMap, { count: 12, spacing: 1.75, height: 1.15 });
-      fence.position.set(0, 0, -1.1);
-      scene.add(fence);
-
-      [[-3.6, -12.5, 1.35], [4.2, -14.0, 1.45]].forEach(([tx, tz, ts]) => {
-        const tr = createToonTree(THREE, gradMap, { scale: ts });
-        tr.group.position.set(tx, 0, tz);
-        scene.add(tr.group);
-      });
-
-      cam.position.set(0.15, 1.85, 8.8);
-      cam.lookAt(0, 1.32, -0.5);
-
-      const farmer = createPuppetPlane(THREE, {
-        width: 1.78, height: 2.22,
-        initialOpts: {
-          t: 1.2, tunic: "#DCD6C6", belt: "#5E3A1C", helmetStyle: "peasant-hat",
-          helmetColor: "#8B5E34", expr: "shocked", facing: 1, armPose: "idle", sweat: true,
-        }
-      });
-      farmer.mesh.position.set(-0.92, 0, 0.25);
-      farmer.faceCameraY(cam);
-      scene.add(farmer.mesh);
-
-      const pig = createPuppetPlane(THREE, {
-        width: 1.55, height: 1.25, canvasW: 512, canvasH: 410,
-        drawFn: renderPigPuppet,
-        initialOpts: { t: 0.4, facing: -1, munch: true }
-      });
-      pig.mesh.position.set(0.85, 0, -0.2);
-      pig.faceCameraY(cam);
-      scene.add(pig.mesh);
-
-      stage.render(scene, cam, { focusDist: 8.6, focusRange: 4.2, maxBlurPx: 4.0, vignette: 0.14 });
+    function renderStudy(canvasId, buildFn, dofOpts, fxOpts) {
+      const { scene, camera } = buildFn();
+      renderer.info.reset();
+      dof.render(scene, camera, dofOpts);
+      maxCalls = Math.max(maxCalls, renderer.info.render.calls);
+      maxTris = Math.max(maxTris, renderer.info.render.triangles);
+      const ctx = document.getElementById(canvasId).getContext("2d");
+      ctx.drawImage(glCanvas, 0, 0);
+      if (fxOpts) drawComicImpactFX(ctx, W, H, fxOpts);
     }
 
-    function renderStudy3() {
-      const stage = createToonDoFStage(THREE, document.getElementById("study3"), W, H);
+    // STUDY 1: Gapura Emas & Crash-Zoom Impact (Pillar 2)
+    renderStudy("study-1", () => {
       const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
-      const ground = createDioramaGround(THREE, { roadCurve: "curve-s", seed: 202 });
+      scene.fog = new THREE.Fog("#E6C59E", 28, 72);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 0.35);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x92a854, encodeSrgb: false });
+      sky.update(2.75, 0.35); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "countryside", grass: "#B5BE67", road: "#BC6626" });
       scene.add(ground.group);
 
-      const sky = createSkyAndClouds(THREE);
-      sky.update(0.8, 0);
-      scene.add(sky.skyMesh, sky.cloudsGroup);
+      const gate = createCandiBentar(THREE, grad, tex, 3.5);
+      gate.group.position.set(0, 0, -2.5);
+      gate.crest.position.set(0.65, 2.55, 1.35); gate.crest.rotation.z = 2.4;
+      scene.add(gate.group);
+      const pendopo = createPendopo(THREE, grad, tex, 5.4, 4.2);
+      pendopo.position.set(3.4, 0, -11.8); pendopo.rotation.y = -0.22; scene.add(pendopo);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.15 }); b1.position.set(-4.9, 0, -4.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.1 }); b2.position.set(5.1, 0, -4.8); scene.add(b2);
+      const u1 = createUmbulUmbul(THREE, grad, 0xd43f30); u1.group.position.set(-3.5, 0, -1.6); scene.add(u1.group);
+      const u2 = createUmbulUmbul(THREE, grad, 0xe5b53b); u2.group.position.set(3.5, 0, -1.6); scene.add(u2.group);
 
-      const lights = createTwoMoodLighting(THREE, scene, ground.shadowMat);
-      lights.setMood(0);
+      const rL = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
+      rL.position.set(-1.15, 0.72, -1.7); rL.rotation.z = -0.68; addBoxEdges(THREE, rL); scene.add(rL);
+      const rR = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.16, 0.06), makeToonMaterial(THREE, 0xd9342b, grad));
+      rR.position.set(1.15, 0.72, -1.7); rR.rotation.z = 0.68; addBoxEdges(THREE, rR); scene.add(rR);
 
-      const rockMat = makeToonMaterial(THREE, 0x9b927f, gradMap);
-      [[-3.5, -5.2, 2.0, 2.0, 2.2], [-5.3, -5.8, 2.7, 2.8, 2.5], [3.5, -5.0, 2.1, 2.1, 2.2], [5.4, -5.6, 2.8, 2.9, 2.5]].forEach(([rx, rz, sx, sy, sz]) => {
-        const m = new THREE.Mesh(new THREE.DodecahedronGeometry(1.0, 1), rockMat);
-        m.position.set(rx, sy * 0.52, rz);
-        m.scale.set(sx, sy, sz);
-        m.castShadow = true;
-        addInkOutline(THREE, m, 0.055);
-        scene.add(m);
-      });
-
-      const tower = createMedievalTower(THREE, gradMap, { height: 6.4, width: 2.1 });
-      tower.position.set(-0.2, 0, -17.5);
-      scene.add(tower);
-
-      cam.position.set(-0.5, 12.8, 13.4);
-      cam.lookAt(0, 0.5, -2.8);
-
-      const crowdCount = 110;
-      const crowd = createInstancedSoldierCrowd(THREE, {
-        count: crowdCount, tunic: PALETTE.uniformCrimson, helmetStyle: "kettle",
-        expr: "stern", armPose: "spear", width: 1.25, height: 1.56,
-      });
-      const dummy = new THREE.Object3D();
-      const rand = mulberry32(1325);
-      for (let i = 0; i < crowdCount; i++) {
-        const row = Math.floor(i / 6);
-        const col = (i % 6) - 2.5;
-        const z = 10.2 - row * 0.92 + (rand() - 0.5) * 0.30;
-        const squeeze = z < 0 ? Math.max(0.42, 1.0 - Math.min(1, (-z) / 8.0) * 0.58) : 1.0;
-        const curveX = Math.sin((z / 38) * Math.PI * 2.1) * 1.7;
-        dummy.position.set(curveX + (col * 0.85 + (rand() - 0.5) * 0.24) * squeeze, (i % 2) * 0.08, z);
-        dummy.lookAt(cam.position.x, dummy.position.y + 4.5, cam.position.z);
-        dummy.updateMatrix();
-        crowd.inst.setMatrixAt(i, dummy.matrix);
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf7eed8 }));
+        addInkOutline(THREE, puff, 0.08);
+        puff.position.set(Math.cos(ang) * 1.45, 0.35, -1.0 + Math.sin(ang) * 0.85);
+        scene.add(puff);
       }
-      crowd.inst.instanceMatrix.needsUpdate = true;
-      scene.add(crowd.inst);
 
-      stage.render(scene, cam, { focusDist: 17.0, focusRange: 10.0, maxBlurPx: 2.8, vignette: 0.14 });
-    }
+      const raja = createDynamicCharacter(THREE, "raja", { heightM: 2.25 });
+      raja.position.set(0, 0, -1.0);
+      raja.updatePose({ expr: "shocked", sqX: 1.16, sqY: 0.86, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -125, hatSpin: 0.65, capeWave: 0.8 });
+      scene.add(raja);
+      [-1.7, 1.7].forEach((gx) => {
+        const g = createDynamicCharacter(THREE, "patih", { heightM: 1.85 });
+        g.position.set(gx, 0, -4.1);
+        g.updatePose({ expr: "shocked", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -50 });
+        scene.add(g);
+      });
+      const rakyat = createDynamicCharacter(THREE, "rakyat", { heightM: 2.0 });
+      rakyat.position.set(-1.45, 0, 3.3);
+      rakyat.updatePose({ expr: "laugh", lean: -0.12, lArmAng: 1.8, rArmAng: -1.8 });
+      scene.add(rakyat);
 
-    function renderStudy4() {
-      const stage = createToonDoFStage(THREE, document.getElementById("study4"), W, H);
+      camera.position.set(0.15, 2.55, 11.4);
+      camera.lookAt(0, 2.0, -1.6);
+      camera.rotation.z = 0.045;
+      return { scene, camera };
+    }, { focusDist: 12.2, focusRange: 6.5, maxBlurPx: 3.6 }, {
+      flash: 0.35, speedLines: 0.72, burst: { x: 0.5, y: 0.44, p: 0.22, color: "#FFE855", ringCol: "#FFFFFF", scale: 1.05 }
+    });
+
+    // STUDY 2: Alun-Alun Birokrasi & Beat-Snap Slam (Pillar 1)
+    renderStudy("study-2", () => {
       const scene = new THREE.Scene();
-      const cam = new THREE.PerspectiveCamera(35, W / H, 0.25, 160);
-      const ground = createDioramaGround(THREE, { roadCurve: "curve-s", seed: 303 });
-      ground.group.rotation.y = 0.85;
+      scene.fog = new THREE.Fog("#BFE0F5", 30, 76);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 0.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x628f4b, encodeSrgb: false });
+      sky.update(1.4, 0.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "plaza", grass: "#6C9A52", road: "#5A5F6B", seed: 202 });
       scene.add(ground.group);
 
-      const sky = createSkyAndClouds(THREE);
-      sky.update(3.0, 1.0);
-      scene.add(sky.skyMesh, sky.cloudsGroup);
-
-      const lights = createTwoMoodLighting(THREE, scene, ground.shadowMat);
-      lights.setMood(1.0);
-
-      [[-4.2, -9.5, 1.35], [4.8, -11.5, 1.45]].forEach(([tx, tz, ts]) => {
-        const tr = createToonTree(THREE, gradMap, { scale: ts, sunsetTint: true });
-        tr.group.position.set(tx, 0, tz);
-        scene.add(tr.group);
+      const tower = createBureaucracyTower(THREE, grad, tex);
+      tower.position.set(0, 0, -7.8); scene.add(tower);
+      [[-6.8, -5.5, 1.0, 0.2], [6.8, -5.2, 1.0, -0.2]].forEach(([x, z, sc, ry]) => {
+        const h = createVillageHouse(THREE, grad, tex, sc); h.position.set(x, 0, z); h.rotation.y = ry; scene.add(h);
+      });
+      [[-4.7, -2.4, 1.0], [4.7, -2.4, 1.0]].forEach(([x, z, sc]) => {
+        const b = createBeringinTree(THREE, grad, { scale: sc, leafCol: 0x4f7e44, hiCol: 0x76a452 }); b.position.set(x, 0, z); scene.add(b);
       });
 
-      cam.position.set(0.05, 1.88, 10.1);
-      cam.lookAt(0, 1.50, 0);
-
-      const retreat = createInstancedSoldierCrowd(THREE, {
-        count: 42, tunic: PALETTE.uniformCrimson, helmetStyle: "kettle",
-        helmetColor: "#5C6478", expr: "deadpan", armPose: "idle", facing: -1, width: 1.40, height: 1.75,
-      });
-      const dummy = new THREE.Object3D();
-      for (let i = 0; i < 42; i++) {
-        const row = Math.floor(i / 14);
-        const col = i % 14;
-        dummy.position.set(-12 + col * 2.0, (i % 2) * 0.06, -6.5 - row * 2.3);
-        dummy.lookAt(cam.position.x, dummy.position.y, cam.position.z);
-        dummy.updateMatrix();
-        retreat.inst.setMatrixAt(i, dummy.matrix);
+      const pMat = makeToonMaterial(THREE, 0xffffff, grad, { map: tex.papers });
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3, row = Math.floor(i / 3);
+        const h = 1.6 + ((i * 5) % 3) * 0.65;
+        const st = new THREE.Mesh(new THREE.BoxGeometry(0.88, h, 0.65), pMat);
+        st.position.set((col - 1) * 1.45, h * 0.5, -2.4 + row * 0.9);
+        st.castShadow = true; addBoxEdges(THREE, st); scene.add(st);
       }
-      retreat.inst.instanceMatrix.needsUpdate = true;
-      scene.add(retreat.inst);
 
-      const commander = createPuppetPlane(THREE, {
-        width: 1.85, height: 2.32,
-        initialOpts: { t: 0, tunic: PALETTE.uniformCobalt, helmetStyle: "officer-cap", helmetColor: "#425982", expr: "smug", facing: -1, armPose: "hold-bucket-up", mustache: true }
+      // Flying 3D decree sheets
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.44), new THREE.MeshBasicMaterial({ color: 0xfff8e6 }));
+        addBoxEdges(THREE, sh);
+        sh.position.set(Math.cos(a) * (1.2 + (i % 3) * 0.6), 2.3 + (i % 4) * 0.55, 0.2 + Math.sin(a) * 0.8);
+        sh.rotation.set(i * 0.6, i * 0.9, i * 0.4);
+        scene.add(sh);
+      }
+
+      const patih = createDynamicCharacter(THREE, "patih", { heightM: 2.35 });
+      patih.position.set(0, 0, 0.2);
+      patih.updatePose({ expr: "laugh", sqX: 1.12, sqY: 0.9, lean: 0.12, lArmAng: 1.4, rArmAng: -0.45, prop: "stamp", propState: 1 });
+      scene.add(patih);
+
+      const crowd = createVolumetricCrowd(THREE, 28, "rakyat", { width: 1.5, height: 1.88 });
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < 28; i++) {
+        const col = i % 4, row = Math.floor(i / 4);
+        dummy.position.set((col - 1.5) * 1.25 + Math.sin(row) * 0.35, 0, 3.2 + row * 1.15);
+        dummy.rotation.set(-0.2, 0, 0);
+        dummy.updateMatrix(); crowd.setMatrixAt(i, dummy.matrix);
+      }
+      crowd.instanceMatrix.needsUpdate = true;
+      scene.add(crowd);
+
+      camera.position.set(-0.25, 4.8, 12.6);
+      camera.lookAt(0, 2.1, -1.6);
+      camera.rotation.z = -0.055;
+      return { scene, camera };
+    }, { focusDist: 12.8, focusRange: 7.0, maxBlurPx: 3.4 }, {
+      speedLines: 0.5, burst: { x: 0.5, y: 0.52, p: 0.34, color: "#FF5244", ringCol: "#FFE855", scale: 1.0 }
+    });
+
+    // STUDY 3: Jembatan Retak & Istana Senja (Pillar 3)
+    renderStudy("study-3", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#EFA975", 26, 70);
+      const camera = new THREE.PerspectiveCamera(38, W / H, 0.25, 160);
+      addLights(scene, 1.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x558049, encodeSrgb: false });
+      sky.update(3.4, 1.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "river", grass: "#6C9850", seed: 303 });
+      ground.shadowMat.color.set("#343062");
+      scene.add(ground.group);
+
+      const gate = createCandiBentar(THREE, grad, tex, 3.4); gate.group.position.set(0, 0, -4.6); scene.add(gate.group);
+      const palace = createPendopo(THREE, grad, tex, 6.6, 4.8); palace.position.set(0, 0, -11.4); scene.add(palace);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.25, leafCol: 0x487440, hiCol: 0x6f9e4f }); b1.position.set(-5.0, 0, -2.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.2, leafCol: 0x487440, hiCol: 0x6f9e4f }); b2.position.set(5.0, 0, -2.8); scene.add(b2);
+      const p1 = createCoconutPalm(THREE, grad, 1.15, -0.28); p1.position.set(-4.3, 0, 6.2); scene.add(p1);
+      [[-2.2, 0.2], [2.2, 0.2], [-2.2, 6.8], [2.2, 6.8]].forEach(([lx, lz]) => {
+        const l = createStoneLantern(THREE, grad, tex); l.position.set(lx, 0, lz); scene.add(l);
       });
-      commander.mesh.position.set(0.82, 0, 0.8);
-      commander.faceCameraY(cam);
-      scene.add(commander.mesh);
 
-      const defeated = createPuppetPlane(THREE, {
-        width: 1.70, height: 2.12,
-        initialOpts: { t: 0, tunic: PALETTE.uniformCrimson, helmetStyle: "kettle", expr: "deadpan", facing: 1, armPose: "idle", slump: 0.65, featherInHat: true }
-      });
-      defeated.mesh.position.set(-0.92, 0, -0.35);
-      defeated.faceCameraY(cam);
-      scene.add(defeated.mesh);
+      const brL = createPlankBridgeHalf(THREE, grad, 2.15); brL.position.y = -0.45; brL.rotation.x = 0.2; scene.add(brL);
+      const brR = createPlankBridgeHalf(THREE, grad, 4.95); brR.position.y = -0.5; brR.rotation.x = -0.22; scene.add(brR);
 
-      stage.render(scene, cam, { focusDist: 9.8, focusRange: 4.2, maxBlurPx: 4.4, vignette: 0.18 });
+      // 3D water splash plumes + splinters
+      for (let i = 0; i < 10; i++) {
+        const a = (i / 10) * Math.PI * 2;
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 8), new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xeaf8ff : 0x7fd2f2 }));
+        addInkOutline(THREE, sp, 0.08);
+        sp.position.set(Math.cos(a) * 1.1, 1.15 + (i % 3) * 0.55, 3.55 + Math.sin(a) * 0.65);
+        scene.add(sp);
+      }
+
+      const carriage = createRoyalCarriage(THREE, grad);
+      carriage.position.set(0.6, 0.05, -1.6); scene.add(carriage);
+
+      const rk1 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95, variant: 0 });
+      rk1.position.set(-0.98, 0.58, 7.2);
+      rk1.updatePose({ expr: "panic", lean: -0.14, lArmAng: 2.4, rArmAng: -2.4, hatPopY: -90, hatSpin: -0.5 });
+      scene.add(rk1);
+      const rk2 = createDynamicCharacter(THREE, "rakyat", { heightM: 1.9, variant: 1 });
+      rk2.position.set(1.0, 0.48, 7.4);
+      rk2.updatePose({ expr: "shocked", lean: 0.12, lArmAng: 2.3, rArmAng: -2.3, hatPopY: -75, hatSpin: 0.45 });
+      scene.add(rk2);
+      const gd = createDynamicCharacter(THREE, "guard", { heightM: 2.0 });
+      gd.position.set(2.1, 0, -0.7); gd.updatePose({ expr: "smug", rArmAng: -2.2 });
+      scene.add(gd);
+
+      camera.position.set(0.45, 3.85, 17.8);
+      camera.lookAt(0, 2.25, -1.8);
+      return { scene, camera };
+    }, { focusDist: 15.5, focusRange: 7.5, maxBlurPx: 3.5 }, {
+      burst: { x: 0.5, y: 0.63, p: 0.25, color: "#9CE4FF", ringCol: "#FFFFFF", scale: 0.95 }
+    });
+
+    // STUDY 4: Balai Sidang Timbangan Miring (Pillar 5 + 4)
+    renderStudy("study-4", () => {
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog("#D6E4F0", 28, 72);
+      const camera = new THREE.PerspectiveCamera(36, W / H, 0.25, 160);
+      addLights(scene, 0.0);
+      const sky = createSkyAndHorizon(THREE, grad, { hillColor: 0x73984d, encodeSrgb: false });
+      sky.update(0.8, 0.0); scene.add(sky.group);
+      const ground = createNusantaraGround(THREE, { mode: "courtyard", seed: 404 });
+      scene.add(ground.group);
+
+      const court = createPendopo(THREE, grad, tex, 7.8, 5.2); court.position.set(0, 0, -8.5); scene.add(court);
+      const b1 = createBeringinTree(THREE, grad, { scale: 1.25 }); b1.position.set(-5.8, 0, -5.5); scene.add(b1);
+      const b2 = createBeringinTree(THREE, grad, { scale: 1.2 }); b2.position.set(5.8, 0, -5.5); scene.add(b2);
+      const u1 = createUmbulUmbul(THREE, grad, 0xb9332a); u1.group.position.set(-3.4, 0, -3.5); scene.add(u1.group);
+      const u2 = createUmbulUmbul(THREE, grad, 0xe7bf31); u2.group.position.set(3.4, 0, -3.5); scene.add(u2.group);
+
+      // Giant tilted brass Scales of Justice!
+      const scale = createJusticeScale(THREE, grad);
+      scale.group.position.set(0, 0, -2.4);
+      scale.setTilt(-0.34);
+      scene.add(scale.group);
+
+      // Judge Hakim slamming gavel + smug official + shocked citizen safely inside 9:16 margins!
+      const hakim = createDynamicCharacter(THREE, "hakim", { heightM: 2.2 });
+      hakim.position.set(-0.15, 0, 0.35);
+      hakim.updatePose({ expr: "smug", sqX: 1.08, sqY: 0.94, lean: 0.08, lArmAng: 1.15, rArmAng: -0.45, prop: "gavel", propState: 1 });
+      scene.add(hakim);
+
+      const rk = createDynamicCharacter(THREE, "rakyat", { heightM: 1.95 });
+      rk.position.set(-1.75, 0, 2.1);
+      rk.updatePose({ expr: "shocked", lean: -0.08, lArmAng: 2.1, rArmAng: -2.1, hatPopY: -50 });
+      scene.add(rk);
+
+      const official = createDynamicCharacter(THREE, "patih", { heightM: 2.0 });
+      official.position.set(1.85, 0, 2.0);
+      official.updatePose({ expr: "laugh", lArmAng: 0.8, rArmAng: -1.55 });
+      scene.add(official);
+
+      camera.position.set(0, 3.35, 16.4);
+      camera.lookAt(0, 2.2, -2.0);
+      return { scene, camera };
+    }, { focusDist: 16.2, focusRange: 7.5, maxBlurPx: 3.4 }, {
+      burst: { x: 0.62, y: 0.65, p: 0.30, color: "#FFE855", ringCol: "#FFFFFF", scale: 0.72 }
+    });
+
+    // Render 5-character strip in bottom center panel
+    function drawCharCell(id, opts) {
+      const c = document.getElementById(id);
+      const tmp = document.createElement("canvas");
+      tmp.width = 512; tmp.height = 640;
+      renderAntahBarataCharacter(tmp.getContext("2d"), opts);
+      c.getContext("2d").drawImage(tmp, 0, 0, c.width, c.height);
     }
+    drawCharCell("ch-raja", { role: "raja", expr: "smug", prop: "scissors", propState: 0.2, rArmAng: -1.0 });
+    drawCharCell("ch-patih", { role: "patih", expr: "laugh", prop: "stamp", propState: 0.5, rArmAng: -1.1 });
+    drawCharCell("ch-hakim", { role: "hakim", expr: "deadpan", prop: "gavel", propState: 0.25, rArmAng: -1.0 });
+    drawCharCell("ch-rakyat", { role: "rakyat", expr: "panic", lArmAng: 2.2, rArmAng: -2.2, hatPopY: -65, hatSpin: -0.35 });
+    drawCharCell("ch-guard", { role: "guard", expr: "deadpan", lArmAng: 0.5, rArmAng: -0.5 });
 
-    function renderExpressionStrip() {
-      const strip = document.getElementById("exprStrip");
-      const specs = [
-        { label: "deadpan", expr: "deadpan", helmet: "kettle", tunic: PALETTE.uniformKhaki },
-        { label: "shocked", expr: "shocked", helmet: "peasant-hat", tunic: "#DCD6C6", sweat: true },
-        { label: "smug", expr: "smug", helmet: "kettle", tunic: PALETTE.uniformCobalt, arm: "carry-bucket" },
-        { label: "stern", expr: "stern", helmet: "officer-cap", tunic: PALETTE.uniformCrimson, mustache: true },
-        { label: "happy", expr: "happy", helmet: "plume", tunic: PALETTE.uniformOlive },
-      ];
-      specs.forEach((s) => {
-        const div = document.createElement("div");
-        div.className = "expr-item";
-        const c = document.createElement("canvas");
-        c.width = 256; c.height = 320;
-        renderStickPuppet(c.getContext("2d"), 256, 320, {
-          t: 0, tunic: s.tunic, helmetStyle: s.helmet, expr: s.expr,
-          armPose: s.arm || "idle", sweat: !!s.sweat, mustache: !!s.mustache,
-        });
-        const lbl = document.createElement("div");
-        lbl.className = "expr-label";
-        lbl.textContent = s.label;
-        div.appendChild(c);
-        div.appendChild(lbl);
-        strip.appendChild(div);
-      });
-    }
-
-    window.__styleBoardReady = (async () => {
-      await document.fonts.ready;
-      renderStudy1();
-      renderStudy2();
-      renderStudy3();
-      renderStudy4();
-      renderExpressionStrip();
-      return true;
-    })();
+    document.getElementById("perfBox").innerHTML =
+      `<strong>Audit WebGL Live (4 Studi):</strong> Maks <code>${maxCalls}</code> draw calls · <code>${maxTris.toLocaleString("id-ID")}</code> tris per frame (batas: ≤ 150 calls / ≤ 500k tris) · <code>0</code> teks di dalam frame 9:16.`;
+    window.__styleBoardReady = true;
   </script>
 </body>
 </html>
