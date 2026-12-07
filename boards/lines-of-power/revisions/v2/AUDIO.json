@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "provider": "fish_audio",
+  "voice_id": "c3958f083c2d407982263c77cfa831e3",
+  "tts_model": "s3-pro-free"
+}

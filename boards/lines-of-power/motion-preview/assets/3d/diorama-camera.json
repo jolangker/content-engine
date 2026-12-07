@@ -1,0 +1,4533 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "hero_anchors": {
+    "breach_crest": [
+      913.27,
+      462.27
+    ],
+    "bombard_muzzle": [
+      1096.48,
+      696.82
+    ],
+    "regiment_w2": [
+      633.82,
+      833.88
+    ],
+    "regiment_w1": [
+      923.35,
+      769.28
+    ],
+    "tower_breach_w": [
+      748.87,
+      280.92
+    ],
+    "tower_breach_e": [
+      1063.91,
+      245.68
+    ]
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "t": 0.0,
+      "anchors": {
+        "breach_crest": [
+          906.42,
+          464.23
+        ],
+        "bombard_muzzle": [
+          1115.19,
+          691.77
+        ],
+        "regiment_w2": [
+          683.11,
+          841.52
+        ],
+        "regiment_w1": [
+          952.63,
+          767.33
+        ],
+        "tower_breach_w": [
+          749.57,
+          293.95
+        ],
+        "tower_breach_e": [
+          1047.98,
+          250.71
+        ]
+      }
+    },
+    {
+      "frame": 1,
+      "t": 0.0333,
+      "anchors": {
+        "breach_crest": [
+          906.39,
+          464.22
+        ],
+        "bombard_muzzle": [
+          1115.31,
+          691.75
+        ],
+        "regiment_w2": [
+          682.87,
+          841.56
+        ],
+        "regiment_w1": [
+          952.63,
+          767.36
+        ],
+        "tower_breach_w": [
+          749.43,
+          293.77
+        ],
+        "tower_breach_e": [
+          1048.03,
+          250.57
+        ]
+      }
+    },
+    {
+      "frame": 2,
+      "t": 0.0667,
+      "anchors": {
+        "breach_crest": [
+          906.35,
+          464.22
+        ],
+        "bombard_muzzle": [
+          1115.43,
+          691.72
+        ],
+        "regiment_w2": [
+          682.62,
+          841.59
+        ],
+        "regiment_w1": [
+          952.62,
+          767.39
+        ],
+        "tower_breach_w": [
+          749.3,
+          293.58
+        ],
+        "tower_breach_e": [
+          1048.08,
+          250.44
+        ]
+      }
+    },
+    {
+      "frame": 3,
+      "t": 0.1,
+      "anchors": {
+        "breach_crest": [
+          906.32,
+          464.21
+        ],
+        "bombard_muzzle": [
+          1115.55,
+          691.7
+        ],
+        "regiment_w2": [
+          682.38,
+          841.63
+        ],
+        "regiment_w1": [
+          952.61,
+          767.42
+        ],
+        "tower_breach_w": [
+          749.17,
+          293.4
+        ],
+        "tower_breach_e": [
+          1048.14,
+          250.3
+        ]
+      }
+    },
+    {
+      "frame": 4,
+      "t": 0.1333,
+      "anchors": {
+        "breach_crest": [
+          906.29,
+          464.21
+        ],
+        "bombard_muzzle": [
+          1115.67,
+          691.68
+        ],
+        "regiment_w2": [
+          682.12,
+          841.66
+        ],
+        "regiment_w1": [
+          952.6,
+          767.44
+        ],
+        "tower_breach_w": [
+          749.03,
+          293.22
+        ],
+        "tower_breach_e": [
+          1048.19,
+          250.16
+        ]
+      }
+    },
+    {
+      "frame": 5,
+      "t": 0.1667,
+      "anchors": {
+        "breach_crest": [
+          906.26,
+          464.21
+        ],
+        "bombard_muzzle": [
+          1115.79,
+          691.65
+        ],
+        "regiment_w2": [
+          681.87,
+          841.69
+        ],
+        "regiment_w1": [
+          952.58,
+          767.47
+        ],
+        "tower_breach_w": [
+          748.9,
+          293.04
+        ],
+        "tower_breach_e": [
+          1048.25,
+          250.03
+        ]
+      }
+    },
+    {
+      "frame": 6,
+      "t": 0.2,
+      "anchors": {
+        "breach_crest": [
+          906.23,
+          464.2
+        ],
+        "bombard_muzzle": [
+          1115.9,
+          691.63
+        ],
+        "regiment_w2": [
+          681.6,
+          841.72
+        ],
+        "regiment_w1": [
+          952.56,
+          767.5
+        ],
+        "tower_breach_w": [
+          748.77,
+          292.85
+        ],
+        "tower_breach_e": [
+          1048.31,
+          249.89
+        ]
+      }
+    },
+    {
+      "frame": 7,
+      "t": 0.2333,
+      "anchors": {
+        "breach_crest": [
+          906.2,
+          464.19
+        ],
+        "bombard_muzzle": [
+          1116.01,
+          691.61
+        ],
+        "regiment_w2": [
+          681.33,
+          841.75
+        ],
+        "regiment_w1": [
+          952.54,
+          767.53
+        ],
+        "tower_breach_w": [
+          748.64,
+          292.67
+        ],
+        "tower_breach_e": [
+          1048.37,
+          249.75
+        ]
+      }
+    },
+    {
+      "frame": 8,
+      "t": 0.2667,
+      "anchors": {
+        "breach_crest": [
+          906.18,
+          464.19
+        ],
+        "bombard_muzzle": [
+          1116.11,
+          691.59
+        ],
+        "regiment_w2": [
+          681.05,
+          841.78
+        ],
+        "regiment_w1": [
+          952.51,
+          767.55
+        ],
+        "tower_breach_w": [
+          748.51,
+          292.48
+        ],
+        "tower_breach_e": [
+          1048.43,
+          249.62
+        ]
+      }
+    },
+    {
+      "frame": 9,
+      "t": 0.3,
+      "anchors": {
+        "breach_crest": [
+          906.15,
+          464.18
+        ],
+        "bombard_muzzle": [
+          1116.21,
+          691.57
+        ],
+        "regiment_w2": [
+          680.76,
+          841.8
+        ],
+        "regiment_w1": [
+          952.47,
+          767.58
+        ],
+        "tower_breach_w": [
+          748.38,
+          292.3
+        ],
+        "tower_breach_e": [
+          1048.5,
+          249.48
+        ]
+      }
+    },
+    {
+      "frame": 10,
+      "t": 0.3333,
+      "anchors": {
+        "breach_crest": [
+          906.13,
+          464.18
+        ],
+        "bombard_muzzle": [
+          1116.3,
+          691.56
+        ],
+        "regiment_w2": [
+          680.46,
+          841.82
+        ],
+        "regiment_w1": [
+          952.42,
+          767.61
+        ],
+        "tower_breach_w": [
+          748.26,
+          292.11
+        ],
+        "tower_breach_e": [
+          1048.57,
+          249.35
+        ]
+      }
+    },
+    {
+      "frame": 11,
+      "t": 0.3667,
+      "anchors": {
+        "breach_crest": [
+          906.11,
+          464.17
+        ],
+        "bombard_muzzle": [
+          1116.38,
+          691.54
+        ],
+        "regiment_w2": [
+          680.15,
+          841.84
+        ],
+        "regiment_w1": [
+          952.36,
+          767.64
+        ],
+        "tower_breach_w": [
+          748.13,
+          291.92
+        ],
+        "tower_breach_e": [
+          1048.65,
+          249.22
+        ]
+      }
+    },
+    {
+      "frame": 12,
+      "t": 0.4,
+      "anchors": {
+        "breach_crest": [
+          906.09,
+          464.16
+        ],
+        "bombard_muzzle": [
+          1116.45,
+          691.53
+        ],
+        "regiment_w2": [
+          679.82,
+          841.85
+        ],
+        "regiment_w1": [
+          952.29,
+          767.66
+        ],
+        "tower_breach_w": [
+          748.01,
+          291.72
+        ],
+        "tower_breach_e": [
+          1048.73,
+          249.08
+        ]
+      }
+    },
+    {
+      "frame": 13,
+      "t": 0.4333,
+      "anchors": {
+        "breach_crest": [
+          906.08,
+          464.15
+        ],
+        "bombard_muzzle": [
+          1116.52,
+          691.52
+        ],
+        "regiment_w2": [
+          679.47,
+          841.86
+        ],
+        "regiment_w1": [
+          952.22,
+          767.69
+        ],
+        "tower_breach_w": [
+          747.89,
+          291.53
+        ],
+        "tower_breach_e": [
+          1048.81,
+          248.95
+        ]
+      }
+    },
+    {
+      "frame": 14,
+      "t": 0.4667,
+      "anchors": {
+        "breach_crest": [
+          906.07,
+          464.15
+        ],
+        "bombard_muzzle": [
+          1116.57,
+          691.51
+        ],
+        "regiment_w2": [
+          679.11,
+          841.86
+        ],
+        "regiment_w1": [
+          952.12,
+          767.72
+        ],
+        "tower_breach_w": [
+          747.77,
+          291.33
+        ],
+        "tower_breach_e": [
+          1048.91,
+          248.82
+        ]
+      }
+    },
+    {
+      "frame": 15,
+      "t": 0.5,
+      "anchors": {
+        "breach_crest": [
+          906.07,
+          464.14
+        ],
+        "bombard_muzzle": [
+          1116.62,
+          691.5
+        ],
+        "regiment_w2": [
+          678.73,
+          841.86
+        ],
+        "regiment_w1": [
+          952.02,
+          767.74
+        ],
+        "tower_breach_w": [
+          747.65,
+          291.13
+        ],
+        "tower_breach_e": [
+          1049.0,
+          248.68
+        ]
+      }
+    },
+    {
+      "frame": 16,
+      "t": 0.5333,
+      "anchors": {
+        "breach_crest": [
+          906.06,
+          464.13
+        ],
+        "bombard_muzzle": [
+          1116.65,
+          691.5
+        ],
+        "regiment_w2": [
+          678.33,
+          841.86
+        ],
+        "regiment_w1": [
+          951.9,
+          767.77
+        ],
+        "tower_breach_w": [
+          747.53,
+          290.93
+        ],
+        "tower_breach_e": [
+          1049.11,
+          248.55
+        ]
+      }
+    },
+    {
+      "frame": 17,
+      "t": 0.5667,
+      "anchors": {
+        "breach_crest": [
+          906.07,
+          464.12
+        ],
+        "bombard_muzzle": [
+          1116.67,
+          691.49
+        ],
+        "regiment_w2": [
+          677.92,
+          841.84
+        ],
+        "regiment_w1": [
+          951.77,
+          767.79
+        ],
+        "tower_breach_w": [
+          747.42,
+          290.73
+        ],
+        "tower_breach_e": [
+          1049.22,
+          248.42
+        ]
+      }
+    },
+    {
+      "frame": 18,
+      "t": 0.6,
+      "anchors": {
+        "breach_crest": [
+          906.07,
+          464.1
+        ],
+        "bombard_muzzle": [
+          1116.68,
+          691.5
+        ],
+        "regiment_w2": [
+          677.47,
+          841.83
+        ],
+        "regiment_w1": [
+          951.62,
+          767.82
+        ],
+        "tower_breach_w": [
+          747.31,
+          290.52
+        ],
+        "tower_breach_e": [
+          1049.34,
+          248.29
+        ]
+      }
+    },
+    {
+      "frame": 19,
+      "t": 0.6333,
+      "anchors": {
+        "breach_crest": [
+          906.08,
+          464.09
+        ],
+        "bombard_muzzle": [
+          1116.67,
+          691.5
+        ],
+        "regiment_w2": [
+          677.01,
+          841.8
+        ],
+        "regiment_w1": [
+          951.46,
+          767.85
+        ],
+        "tower_breach_w": [
+          747.2,
+          290.31
+        ],
+        "tower_breach_e": [
+          1049.47,
+          248.17
+        ]
+      }
+    },
+    {
+      "frame": 20,
+      "t": 0.6667,
+      "anchors": {
+        "breach_crest": [
+          906.1,
+          464.08
+        ],
+        "bombard_muzzle": [
+          1116.65,
+          691.51
+        ],
+        "regiment_w2": [
+          676.52,
+          841.77
+        ],
+        "regiment_w1": [
+          951.27,
+          767.87
+        ],
+        "tower_breach_w": [
+          747.1,
+          290.1
+        ],
+        "tower_breach_e": [
+          1049.6,
+          248.04
+        ]
+      }
+    },
+    {
+      "frame": 21,
+      "t": 0.7,
+      "anchors": {
+        "breach_crest": [
+          906.12,
+          464.06
+        ],
+        "bombard_muzzle": [
+          1116.62,
+          691.52
+        ],
+        "regiment_w2": [
+          676.01,
+          841.74
+        ],
+        "regiment_w1": [
+          951.07,
+          767.9
+        ],
+        "tower_breach_w": [
+          747.0,
+          289.88
+        ],
+        "tower_breach_e": [
+          1049.75,
+          247.91
+        ]
+      }
+    },
+    {
+      "frame": 22,
+      "t": 0.7333,
+      "anchors": {
+        "breach_crest": [
+          906.15,
+          464.05
+        ],
+        "bombard_muzzle": [
+          1116.56,
+          691.53
+        ],
+        "regiment_w2": [
+          675.47,
+          841.69
+        ],
+        "regiment_w1": [
+          950.85,
+          767.92
+        ],
+        "tower_breach_w": [
+          746.9,
+          289.66
+        ],
+        "tower_breach_e": [
+          1049.9,
+          247.79
+        ]
+      }
+    },
+    {
+      "frame": 23,
+      "t": 0.7667,
+      "anchors": {
+        "breach_crest": [
+          906.19,
+          464.03
+        ],
+        "bombard_muzzle": [
+          1116.49,
+          691.55
+        ],
+        "regiment_w2": [
+          674.9,
+          841.64
+        ],
+        "regiment_w1": [
+          950.6,
+          767.95
+        ],
+        "tower_breach_w": [
+          746.81,
+          289.44
+        ],
+        "tower_breach_e": [
+          1050.07,
+          247.67
+        ]
+      }
+    },
+    {
+      "frame": 24,
+      "t": 0.8,
+      "anchors": {
+        "breach_crest": [
+          906.23,
+          464.02
+        ],
+        "bombard_muzzle": [
+          1116.4,
+          691.57
+        ],
+        "regiment_w2": [
+          674.3,
+          841.58
+        ],
+        "regiment_w1": [
+          950.34,
+          767.97
+        ],
+        "tower_breach_w": [
+          746.72,
+          289.21
+        ],
+        "tower_breach_e": [
+          1050.24,
+          247.54
+        ]
+      }
+    },
+    {
+      "frame": 25,
+      "t": 0.8333,
+      "anchors": {
+        "breach_crest": [
+          906.27,
+          464.0
+        ],
+        "bombard_muzzle": [
+          1116.3,
+          691.59
+        ],
+        "regiment_w2": [
+          673.68,
+          841.51
+        ],
+        "regiment_w1": [
+          950.05,
+          768.0
+        ],
+        "tower_breach_w": [
+          746.64,
+          288.98
+        ],
+        "tower_breach_e": [
+          1050.43,
+          247.42
+        ]
+      }
+    },
+    {
+      "frame": 26,
+      "t": 0.8667,
+      "anchors": {
+        "breach_crest": [
+          906.33,
+          463.98
+        ],
+        "bombard_muzzle": [
+          1116.17,
+          691.62
+        ],
+        "regiment_w2": [
+          673.02,
+          841.43
+        ],
+        "regiment_w1": [
+          949.74,
+          768.02
+        ],
+        "tower_breach_w": [
+          746.56,
+          288.75
+        ],
+        "tower_breach_e": [
+          1050.62,
+          247.3
+        ]
+      }
+    },
+    {
+      "frame": 27,
+      "t": 0.9,
+      "anchors": {
+        "breach_crest": [
+          906.39,
+          463.96
+        ],
+        "bombard_muzzle": [
+          1116.02,
+          691.66
+        ],
+        "regiment_w2": [
+          672.32,
+          841.34
+        ],
+        "regiment_w1": [
+          949.4,
+          768.04
+        ],
+        "tower_breach_w": [
+          746.48,
+          288.51
+        ],
+        "tower_breach_e": [
+          1050.83,
+          247.18
+        ]
+      }
+    },
+    {
+      "frame": 28,
+      "t": 0.9333,
+      "anchors": {
+        "breach_crest": [
+          906.46,
+          463.94
+        ],
+        "bombard_muzzle": [
+          1115.86,
+          691.69
+        ],
+        "regiment_w2": [
+          671.59,
+          841.25
+        ],
+        "regiment_w1": [
+          949.04,
+          768.07
+        ],
+        "tower_breach_w": [
+          746.41,
+          288.27
+        ],
+        "tower_breach_e": [
+          1051.05,
+          247.07
+        ]
+      }
+    },
+    {
+      "frame": 29,
+      "t": 0.9667,
+      "anchors": {
+        "breach_crest": [
+          906.53,
+          463.91
+        ],
+        "bombard_muzzle": [
+          1115.67,
+          691.73
+        ],
+        "regiment_w2": [
+          670.83,
+          841.14
+        ],
+        "regiment_w1": [
+          948.65,
+          768.09
+        ],
+        "tower_breach_w": [
+          746.34,
+          288.02
+        ],
+        "tower_breach_e": [
+          1051.28,
+          246.95
+        ]
+      }
+    },
+    {
+      "frame": 30,
+      "t": 1.0,
+      "anchors": {
+        "breach_crest": [
+          906.61,
+          463.89
+        ],
+        "bombard_muzzle": [
+          1115.45,
+          691.78
+        ],
+        "regiment_w2": [
+          670.03,
+          841.02
+        ],
+        "regiment_w1": [
+          948.24,
+          768.11
+        ],
+        "tower_breach_w": [
+          746.28,
+          287.77
+        ],
+        "tower_breach_e": [
+          1051.53,
+          246.84
+        ]
+      }
+    },
+    {
+      "frame": 31,
+      "t": 1.0333,
+      "anchors": {
+        "breach_crest": [
+          906.71,
+          463.86
+        ],
+        "bombard_muzzle": [
+          1115.21,
+          691.83
+        ],
+        "regiment_w2": [
+          669.19,
+          840.89
+        ],
+        "regiment_w1": [
+          947.79,
+          768.13
+        ],
+        "tower_breach_w": [
+          746.23,
+          287.52
+        ],
+        "tower_breach_e": [
+          1051.78,
+          246.73
+        ]
+      }
+    },
+    {
+      "frame": 32,
+      "t": 1.0667,
+      "anchors": {
+        "breach_crest": [
+          906.81,
+          463.84
+        ],
+        "bombard_muzzle": [
+          1114.95,
+          691.89
+        ],
+        "regiment_w2": [
+          668.31,
+          840.75
+        ],
+        "regiment_w1": [
+          947.32,
+          768.15
+        ],
+        "tower_breach_w": [
+          746.18,
+          287.26
+        ],
+        "tower_breach_e": [
+          1052.06,
+          246.62
+        ]
+      }
+    },
+    {
+      "frame": 33,
+      "t": 1.1,
+      "anchors": {
+        "breach_crest": [
+          906.92,
+          463.81
+        ],
+        "bombard_muzzle": [
+          1114.66,
+          691.95
+        ],
+        "regiment_w2": [
+          667.4,
+          840.6
+        ],
+        "regiment_w1": [
+          946.81,
+          768.17
+        ],
+        "tower_breach_w": [
+          746.13,
+          286.99
+        ],
+        "tower_breach_e": [
+          1052.34,
+          246.51
+        ]
+      }
+    },
+    {
+      "frame": 34,
+      "t": 1.1333,
+      "anchors": {
+        "breach_crest": [
+          907.04,
+          463.78
+        ],
+        "bombard_muzzle": [
+          1114.35,
+          692.02
+        ],
+        "regiment_w2": [
+          666.43,
+          840.44
+        ],
+        "regiment_w1": [
+          946.27,
+          768.19
+        ],
+        "tower_breach_w": [
+          746.09,
+          286.73
+        ],
+        "tower_breach_e": [
+          1052.64,
+          246.4
+        ]
+      }
+    },
+    {
+      "frame": 35,
+      "t": 1.1667,
+      "anchors": {
+        "breach_crest": [
+          907.16,
+          463.75
+        ],
+        "bombard_muzzle": [
+          1114.01,
+          692.09
+        ],
+        "regiment_w2": [
+          665.43,
+          840.26
+        ],
+        "regiment_w1": [
+          945.7,
+          768.21
+        ],
+        "tower_breach_w": [
+          746.06,
+          286.45
+        ],
+        "tower_breach_e": [
+          1052.96,
+          246.3
+        ]
+      }
+    },
+    {
+      "frame": 36,
+      "t": 1.2,
+      "anchors": {
+        "breach_crest": [
+          907.3,
+          463.72
+        ],
+        "bombard_muzzle": [
+          1113.64,
+          692.17
+        ],
+        "regiment_w2": [
+          664.38,
+          840.07
+        ],
+        "regiment_w1": [
+          945.1,
+          768.22
+        ],
+        "tower_breach_w": [
+          746.04,
+          286.17
+        ],
+        "tower_breach_e": [
+          1053.29,
+          246.2
+        ]
+      }
+    },
+    {
+      "frame": 37,
+      "t": 1.2333,
+      "anchors": {
+        "breach_crest": [
+          907.45,
+          463.68
+        ],
+        "bombard_muzzle": [
+          1113.23,
+          692.25
+        ],
+        "regiment_w2": [
+          663.29,
+          839.87
+        ],
+        "regiment_w1": [
+          944.46,
+          768.24
+        ],
+        "tower_breach_w": [
+          746.02,
+          285.89
+        ],
+        "tower_breach_e": [
+          1053.64,
+          246.1
+        ]
+      }
+    },
+    {
+      "frame": 38,
+      "t": 1.2667,
+      "anchors": {
+        "breach_crest": [
+          907.61,
+          463.65
+        ],
+        "bombard_muzzle": [
+          1112.8,
+          692.34
+        ],
+        "regiment_w2": [
+          662.15,
+          839.65
+        ],
+        "regiment_w1": [
+          943.78,
+          768.25
+        ],
+        "tower_breach_w": [
+          746.01,
+          285.6
+        ],
+        "tower_breach_e": [
+          1054.0,
+          246.0
+        ]
+      }
+    },
+    {
+      "frame": 39,
+      "t": 1.3,
+      "anchors": {
+        "breach_crest": [
+          907.78,
+          463.61
+        ],
+        "bombard_muzzle": [
+          1112.34,
+          692.43
+        ],
+        "regiment_w2": [
+          660.96,
+          839.42
+        ],
+        "regiment_w1": [
+          943.07,
+          768.27
+        ],
+        "tower_breach_w": [
+          746.0,
+          285.3
+        ],
+        "tower_breach_e": [
+          1054.38,
+          245.9
+        ]
+      }
+    },
+    {
+      "frame": 40,
+      "t": 1.3333,
+      "anchors": {
+        "breach_crest": [
+          907.96,
+          463.57
+        ],
+        "bombard_muzzle": [
+          1111.85,
+          692.53
+        ],
+        "regiment_w2": [
+          659.73,
+          839.17
+        ],
+        "regiment_w1": [
+          942.32,
+          768.28
+        ],
+        "tower_breach_w": [
+          746.01,
+          285.0
+        ],
+        "tower_breach_e": [
+          1054.78,
+          245.81
+        ]
+      }
+    },
+    {
+      "frame": 41,
+      "t": 1.3667,
+      "anchors": {
+        "breach_crest": [
+          908.15,
+          463.53
+        ],
+        "bombard_muzzle": [
+          1111.32,
+          692.63
+        ],
+        "regiment_w2": [
+          658.44,
+          838.91
+        ],
+        "regiment_w1": [
+          941.53,
+          768.29
+        ],
+        "tower_breach_w": [
+          746.02,
+          284.7
+        ],
+        "tower_breach_e": [
+          1055.2,
+          245.72
+        ]
+      }
+    },
+    {
+      "frame": 42,
+      "t": 1.4,
+      "anchors": {
+        "breach_crest": [
+          908.35,
+          463.49
+        ],
+        "bombard_muzzle": [
+          1110.76,
+          692.75
+        ],
+        "regiment_w2": [
+          657.1,
+          838.63
+        ],
+        "regiment_w1": [
+          940.7,
+          768.3
+        ],
+        "tower_breach_w": [
+          746.04,
+          284.38
+        ],
+        "tower_breach_e": [
+          1055.63,
+          245.63
+        ]
+      }
+    },
+    {
+      "frame": 43,
+      "t": 1.4333,
+      "anchors": {
+        "breach_crest": [
+          908.57,
+          463.45
+        ],
+        "bombard_muzzle": [
+          1110.16,
+          692.86
+        ],
+        "regiment_w2": [
+          655.71,
+          838.34
+        ],
+        "regiment_w1": [
+          939.83,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.07,
+          284.07
+        ],
+        "tower_breach_e": [
+          1056.08,
+          245.55
+        ]
+      }
+    },
+    {
+      "frame": 44,
+      "t": 1.4667,
+      "anchors": {
+        "breach_crest": [
+          908.8,
+          463.4
+        ],
+        "bombard_muzzle": [
+          1109.53,
+          692.99
+        ],
+        "regiment_w2": [
+          654.27,
+          838.02
+        ],
+        "regiment_w1": [
+          938.92,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.11,
+          283.74
+        ],
+        "tower_breach_e": [
+          1056.56,
+          245.46
+        ]
+      }
+    },
+    {
+      "frame": 45,
+      "t": 1.5,
+      "anchors": {
+        "breach_crest": [
+          909.04,
+          463.36
+        ],
+        "bombard_muzzle": [
+          1108.85,
+          693.12
+        ],
+        "regiment_w2": [
+          652.78,
+          837.69
+        ],
+        "regiment_w1": [
+          937.97,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.16,
+          283.41
+        ],
+        "tower_breach_e": [
+          1057.05,
+          245.38
+        ]
+      }
+    },
+    {
+      "frame": 46,
+      "t": 1.5333,
+      "anchors": {
+        "breach_crest": [
+          909.29,
+          463.31
+        ],
+        "bombard_muzzle": [
+          1108.15,
+          693.25
+        ],
+        "regiment_w2": [
+          651.22,
+          837.35
+        ],
+        "regiment_w1": [
+          936.97,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.22,
+          283.07
+        ],
+        "tower_breach_e": [
+          1057.56,
+          245.31
+        ]
+      }
+    },
+    {
+      "frame": 47,
+      "t": 1.5667,
+      "anchors": {
+        "breach_crest": [
+          909.56,
+          463.26
+        ],
+        "bombard_muzzle": [
+          1107.4,
+          693.39
+        ],
+        "regiment_w2": [
+          649.62,
+          836.98
+        ],
+        "regiment_w1": [
+          935.92,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.28,
+          282.73
+        ],
+        "tower_breach_e": [
+          1058.09,
+          245.23
+        ]
+      }
+    },
+    {
+      "frame": 48,
+      "t": 1.6,
+      "anchors": {
+        "breach_crest": [
+          909.84,
+          463.21
+        ],
+        "bombard_muzzle": [
+          1106.61,
+          693.54
+        ],
+        "regiment_w2": [
+          647.95,
+          836.6
+        ],
+        "regiment_w1": [
+          934.83,
+          768.31
+        ],
+        "tower_breach_w": [
+          746.36,
+          282.38
+        ],
+        "tower_breach_e": [
+          1058.64,
+          245.16
+        ]
+      }
+    },
+    {
+      "frame": 49,
+      "t": 1.6333,
+      "anchors": {
+        "breach_crest": [
+          910.13,
+          463.15
+        ],
+        "bombard_muzzle": [
+          1105.78,
+          693.7
+        ],
+        "regiment_w2": [
+          646.23,
+          836.19
+        ],
+        "regiment_w1": [
+          933.7,
+          768.3
+        ],
+        "tower_breach_w": [
+          746.45,
+          282.02
+        ],
+        "tower_breach_e": [
+          1059.22,
+          245.09
+        ]
+      }
+    },
+    {
+      "frame": 50,
+      "t": 1.6667,
+      "anchors": {
+        "breach_crest": [
+          910.44,
+          463.1
+        ],
+        "bombard_muzzle": [
+          1104.9,
+          693.86
+        ],
+        "regiment_w2": [
+          644.44,
+          835.77
+        ],
+        "regiment_w1": [
+          932.51,
+          768.29
+        ],
+        "tower_breach_w": [
+          746.55,
+          281.66
+        ],
+        "tower_breach_e": [
+          1059.81,
+          245.03
+        ]
+      }
+    },
+    {
+      "frame": 51,
+      "t": 1.7,
+      "anchors": {
+        "breach_crest": [
+          910.76,
+          463.04
+        ],
+        "bombard_muzzle": [
+          1103.99,
+          694.02
+        ],
+        "regiment_w2": [
+          642.6,
+          835.32
+        ],
+        "regiment_w1": [
+          931.28,
+          768.28
+        ],
+        "tower_breach_w": [
+          746.66,
+          281.29
+        ],
+        "tower_breach_e": [
+          1060.43,
+          244.97
+        ]
+      }
+    },
+    {
+      "frame": 52,
+      "t": 1.7333,
+      "anchors": {
+        "breach_crest": [
+          911.1,
+          462.98
+        ],
+        "bombard_muzzle": [
+          1103.03,
+          694.2
+        ],
+        "regiment_w2": [
+          640.7,
+          834.85
+        ],
+        "regiment_w1": [
+          929.99,
+          768.26
+        ],
+        "tower_breach_w": [
+          746.78,
+          280.92
+        ],
+        "tower_breach_e": [
+          1061.07,
+          244.91
+        ]
+      }
+    },
+    {
+      "frame": 53,
+      "t": 1.7667,
+      "anchors": {
+        "breach_crest": [
+          911.45,
+          462.92
+        ],
+        "bombard_muzzle": [
+          1102.02,
+          694.37
+        ],
+        "regiment_w2": [
+          638.74,
+          834.36
+        ],
+        "regiment_w1": [
+          928.66,
+          768.24
+        ],
+        "tower_breach_w": [
+          746.92,
+          280.53
+        ],
+        "tower_breach_e": [
+          1061.73,
+          244.85
+        ]
+      }
+    },
+    {
+      "frame": 54,
+      "t": 1.8,
+      "anchors": {
+        "breach_crest": [
+          911.82,
+          462.86
+        ],
+        "bombard_muzzle": [
+          1100.96,
+          694.56
+        ],
+        "regiment_w2": [
+          636.71,
+          833.85
+        ],
+        "regiment_w1": [
+          927.27,
+          768.22
+        ],
+        "tower_breach_w": [
+          747.07,
+          280.14
+        ],
+        "tower_breach_e": [
+          1062.42,
+          244.8
+        ]
+      }
+    },
+    {
+      "frame": 55,
+      "t": 1.8333,
+      "anchors": {
+        "breach_crest": [
+          912.21,
+          462.8
+        ],
+        "bombard_muzzle": [
+          1099.86,
+          694.75
+        ],
+        "regiment_w2": [
+          634.62,
+          833.31
+        ],
+        "regiment_w1": [
+          925.83,
+          768.19
+        ],
+        "tower_breach_w": [
+          747.23,
+          279.75
+        ],
+        "tower_breach_e": [
+          1063.13,
+          244.75
+        ]
+      }
+    },
+    {
+      "frame": 56,
+      "t": 1.8667,
+      "anchors": {
+        "breach_crest": [
+          912.61,
+          462.74
+        ],
+        "bombard_muzzle": [
+          1098.71,
+          694.95
+        ],
+        "regiment_w2": [
+          632.47,
+          832.75
+        ],
+        "regiment_w1": [
+          924.33,
+          768.15
+        ],
+        "tower_breach_w": [
+          747.4,
+          279.34
+        ],
+        "tower_breach_e": [
+          1063.86,
+          244.71
+        ]
+      }
+    },
+    {
+      "frame": 57,
+      "t": 1.9,
+      "anchors": {
+        "breach_crest": [
+          913.03,
+          462.67
+        ],
+        "bombard_muzzle": [
+          1097.5,
+          695.15
+        ],
+        "regiment_w2": [
+          630.25,
+          832.16
+        ],
+        "regiment_w1": [
+          922.78,
+          768.12
+        ],
+        "tower_breach_w": [
+          747.59,
+          278.93
+        ],
+        "tower_breach_e": [
+          1064.61,
+          244.67
+        ]
+      }
+    },
+    {
+      "frame": 58,
+      "t": 1.9333,
+      "anchors": {
+        "breach_crest": [
+          913.46,
+          462.6
+        ],
+        "bombard_muzzle": [
+          1096.25,
+          695.36
+        ],
+        "regiment_w2": [
+          627.97,
+          831.55
+        ],
+        "regiment_w1": [
+          921.18,
+          768.07
+        ],
+        "tower_breach_w": [
+          747.8,
+          278.51
+        ],
+        "tower_breach_e": [
+          1065.4,
+          244.64
+        ]
+      }
+    },
+    {
+      "frame": 59,
+      "t": 1.9667,
+      "anchors": {
+        "breach_crest": [
+          913.91,
+          462.53
+        ],
+        "bombard_muzzle": [
+          1094.94,
+          695.58
+        ],
+        "regiment_w2": [
+          625.63,
+          830.91
+        ],
+        "regiment_w1": [
+          919.51,
+          768.02
+        ],
+        "tower_breach_w": [
+          748.02,
+          278.08
+        ],
+        "tower_breach_e": [
+          1066.2,
+          244.61
+        ]
+      }
+    },
+    {
+      "frame": 60,
+      "t": 2.0,
+      "anchors": {
+        "breach_crest": [
+          914.39,
+          462.46
+        ],
+        "bombard_muzzle": [
+          1093.58,
+          695.8
+        ],
+        "regiment_w2": [
+          623.22,
+          830.25
+        ],
+        "regiment_w1": [
+          917.79,
+          767.97
+        ],
+        "tower_breach_w": [
+          748.25,
+          277.65
+        ],
+        "tower_breach_e": [
+          1067.04,
+          244.58
+        ]
+      }
+    },
+    {
+      "frame": 61,
+      "t": 2.0333,
+      "anchors": {
+        "breach_crest": [
+          914.87,
+          462.39
+        ],
+        "bombard_muzzle": [
+          1092.16,
+          696.02
+        ],
+        "regiment_w2": [
+          620.74,
+          829.55
+        ],
+        "regiment_w1": [
+          916.01,
+          767.91
+        ],
+        "tower_breach_w": [
+          748.5,
+          277.21
+        ],
+        "tower_breach_e": [
+          1067.89,
+          244.56
+        ]
+      }
+    },
+    {
+      "frame": 62,
+      "t": 2.0667,
+      "anchors": {
+        "breach_crest": [
+          915.38,
+          462.32
+        ],
+        "bombard_muzzle": [
+          1090.69,
+          696.25
+        ],
+        "regiment_w2": [
+          618.2,
+          828.83
+        ],
+        "regiment_w1": [
+          914.17,
+          767.84
+        ],
+        "tower_breach_w": [
+          748.77,
+          276.76
+        ],
+        "tower_breach_e": [
+          1068.78,
+          244.54
+        ]
+      }
+    },
+    {
+      "frame": 63,
+      "t": 2.1,
+      "anchors": {
+        "breach_crest": [
+          915.91,
+          462.24
+        ],
+        "bombard_muzzle": [
+          1089.15,
+          696.49
+        ],
+        "regiment_w2": [
+          615.59,
+          828.08
+        ],
+        "regiment_w1": [
+          912.27,
+          767.76
+        ],
+        "tower_breach_w": [
+          749.06,
+          276.31
+        ],
+        "tower_breach_e": [
+          1069.69,
+          244.53
+        ]
+      }
+    },
+    {
+      "frame": 64,
+      "t": 2.1333,
+      "anchors": {
+        "breach_crest": [
+          916.46,
+          462.17
+        ],
+        "bombard_muzzle": [
+          1087.56,
+          696.73
+        ],
+        "regiment_w2": [
+          612.91,
+          827.29
+        ],
+        "regiment_w1": [
+          910.3,
+          767.68
+        ],
+        "tower_breach_w": [
+          749.36,
+          275.84
+        ],
+        "tower_breach_e": [
+          1070.62,
+          244.52
+        ]
+      }
+    },
+    {
+      "frame": 65,
+      "t": 2.1667,
+      "anchors": {
+        "breach_crest": [
+          917.02,
+          462.09
+        ],
+        "bombard_muzzle": [
+          1085.91,
+          696.98
+        ],
+        "regiment_w2": [
+          610.17,
+          826.48
+        ],
+        "regiment_w1": [
+          908.28,
+          767.59
+        ],
+        "tower_breach_w": [
+          749.69,
+          275.37
+        ],
+        "tower_breach_e": [
+          1071.59,
+          244.52
+        ]
+      }
+    },
+    {
+      "frame": 66,
+      "t": 2.2,
+      "anchors": {
+        "breach_crest": [
+          917.61,
+          462.01
+        ],
+        "bombard_muzzle": [
+          1084.19,
+          697.23
+        ],
+        "regiment_w2": [
+          607.36,
+          825.63
+        ],
+        "regiment_w1": [
+          906.19,
+          767.49
+        ],
+        "tower_breach_w": [
+          750.03,
+          274.89
+        ],
+        "tower_breach_e": [
+          1072.58,
+          244.52
+        ]
+      }
+    },
+    {
+      "frame": 67,
+      "t": 2.2333,
+      "anchors": {
+        "breach_crest": [
+          918.21,
+          461.93
+        ],
+        "bombard_muzzle": [
+          1082.42,
+          697.48
+        ],
+        "regiment_w2": [
+          604.48,
+          824.75
+        ],
+        "regiment_w1": [
+          904.03,
+          767.38
+        ],
+        "tower_breach_w": [
+          750.39,
+          274.41
+        ],
+        "tower_breach_e": [
+          1073.59,
+          244.53
+        ]
+      }
+    },
+    {
+      "frame": 68,
+      "t": 2.2667,
+      "anchors": {
+        "breach_crest": [
+          918.84,
+          461.85
+        ],
+        "bombard_muzzle": [
+          1080.57,
+          697.74
+        ],
+        "regiment_w2": [
+          601.54,
+          823.83
+        ],
+        "regiment_w1": [
+          901.81,
+          767.27
+        ],
+        "tower_breach_w": [
+          750.77,
+          273.91
+        ],
+        "tower_breach_e": [
+          1074.64,
+          244.54
+        ]
+      }
+    },
+    {
+      "frame": 69,
+      "t": 2.3,
+      "anchors": {
+        "breach_crest": [
+          919.49,
+          461.77
+        ],
+        "bombard_muzzle": [
+          1078.66,
+          698.01
+        ],
+        "regiment_w2": [
+          598.53,
+          822.89
+        ],
+        "regiment_w1": [
+          899.52,
+          767.14
+        ],
+        "tower_breach_w": [
+          751.18,
+          273.41
+        ],
+        "tower_breach_e": [
+          1075.71,
+          244.56
+        ]
+      }
+    },
+    {
+      "frame": 70,
+      "t": 2.3333,
+      "anchors": {
+        "breach_crest": [
+          920.16,
+          461.69
+        ],
+        "bombard_muzzle": [
+          1076.69,
+          698.27
+        ],
+        "regiment_w2": [
+          595.45,
+          821.9
+        ],
+        "regiment_w1": [
+          897.17,
+          767.0
+        ],
+        "tower_breach_w": [
+          751.6,
+          272.9
+        ],
+        "tower_breach_e": [
+          1076.82,
+          244.59
+        ]
+      }
+    },
+    {
+      "frame": 71,
+      "t": 2.3667,
+      "anchors": {
+        "breach_crest": [
+          920.85,
+          461.6
+        ],
+        "bombard_muzzle": [
+          1074.64,
+          698.54
+        ],
+        "regiment_w2": [
+          592.31,
+          820.88
+        ],
+        "regiment_w1": [
+          894.75,
+          766.85
+        ],
+        "tower_breach_w": [
+          752.05,
+          272.38
+        ],
+        "tower_breach_e": [
+          1077.95,
+          244.62
+        ]
+      }
+    },
+    {
+      "frame": 72,
+      "t": 2.4,
+      "anchors": {
+        "breach_crest": [
+          921.57,
+          461.52
+        ],
+        "bombard_muzzle": [
+          1072.52,
+          698.81
+        ],
+        "regiment_w2": [
+          589.11,
+          819.82
+        ],
+        "regiment_w1": [
+          892.26,
+          766.69
+        ],
+        "tower_breach_w": [
+          752.53,
+          271.86
+        ],
+        "tower_breach_e": [
+          1079.11,
+          244.66
+        ]
+      }
+    },
+    {
+      "frame": 73,
+      "t": 2.4333,
+      "anchors": {
+        "breach_crest": [
+          922.31,
+          461.44
+        ],
+        "bombard_muzzle": [
+          1070.34,
+          699.09
+        ],
+        "regiment_w2": [
+          585.83,
+          818.72
+        ],
+        "regiment_w1": [
+          889.7,
+          766.52
+        ],
+        "tower_breach_w": [
+          753.02,
+          271.33
+        ],
+        "tower_breach_e": [
+          1080.29,
+          244.7
+        ]
+      }
+    },
+    {
+      "frame": 74,
+      "t": 2.4667,
+      "anchors": {
+        "breach_crest": [
+          923.07,
+          461.35
+        ],
+        "bombard_muzzle": [
+          1068.08,
+          699.36
+        ],
+        "regiment_w2": [
+          582.5,
+          817.58
+        ],
+        "regiment_w1": [
+          887.07,
+          766.33
+        ],
+        "tower_breach_w": [
+          753.55,
+          270.79
+        ],
+        "tower_breach_e": [
+          1081.51,
+          244.75
+        ]
+      }
+    },
+    {
+      "frame": 75,
+      "t": 2.5,
+      "anchors": {
+        "breach_crest": [
+          923.85,
+          461.27
+        ],
+        "bombard_muzzle": [
+          1065.76,
+          699.64
+        ],
+        "regiment_w2": [
+          579.12,
+          816.41
+        ],
+        "regiment_w1": [
+          884.39,
+          766.13
+        ],
+        "tower_breach_w": [
+          754.09,
+          270.24
+        ],
+        "tower_breach_e": [
+          1082.75,
+          244.81
+        ]
+      }
+    },
+    {
+      "frame": 76,
+      "t": 2.5333,
+      "anchors": {
+        "breach_crest": [
+          924.62,
+          461.19
+        ],
+        "bombard_muzzle": [
+          1063.48,
+          699.9
+        ],
+        "regiment_w2": [
+          575.82,
+          815.25
+        ],
+        "regiment_w1": [
+          881.76,
+          765.93
+        ],
+        "tower_breach_w": [
+          754.63,
+          269.7
+        ],
+        "tower_breach_e": [
+          1083.96,
+          244.86
+        ]
+      }
+    },
+    {
+      "frame": 77,
+      "t": 2.5667,
+      "anchors": {
+        "breach_crest": [
+          925.36,
+          461.11
+        ],
+        "bombard_muzzle": [
+          1061.25,
+          700.15
+        ],
+        "regiment_w2": [
+          572.62,
+          814.12
+        ],
+        "regiment_w1": [
+          879.2,
+          765.73
+        ],
+        "tower_breach_w": [
+          755.16,
+          269.18
+        ],
+        "tower_breach_e": [
+          1085.14,
+          244.91
+        ]
+      }
+    },
+    {
+      "frame": 78,
+      "t": 2.6,
+      "anchors": {
+        "breach_crest": [
+          926.09,
+          461.04
+        ],
+        "bombard_muzzle": [
+          1059.08,
+          700.38
+        ],
+        "regiment_w2": [
+          569.52,
+          813.01
+        ],
+        "regiment_w1": [
+          876.71,
+          765.52
+        ],
+        "tower_breach_w": [
+          755.67,
+          268.67
+        ],
+        "tower_breach_e": [
+          1086.29,
+          244.96
+        ]
+      }
+    },
+    {
+      "frame": 79,
+      "t": 2.6333,
+      "anchors": {
+        "breach_crest": [
+          926.8,
+          460.97
+        ],
+        "bombard_muzzle": [
+          1056.96,
+          700.61
+        ],
+        "regiment_w2": [
+          566.5,
+          811.93
+        ],
+        "regiment_w1": [
+          874.28,
+          765.32
+        ],
+        "tower_breach_w": [
+          756.18,
+          268.16
+        ],
+        "tower_breach_e": [
+          1087.41,
+          245.0
+        ]
+      }
+    },
+    {
+      "frame": 80,
+      "t": 2.6667,
+      "anchors": {
+        "breach_crest": [
+          927.49,
+          460.9
+        ],
+        "bombard_muzzle": [
+          1054.9,
+          700.81
+        ],
+        "regiment_w2": [
+          563.58,
+          810.87
+        ],
+        "regiment_w1": [
+          871.92,
+          765.11
+        ],
+        "tower_breach_w": [
+          756.67,
+          267.67
+        ],
+        "tower_breach_e": [
+          1088.49,
+          245.03
+        ]
+      }
+    },
+    {
+      "frame": 81,
+      "t": 2.7,
+      "anchors": {
+        "breach_crest": [
+          928.16,
+          460.84
+        ],
+        "bombard_muzzle": [
+          1052.89,
+          701.01
+        ],
+        "regiment_w2": [
+          560.74,
+          809.84
+        ],
+        "regiment_w1": [
+          869.63,
+          764.91
+        ],
+        "tower_breach_w": [
+          757.15,
+          267.19
+        ],
+        "tower_breach_e": [
+          1089.55,
+          245.06
+        ]
+      }
+    },
+    {
+      "frame": 82,
+      "t": 2.7333,
+      "anchors": {
+        "breach_crest": [
+          928.82,
+          460.78
+        ],
+        "bombard_muzzle": [
+          1050.93,
+          701.2
+        ],
+        "regiment_w2": [
+          557.99,
+          808.83
+        ],
+        "regiment_w1": [
+          867.4,
+          764.71
+        ],
+        "tower_breach_w": [
+          757.62,
+          266.72
+        ],
+        "tower_breach_e": [
+          1090.57,
+          245.09
+        ]
+      }
+    },
+    {
+      "frame": 83,
+      "t": 2.7667,
+      "anchors": {
+        "breach_crest": [
+          929.45,
+          460.72
+        ],
+        "bombard_muzzle": [
+          1049.03,
+          701.37
+        ],
+        "regiment_w2": [
+          555.32,
+          807.85
+        ],
+        "regiment_w1": [
+          865.24,
+          764.51
+        ],
+        "tower_breach_w": [
+          758.08,
+          266.26
+        ],
+        "tower_breach_e": [
+          1091.57,
+          245.11
+        ]
+      }
+    },
+    {
+      "frame": 84,
+      "t": 2.8,
+      "anchors": {
+        "breach_crest": [
+          930.07,
+          460.67
+        ],
+        "bombard_muzzle": [
+          1047.18,
+          701.53
+        ],
+        "regiment_w2": [
+          552.73,
+          806.89
+        ],
+        "regiment_w1": [
+          863.13,
+          764.31
+        ],
+        "tower_breach_w": [
+          758.52,
+          265.81
+        ],
+        "tower_breach_e": [
+          1092.54,
+          245.13
+        ]
+      }
+    },
+    {
+      "frame": 85,
+      "t": 2.8333,
+      "anchors": {
+        "breach_crest": [
+          930.67,
+          460.62
+        ],
+        "bombard_muzzle": [
+          1045.38,
+          701.69
+        ],
+        "regiment_w2": [
+          550.22,
+          805.96
+        ],
+        "regiment_w1": [
+          861.09,
+          764.12
+        ],
+        "tower_breach_w": [
+          758.95,
+          265.37
+        ],
+        "tower_breach_e": [
+          1093.48,
+          245.15
+        ]
+      }
+    },
+    {
+      "frame": 86,
+      "t": 2.8667,
+      "anchors": {
+        "breach_crest": [
+          931.25,
+          460.57
+        ],
+        "bombard_muzzle": [
+          1043.64,
+          701.83
+        ],
+        "regiment_w2": [
+          547.78,
+          805.06
+        ],
+        "regiment_w1": [
+          859.11,
+          763.92
+        ],
+        "tower_breach_w": [
+          759.37,
+          264.93
+        ],
+        "tower_breach_e": [
+          1094.39,
+          245.15
+        ]
+      }
+    },
+    {
+      "frame": 87,
+      "t": 2.9,
+      "anchors": {
+        "breach_crest": [
+          931.81,
+          460.52
+        ],
+        "bombard_muzzle": [
+          1041.94,
+          701.96
+        ],
+        "regiment_w2": [
+          545.42,
+          804.17
+        ],
+        "regiment_w1": [
+          857.18,
+          763.73
+        ],
+        "tower_breach_w": [
+          759.77,
+          264.51
+        ],
+        "tower_breach_e": [
+          1095.28,
+          245.16
+        ]
+      }
+    },
+    {
+      "frame": 88,
+      "t": 2.9333,
+      "anchors": {
+        "breach_crest": [
+          932.36,
+          460.48
+        ],
+        "bombard_muzzle": [
+          1040.3,
+          702.09
+        ],
+        "regiment_w2": [
+          543.13,
+          803.32
+        ],
+        "regiment_w1": [
+          855.32,
+          763.55
+        ],
+        "tower_breach_w": [
+          760.17,
+          264.1
+        ],
+        "tower_breach_e": [
+          1096.14,
+          245.16
+        ]
+      }
+    },
+    {
+      "frame": 89,
+      "t": 2.9667,
+      "anchors": {
+        "breach_crest": [
+          932.88,
+          460.43
+        ],
+        "bombard_muzzle": [
+          1038.71,
+          702.21
+        ],
+        "regiment_w2": [
+          540.91,
+          802.49
+        ],
+        "regiment_w1": [
+          853.51,
+          763.36
+        ],
+        "tower_breach_w": [
+          760.54,
+          263.69
+        ],
+        "tower_breach_e": [
+          1096.97,
+          245.15
+        ]
+      }
+    },
+    {
+      "frame": 90,
+      "t": 3.0,
+      "anchors": {
+        "breach_crest": [
+          933.4,
+          460.39
+        ],
+        "bombard_muzzle": [
+          1037.16,
+          702.32
+        ],
+        "regiment_w2": [
+          538.76,
+          801.68
+        ],
+        "regiment_w1": [
+          851.75,
+          763.18
+        ],
+        "tower_breach_w": [
+          760.91,
+          263.29
+        ],
+        "tower_breach_e": [
+          1097.78,
+          245.14
+        ]
+      }
+    },
+    {
+      "frame": 91,
+      "t": 3.0333,
+      "anchors": {
+        "breach_crest": [
+          933.89,
+          460.36
+        ],
+        "bombard_muzzle": [
+          1035.67,
+          702.42
+        ],
+        "regiment_w2": [
+          536.68,
+          800.9
+        ],
+        "regiment_w1": [
+          850.05,
+          763.01
+        ],
+        "tower_breach_w": [
+          761.26,
+          262.9
+        ],
+        "tower_breach_e": [
+          1098.57,
+          245.13
+        ]
+      }
+    },
+    {
+      "frame": 92,
+      "t": 3.0667,
+      "anchors": {
+        "breach_crest": [
+          934.37,
+          460.32
+        ],
+        "bombard_muzzle": [
+          1034.22,
+          702.51
+        ],
+        "regiment_w2": [
+          534.66,
+          800.14
+        ],
+        "regiment_w1": [
+          848.41,
+          762.83
+        ],
+        "tower_breach_w": [
+          761.6,
+          262.52
+        ],
+        "tower_breach_e": [
+          1099.33,
+          245.11
+        ]
+      }
+    },
+    {
+      "frame": 93,
+      "t": 3.1,
+      "anchors": {
+        "breach_crest": [
+          934.83,
+          460.29
+        ],
+        "bombard_muzzle": [
+          1032.83,
+          702.6
+        ],
+        "regiment_w2": [
+          532.7,
+          799.41
+        ],
+        "regiment_w1": [
+          846.82,
+          762.67
+        ],
+        "tower_breach_w": [
+          761.93,
+          262.15
+        ],
+        "tower_breach_e": [
+          1100.06,
+          245.08
+        ]
+      }
+    },
+    {
+      "frame": 94,
+      "t": 3.1333,
+      "anchors": {
+        "breach_crest": [
+          935.28,
+          460.26
+        ],
+        "bombard_muzzle": [
+          1031.48,
+          702.68
+        ],
+        "regiment_w2": [
+          530.8,
+          798.7
+        ],
+        "regiment_w1": [
+          845.28,
+          762.5
+        ],
+        "tower_breach_w": [
+          762.24,
+          261.78
+        ],
+        "tower_breach_e": [
+          1100.77,
+          245.05
+        ]
+      }
+    },
+    {
+      "frame": 95,
+      "t": 3.1667,
+      "anchors": {
+        "breach_crest": [
+          935.71,
+          460.23
+        ],
+        "bombard_muzzle": [
+          1030.17,
+          702.75
+        ],
+        "regiment_w2": [
+          528.96,
+          798.02
+        ],
+        "regiment_w1": [
+          843.79,
+          762.34
+        ],
+        "tower_breach_w": [
+          762.54,
+          261.43
+        ],
+        "tower_breach_e": [
+          1101.46,
+          245.02
+        ]
+      }
+    },
+    {
+      "frame": 96,
+      "t": 3.2,
+      "anchors": {
+        "breach_crest": [
+          936.13,
+          460.2
+        ],
+        "bombard_muzzle": [
+          1028.92,
+          702.82
+        ],
+        "regiment_w2": [
+          527.18,
+          797.36
+        ],
+        "regiment_w1": [
+          842.35,
+          762.19
+        ],
+        "tower_breach_w": [
+          762.82,
+          261.07
+        ],
+        "tower_breach_e": [
+          1102.13,
+          244.98
+        ]
+      }
+    },
+    {
+      "frame": 97,
+      "t": 3.2333,
+      "anchors": {
+        "breach_crest": [
+          936.53,
+          460.17
+        ],
+        "bombard_muzzle": [
+          1027.71,
+          702.89
+        ],
+        "regiment_w2": [
+          525.46,
+          796.73
+        ],
+        "regiment_w1": [
+          840.96,
+          762.04
+        ],
+        "tower_breach_w": [
+          763.1,
+          260.73
+        ],
+        "tower_breach_e": [
+          1102.78,
+          244.94
+        ]
+      }
+    },
+    {
+      "frame": 98,
+      "t": 3.2667,
+      "anchors": {
+        "breach_crest": [
+          936.91,
+          460.15
+        ],
+        "bombard_muzzle": [
+          1026.54,
+          702.94
+        ],
+        "regiment_w2": [
+          523.79,
+          796.11
+        ],
+        "regiment_w1": [
+          839.62,
+          761.9
+        ],
+        "tower_breach_w": [
+          763.36,
+          260.39
+        ],
+        "tower_breach_e": [
+          1103.4,
+          244.9
+        ]
+      }
+    },
+    {
+      "frame": 99,
+      "t": 3.3,
+      "anchors": {
+        "breach_crest": [
+          937.28,
+          460.12
+        ],
+        "bombard_muzzle": [
+          1025.42,
+          702.99
+        ],
+        "regiment_w2": [
+          522.17,
+          795.52
+        ],
+        "regiment_w1": [
+          838.32,
+          761.76
+        ],
+        "tower_breach_w": [
+          763.6,
+          260.06
+        ],
+        "tower_breach_e": [
+          1104.01,
+          244.85
+        ]
+      }
+    },
+    {
+      "frame": 100,
+      "t": 3.3333,
+      "anchors": {
+        "breach_crest": [
+          937.64,
+          460.1
+        ],
+        "bombard_muzzle": [
+          1024.34,
+          703.04
+        ],
+        "regiment_w2": [
+          520.6,
+          794.96
+        ],
+        "regiment_w1": [
+          837.08,
+          761.62
+        ],
+        "tower_breach_w": [
+          763.83,
+          259.74
+        ],
+        "tower_breach_e": [
+          1104.59,
+          244.79
+        ]
+      }
+    },
+    {
+      "frame": 101,
+      "t": 3.3667,
+      "anchors": {
+        "breach_crest": [
+          937.98,
+          460.08
+        ],
+        "bombard_muzzle": [
+          1023.31,
+          703.08
+        ],
+        "regiment_w2": [
+          519.08,
+          794.41
+        ],
+        "regiment_w1": [
+          835.87,
+          761.49
+        ],
+        "tower_breach_w": [
+          764.06,
+          259.42
+        ],
+        "tower_breach_e": [
+          1105.16,
+          244.73
+        ]
+      }
+    },
+    {
+      "frame": 102,
+      "t": 3.4,
+      "anchors": {
+        "breach_crest": [
+          938.31,
+          460.06
+        ],
+        "bombard_muzzle": [
+          1022.31,
+          703.12
+        ],
+        "regiment_w2": [
+          517.61,
+          793.89
+        ],
+        "regiment_w1": [
+          834.71,
+          761.37
+        ],
+        "tower_breach_w": [
+          764.26,
+          259.11
+        ],
+        "tower_breach_e": [
+          1105.7,
+          244.67
+        ]
+      }
+    },
+    {
+      "frame": 103,
+      "t": 3.4333,
+      "anchors": {
+        "breach_crest": [
+          938.62,
+          460.04
+        ],
+        "bombard_muzzle": [
+          1021.36,
+          703.16
+        ],
+        "regiment_w2": [
+          516.19,
+          793.39
+        ],
+        "regiment_w1": [
+          833.59,
+          761.25
+        ],
+        "tower_breach_w": [
+          764.46,
+          258.8
+        ],
+        "tower_breach_e": [
+          1106.23,
+          244.6
+        ]
+      }
+    },
+    {
+      "frame": 104,
+      "t": 3.4667,
+      "anchors": {
+        "breach_crest": [
+          938.93,
+          460.02
+        ],
+        "bombard_muzzle": [
+          1020.45,
+          703.19
+        ],
+        "regiment_w2": [
+          514.81,
+          792.91
+        ],
+        "regiment_w1": [
+          832.52,
+          761.13
+        ],
+        "tower_breach_w": [
+          764.64,
+          258.5
+        ],
+        "tower_breach_e": [
+          1106.74,
+          244.53
+        ]
+      }
+    },
+    {
+      "frame": 105,
+      "t": 3.5,
+      "anchors": {
+        "breach_crest": [
+          939.21,
+          460.0
+        ],
+        "bombard_muzzle": [
+          1019.58,
+          703.21
+        ],
+        "regiment_w2": [
+          513.47,
+          792.46
+        ],
+        "regiment_w1": [
+          831.48,
+          761.02
+        ],
+        "tower_breach_w": [
+          764.81,
+          258.21
+        ],
+        "tower_breach_e": [
+          1107.23,
+          244.46
+        ]
+      }
+    },
+    {
+      "frame": 106,
+      "t": 3.5333,
+      "anchors": {
+        "breach_crest": [
+          939.49,
+          459.99
+        ],
+        "bombard_muzzle": [
+          1018.75,
+          703.24
+        ],
+        "regiment_w2": [
+          512.18,
+          792.02
+        ],
+        "regiment_w1": [
+          830.49,
+          760.92
+        ],
+        "tower_breach_w": [
+          764.97,
+          257.92
+        ],
+        "tower_breach_e": [
+          1107.7,
+          244.38
+        ]
+      }
+    },
+    {
+      "frame": 107,
+      "t": 3.5667,
+      "anchors": {
+        "breach_crest": [
+          939.75,
+          459.97
+        ],
+        "bombard_muzzle": [
+          1017.96,
+          703.25
+        ],
+        "regiment_w2": [
+          510.93,
+          791.6
+        ],
+        "regiment_w1": [
+          829.54,
+          760.82
+        ],
+        "tower_breach_w": [
+          765.11,
+          257.63
+        ],
+        "tower_breach_e": [
+          1108.16,
+          244.29
+        ]
+      }
+    },
+    {
+      "frame": 108,
+      "t": 3.6,
+      "anchors": {
+        "breach_crest": [
+          940.0,
+          459.96
+        ],
+        "bombard_muzzle": [
+          1017.2,
+          703.27
+        ],
+        "regiment_w2": [
+          509.72,
+          791.21
+        ],
+        "regiment_w1": [
+          828.62,
+          760.73
+        ],
+        "tower_breach_w": [
+          765.25,
+          257.36
+        ],
+        "tower_breach_e": [
+          1108.59,
+          244.21
+        ]
+      }
+    },
+    {
+      "frame": 109,
+      "t": 3.6333,
+      "anchors": {
+        "breach_crest": [
+          940.24,
+          459.94
+        ],
+        "bombard_muzzle": [
+          1016.48,
+          703.28
+        ],
+        "regiment_w2": [
+          508.55,
+          790.83
+        ],
+        "regiment_w1": [
+          827.74,
+          760.64
+        ],
+        "tower_breach_w": [
+          765.37,
+          257.08
+        ],
+        "tower_breach_e": [
+          1109.02,
+          244.12
+        ]
+      }
+    },
+    {
+      "frame": 110,
+      "t": 3.6667,
+      "anchors": {
+        "breach_crest": [
+          940.46,
+          459.93
+        ],
+        "bombard_muzzle": [
+          1015.8,
+          703.29
+        ],
+        "regiment_w2": [
+          507.42,
+          790.47
+        ],
+        "regiment_w1": [
+          826.9,
+          760.55
+        ],
+        "tower_breach_w": [
+          765.48,
+          256.81
+        ],
+        "tower_breach_e": [
+          1109.42,
+          244.02
+        ]
+      }
+    },
+    {
+      "frame": 111,
+      "t": 3.7,
+      "anchors": {
+        "breach_crest": [
+          940.68,
+          459.92
+        ],
+        "bombard_muzzle": [
+          1015.15,
+          703.3
+        ],
+        "regiment_w2": [
+          506.32,
+          790.13
+        ],
+        "regiment_w1": [
+          826.09,
+          760.47
+        ],
+        "tower_breach_w": [
+          765.58,
+          256.55
+        ],
+        "tower_breach_e": [
+          1109.81,
+          243.92
+        ]
+      }
+    },
+    {
+      "frame": 112,
+      "t": 3.7333,
+      "anchors": {
+        "breach_crest": [
+          940.88,
+          459.91
+        ],
+        "bombard_muzzle": [
+          1014.54,
+          703.3
+        ],
+        "regiment_w2": [
+          505.26,
+          789.81
+        ],
+        "regiment_w1": [
+          825.32,
+          760.4
+        ],
+        "tower_breach_w": [
+          765.67,
+          256.29
+        ],
+        "tower_breach_e": [
+          1110.19,
+          243.82
+        ]
+      }
+    },
+    {
+      "frame": 113,
+      "t": 3.7667,
+      "anchors": {
+        "breach_crest": [
+          941.07,
+          459.89
+        ],
+        "bombard_muzzle": [
+          1013.96,
+          703.3
+        ],
+        "regiment_w2": [
+          504.23,
+          789.51
+        ],
+        "regiment_w1": [
+          824.58,
+          760.33
+        ],
+        "tower_breach_w": [
+          765.75,
+          256.03
+        ],
+        "tower_breach_e": [
+          1110.55,
+          243.72
+        ]
+      }
+    },
+    {
+      "frame": 114,
+      "t": 3.8,
+      "anchors": {
+        "breach_crest": [
+          941.25,
+          459.88
+        ],
+        "bombard_muzzle": [
+          1013.41,
+          703.3
+        ],
+        "regiment_w2": [
+          503.24,
+          789.22
+        ],
+        "regiment_w1": [
+          823.87,
+          760.27
+        ],
+        "tower_breach_w": [
+          765.81,
+          255.78
+        ],
+        "tower_breach_e": [
+          1110.9,
+          243.61
+        ]
+      }
+    },
+    {
+      "frame": 115,
+      "t": 3.8333,
+      "anchors": {
+        "breach_crest": [
+          941.42,
+          459.88
+        ],
+        "bombard_muzzle": [
+          1012.89,
+          703.3
+        ],
+        "regiment_w2": [
+          502.27,
+          788.95
+        ],
+        "regiment_w1": [
+          823.2,
+          760.21
+        ],
+        "tower_breach_w": [
+          765.87,
+          255.54
+        ],
+        "tower_breach_e": [
+          1111.23,
+          243.5
+        ]
+      }
+    },
+    {
+      "frame": 116,
+      "t": 3.8667,
+      "anchors": {
+        "breach_crest": [
+          941.58,
+          459.87
+        ],
+        "bombard_muzzle": [
+          1012.41,
+          703.29
+        ],
+        "regiment_w2": [
+          501.34,
+          788.7
+        ],
+        "regiment_w1": [
+          822.55,
+          760.15
+        ],
+        "tower_breach_w": [
+          765.92,
+          255.29
+        ],
+        "tower_breach_e": [
+          1111.55,
+          243.39
+        ]
+      }
+    },
+    {
+      "frame": 117,
+      "t": 3.9,
+      "anchors": {
+        "breach_crest": [
+          941.73,
+          459.86
+        ],
+        "bombard_muzzle": [
+          1011.96,
+          703.28
+        ],
+        "regiment_w2": [
+          500.44,
+          788.47
+        ],
+        "regiment_w1": [
+          821.94,
+          760.1
+        ],
+        "tower_breach_w": [
+          765.95,
+          255.05
+        ],
+        "tower_breach_e": [
+          1111.86,
+          243.27
+        ]
+      }
+    },
+    {
+      "frame": 118,
+      "t": 3.9333,
+      "anchors": {
+        "breach_crest": [
+          941.87,
+          459.85
+        ],
+        "bombard_muzzle": [
+          1011.53,
+          703.27
+        ],
+        "regiment_w2": [
+          499.57,
+          788.25
+        ],
+        "regiment_w1": [
+          821.36,
+          760.05
+        ],
+        "tower_breach_w": [
+          765.98,
+          254.82
+        ],
+        "tower_breach_e": [
+          1112.16,
+          243.15
+        ]
+      }
+    },
+    {
+      "frame": 119,
+      "t": 3.9667,
+      "anchors": {
+        "breach_crest": [
+          942.0,
+          459.84
+        ],
+        "bombard_muzzle": [
+          1011.14,
+          703.26
+        ],
+        "regiment_w2": [
+          498.72,
+          788.04
+        ],
+        "regiment_w1": [
+          820.8,
+          760.01
+        ],
+        "tower_breach_w": [
+          766.0,
+          254.58
+        ],
+        "tower_breach_e": [
+          1112.44,
+          243.02
+        ]
+      }
+    },
+    {
+      "frame": 120,
+      "t": 4.0,
+      "anchors": {
+        "breach_crest": [
+          942.12,
+          459.84
+        ],
+        "bombard_muzzle": [
+          1010.77,
+          703.25
+        ],
+        "regiment_w2": [
+          497.9,
+          787.85
+        ],
+        "regiment_w1": [
+          820.27,
+          759.97
+        ],
+        "tower_breach_w": [
+          766.01,
+          254.35
+        ],
+        "tower_breach_e": [
+          1112.71,
+          242.9
+        ]
+      }
+    },
+    {
+      "frame": 121,
+      "t": 4.0333,
+      "anchors": {
+        "breach_crest": [
+          942.24,
+          459.83
+        ],
+        "bombard_muzzle": [
+          1010.43,
+          703.23
+        ],
+        "regiment_w2": [
+          497.11,
+          787.68
+        ],
+        "regiment_w1": [
+          819.77,
+          759.94
+        ],
+        "tower_breach_w": [
+          766.01,
+          254.13
+        ],
+        "tower_breach_e": [
+          1112.97,
+          242.77
+        ]
+      }
+    },
+    {
+      "frame": 122,
+      "t": 4.0667,
+      "anchors": {
+        "breach_crest": [
+          942.34,
+          459.83
+        ],
+        "bombard_muzzle": [
+          1010.11,
+          703.22
+        ],
+        "regiment_w2": [
+          496.34,
+          787.51
+        ],
+        "regiment_w1": [
+          819.29,
+          759.91
+        ],
+        "tower_breach_w": [
+          766.0,
+          253.91
+        ],
+        "tower_breach_e": [
+          1113.22,
+          242.64
+        ]
+      }
+    },
+    {
+      "frame": 123,
+      "t": 4.1,
+      "anchors": {
+        "breach_crest": [
+          942.44,
+          459.82
+        ],
+        "bombard_muzzle": [
+          1009.82,
+          703.2
+        ],
+        "regiment_w2": [
+          495.6,
+          787.37
+        ],
+        "regiment_w1": [
+          818.84,
+          759.88
+        ],
+        "tower_breach_w": [
+          765.98,
+          253.69
+        ],
+        "tower_breach_e": [
+          1113.46,
+          242.5
+        ]
+      }
+    },
+    {
+      "frame": 124,
+      "t": 4.1333,
+      "anchors": {
+        "breach_crest": [
+          942.53,
+          459.82
+        ],
+        "bombard_muzzle": [
+          1009.55,
+          703.18
+        ],
+        "regiment_w2": [
+          494.88,
+          787.23
+        ],
+        "regiment_w1": [
+          818.41,
+          759.86
+        ],
+        "tower_breach_w": [
+          765.95,
+          253.47
+        ],
+        "tower_breach_e": [
+          1113.69,
+          242.37
+        ]
+      }
+    },
+    {
+      "frame": 125,
+      "t": 4.1667,
+      "anchors": {
+        "breach_crest": [
+          942.61,
+          459.81
+        ],
+        "bombard_muzzle": [
+          1009.31,
+          703.15
+        ],
+        "regiment_w2": [
+          494.18,
+          787.11
+        ],
+        "regiment_w1": [
+          818.0,
+          759.84
+        ],
+        "tower_breach_w": [
+          765.92,
+          253.26
+        ],
+        "tower_breach_e": [
+          1113.91,
+          242.23
+        ]
+      }
+    },
+    {
+      "frame": 126,
+      "t": 4.2,
+      "anchors": {
+        "breach_crest": [
+          942.68,
+          459.81
+        ],
+        "bombard_muzzle": [
+          1009.09,
+          703.13
+        ],
+        "regiment_w2": [
+          493.5,
+          787.0
+        ],
+        "regiment_w1": [
+          817.61,
+          759.83
+        ],
+        "tower_breach_w": [
+          765.88,
+          253.04
+        ],
+        "tower_breach_e": [
+          1114.12,
+          242.09
+        ]
+      }
+    },
+    {
+      "frame": 127,
+      "t": 4.2333,
+      "anchors": {
+        "breach_crest": [
+          942.75,
+          459.8
+        ],
+        "bombard_muzzle": [
+          1008.89,
+          703.11
+        ],
+        "regiment_w2": [
+          492.84,
+          786.9
+        ],
+        "regiment_w1": [
+          817.25,
+          759.82
+        ],
+        "tower_breach_w": [
+          765.83,
+          252.84
+        ],
+        "tower_breach_e": [
+          1114.32,
+          241.95
+        ]
+      }
+    },
+    {
+      "frame": 128,
+      "t": 4.2667,
+      "anchors": {
+        "breach_crest": [
+          942.81,
+          459.8
+        ],
+        "bombard_muzzle": [
+          1008.72,
+          703.08
+        ],
+        "regiment_w2": [
+          492.2,
+          786.81
+        ],
+        "regiment_w1": [
+          816.91,
+          759.81
+        ],
+        "tower_breach_w": [
+          765.78,
+          252.63
+        ],
+        "tower_breach_e": [
+          1114.51,
+          241.8
+        ]
+      }
+    },
+    {
+      "frame": 129,
+      "t": 4.3,
+      "anchors": {
+        "breach_crest": [
+          942.86,
+          459.8
+        ],
+        "bombard_muzzle": [
+          1008.56,
+          703.06
+        ],
+        "regiment_w2": [
+          491.58,
+          786.73
+        ],
+        "regiment_w1": [
+          816.58,
+          759.8
+        ],
+        "tower_breach_w": [
+          765.71,
+          252.42
+        ],
+        "tower_breach_e": [
+          1114.69,
+          241.65
+        ]
+      }
+    },
+    {
+      "frame": 130,
+      "t": 4.3333,
+      "anchors": {
+        "breach_crest": [
+          942.91,
+          459.79
+        ],
+        "bombard_muzzle": [
+          1008.42,
+          703.03
+        ],
+        "regiment_w2": [
+          490.98,
+          786.66
+        ],
+        "regiment_w1": [
+          816.28,
+          759.8
+        ],
+        "tower_breach_w": [
+          765.65,
+          252.22
+        ],
+        "tower_breach_e": [
+          1114.87,
+          241.5
+        ]
+      }
+    },
+    {
+      "frame": 131,
+      "t": 4.3667,
+      "anchors": {
+        "breach_crest": [
+          942.95,
+          459.79
+        ],
+        "bombard_muzzle": [
+          1008.3,
+          703.0
+        ],
+        "regiment_w2": [
+          490.39,
+          786.6
+        ],
+        "regiment_w1": [
+          815.99,
+          759.8
+        ],
+        "tower_breach_w": [
+          765.57,
+          252.02
+        ],
+        "tower_breach_e": [
+          1115.04,
+          241.35
+        ]
+      }
+    },
+    {
+      "frame": 132,
+      "t": 4.4,
+      "anchors": {
+        "breach_crest": [
+          942.99,
+          459.79
+        ],
+        "bombard_muzzle": [
+          1008.19,
+          702.97
+        ],
+        "regiment_w2": [
+          489.82,
+          786.55
+        ],
+        "regiment_w1": [
+          815.71,
+          759.8
+        ],
+        "tower_breach_w": [
+          765.49,
+          251.82
+        ],
+        "tower_breach_e": [
+          1115.2,
+          241.2
+        ]
+      }
+    },
+    {
+      "frame": 133,
+      "t": 4.4333,
+      "anchors": {
+        "breach_crest": [
+          943.02,
+          459.79
+        ],
+        "bombard_muzzle": [
+          1008.1,
+          702.94
+        ],
+        "regiment_w2": [
+          489.26,
+          786.51
+        ],
+        "regiment_w1": [
+          815.46,
+          759.81
+        ],
+        "tower_breach_w": [
+          765.41,
+          251.63
+        ],
+        "tower_breach_e": [
+          1115.36,
+          241.05
+        ]
+      }
+    },
+    {
+      "frame": 134,
+      "t": 4.4667,
+      "anchors": {
+        "breach_crest": [
+          943.05,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1008.03,
+          702.91
+        ],
+        "regiment_w2": [
+          488.72,
+          786.47
+        ],
+        "regiment_w1": [
+          815.21,
+          759.82
+        ],
+        "tower_breach_w": [
+          765.31,
+          251.43
+        ],
+        "tower_breach_e": [
+          1115.51,
+          240.89
+        ]
+      }
+    },
+    {
+      "frame": 135,
+      "t": 4.5,
+      "anchors": {
+        "breach_crest": [
+          943.07,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.97,
+          702.87
+        ],
+        "regiment_w2": [
+          488.18,
+          786.45
+        ],
+        "regiment_w1": [
+          814.98,
+          759.83
+        ],
+        "tower_breach_w": [
+          765.22,
+          251.24
+        ],
+        "tower_breach_e": [
+          1115.65,
+          240.73
+        ]
+      }
+    },
+    {
+      "frame": 136,
+      "t": 4.5333,
+      "anchors": {
+        "breach_crest": [
+          943.08,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.93,
+          702.84
+        ],
+        "regiment_w2": [
+          487.66,
+          786.43
+        ],
+        "regiment_w1": [
+          814.77,
+          759.84
+        ],
+        "tower_breach_w": [
+          765.12,
+          251.04
+        ],
+        "tower_breach_e": [
+          1115.79,
+          240.57
+        ]
+      }
+    },
+    {
+      "frame": 137,
+      "t": 4.5667,
+      "anchors": {
+        "breach_crest": [
+          943.1,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.9,
+          702.81
+        ],
+        "regiment_w2": [
+          487.16,
+          786.42
+        ],
+        "regiment_w1": [
+          814.56,
+          759.85
+        ],
+        "tower_breach_w": [
+          765.01,
+          250.85
+        ],
+        "tower_breach_e": [
+          1115.92,
+          240.41
+        ]
+      }
+    },
+    {
+      "frame": 138,
+      "t": 4.6,
+      "anchors": {
+        "breach_crest": [
+          943.11,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.88,
+          702.77
+        ],
+        "regiment_w2": [
+          486.66,
+          786.41
+        ],
+        "regiment_w1": [
+          814.37,
+          759.87
+        ],
+        "tower_breach_w": [
+          764.9,
+          250.66
+        ],
+        "tower_breach_e": [
+          1116.05,
+          240.25
+        ]
+      }
+    },
+    {
+      "frame": 139,
+      "t": 4.6333,
+      "anchors": {
+        "breach_crest": [
+          943.11,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.86,
+          702.74
+        ],
+        "regiment_w2": [
+          486.17,
+          786.41
+        ],
+        "regiment_w1": [
+          814.19,
+          759.89
+        ],
+        "tower_breach_w": [
+          764.79,
+          250.47
+        ],
+        "tower_breach_e": [
+          1116.17,
+          240.09
+        ]
+      }
+    },
+    {
+      "frame": 140,
+      "t": 4.6667,
+      "anchors": {
+        "breach_crest": [
+          943.12,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.86,
+          702.7
+        ],
+        "regiment_w2": [
+          485.69,
+          786.41
+        ],
+        "regiment_w1": [
+          814.01,
+          759.91
+        ],
+        "tower_breach_w": [
+          764.68,
+          250.29
+        ],
+        "tower_breach_e": [
+          1116.29,
+          239.93
+        ]
+      }
+    },
+    {
+      "frame": 141,
+      "t": 4.7,
+      "anchors": {
+        "breach_crest": [
+          943.12,
+          459.78
+        ],
+        "bombard_muzzle": [
+          1007.87,
+          702.66
+        ],
+        "regiment_w2": [
+          485.21,
+          786.42
+        ],
+        "regiment_w1": [
+          813.85,
+          759.93
+        ],
+        "tower_breach_w": [
+          764.56,
+          250.1
+        ],
+        "tower_breach_e": [
+          1116.41,
+          239.76
+        ]
+      }
+    },
+    {
+      "frame": 142,
+      "t": 4.7333,
+      "anchors": {
+        "breach_crest": [
+          943.11,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1007.89,
+          702.63
+        ],
+        "regiment_w2": [
+          484.75,
+          786.43
+        ],
+        "regiment_w1": [
+          813.69,
+          759.95
+        ],
+        "tower_breach_w": [
+          764.44,
+          249.91
+        ],
+        "tower_breach_e": [
+          1116.52,
+          239.6
+        ]
+      }
+    },
+    {
+      "frame": 143,
+      "t": 4.7667,
+      "anchors": {
+        "breach_crest": [
+          943.11,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1007.91,
+          702.59
+        ],
+        "regiment_w2": [
+          484.28,
+          786.45
+        ],
+        "regiment_w1": [
+          813.53,
+          759.97
+        ],
+        "tower_breach_w": [
+          764.31,
+          249.73
+        ],
+        "tower_breach_e": [
+          1116.63,
+          239.43
+        ]
+      }
+    },
+    {
+      "frame": 144,
+      "t": 4.8,
+      "anchors": {
+        "breach_crest": [
+          943.1,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1007.94,
+          702.55
+        ],
+        "regiment_w2": [
+          483.83,
+          786.47
+        ],
+        "regiment_w1": [
+          813.39,
+          759.99
+        ],
+        "tower_breach_w": [
+          764.18,
+          249.54
+        ],
+        "tower_breach_e": [
+          1116.74,
+          239.27
+        ]
+      }
+    },
+    {
+      "frame": 145,
+      "t": 4.8333,
+      "anchors": {
+        "breach_crest": [
+          943.09,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1007.97,
+          702.51
+        ],
+        "regiment_w2": [
+          483.37,
+          786.49
+        ],
+        "regiment_w1": [
+          813.25,
+          760.02
+        ],
+        "tower_breach_w": [
+          764.06,
+          249.35
+        ],
+        "tower_breach_e": [
+          1116.85,
+          239.1
+        ]
+      }
+    },
+    {
+      "frame": 146,
+      "t": 4.8667,
+      "anchors": {
+        "breach_crest": [
+          943.08,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1008.01,
+          702.47
+        ],
+        "regiment_w2": [
+          482.92,
+          786.51
+        ],
+        "regiment_w1": [
+          813.11,
+          760.04
+        ],
+        "tower_breach_w": [
+          763.93,
+          249.17
+        ],
+        "tower_breach_e": [
+          1116.95,
+          238.93
+        ]
+      }
+    },
+    {
+      "frame": 147,
+      "t": 4.9,
+      "anchors": {
+        "breach_crest": [
+          943.07,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1008.05,
+          702.43
+        ],
+        "regiment_w2": [
+          482.47,
+          786.54
+        ],
+        "regiment_w1": [
+          812.97,
+          760.07
+        ],
+        "tower_breach_w": [
+          763.8,
+          248.99
+        ],
+        "tower_breach_e": [
+          1117.06,
+          238.76
+        ]
+      }
+    },
+    {
+      "frame": 148,
+      "t": 4.9333,
+      "anchors": {
+        "breach_crest": [
+          943.06,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1008.09,
+          702.4
+        ],
+        "regiment_w2": [
+          482.03,
+          786.56
+        ],
+        "regiment_w1": [
+          812.84,
+          760.09
+        ],
+        "tower_breach_w": [
+          763.67,
+          248.8
+        ],
+        "tower_breach_e": [
+          1117.16,
+          238.6
+        ]
+      }
+    },
+    {
+      "frame": 149,
+      "t": 4.9667,
+      "anchors": {
+        "breach_crest": [
+          943.05,
+          459.77
+        ],
+        "bombard_muzzle": [
+          1008.14,
+          702.36
+        ],
+        "regiment_w2": [
+          481.58,
+          786.59
+        ],
+        "regiment_w1": [
+          812.7,
+          760.12
+        ],
+        "tower_breach_w": [
+          763.53,
+          248.62
+        ],
+        "tower_breach_e": [
+          1117.26,
+          238.43
+        ]
+      }
+    }
+  ]
+}

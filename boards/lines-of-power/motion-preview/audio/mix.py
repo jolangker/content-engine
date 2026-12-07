@@ -1,21 +1,22 @@
-"""Build the 25.0s 48 kHz stereo audio mix for lines-of-power motion-preview (v2 · Fish Audio Documentary UK).
+"""Build the 32.0s 48 kHz stereo audio mix for lines-of-power motion-preview (v3 draft · Chiaroscuro Living Atlas).
 
-Implements the board's voice-first LUFS-calibrated mixing standard (`frame.md`):
-1. Pre-normalize verified Fish Audio `Documentary (UK)` narration (`≈ -27.5 LUFS` raw) to `-14.5 LUFS` (`TP <= -1.5 dBTP`).
-2. Pre-normalize orchestral BGM (`assets/bgm/bgm-imperial-siege.mp3`, `≈ -14.3 LUFS` raw) to `-37.0 LUFS` with vocal-pocket EQ
-   (`-3.5 dB @ 1.8 kHz`, `lowpass 6.5 kHz`) and sidechain ducking driven by normalized VO (`>= 20 dB` VO-over-BGM headroom).
-3. Blend restrained frame-locked historical & cartographic SFX cues calibrated beneath the `-14.5 LUFS` VO stem.
-4. Master via two-pass EBU R128 loudnorm (`I=-14.0 LUFS`, `TP=-1.2 dBTP`).
+Enforces the board's mandatory voice-first LUFS-calibrated mixing contract (`frame.md` v3):
+  1. Pre-normalize Fish Audio `Documentary (UK)` narration (`≈ -27 LUFS` raw) to `-14.5 LUFS` (`TP <= -1.5 dBTP`).
+  2. Pre-normalize orchestral BGM (`assets/bgm/bgm-imperial-siege.mp3`) to `-37.0 LUFS` with vocal-pocket EQ
+     (`-3.5 dB @ 1.8 kHz`, `lowpass 6.5 kHz`) and sidechain ducking driven by normalized VO (`>= 20 dB` headroom).
+  3. Place restrained breath-aligned SFX cues (map surge, zoom dive, parchment wipe, wax seal, artillery siege)
+     beneath `-14.5 LUFS` VO so zero cue masks speech.
+  4. Master via two-pass EBU R128 loudnorm (`I=-14.0 LUFS`, `TP=-1.2 dBTP`) + export sidecar `subtitles.vtt`.
 """
 from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
 import subprocess
 import tempfile
+from pathlib import Path
 
-DURATION = 25.0
+DURATION = 32.0
 SR = 48000
 VO_TARGET_LUFS = -14.5
 BGM_TARGET_LUFS = -37.0
@@ -45,21 +46,16 @@ def measure_lufs(path: Path, af_prefix: str = "") -> dict[str, float]:
 
 
 def resolve_board_assets(start: Path) -> Path:
-    for cand in (start / "assets", start.parent / "assets", start.parent.parent / "assets", start.parent.parent.parent / "assets"):
+    cur = start
+    for _ in range(6):
+        cand = cur / "assets"
         if (cand / "bgm" / "bgm-imperial-siege.mp3").is_file():
             return cand
+        cur = cur.parent
     raise FileNotFoundError("Could not locate board assets/bgm/bgm-imperial-siege.mp3")
 
 
-meta = json.loads((mp_dir / "audio_meta.json").read_text(encoding="utf-8"))
-vo_src = mp_dir / meta["voices"][0]["path"]
-assets_root = resolve_board_assets(mp_dir)
-bgm_src = assets_root / "bgm" / "bgm-imperial-siege.mp3"
-sfx_dir = assets_root / "sfx"
-
-
 def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
-    """Write clean global sidecar English subtitles (.vtt) from measured word timestamps."""
     def fmt_ts(sec: float) -> str:
         ms = int(round(sec * 1000))
         hh, rem = divmod(ms, 3600_000)
@@ -68,185 +64,175 @@ def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
         return f"{hh:02d}:{mm:02d}:{ss:02d}.{mmm:03d}"
 
     chunks = [
-        (0, 8),    # In 1683, the Ottoman Empire locked three continents
-        (8, 14),   # from Vienna to the Persian Gulf.
-        (14, 21),  # Yet in 1299, it began as one
-        (21, 27),  # tiny border state beside unbreakable Constantinople.
-        (27, 32),  # By crossing into Europe first,
-        (32, 38),  # Mehmed the Second surrounded the walls,
-        (38, 46),  # and hauled seventy warships overland across Galata Hill
-        (46, 50),  # to take the city.
+        (0, 10),   # In 1453, the Ottoman Empire surrounded Constantinople across two continents.
+        (10, 15),  # Yet for a thousand years,
+        (15, 24),  # its triple stone walls had stopped every invading army.
+        (24, 31),  # Inside the harbor, Venetian witness Nicolo Barbaro
+        (31, 42),  # wrote that a single stone shot shattered seven feet of masonry.
+        (42, 47),  # Outnumbered roughly ten to one,
+        (47, 56),  # the defenders could no longer rebuild the walls overnight.
+        (56, 65),  # On May twenty-ninth, Mehmed drove his regiments through
+        (65, 72),  # the Saint Romanus breach to take the city.
     ]
     lines = ["WEBVTT", ""]
     for idx, (a, b) in enumerate(chunks, 1):
         sub = words[a:b]
         if not sub:
             continue
-        txt = " ".join(w["text"] for w in sub)
         lines.append(str(idx))
         lines.append(f"{fmt_ts(sub[0]['start'])} --> {fmt_ts(sub[-1]['end'])}")
-        lines.append(txt)
+        lines.append(" ".join(w["text"] for w in sub))
         lines.append("")
     vtt_path.write_text("\n".join(lines), encoding="utf-8")
 
 
 def main() -> None:
+    meta = json.loads((mp_dir / "audio_meta.json").read_text(encoding="utf-8"))
+    vo_src = mp_dir / meta["voices"][0]["path"]
+    assets_root = resolve_board_assets(mp_dir)
+    bgm_src = assets_root / "bgm" / "bgm-siege-climax.mp3"
+    sfx_dir = assets_root / "sfx"
+
     export_sidecar_vtt(meta["voices"][0]["words"], mp_dir / "subtitles.vtt")
 
-    # Restrained frame-locked SFX cues calibrated beneath -14.5 LUFS VO stem
+    # Breath-aligned frame-locked SFX cues calibrated cleanly beneath -14.5 LUFS VO
     cues = [
-        {"t": 0.06,  "file": "war-drum-hit.mp3",     "gain_db": -16.0},
-        {"t": 0.25,  "file": "whoosh.mp3",           "gain_db": -20.0},
-        {"t": 3.08,  "file": "impact-bass-1.mp3",    "gain_db": -19.5},
-        {"t": 4.22,  "file": "war-drum-hit.mp3",     "gain_db": -18.5},
-        {"t": 4.86,  "file": "whoosh-short.mp3",     "gain_db": -19.5},
-        {"t": 5.56,  "file": "chime.mp3",            "gain_db": -21.0},
-        {"t": 6.30,  "file": "whoosh-cinematic.mp3", "gain_db": -18.0, "trim": 1.5},
-        {"t": 6.52,  "file": "click.mp3",            "gain_db": -20.0},
-        {"t": 6.84,  "file": "click.mp3",            "gain_db": -20.0},
-        {"t": 7.16,  "file": "click.mp3",            "gain_db": -19.5},
-        {"t": 7.50,  "file": "click.mp3",            "gain_db": -19.0},
-        {"t": 7.95,  "file": "war-drum-hit.mp3",     "gain_db": -18.0},
-        {"t": 9.25,  "file": "click-soft.mp3",       "gain_db": -19.0},
-        {"t": 10.98, "file": "impact-bass-2.mp3",    "gain_db": -18.5},
-        {"t": 10.10, "file": "riser.mp3",            "gain_db": -24.0, "trim": 4.95},
-        {"t": 13.42, "file": "whoosh.mp3",           "gain_db": -19.0},
-        {"t": 14.48, "file": "whoosh-short.mp3",     "gain_db": -19.5},
-        {"t": 15.02, "file": "impact-bass-1.mp3",    "gain_db": -16.5},
-        {"t": 15.12, "file": "sword-clash.mp3",      "gain_db": -17.0},
-        {"t": 15.80, "file": "click-soft.mp3",       "gain_db": -22.0},
-        {"t": 16.06, "file": "click-soft.mp3",       "gain_db": -22.0},
-        {"t": 17.38, "file": "whoosh-cinematic.mp3", "gain_db": -19.0, "trim": 1.3},
-        {"t": 17.50, "file": "scale-chain.mp3",      "gain_db": -18.5, "trim": 1.1},
-        {"t": 17.64, "file": "wood-stake.mp3",       "gain_db": -19.5},
-        {"t": 19.22, "file": "cannon-siege.mp3",     "gain_db": -22.5},
-        {"t": 19.50, "file": "whoosh-short.mp3",     "gain_db": -21.0},
-        {"t": 20.60, "file": "cannon-siege.mp3",     "gain_db": -22.0},
-        {"t": 21.96, "file": "cannon-siege.mp3",     "gain_db": -13.5},
-        {"t": 22.08, "file": "war-drum-hit.mp3",     "gain_db": -13.0},
+        {"t": 0.02,  "file": "war-drum-hit.mp3",     "gain_db": -16.5},
+        {"t": 0.36,  "file": "whoosh.mp3",           "gain_db": -21.0},
+        {"t": 5.54,  "file": "whoosh-cinematic.mp3", "gain_db": -18.5, "trim": 1.1},
+        {"t": 5.86,  "file": "impact-bass-1.mp3",    "gain_db": -17.0},
+        {"t": 11.48, "file": "map-unfold.mp3",       "gain_db": -15.0},
+        {"t": 17.46, "file": "whoosh-short.mp3",     "gain_db": -22.0},
+        {"t": 19.34, "file": "click.mp3",            "gain_db": -18.0},
+        {"t": 19.65, "file": "impact-bass-2.mp3",    "gain_db": -18.5},
+        {"t": 21.62, "file": "click-soft.mp3",       "gain_db": -19.0},
+        {"t": 25.02, "file": "whoosh-cinematic.mp3", "gain_db": -18.0, "trim": 1.0},
+        {"t": 25.25, "file": "war-drum-hit.mp3",     "gain_db": -16.0},
+        {"t": 26.58, "file": "cannon-siege.mp3",     "gain_db": -15.5},
+        {"t": 29.78, "file": "impact-bass-1.mp3",    "gain_db": -17.5},
+        {"t": 30.88, "file": "war-horn.mp3",         "gain_db": -20.5, "trim": 1.1},
     ]
 
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_dir = Path(tmp)
-        vo_norm = tmp_dir / "vo-norm.wav"
-        bgm_norm = tmp_dir / "bgm-norm.wav"
-        bgm_duck = tmp_dir / "bgm-duck.wav"
-        raw_mix = tmp_dir / "raw-mix.wav"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        vo_norm = tmp / "vo_norm.wav"
+        bgm_duck = tmp / "bgm_duck.wav"
+        sfx_bus = tmp / "sfx_bus.wav"
+        premaster = tmp / "premaster.wav"
 
-        # 1. Pre-normalize VO to -14.5 LUFS (with highpass + gentle vocal presence)
-        vo_pre = f"aformat=sample_rates={SR}:channel_layouts=stereo,highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8"
-        vo_m = measure_lufs(vo_src, vo_pre)
-        vo_gain = VO_TARGET_LUFS - vo_m["i"]
+        # 1. Pre-normalize VO stem to -14.5 LUFS with clean high-pass & subtle clarity presence
+        vo_eq = "highpass=f=75,equalizer=f=3200:t=q:w=1.2:g=1.8"
+        vo_m = measure_lufs(vo_src, vo_eq)
         subprocess.run(
             [
-                "ffmpeg", "-v", "error", "-y", "-i", str(vo_src),
-                "-af", f"{vo_pre},volume={vo_gain:+.2f}dB,alimiter=limit=0.84:attack=3:release=50,apad=whole_dur={DURATION},atrim=0:{DURATION}",
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(vo_src),
+                "-af", (
+                    f"{vo_eq},"
+                    f"loudnorm=I={VO_TARGET_LUFS}:TP=-1.5:LRA=11:"
+                    f"measured_I={vo_m['i']}:measured_TP={vo_m['tp']}:"
+                    f"measured_LRA={vo_m['lra']}:measured_thresh={vo_m['thresh']}:linear=true,"
+                    f"apad=whole_dur={DURATION},atrim=0:{DURATION},asetpts=PTS-STARTPTS"
+                ),
                 "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(vo_norm),
             ],
             check=True,
         )
 
-        # 2. Pre-normalize BGM to -37.0 LUFS + vocal-pocket EQ
-        bgm_pre = (
-            f"aformat=sample_rates={SR}:channel_layouts=stereo,atrim=0:{DURATION},"
-            f"equalizer=f=1800:t=q:w=0.9:g=-3.5,lowpass=f=6500,"
-            f"afade=t=in:st=0:d=0.35,afade=t=out:st=24.15:d=0.85"
+        # 2. Pre-normalize BGM independently to -37.0 LUFS with vocal-pocket EQ + sidechain ducking under normalized VO
+        bgm_eq = (
+            f"atrim=start=2.0:duration={DURATION},asetpts=PTS-STARTPTS,"
+            "equalizer=f=1800:t=q:w=0.9:g=-3.5,lowpass=f=6500,"
+            f"afade=t=in:st=0:d=0.6,afade=t=out:st={DURATION - 1.4:.2f}:d=1.4"
         )
-        bgm_m = measure_lufs(bgm_src, bgm_pre)
-        bgm_gain = BGM_TARGET_LUFS - bgm_m["i"]
+        bgm_m = measure_lufs(bgm_src, bgm_eq)
         subprocess.run(
             [
-                "ffmpeg", "-v", "error", "-y", "-i", str(bgm_src),
-                "-af", f"{bgm_pre},volume={bgm_gain:+.2f}dB,apad=whole_dur={DURATION},atrim=0:{DURATION}",
-                "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(bgm_norm),
-            ],
-            check=True,
-        )
-
-        # 3. Sidechain duck pre-leveled BGM under normalized VO & assert >= 20 dB headroom
-        subprocess.run(
-            [
-                "ffmpeg", "-v", "error", "-y", "-i", str(bgm_norm), "-i", str(vo_norm),
-                "-filter_complex", "[0:a][1:a]sidechaincompress=threshold=0.015:ratio=5.0:attack=20:release=350:level_sc=1.0:makeup=1.0[bd]",
-                "-map", "[bd]", "-t", f"{DURATION:.2f}", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(bgm_duck),
-            ],
-            check=True,
-        )
-        vo_stem_m = measure_lufs(vo_norm)
-        bgm_duck_m = measure_lufs(bgm_duck)
-        headroom = vo_stem_m["i"] - bgm_duck_m["i"]
-        assert headroom >= MIN_VO_BGM_HEADROOM_DB, (
-            f"BGM too loud: VO={vo_stem_m['i']:.2f} LUFS, BGM={bgm_duck_m['i']:.2f} LUFS "
-            f"(headroom {headroom:.2f} dB < {MIN_VO_BGM_HEADROOM_DB} dB)"
-        )
-
-        # 4. Blend normalized VO + ducked BGM + restrained SFX cues
-        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(vo_norm), "-i", str(bgm_duck)]
-        for c in cues:
-            p = sfx_dir / c["file"]
-            if not p.exists():
-                raise FileNotFoundError(f"Missing SFX: {p}")
-            cmd += ["-i", str(p)]
-
-        fc = []
-        mix_labels = ["[0:a]", "[1:a]"]
-        for idx, c in enumerate(cues, start=2):
-            ms = int(round(c["t"] * 1000))
-            lbl = f"[s{idx}]"
-            trim_part = f"atrim=0:{c['trim']},afade=t=out:st={max(0.1, c['trim'] - 0.35):.2f}:d=0.35," if "trim" in c else ""
-            fc.append(
-                f"[{idx}:a]aformat=sample_rates={SR}:channel_layouts=stereo,"
-                f"{trim_part}volume={c['gain_db']}dB,adelay={ms}|{ms},"
-                f"apad=whole_dur={DURATION},atrim=0:{DURATION}{lbl}"
-            )
-            mix_labels.append(lbl)
-
-        fc.append(
-            f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:normalize=0:dropout_transition=0,"
-            "alimiter=limit=0.89:attack=3:release=50[mixed]"
-        )
-        cmd += [
-            "-filter_complex", ";".join(fc),
-            "-map", "[mixed]",
-            "-t", f"{DURATION:.2f}",
-            "-ar", str(SR),
-            "-ac", "2",
-            "-c:a", "pcm_s24le",
-            str(raw_mix),
-        ]
-        subprocess.run(cmd, check=True)
-
-        p1 = subprocess.run(
-            ["ffmpeg", "-i", str(raw_mix), "-af", "loudnorm=I=-14.0:TP=-1.2:LRA=9:print_format=json", "-f", "null", "-"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        s1 = p1.stderr
-        meas = json.loads(s1[s1.rfind("{"):s1.rfind("}") + 1])
-
-        out_mix = audio_dir / "pilot-mix.wav"
-        p2 = subprocess.run(
-            [
-                "ffmpeg", "-y", "-i", str(raw_mix),
-                "-af", (
-                    f"loudnorm=I=-14.0:TP=-1.2:LRA=9:measured_I={meas['input_i']}:"
-                    f"measured_TP={meas['input_tp']}:measured_LRA={meas['input_lra']}:"
-                    f"measured_thresh={meas['input_thresh']}:offset={meas['target_offset']}:"
-                    "linear=true:print_format=json"
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(bgm_src),
+                "-i", str(vo_norm),
+                "-filter_complex", (
+                    f"[0:a]{bgm_eq},"
+                    f"loudnorm=I={BGM_TARGET_LUFS}:TP=-3.0:LRA=11:"
+                    f"measured_I={bgm_m['i']}:measured_TP={bgm_m['tp']}:"
+                    f"measured_LRA={bgm_m['lra']}:measured_thresh={bgm_m['thresh']}:linear=true,"
+                    "aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[bgm];"
+                    "[1:a]aformat=sample_fmts=fltp:sample_rates=48000:channel_layouts=stereo[vo];"
+                    "[bgm][vo]sidechaincompress=threshold=0.015:ratio=5.0:attack=20:release=350:level_sc=1.0:makeup=1.0[out]"
                 ),
-                "-ar", str(SR), "-ac", "2", "-t", f"{DURATION:.2f}", "-c:a", "pcm_s16le", str(out_mix),
+                "-map", "[out]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(bgm_duck),
             ],
             check=True,
-            capture_output=True,
-            text=True,
         )
-        s2 = p2.stderr
-        out_m = json.loads(s2[s2.rfind("{"):s2.rfind("}") + 1])
-        print(
-            f"Wrote {out_mix} (VO={vo_stem_m['i']:.2f} LUFS, BGM_ducked={bgm_duck_m['i']:.2f} LUFS, "
-            f"headroom={headroom:.2f} dB, Master I={out_m['output_i']} LUFS, TP={out_m['output_tp']} dBTP)"
+
+        vo_post = measure_lufs(vo_norm)
+        bgm_post = measure_lufs(bgm_duck)
+        headroom = vo_post["i"] - bgm_post["i"]
+        print(f"[mix] VO stem: {vo_post['i']:.2f} LUFS | BGM ducked: {bgm_post['i']:.2f} LUFS | Headroom: {headroom:.2f} dB")
+        assert headroom >= MIN_VO_BGM_HEADROOM_DB, f"Headroom {headroom:.2f} dB < {MIN_VO_BGM_HEADROOM_DB} dB"
+
+        # 3. Assemble restrained SFX bus
+        sfx_inputs: list[str] = []
+        sfx_chains: list[str] = []
+        sfx_tags: list[str] = []
+        for idx, c in enumerate(cues):
+            fp = sfx_dir / c["file"]
+            if not fp.is_file():
+                raise FileNotFoundError(f"Missing SFX: {fp}")
+            sfx_inputs.extend(["-i", str(fp)])
+            ms = int(round(c["t"] * 1000))
+            trim_part = f"atrim=0:{c['trim']},afade=t=out:st={max(0.05, c['trim'] - 0.25):.2f}:d=0.25," if c.get("trim") else ""
+            sfx_chains.append(
+                f"[{idx}:a]aformat=sample_fmts=fltp:sample_rates={SR}:channel_layouts=stereo,"
+                f"{trim_part}volume={c['gain_db']}dB,adelay={ms}|{ms}[s{idx}]"
+            )
+            sfx_tags.append(f"[s{idx}]")
+
+        sfx_filter = (
+            ";".join(sfx_chains)
+            + f";{''.join(sfx_tags)}amix=inputs={len(cues)}:normalize=0:dropout_transition=0,"
+            f"apad=whole_dur={DURATION},atrim=0:{DURATION}[sfx]"
         )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                *sfx_inputs,
+                "-filter_complex", sfx_filter,
+                "-map", "[sfx]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(sfx_bus),
+            ],
+            check=True,
+        )
+
+        # 4. Sum VO + ducked BGM + SFX and apply 2-pass EBU R128 loudnorm (-14.0 LUFS / -1.2 dBTP)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(vo_norm),
+                "-i", str(bgm_duck),
+                "-i", str(sfx_bus),
+                "-filter_complex", "[0:a][1:a][2:a]amix=inputs=3:normalize=0:dropout_transition=0,alimiter=limit=0.92[pre]",
+                "-map", "[pre]", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s24le", str(premaster),
+            ],
+            check=True,
+        )
+
+        pre_m = measure_lufs(premaster)
+        out_wav = audio_dir / "pilot-mix.wav"
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-i", str(premaster),
+                "-af", (
+                    f"loudnorm=I=-14.0:TP=-1.2:LRA=11:"
+                    f"measured_I={pre_m['i']}:measured_TP={pre_m['tp']}:"
+                    f"measured_LRA={pre_m['lra']}:measured_thresh={pre_m['thresh']}:linear=true"
+                ),
+                "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le", str(out_wav),
+            ],
+            check=True,
+        )
+        final_m = measure_lufs(out_wav)
+        print(f"[mix] Master {out_wav.name}: {final_m['i']:.2f} LUFS | TP {final_m['tp']:.2f} dBTP | LRA {final_m['lra']:.2f} LU")
 
 
 if __name__ == "__main__":

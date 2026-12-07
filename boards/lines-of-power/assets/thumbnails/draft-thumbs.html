@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Lines of Power v3 — High-CTR Thumbnail Drafts &amp; YouTube Feed Test</title>
+    <style>
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("../fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("../fonts/BarlowCondensed-Bold.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("../fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+        font-weight: 800;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Barlow Condensed";
+        src: url("../fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
+        font-weight: 800;
+        font-style: italic;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("../fonts/JetBrainsMono-Variable.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url("../fonts/Newsreader-Italic.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: italic;
+        font-display: block;
+      }
+      @font-face {
+        font-family: "Newsreader";
+        src: url("../fonts/Newsreader.ttf") format("truetype");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 1680px;
+        background: #0A0E14;
+        color: #F3F6FA;
+        font-family: "Barlow Condensed", sans-serif;
+        padding: 40px 44px 52px;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1.5px solid rgba(232, 185, 58, 0.35);
+        padding-bottom: 18px;
+        margin-bottom: 28px;
+      }
+      .hdr h1 {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 40px;
+        color: #F3F6FA;
+        letter-spacing: -0.01em;
+      }
+      .hdr .sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        color: #E8B93A;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 4px;
+      }
+      .hdr .meta {
+        text-align: right;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: rgba(243, 246, 250, 0.68);
+        line-height: 1.6;
+      }
+
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-bottom: 38px;
+      }
+
+      .card {
+        background: #111720;
+        border: 1.5px solid rgba(232, 185, 58, 0.25);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .badge .pill {
+        background: #E8B93A;
+        color: #0B0F16;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 13px;
+        padding: 4px 10px;
+        border-radius: 5px;
+      }
+      .badge .name {
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: #F3F6FA;
+      }
+      .words {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: rgba(236, 226, 204, 0.78);
+        border: 1px solid rgba(232, 185, 58, 0.35);
+        border-radius: 99px;
+        padding: 3px 11px;
+      }
+      .thumb-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #080C12;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      }
+      .thumb-wrap canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .rationale {
+        margin-top: 12px;
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 15.5px;
+        line-height: 1.45;
+        color: rgba(243, 246, 250, 0.84);
+      }
+      .rationale strong {
+        color: #E8B93A;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 17px;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      /* YouTube Browse Feed Simulator (Dark & Light Mode Mobile/Desktop Scale) */
+      .sim-sec {
+        border-top: 1.5px solid rgba(232, 185, 58, 0.30);
+        padding-top: 26px;
+      }
+      .sim-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        color: #E8B93A;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+      .sim-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .yt-surface {
+        border-radius: 14px;
+        padding: 20px;
+      }
+      .yt-surface.dark {
+        background: #0F0F0F;
+        color: #F1F1F1;
+        border: 1px solid #272727;
+      }
+      .yt-surface.light {
+        background: #FFFFFF;
+        color: #0F0F0F;
+        border: 1px solid #E5E5E5;
+      }
+      .yt-surface-lbl {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.65;
+        margin-bottom: 14px;
+      }
+      .yt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .yt-card {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .yt-thumb-box {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #181818;
+      }
+      .yt-thumb-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .yt-dur {
+        position: absolute;
+        right: 7px;
+        bottom: 7px;
+        background: rgba(0, 0, 0, 0.84);
+        color: #FFFFFF;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-weight: 600;
+        font-size: 11px;
+        padding: 2px 5px;
+        border-radius: 4px;
+        letter-spacing: 0.02em;
+      }
+      .yt-tag {
+        position: absolute;
+        right: 7px;
+        top: 7px;
+        background: rgba(11, 15, 22, 0.88);
+        color: #E8B93A;
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid rgba(232, 185, 58, 0.55);
+      }
+      .yt-info {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .yt-av {
+        width: 30px;
+        height: 30px;
+        border-radius: 99px;
+        background: linear-gradient(135deg, #A31E2D, #E8B93A);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Newsreader", serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: #FFF;
+      }
+      .yt-meta {
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .yt-h {
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.3;
+        margin-bottom: 3px;
+      }
+      .yt-ch {
+        font-size: 11.5px;
+        opacity: 0.68;
+        line-height: 1.3;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hdr">
+      <div>
+        <h1>Lines of Power v3 — High-CTR Thumbnail Archetypes</h1>
+        <div class="sub">Chiaroscuro Living Atlas · Case Study: 1453 Fall of Constantinople · 1280×720 Master Spec</div>
+      </div>
+      <div class="meta">
+        CONTRACT RULE: max_cover_words &le; 4 · ZERO TITLE REPETITION<br />
+        TESTED AT FULL 16:9 + YOUTUBE DARK/LIGHT BROWSE SCALE (340px + 18:42 BADGE)
+      </div>
+    </header>
+
+    <section class="grid2">
+      <article class="card">
+        <div class="card-top">
+          <div class="badge"><span class="pill">OPTION A</span><span class="name">CHIAROSCURO SPLIT</span></div>
+          <span class="words">3 WORDS · GAZE-CUED MAP × PORTRAIT</span>
+        </div>
+        <div class="thumb-wrap"><canvas id="c-a" width="1280" height="720"></canvas></div>
+        <p class="rationale">
+          <strong>CTR Engine:</strong> Prestige upgrade of v2. Mehmed II's firelit gaze locks directly left onto the glowing crimson encirclement of Constantinople (eye-gaze cueing), while "1,000 YEARS SHATTERED" creates instant temporal stakes without repeating the title.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="badge"><span class="pill">OPTION B</span><span class="name">CINEMA SIEGE POSTER</span></div>
+          <span class="words">4 WORDS · PARADOX + OBJECT HOOK</span>
+        </div>
+        <div class="thumb-wrap"><canvas id="c-b" width="1280" height="720"></canvas></div>
+        <p class="rationale">
+          <strong>CTR Engine:</strong> Broad-audience browse hook. High-drama oil painting of the Great Bombard aimed at the blazing breach with a crisp trajectory arrow and curiosity-gap paradox copy ("ONE SHOT ENDED ROME" — compels clicks even from non-map viewers).
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="badge"><span class="pill">OPTION C</span><span class="name">WARM VELLUM INTERRUPT</span></div>
+          <span class="words">3 WORDS · LIGHT-MODE FEED HIJACKER</span>
+        </div>
+        <div class="thumb-wrap"><canvas id="c-c" width="1280" height="720"></canvas></div>
+        <p class="rationale">
+          <strong>CTR Engine:</strong> Visual pattern interrupt. Warm archival parchment (#F2E7CF) + crimson-ink map + dark portrait dossier cuts sharply through YouTube's 90% dark-mode history feed; "80,000 vs 7,000" triggers instant underdog tension at 180px mobile size.
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div class="badge"><span class="pill">OPTION D</span><span class="name">3D TACTICAL DIORAMA</span></div>
+          <span class="words">3 WORDS · SIGNATURE 3D NOVELTY</span>
+        </div>
+        <div class="thumb-wrap"><canvas id="c-d" width="1280" height="720"></canvas></div>
+        <p class="rationale">
+          <strong>CTR Engine:</strong> Pure visual differentiation. Real Cycles-lit tabletop miniature walls + sapphire studio rim + blazing breach &amp; brass cannonball arc ("THE WEAK SPOT") stands apart instantly from every flat 2D map channel in the niche.
+        </p>
+      </article>
+    </section>
+
+    <section class="sim-sec">
+      <div class="sim-title">REAL YOUTUBE BROWSE FEED SQUINT &amp; TIMESTAMP TEST (340px WIDE · 18:42 BADGE OVERLAY)</div>
+      <div class="sim-row">
+        <div class="yt-surface dark">
+          <div class="yt-surface-lbl">YouTube Dark Mode Feed (Primary Browse Environment)</div>
+          <div class="yt-grid" id="sim-dark"></div>
+        </div>
+        <div class="yt-surface light">
+          <div class="yt-surface-lbl">YouTube Light Mode Feed (Daytime / Desktop Browse)</div>
+          <div class="yt-grid" id="sim-light"></div>
+        </div>
+      </div>
+    </section>
+
+    <script src="../map-kit/geo-theaters.js"></script>
+    <script src="../map-kit/cartography-kit.js"></script>
+    <script src="../map-kit/board-studies.js"></script>
+    <script src="../editorial-kit.js"></script>
+    <script>
+      (async () => {
+        await Promise.all([
+          document.fonts.load('800 112px "Barlow Condensed"'),
+          document.fonts.load('italic 800 96px "Barlow Condensed"'),
+          document.fonts.load('700 32px "JetBrains Mono"'),
+          document.fonts.load('600 64px "Newsreader"'),
+          document.fonts.load('italic 600 64px "Newsreader"'),
+        ]);
+        await document.fonts.ready;
+
+        const K = window.CartographyKit;
+        const G = window.GeoTheaters;
+        const S = window.BoardStudies;
+        const E = window.EditorialKit;
+
+        const W = 1280, H = 720;
+
+        function loadImg(src) {
+          return new Promise((resolve, reject) => {
+            const im = new Image();
+            im.onload = () => resolve(im);
+            im.onerror = () => reject(new Error('Failed to load ' + src));
+            im.src = src;
+          });
+        }
+
+        const [mehmedImg, siegeOilImg, dioramaImg] = await Promise.all([
+          loadImg('../cutaways/mehmed-ii-portrait.jpg'),
+          loadImg('../cutaways/constantinople-siege-painting.jpg'),
+          loadImg('../3d/diorama-hero-study.png'),
+        ]);
+
+        // Helper: ultra-legible YouTube browse display type with layered shadow + dark crisp edge
+        function drawHeroText(ctx, text, x, y, opts) {
+          const o = Object.assign({
+            font: '800 116px "Barlow Condensed", sans-serif',
+            fill: '#FFFFFF',
+            stroke: 'rgba(6, 9, 14, 0.92)',
+            strokeW: 10,
+            shadowBlur: 26,
+            shadowY: 8,
+            align: 'left',
+          }, opts || {});
+          ctx.save();
+          ctx.font = o.font;
+          ctx.textAlign = o.align;
+          ctx.textBaseline = 'alphabetic';
+          ctx.lineJoin = 'round';
+          ctx.miterLimit = 2;
+          // Soft ambient lift shadow
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          ctx.shadowBlur = o.shadowBlur;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = o.shadowY;
+          ctx.strokeStyle = o.stroke;
+          ctx.lineWidth = o.strokeW;
+          ctx.strokeText(text, x, y);
+          // Crisp fill without muddy double shadow
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = o.fill;
+          ctx.fillText(text, x, y);
+          ctx.restore();
+        }
+
+        // Helper: curved high-CTR YouTube map/tactical arrow with dark outline & bright arrowhead
+        function drawBoldArrow(ctx, x0, y0, cx, cy, x1, y1, opts) {
+          const o = Object.assign({
+            color: '#F5C542',
+            outline: '#080C12',
+            width: 15,
+            headLen: 34,
+            headWidth: 26,
+            glow: 'rgba(245, 197, 66, 0.45)',
+          }, opts || {});
+          const ang = Math.atan2(y1 - cy, x1 - cx);
+          const backX = x1 - Math.cos(ang) * (o.headLen * 0.62);
+          const backY = y1 - Math.sin(ang) * (o.headLen * 0.62);
+
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Subtle glow
+          if (o.glow) {
+            ctx.shadowColor = o.glow;
+            ctx.shadowBlur = 18;
+          }
+
+          // Dark outline shaft
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.quadraticCurveTo(cx, cy, backX, backY);
+          ctx.strokeStyle = o.outline;
+          ctx.lineWidth = o.width + 8;
+          ctx.stroke();
+
+          // Bright core shaft
+          ctx.shadowColor = 'transparent';
+          ctx.beginPath();
+          ctx.moveTo(x0, y0);
+          ctx.quadraticCurveTo(cx, cy, backX, backY);
+          ctx.strokeStyle = o.color;
+          ctx.lineWidth = o.width;
+          ctx.stroke();
+
+          // Arrowhead
+          const lx = x1 - Math.cos(ang) * o.headLen + Math.cos(ang - Math.PI / 2) * (o.headWidth * 0.55);
+          const ly = y1 - Math.sin(ang) * o.headLen + Math.sin(ang - Math.PI / 2) * (o.headWidth * 0.55);
+          const rx = x1 - Math.cos(ang) * o.headLen + Math.cos(ang + Math.PI / 2) * (o.headWidth * 0.55);
+          const ry = y1 - Math.sin(ang) * o.headLen + Math.sin(ang + Math.PI / 2) * (o.headWidth * 0.55);
+
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(lx, ly);
+          ctx.lineTo(rx, ry);
+          ctx.closePath();
+          ctx.strokeStyle = o.outline;
+          ctx.lineWidth = 6;
+          ctx.stroke();
+          ctx.fillStyle = o.color;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Helper: Render brightened sapphire-ocean Natural Earth Bosphorus Map for Thumb A
+        function buildSapphireMapCanvas() {
+          // Shift BBOX right so Constantinople lands cleanly around x=490, y=315 (left-center focal)
+          const BBOX = [21.5, 37.2, 39.2, 44.3];
+          const base = K.getBaseMapCanvas('thumb_a_map', W, H, G.aegean_anatolia, BBOX, 'strategic');
+          const c = document.createElement('canvas');
+          c.width = W; c.height = H;
+          const ctx = c.getContext('2d');
+
+          // Draw base DEM map + lift sea luminosity to rich Prussian Sapphire for YouTube browse pop
+          ctx.drawImage(base.canvas, 0, 0);
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const seaLift = ctx.createRadialGradient(470, 320, 40, 470, 320, 620);
+          seaLift.addColorStop(0, 'rgba(38, 86, 146, 0.58)');
+          seaLift.addColorStop(0.65, 'rgba(22, 54, 98, 0.42)');
+          seaLift.addColorStop(1, 'rgba(10, 22, 40, 0.15)');
+          ctx.fillStyle = seaLift;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+
+          // Vivid luminous imperial crimson territories (high browse contrast)
+          K.drawTerritories(ctx, G.aegean_anatolia, base.proj, [
+            { coords: S.POLITIES.ottoman1451_anatolia, color: '#D82638', washOpacity: 0.88, borderWidth: 3.4 },
+            { coords: S.POLITIES.ottoman1451_balkans, color: '#D82638', washOpacity: 0.88, borderWidth: 3.4 },
+            { coords: S.POLITIES.byzantine1453, color: '#8C44D6', washOpacity: 0.96, borderWidth: 3.4 },
+          ], W, H);
+
+          return { canvas: c, proj: base.proj };
+        }
+
+        // =========================================================================
+        // OPTION A — THE CHIAROSCURO SPLIT (Gaze-Cued Commander × Glowing Map)
+        // =========================================================================
+        function renderOptionA(canvas) {
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#080C12';
+          ctx.fillRect(0, 0, W, H);
+
+          const mapObj = buildSapphireMapCanvas();
+          ctx.drawImage(mapObj.canvas, 0, 0);
+
+          const [cx, cy] = mapObj.proj.project(28.97, 41.01);
+
+          // Smooth obsidian studio fade on the right 52% for portrait fusion
+          const rightFade = ctx.createLinearGradient(545, 0, 865, 0);
+          rightFade.addColorStop(0, 'rgba(9, 13, 20, 0)');
+          rightFade.addColorStop(0.55, 'rgba(9, 13, 20, 0.78)');
+          rightFade.addColorStop(1, 'rgba(9, 13, 20, 1)');
+          ctx.fillStyle = rightFade;
+          ctx.fillRect(0, 0, W, H);
+
+          // Bottom-left readability scrim (FULL-CANVAS fillRect -> ZERO horizontal clip line!)
+          const scrim = ctx.createRadialGradient(230, 625, 45, 270, 590, 560);
+          scrim.addColorStop(0, 'rgba(6, 9, 14, 0.90)');
+          scrim.addColorStop(0.55, 'rgba(6, 9, 14, 0.44)');
+          scrim.addColorStop(1, 'rgba(6, 9, 14, 0)');
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, 0, W, H);
+
+          // Composite firelit Mehmed II portrait cleanly on right half (feathered left edge, full height)
+          const pCanvas = document.createElement('canvas');
+          pCanvas.width = W; pCanvas.height = H;
+          const pctx = pCanvas.getContext('2d');
+          const pSize = 758;
+          const px = W - pSize + 44;
+          const py = -16;
+          pctx.drawImage(mehmedImg, px, py, pSize, pSize);
+
+          pctx.globalCompositeOperation = 'destination-in';
+          const maskG = pctx.createLinearGradient(px, 0, px + 185, 0);
+          maskG.addColorStop(0, 'rgba(0,0,0,0)');
+          maskG.addColorStop(0.55, 'rgba(0,0,0,0.88)');
+          maskG.addColorStop(1, 'rgba(0,0,0,1)');
+          pctx.fillStyle = maskG;
+          pctx.fillRect(0, 0, W, H);
+          ctx.drawImage(pCanvas, 0, 0);
+
+          // Dramatic fiery breach beacon glow & glowing pincer arrows drawn ABOVE scrim for max pop!
+          const beacon = ctx.createRadialGradient(cx, cy, 6, cx, cy, 135);
+          beacon.addColorStop(0, 'rgba(255, 246, 202, 0.98)');
+          beacon.addColorStop(0.24, 'rgba(245, 197, 66, 0.78)');
+          beacon.addColorStop(0.56, 'rgba(232, 92, 42, 0.36)');
+          beacon.addColorStop(1, 'rgba(232, 92, 42, 0)');
+          ctx.fillStyle = beacon;
+          ctx.fillRect(0, 0, W, H);
+
+          // Concentric gold brass target reticle
+          ctx.save();
+          ctx.strokeStyle = '#F5C542';
+          ctx.lineWidth = 3.8;
+          ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = 'rgba(245, 197, 66, 0.62)';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath(); ctx.arc(cx, cy, 48, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#FFF8DB';
+          ctx.beginPath(); ctx.arc(cx, cy, 8.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          // Two punchy sweeping pincer arrows closing jaws on Constantinople
+          drawBoldArrow(ctx, cx - 340, cy - 135, cx - 185, cy - 95, cx - 34, cy - 14, {
+            color: '#F5C542', width: 14, headLen: 34, headWidth: 26,
+          });
+          drawBoldArrow(ctx, cx + 195, cy + 148, cx + 112, cy + 58, cx + 32, cy + 16, {
+            color: '#FFFFFF', width: 13, headLen: 32, headWidth: 24, glow: 'rgba(255,255,255,0.48)',
+          });
+
+          // Warm amber fire-ember seam linking Constantinople firelight to Mehmed's illuminated cheek
+          ctx.save();
+          const seamGlow = ctx.createRadialGradient(730, 390, 20, 730, 390, 260);
+          seamGlow.addColorStop(0, 'rgba(255, 148, 52, 0.22)');
+          seamGlow.addColorStop(1, 'rgba(255, 120, 30, 0)');
+          ctx.fillStyle = seamGlow;
+          ctx.fillRect(0, 0, W, H);
+          const embers = [
+            [635, 290, 3.2], [685, 215, 2.4], [612, 375, 4.0], [705, 430, 2.8],
+            [568, 250, 2.6], [662, 515, 3.6], [595, 465, 2.2], [728, 325, 2.5],
+          ];
+          for (const [ex, ey, er] of embers) {
+            ctx.fillStyle = 'rgba(255, 218, 124, 0.92)';
+            ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.restore();
+
+          // Brass accent bar + giant 3-word curiosity hook (zero title repetition!)
+          ctx.fillStyle = '#F5C542';
+          ctx.fillRect(56, 442, 108, 7);
+          drawHeroText(ctx, '1,000 YEARS', 52, 554, {
+            font: '800 112px "Barlow Condensed", sans-serif',
+            fill: '#FFFFFF',
+            strokeW: 11,
+          });
+          drawHeroText(ctx, 'SHATTERED', 52, 666, {
+            font: '800 128px "Barlow Condensed", sans-serif',
+            fill: '#F5C542',
+            strokeW: 12,
+          });
+        }
+
+        // =========================================================================
+        // OPTION B — THE IMPOSSIBLE MOMENT (Full-Bleed Cinema Siege Poster)
+        // =========================================================================
+        function renderOptionB(canvas) {
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#080C12';
+          ctx.fillRect(0, 0, W, H);
+
+          const cover = Math.max(W / siegeOilImg.naturalWidth, H / siegeOilImg.naturalHeight) * 1.04;
+          const dw = siegeOilImg.naturalWidth * cover;
+          const dh = siegeOilImg.naturalHeight * cover;
+          ctx.save();
+          ctx.filter = 'contrast(1.14) saturate(1.16) brightness(1.03)';
+          ctx.drawImage(siegeOilImg, (W - dw) * 0.52, (H - dh) * 0.56, dw, dh);
+          ctx.restore();
+
+          // Extra glowing fiery flare inside the wall breach (FULL-CANVAS fillRect -> zero box edge!)
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const firePop = ctx.createRadialGradient(895, 365, 14, 895, 365, 240);
+          firePop.addColorStop(0, 'rgba(255, 224, 142, 0.58)');
+          firePop.addColorStop(0.45, 'rgba(255, 124, 36, 0.34)');
+          firePop.addColorStop(1, 'rgba(255, 80, 20, 0)');
+          ctx.fillStyle = firePop;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+
+          // Dark twilight vignette in upper-left sky (FULL-CANVAS fillRect -> ZERO clip line across cannon!)
+          const topScrim = ctx.createRadialGradient(250, 125, 40, 290, 165, 580);
+          topScrim.addColorStop(0, 'rgba(6, 10, 18, 0.86)');
+          topScrim.addColorStop(0.58, 'rgba(6, 10, 18, 0.46)');
+          topScrim.addColorStop(1, 'rgba(6, 10, 18, 0)');
+          ctx.fillStyle = topScrim;
+          ctx.fillRect(0, 0, W, H);
+
+          // Subtle perimeter cinematic vignette
+          const vig = ctx.createRadialGradient(W * 0.56, H * 0.52, 260, W * 0.5, H * 0.5, 860);
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, 'rgba(4, 7, 12, 0.52)');
+          ctx.fillStyle = vig;
+          ctx.fillRect(0, 0, W, H);
+
+          // Single unmistakable curved gold ballistic arrow from bronze Great Bombard muzzle into fiery breach
+          drawBoldArrow(ctx, 485, 452, 685, 278, 868, 352, {
+            color: '#F5C542',
+            outline: '#090D14',
+            width: 13,
+            headLen: 36,
+            headWidth: 28,
+            glow: 'rgba(255, 185, 58, 0.65)',
+          });
+
+          // Giant 4-word curiosity paradox hook at Top-Left
+          ctx.fillStyle = '#F5C542';
+          ctx.fillRect(54, 44, 114, 7);
+          drawHeroText(ctx, 'ONE SHOT', 50, 166, {
+            font: '800 124px "Barlow Condensed", sans-serif',
+            fill: '#FFFFFF',
+            strokeW: 11,
+          });
+          drawHeroText(ctx, 'ENDED ROME', 50, 282, {
+            font: '800 126px "Barlow Condensed", sans-serif',
+            fill: '#F5C542',
+            strokeW: 12,
+          });
+        }
+
+        // =========================================================================
+        // OPTION C — WARM VELLUM PATTERN-INTERRUPT (Feed-Hijacking Parchment Dossier)
+        // =========================================================================
+        function renderOptionC(canvas) {
+          const ctx = canvas.getContext('2d');
+          const vellumBase = E.getVellumCanvas(W, H);
+          ctx.drawImage(vellumBase, 0, 0);
+          ctx.fillStyle = 'rgba(255, 249, 236, 0.24)';
+          ctx.fillRect(0, 0, W, H);
+
+          const BBOX = [21.6, 37.3, 38.6, 44.3];
+          const proj = K.createProjection(BBOX, W, H);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(806, 0);
+          ctx.lineTo(718, H);
+          ctx.lineTo(0, H);
+          ctx.closePath();
+          ctx.clip();
+
+          // Soft archival map-tint sea wash + subtle engraved lat/lon graticule
+          ctx.fillStyle = '#D2DEE3';
+          ctx.fillRect(0, 0, 820, H);
+          ctx.strokeStyle = 'rgba(42, 58, 72, 0.14)';
+          ctx.lineWidth = 1.2;
+          for (let lon = 22; lon <= 38; lon += 2) {
+            const [gx] = proj.project(lon, 40);
+            ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+          }
+          for (let lat = 38; lat <= 44; lat += 2) {
+            const [, gy] = proj.project(28, lat);
+            ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(820, gy); ctx.stroke();
+          }
+
+          const drawGeoPolys = (rings, fill, stroke, lw) => {
+            ctx.beginPath();
+            for (const ring of rings) {
+              ring.forEach((pt, idx) => {
+                const [px, py] = proj.project(pt[0], pt[1]);
+                if (idx === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              });
+              ctx.closePath();
+            }
+            if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+          };
+
+          const landRings = (G.aegean_anatolia.land || []).map((p) => p.outer).filter((r) => r && r.length >= 3);
+          // Subtle coastal water hachure halo
+          drawGeoPolys(landRings, null, 'rgba(92, 118, 134, 0.28)', 11);
+          drawGeoPolys(landRings, '#EFE5CE', '#3A3127', 2.4);
+
+          ctx.save();
+          ctx.beginPath();
+          for (const ring of landRings) {
+            ring.forEach((pt, idx) => {
+              const [px, py] = proj.project(pt[0], pt[1]);
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+          }
+          ctx.clip();
+
+          const drawSinglePoly = (coords, fill, stroke, lw) => {
+            ctx.beginPath();
+            coords.forEach((pt, idx) => {
+              const [px, py] = proj.project(pt[0], pt[1]);
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.closePath();
+            ctx.fillStyle = fill;
+            ctx.fill();
+            if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+          };
+
+          drawSinglePoly(S.POLITIES.ottoman1451_anatolia, 'rgba(202, 32, 48, 0.88)', '#7B111C', 2.8);
+          drawSinglePoly(S.POLITIES.ottoman1451_balkans, 'rgba(202, 32, 48, 0.88)', '#7B111C', 2.8);
+          drawSinglePoly(S.POLITIES.byzantine1453, '#5E2A96', '#FFF8E8', 3.4);
+          ctx.restore();
+
+          // Multiply subtle vellum paper grain back over the painted map so it feels printed on parchment
+          ctx.save();
+          ctx.globalAlpha = 0.28;
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.drawImage(vellumBase, 0, 0);
+          ctx.restore();
+
+          drawGeoPolys(landRings, null, 'rgba(32, 26, 20, 0.65)', 1.8);
+
+          // Constantinople bullseye + bold dark-ink pincer arrows
+          const [cx, cy] = proj.project(28.97, 41.01);
+          ctx.fillStyle = '#FFF8E8';
+          ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#5E2A96';
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = '#5E2A96';
+          ctx.beginPath(); ctx.arc(cx, cy, 9, 0, Math.PI * 2); ctx.fill();
+
+          drawBoldArrow(ctx, cx - 310, cy - 125, cx - 165, cy - 82, cx - 30, cy - 12, {
+            color: '#1C1714', outline: '#F2E7CF', width: 14, headLen: 34, headWidth: 26, glow: null,
+          });
+          drawBoldArrow(ctx, cx + 195, cy + 145, cx + 110, cy + 56, cx + 28, cy + 14, {
+            color: '#1C1714', outline: '#F2E7CF', width: 14, headLen: 34, headWidth: 26, glow: null,
+          });
+
+          // Clean warm vellum lower-left plate (full-height soft gradient -> zero harsh seams)
+          const plateG = ctx.createLinearGradient(0, 385, 0, 525);
+          plateG.addColorStop(0, 'rgba(242, 231, 207, 0)');
+          plateG.addColorStop(0.55, 'rgba(242, 231, 207, 0.94)');
+          plateG.addColorStop(1, 'rgba(242, 231, 207, 0.99)');
+          ctx.fillStyle = plateG;
+          ctx.fillRect(0, 0, 820, H);
+          ctx.restore();
+
+          // Right 44%: Dramatic angled obsidian chiaroscuro portrait dossier card
+          ctx.save();
+          ctx.shadowColor = 'rgba(20, 14, 10, 0.45)';
+          ctx.shadowBlur = 32;
+          ctx.shadowOffsetX = -10;
+          ctx.beginPath();
+          ctx.moveTo(806, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, H);
+          ctx.lineTo(718, H);
+          ctx.closePath();
+          ctx.fillStyle = '#090D14';
+          ctx.fill();
+          ctx.restore();
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(806, 0);
+          ctx.lineTo(W, 0);
+          ctx.lineTo(W, H);
+          ctx.lineTo(718, H);
+          ctx.closePath();
+          ctx.clip();
+          // Full top-to-bottom bleed (-18 + 756 = 738 > 720 -> ZERO bottom black strip!)
+          ctx.drawImage(mehmedImg, 622, -18, 756, 756);
+          ctx.restore();
+
+          // Bold brushed-brass diagonal divider rule between parchment & chiaroscuro portrait
+          ctx.strokeStyle = '#E8B93A';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(806, 0);
+          ctx.lineTo(718, H);
+          ctx.stroke();
+
+          // Crisp archival inner ink frame on left side
+          ctx.strokeStyle = 'rgba(43, 35, 27, 0.35)';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(784, 18);
+          ctx.lineTo(18, 18);
+          ctx.lineTo(18, H - 18);
+          ctx.lineTo(700, H - 18);
+          ctx.stroke();
+
+          // Embossed crimson 1453 wax seal upper-left
+          E.drawWaxSeal(ctx, 92, 92, 54, '1453', 1.0);
+
+          // Giant 3-word underdog stat clash on bright vellum bottom-left
+          ctx.save();
+          ctx.font = '800 134px "Barlow Condensed", sans-serif';
+          ctx.fillStyle = '#B81C2B';
+          ctx.fillText('80,000', 48, 558);
+
+          ctx.font = 'italic 700 62px "Newsreader", Georgia, serif';
+          ctx.fillStyle = '#2B231B';
+          ctx.fillText('vs', 52, 658);
+
+          ctx.font = '800 134px "Barlow Condensed", sans-serif';
+          ctx.fillStyle = '#3B1D66';
+          ctx.fillText('7,000', 142, 672);
+          ctx.restore();
+        }
+
+        // =========================================================================
+        // OPTION D — 3D TACTICAL DIORAMA (Signature v3 Blender PBR + Ballistic Strike)
+        // =========================================================================
+        function renderOptionD(canvas) {
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#09111E';
+          ctx.fillRect(0, 0, W, H);
+
+          // Real Blender 5.2 Cycles PBR hero diorama zoomed tightly (1.15×)
+          const scale = Math.max(W / dioramaImg.naturalWidth, H / dioramaImg.naturalHeight) * 1.15;
+          const dw = dioramaImg.naturalWidth * scale;
+          const dh = dioramaImg.naturalHeight * scale;
+          const dx = (W - dw) * 0.42;
+          const dy = (H - dh) * 0.58;
+
+          ctx.save();
+          ctx.filter = 'contrast(1.12) saturate(1.16) brightness(1.06)';
+          ctx.drawImage(dioramaImg, dx, dy, dw, dh);
+          ctx.restore();
+
+          // Atmospheric sapphire halo behind the stone watchtowers (FULL-CANVAS fillRect -> ZERO clip bands!)
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const rimSky = ctx.createRadialGradient(W * 0.54, 150, 30, W * 0.54, 210, 680);
+          rimSky.addColorStop(0, 'rgba(66, 122, 196, 0.46)');
+          rimSky.addColorStop(0.5, 'rgba(34, 68, 120, 0.24)');
+          rimSky.addColorStop(1, 'rgba(10, 20, 38, 0)');
+          ctx.fillStyle = rimSky;
+          ctx.fillRect(0, 0, W, H);
+
+          // Amplified blazing fiery amber breach glow right at the St. Romanus gap
+          const breachX = 618, breachY = 326;
+          const fireG = ctx.createRadialGradient(breachX, breachY, 10, breachX, breachY, 195);
+          fireG.addColorStop(0, 'rgba(255, 240, 174, 0.80)');
+          fireG.addColorStop(0.35, 'rgba(255, 128, 38, 0.45)');
+          fireG.addColorStop(1, 'rgba(220, 48, 28, 0)');
+          ctx.fillStyle = fireG;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
+
+          // Upper-left crisp dark scrim (FULL-CANVAS fillRect -> ZERO clip band across walls!)
+          const tlScrim = ctx.createRadialGradient(200, 130, 35, 225, 148, 450);
+          tlScrim.addColorStop(0, 'rgba(6, 10, 18, 0.84)');
+          tlScrim.addColorStop(0.6, 'rgba(6, 10, 18, 0.42)');
+          tlScrim.addColorStop(1, 'rgba(6, 10, 18, 0)');
+          ctx.fillStyle = tlScrim;
+          ctx.fillRect(0, 0, W, H);
+
+          // Glowing red-gold breach target ring squarely over the shattered masonry opening
+          ctx.save();
+          ctx.strokeStyle = '#FF4D3D';
+          ctx.lineWidth = 4.5;
+          ctx.shadowColor = 'rgba(255, 77, 61, 0.85)';
+          ctx.shadowBlur = 18;
+          ctx.beginPath(); ctx.arc(breachX, breachY, 44, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = '#F5C542';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(breachX, breachY, 64, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+
+          // Exact pixel-locked parabolic golden cannonball strike launching from the bronze Great Bombard muzzle (762, 468)!
+          drawBoldArrow(ctx, 762, 468, 720, 168, breachX + 18, breachY - 12, {
+            color: '#F5C542',
+            outline: '#080C12',
+            width: 11,
+            headLen: 32,
+            headWidth: 25,
+            glow: 'rgba(245, 197, 66, 0.72)',
+          });
+
+          // Symmetrical crimson pointer arrow from right of "SPOT" cleanly into left rim of the glowing breach ring
+          drawBoldArrow(ctx, 326, 212, 468, 206, breachX - 58, breachY - 30, {
+            color: '#FF4D3D',
+            outline: '#080C12',
+            width: 11,
+            headLen: 30,
+            headWidth: 24,
+            glow: 'rgba(255, 77, 61, 0.65)',
+          });
+
+          // Giant 3-word curiosity hook at Top-Left
+          ctx.fillStyle = '#F5C542';
+          ctx.fillRect(52, 36, 98, 7);
+          drawHeroText(ctx, 'THE WEAK', 48, 150, {
+            font: '800 112px "Barlow Condensed", sans-serif',
+            fill: '#FFFFFF',
+            strokeW: 11,
+          });
+          drawHeroText(ctx, 'SPOT', 48, 268, {
+            font: '800 132px "Barlow Condensed", sans-serif',
+            fill: '#F5C542',
+            strokeW: 12,
+          });
+        }
+
+        const cA = document.getElementById('c-a');
+        const cB = document.getElementById('c-b');
+        const cC = document.getElementById('c-c');
+        const cD = document.getElementById('c-d');
+
+        renderOptionA(cA);
+        renderOptionB(cB);
+        renderOptionC(cC);
+        renderOptionD(cD);
+
+        // Export data URLs for individual PNG extraction + populate YouTube Feed Simulators
+        const items = [
+          { key: 'A', file: 'thumb-A-chiaroscuro-split.png', url: cA.toDataURL('image/png'), title: 'How the Ottoman Empire Conquered Constantinople (1453)' },
+          { key: 'B', file: 'thumb-B-cinema-poster.png', url: cB.toDataURL('image/png'), title: 'Why Constantinople’s Unbreakable Walls Finally Fell in 1453' },
+          { key: 'C', file: 'thumb-C-vellum-interrupt.png', url: cC.toDataURL('image/png'), title: 'How 80,000 Ottoman Troops Crushed the Last Roman City' },
+          { key: 'D', file: 'thumb-D-3d-diorama.png', url: cD.toDataURL('image/png'), title: 'The Fatal Flaw in Constantinople’s Triple Walls (1453)' },
+        ];
+        window.__THUMB_EXPORTS__ = items;
+
+        for (const targetId of ['sim-dark', 'sim-light']) {
+          const host = document.getElementById(targetId);
+          for (const it of items) {
+            const el = document.createElement('div');
+            el.className = 'yt-card';
+            el.innerHTML = `
+              <div class="yt-thumb-box">
+                <img src="${it.url}" alt="Option ${it.key}" />
+                <span class="yt-tag">OPT ${it.key}</span>
+                <span class="yt-dur">18:42</span>
+              </div>
+              <div class="yt-info">
+                <div class="yt-av">L</div>
+                <div class="yt-meta">
+                  <div class="yt-h">${it.title}</div>
+                  <div class="yt-ch">Lines of Power · 412K views · 2 days ago</div>
+                </div>
+              </div>
+            `;
+            host.appendChild(el);
+          }
+        }
+
+        window.__THUMBS_RENDERED__ = true;
+      })();
+    </script>
+  </body>
+</html>
