@@ -81,6 +81,7 @@ The style-board source and its export show the same revision. Review at board sc
   "storyboard": {"max_same_shot_run": null},
   "captions": {"region": [88, 1550, 848, 190]},
   "audio": {"narration": "use", "bgm": "none", "sfx": "use", "loudness_lufs": {"min": null, "max": null}, "true_peak_max_dbtp": null},
+  "craft": {"dom_lint": true, "rubric_min_score": 7.0, "require_wow_fix": true},
   "voice": {"lang": "id", "address_mode": "direct", "banned_phrases": ["di video kali ini", "auto cuan"], "wont_claim": ["pasti untung"], "signature_phrases": ["Besok paginya"]},
   "packaging": {"shared": true, "platforms": [], "require_chapters": false, "max_title_chars": null, "max_cover_words": 4},
   "judged": [
@@ -96,6 +97,7 @@ The style-board source and its export show the same revision. Review at board sc
 - **`hook.turn`** serves a format that pivots on a spoken hinge: list the hinge words and the latest second the first one may be spoken.
 - **`storyboard.max_same_shot_run`** is the longest run of storyboard frames that may share one shot scale; raise it for a format that deliberately stays in one view and carries its variety inside the frame.
 - **`audio`** roles take `use` or `none` when the board fixes them and stay `null` when the episode decides.
+- **`craft`** configures automated visual craft gates for new boards: enable `"dom_lint": true`, `"rubric_min_score": 7.0`, and `"require_wow_fix": true` on new boards so Gate G5 DOM anti-slop, read-time holds, the 7-dimension jury floor, and concrete upgrade notes are enforced automatically at `verification` (omitted fields fall back to legacy defaults for older boards).
 - **`voice`** holds optional machine-checkable spoken guardrails enforced by `episode_qa.py --stage script` and `--stage package`: `lang` (`"id"` | `"en"`), `address_mode` (`"auto"` | `"direct"` | `"narrative"` — use `"narrative"` for third-person documentaries), `banned_phrases`, `wont_claim`, and `signature_phrases`.
 - **`packaging`** holds optional packaging rules enforced by `--stage package`: `shared` (whether one package serves all destinations), `platforms` (optional override when not inheriting `ACCOUNTS.json`), `require_chapters` (`true` for long-form YouTube chapters), `max_title_chars`, and `max_cover_words` (default `4`).
 - **`judged`** holds the five to ten statements that define the format, each observable in the script or film, with a stable lowercase id. The gate's standing rules already ask every board about the hook frame, the pictures alone, event density, motion variety, subject scale and the ear test.

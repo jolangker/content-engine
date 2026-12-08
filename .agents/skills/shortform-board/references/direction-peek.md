@@ -69,10 +69,13 @@ Place **all metadata and caveats outside the 9:16 stage**, in a **compact info s
 
 ## Craft bar and proportional verification
 
+- **Two-pass Swap-Test & anti-slop calibration:** Before coding the peek, run [visual craft's two-pass plan and Swap-Test](visual-craft.md#two-pass-plan-and-swap-test-gate-before-coding) across the competing options. Give each direction its own single bold bet, avoid repeating existing boards' palettes unless continuity was requested, and keep unrequested axes clear of the [five AI-default archetypes](visual-craft.md#calibrate-against-ai-default-archetypes).
 - **Real differentiation:** vary visual structure, framing, typography, subject treatment, and motion physics across directions—never present the same layout with swapped colors or generic wireframe placeholder boxes.
 - **Brief specificity & visual legibility:** draw recognizable, dominant motifs or objects tied to the user's actual topic so each stage communicates its beat even if all on-screen text is hidden. Do not compensate for missing audio or SVG simplicity by stuffing the frame with headers, footers, card grids, or extra annotations.
+- **Mark stages for automated linting:** Put `data-stage="<dir-id>"` on each sample phone/video stage container (keeping controls and info strips outside `data-stage`) so `dom_lint.py --html <peek.html>` can scan every direction stage cleanly in one pass.
 - **Proportional verification before presenting:**
-  - **Clean-stage & text-budget check:** inspect every stage card's rendered text elements before delivery. Confirm zero unrequested top headers, footers, corner tags, `01 / 02` counters, or `ILLUSTRATIVE`/`SRC:` stamps inside the 9:16 stage, and verify at most 1–2 active text elements appear on screen per beat. Strip excess text and enlarge the hero visual if any card reads like a slide or dashboard.
+  - **Automated stage lint & text-budget check:** for DOM/SVG stages, run `python .agents/skills/shortform-production/scripts/dom_lint.py --html <peek.html>` and resolve any `FAIL` hits (corner chrome, tracked caps, `01 / 02` counters, micro-chrome tells like `A · B · C` / `WORD — fragment` / trailing `→`, uniform SaaS-card kits, `ILLUSTRATIVE`/`SRC:` stamps inside stages, or overloaded stage text). Review any `WARN` archetype/headline-accent tells against the brief.
+  - **Subtractive pass (Chanel rule):** remove at least one non-essential decorative element or extra label per card that does not earn its space.
   - Confirm the HTML is complete, syntactically valid, under 512 KB, and follows the CDN, media, and CSS fallback rules.
   - Check that timelines loop cleanly and that Play/Pause, Replay from 0s, and click-to-focus work without JS errors.
   - Run a quick headless Chrome console/render check **only when** the peek uses complex Canvas 2D or Three.js scenes where runtime errors or blank canvases are likely; skip heavy screenshot loops for straightforward SVG/CSS peeks to keep exploration fast.

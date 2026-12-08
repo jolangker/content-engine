@@ -1,4 +1,4 @@
-"""Headless Playwright DOM anti-slop linter (motionmaxxing G5 + pinned chrome) and on-screen text read-time verifier (readcheck) for HyperFrames projects."""
+"""Headless Playwright DOM anti-slop linter (motionmaxxing G5 + pinned chrome + AI-slop tells) and on-screen text read-time verifier (readcheck) for HyperFrames projects and static/animated board HTML."""
 from __future__ import annotations
 
 import argparse
@@ -14,6 +14,10 @@ from episode_qa import composition_digest, is_captions, load_contract, load_root
 
 CJK_RE = re.compile(r'[\u3400-\u9fff\u3040-\u30ff\uac00-\ud7af]')
 ZINC_PALETTE = ((0xD4, 0xD4, 0xD8), (0xA1, 0xA1, 0xAA), (0x71, 0x71, 0x7A), (0x52, 0x52, 0x5B))
+CREAM_GROUND = (0xF4, 0xF1, 0xEA)
+TERRACOTTA_ACCENTS = ((0xD9, 0x77, 0x57), (0xC8, 0x64, 0x42), (0xCC, 0x78, 0x5C))
+ACID_GREEN_ACCENTS = ((0xA3, 0xE6, 0x35), (0x84, 0xCC, 0x16), (0x39, 0xFF, 0x14), (0xBE, 0xF2, 0x64))
+VERMILION_ACCENTS = ((0xFF, 0x45, 0x00), (0xEF, 0x44, 0x44), (0xE3, 0x42, 0x34))
 
 COUNTER_NUM_RE = re.compile(r'^\s*0?\d{1,2}\s*(?:[/—–·]|-(?=\s*[A-Za-z]{3,}))\s*(?:0?\d{1,2}\b|[A-Za-z]{3,})')
 COUNTER_WORD_RE = re.compile(r'^\s*(?:chapter|scene|act|step|part|film|episode|shot|take|bar|beat|bagian|bab|tahap)\s*#?0?\d+\b', re.I)
@@ -25,6 +29,21 @@ META_RE = re.compile(
 )
 GREETING_RE = re.compile(r'\bgood\s+(?:morning|afternoon|evening)\b|\bwelcome\s+back\b', re.I)
 LABEL_VALUE_RE = re.compile(r'^[A-Za-z][A-Za-z ]{2,24}\s*[·•]\s*[$€£Rp]*\s?\d[\d,.]*\s?[kKmMbB%]?$')
+MIDDLE_DOT_CHAIN_RE = re.compile(r'^[^·•]{1,28}\s*[·•]\s*[^·•]{1,28}\s*[·•]\s*[^·•]{1,28}$')
+EMDASH_TAG_RE = re.compile(r'^[A-Z0-9][A-Z0-9 /&-]{1,18}\s+[—–]\s+\S.{1,48}$')
+TRAILING_ARROW_RE = re.compile(r'\S\s*[→↗]\s*$')
+META_STAMP_RE = re.compile(
+    r'^\s*(?:ILLUSTRATIVE(?:\s+(?:SAMPLE|COPY))?|PROXY(?:\s+MEDIUM)?|SRC\s*:|SOURCE\s*:|CASE\s*:|PLACEHOLDER|DRAFT\s+ONLY)\b',
+    re.I,
+)
+DEFAULT_STAGE_SELECTORS = (
+    '[data-stage]',
+    '.stage',
+    '.study-frame',
+    '.frame-wrap',
+    '.phone-stage',
+    '.sample-frame',
+)
 
 
 class _QuietHandler(SimpleHTTPRequestHandler):
@@ -87,9 +106,18 @@ html, body {{ margin: 0; padding: 0; width: {width}px; height: {height}px; overf
 
 
 PAGE_SCAN_JS = r"""
-() => {
-  const W = window.innerWidth || 1080;
-  const H = window.innerHeight || 1920;
+(opts) => {
+  const selector = opts && opts.selector ? opts.selector : null;
+  const index = opts && typeof opts.index === 'number' ? opts.index : 0;
+  const rootEl = selector ? (document.querySelectorAll(selector)[index] || document.body) : document.body;
+  const isDocBody = rootEl === document.body;
+  const rootRect = isDocBody
+    ? { left: 0, top: 0, width: window.innerWidth || 1080, height: window.innerHeight || 1920 }
+    : rootEl.getBoundingClientRect();
+  const ox = rootRect.left;
+  const oy = rootRect.top;
+  const W = Math.max(1, rootRect.width);
+  const H = Math.max(1, rootRect.height);
   const cs = (e) => window.getComputedStyle(e);
   const rgba = (c) => {
     let m = /^rgba?\(([^)]+)\)/.exec(c || '');
@@ -100,7 +128,7 @@ PAGE_SCAN_JS = r"""
     return [0, 0, 0, 0];
   };
   const hidden = (e) => {
-    for (let n = e; n && n !== document.body; n = n.parentElement) {
+    for (let n = e; n && n !== document.documentElement; n = n.parentElement) {
       if (cs(n).display === 'none' || cs(n).visibility === 'hidden') return true;
     }
     return false;
@@ -114,23 +142,26 @@ PAGE_SCAN_JS = r"""
     return o;
   };
   const hasAttrUp = (e, attr, val = null) => {
-    for (let n = e; n && n !== document.body; n = n.parentElement) {
+    for (let n = e; n && n !== document.documentElement; n = n.parentElement) {
       if (n.hasAttribute && n.hasAttribute(attr)) {
         if (val === null || n.getAttribute(attr) === val) return true;
       }
+      if (n === rootEl) break;
     }
     return false;
   };
   const isCaptionClass = (e) => {
-    for (let n = e; n && n !== document.body; n = n.parentElement) {
+    for (let n = e; n && n !== document.documentElement; n = n.parentElement) {
       const cls = typeof n.className === 'string' ? n.className : (n.getAttribute && n.getAttribute('class')) || '';
       const id = n.id || '';
       if (/\bcaption\b|\bsubtitle\b/i.test(cls) || /\bcaption\b|\bsubtitle\b/i.test(id)) return true;
+      if (n === rootEl) break;
     }
     return false;
   };
   const isSurface = (a) => {
-    if (!a || a === document.body || a === document.documentElement) return false;
+    if (!a || a === rootEl || a === document.body || a === document.documentElement) return false;
+    if (a.id === '__hf_host' || a.id === 'root') return false;
     if (a.hasAttribute && a.hasAttribute('data-ui')) return true;
     if (a.closest && a.closest('svg')) return false;
     const s = cs(a), c = rgba(s.backgroundColor);
@@ -140,16 +171,45 @@ PAGE_SCAN_JS = r"""
     const r = a.getBoundingClientRect();
     const area = (r.width * r.height) / (W * H);
     const full = r.width >= 0.9 * W && r.height >= 0.9 * H;
-    const cy = (r.top + r.bottom) / 2 / H;
+    const cy = ((r.top - oy) + (r.bottom - oy)) / 2 / H;
     const bar = r.width >= 0.6 * W && r.height <= 0.14 * H && (cy < 0.12 || cy > 0.88);
     return area >= 0.025 && !full && !bar;
   };
   const surfaceOf = (e) => {
-    for (let n = e; n && n !== document.body; n = n.parentElement) {
+    for (let n = e; n && n !== rootEl && n !== document.body; n = n.parentElement) {
       if (isSurface(n)) return n;
     }
     return null;
   };
+
+  const accentSet = new Map();
+  const trackAccent = (rgb, alpha = 1) => {
+    if (alpha < 0.35) return;
+    const r = Math.round(rgb[0]), g = Math.round(rgb[1]), b = Math.round(rgb[2]);
+    if (Math.max(r, g, b) - Math.min(r, g, b) < 40) return;
+    const key = `${Math.round(r / 12)},${Math.round(g / 12)},${Math.round(b / 12)}`;
+    if (!accentSet.has(key) && accentSet.size < 24) accentSet.set(key, [r, g, b]);
+  };
+
+  let rootBg = rgba(cs(document.documentElement).backgroundColor);
+  const bodyBg = rgba(cs(document.body).backgroundColor);
+  if (bodyBg[3] >= 0.5) rootBg = bodyBg;
+  const selfBg = rgba(cs(rootEl).backgroundColor);
+  if (selfBg[3] >= 0.5) rootBg = selfBg;
+  const innerRoot = rootEl.querySelector('#root') || (isDocBody ? document.querySelector('#__hf_host > *') : null);
+  if (innerRoot) {
+    const ibg = rgba(cs(innerRoot).backgroundColor);
+    if (ibg[3] >= 0.5) rootBg = ibg;
+  }
+  const bgHost = innerRoot || rootEl;
+  for (const cand of bgHost.children) {
+    if (hidden(cand) || opacity(cand) < 0.85) continue;
+    const r = cand.getBoundingClientRect();
+    if (r.width >= 0.85 * W && r.height >= 0.85 * H) {
+      const cbg = rgba(cs(cand).backgroundColor);
+      if (cbg[3] >= 0.85) { rootBg = cbg; break; }
+    }
+  }
 
   window.__nodeIds = window.__nodeIds || new WeakMap();
   window.__nextNodeId = window.__nextNodeId || 1;
@@ -159,7 +219,7 @@ PAGE_SCAN_JS = r"""
   };
 
   const groups = new Map();
-  const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const tw = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
   for (let n = tw.nextNode(); n; n = tw.nextNode()) {
     const p = n.parentElement;
     if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|DEFS|DESC)$/.test(p.tagName.toUpperCase())) continue;
@@ -172,19 +232,19 @@ PAGE_SCAN_JS = r"""
     if (!rs.length) continue;
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     for (const q of rs) {
-      x0 = Math.min(x0, q.left); y0 = Math.min(y0, q.top);
-      x1 = Math.max(x1, q.right); y1 = Math.max(y1, q.bottom);
+      x0 = Math.min(x0, q.left - ox); y0 = Math.min(y0, q.top - oy);
+      x1 = Math.max(x1, q.right - ox); y1 = Math.max(y1, q.bottom - oy);
     }
     if (x1 <= 0 || x0 >= W || y1 <= 0 || y0 >= H) continue;
     let c = p;
-    while (c.parentElement && c !== document.body && /^(inline|contents|tspan)$/i.test(c.tagName === 'tspan' ? 'tspan' : cs(c).display)) {
+    while (c.parentElement && c !== rootEl && c !== document.body && /^(inline|contents|tspan)$/i.test(c.tagName === 'tspan' ? 'tspan' : cs(c).display)) {
       c = c.parentElement;
     }
     const g = groups.get(c) || { c, parts: [], x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9, tops: new Set(), p };
     g.parts.push(txt);
     g.x0 = Math.min(g.x0, x0); g.y0 = Math.min(g.y0, y0);
     g.x1 = Math.max(g.x1, x1); g.y1 = Math.max(g.y1, y1);
-    for (const q of rs) g.tops.add(Math.round(q.top / 4));
+    for (const q of rs) g.tops.add(Math.round((q.top - oy) / 4));
     groups.set(c, g);
   }
 
@@ -193,11 +253,40 @@ PAGE_SCAN_JS = r"""
     const text = g.parts.join(' ').replace(/\s+([.,;:!?])/g, '$1').trim();
     if (!text) continue;
     const s = cs(g.p);
+    const baseStyle = cs(g.c);
     const fs = parseFloat(s.fontSize) || (g.y1 - g.y0) || 16;
     const lsRaw = s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing) || 0;
     const letters = text.replace(/[^A-Za-z]/g, '');
     const sf = surfaceOf(g.c);
     const fullyInside = g.x0 >= -2 && g.y0 >= -2 && g.x1 <= W + 2 && g.y1 <= H + 2;
+    const col = rgba(s.color);
+    trackAccent(col, col[3] * opacity(g.p));
+
+    const familyFirst = (s.fontFamily || '').split(',')[0] || '';
+    const serif = /serif|garamond|playfair|bodoni|newsreader|georgia|baskerville|instrument serif|source serif|times/i.test(s.fontFamily || '')
+      && !/sans-serif/i.test(familyFirst);
+
+    let singleWordAccent = false;
+    const words = text.split(/\s+/).filter(Boolean);
+    if (words.length >= 3) {
+      const baseColor = rgba(baseStyle.color).slice(0, 3);
+      const baseItalic = baseStyle.fontStyle === 'italic';
+      let accentCount = 0;
+      const inlines = g.c.querySelectorAll('span, em, i, b, strong, mark, tspan');
+      for (const el of inlines) {
+        if (hidden(el) || opacity(el) < 0.08) continue;
+        const wCount = (el.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+        if (wCount < 1 || wCount > 2 || wCount > words.length * 0.45) continue;
+        const es = cs(el);
+        const ec = rgba(es.color);
+        trackAccent(ec, ec[3] * opacity(el));
+        const diffItalic = !baseItalic && es.fontStyle === 'italic';
+        const dist = Math.hypot(ec[0] - baseColor[0], ec[1] - baseColor[1], ec[2] - baseColor[2]);
+        if (diffItalic || dist >= 45) accentCount += 1;
+      }
+      if (accentCount === 1) singleWordAccent = true;
+    }
+
     blocks.push({
       id: String(nodeId(g.c)),
       tag: g.c.tagName.toLowerCase(),
@@ -207,9 +296,11 @@ PAGE_SCAN_JS = r"""
       ls: +(lsRaw / Math.max(1, fs)).toFixed(4),
       up: s.textTransform === 'uppercase' || (letters.length >= 3 && letters === letters.toUpperCase()),
       mono: /mono|menlo|courier|consolas/i.test(s.fontFamily || ''),
-      color: rgba(s.color).slice(0, 3).map((v) => Math.round(v)),
+      serif,
+      singleWordAccent,
+      color: col.slice(0, 3).map((v) => Math.round(v)),
       alpha: +(opacity(g.p)).toFixed(2),
-      ta: cs(g.c).textAlign || 'start',
+      ta: baseStyle.textAlign || 'start',
       lines: Math.max(1, g.tops.size),
       inUi: !!sf,
       uiId: sf ? String(nodeId(sf)) : '',
@@ -222,40 +313,70 @@ PAGE_SCAN_JS = r"""
   }
 
   const shapes = [];
-  for (const e of document.body.querySelectorAll('*')) {
+  let svgSampled = 0;
+  for (const e of rootEl.querySelectorAll('*')) {
     const tag = e.tagName.toLowerCase();
-    if (e.closest('svg') && tag !== 'svg') continue;
+    if (e.closest('svg') && tag !== 'svg') {
+      if (svgSampled < 160 && !hidden(e)) {
+        const es = cs(e);
+        const f = rgba(es.fill);
+        const st = rgba(es.stroke);
+        if (f[3] > 0.35) trackAccent(f, f[3]);
+        if (st[3] > 0.35) trackAccent(st, st[3]);
+        svgSampled += 1;
+      }
+      continue;
+    }
     if (/^(script|style|noscript|template|br|source|track|link|meta|html|body)$/.test(tag)) continue;
     if (e.id === '__hf_host' || e.id === 'root') continue;
     if (hidden(e)) continue;
     const op = opacity(e);
     if (op < 0.08) continue;
     const r = e.getBoundingClientRect();
-    if (r.width < 1 || r.height < 1 || r.right <= 0 || r.left >= W || r.bottom <= 0 || r.top >= H) continue;
+    const rx0 = r.left - ox, ry0 = r.top - oy, rx1 = r.right - ox, ry1 = r.bottom - oy;
+    if (r.width < 1 || r.height < 1 || rx1 <= 0 || rx0 >= W || ry1 <= 0 || ry0 >= H) continue;
     const s = cs(e);
     const bg = rgba(s.backgroundColor);
+    const bc = rgba(s.borderTopColor);
+    if (bg[3] * op >= 0.35) trackAccent(bg, bg[3] * op);
+    if (bc[3] * op >= 0.35) trackAccent(bc, bc[3] * op);
     const media = /^(img|video|canvas|svg)$/.test(tag) || (s.backgroundImage && /url\(/.test(s.backgroundImage));
     const fill = bg[3] * op >= 0.08 || (s.backgroundImage && s.backgroundImage !== 'none');
-    const border = ((parseFloat(s.borderTopWidth) || 0) >= 1 || (parseFloat(s.borderBottomWidth) || 0) >= 1) && rgba(s.borderTopColor)[3] > 0.08;
+    const border = ((parseFloat(s.borderTopWidth) || 0) >= 1 || (parseFloat(s.borderBottomWidth) || 0) >= 1) && bc[3] > 0.08;
     if (!fill && !media && !border) continue;
+    const radius = +(parseFloat(s.borderTopLeftRadius || '0') || 0).toFixed(1);
+    const hasShadow = !!(s.boxShadow && s.boxShadow !== 'none');
     shapes.push({
       id: String(nodeId(e)),
       tag,
-      bbox: [+(r.left / W).toFixed(4), +(r.top / H).toFixed(4), +(r.right / W).toFixed(4), +(r.bottom / H).toFixed(4)],
+      bbox: [+(rx0 / W).toFixed(4), +(ry0 / H).toFixed(4), +(rx1 / W).toFixed(4), +(ry1 / H).toFixed(4)],
       w: +r.width.toFixed(1),
       h: +r.height.toFixed(1),
       media: !!media,
       fill: !!fill,
       border: !!border,
+      radius,
+      hasShadow,
       inUi: !!surfaceOf(e.parentElement || e),
       selfSurface: isSurface(e),
+      uiCaptured: hasAttrUp(e, 'data-ui', 'captured'),
       allowChrome: hasAttrUp(e, 'data-allow-chrome') || hasAttrUp(e, 'data-board-chrome'),
     });
     if (shapes.length >= 1200) break;
   }
 
-  const explicitTexts = typeof window.TEXTS === 'function' ? (window.TEXTS(window.__currentSeekT || 0) || []) : null;
-  return { blocks, shapes, explicitTexts };
+  const canvasCount = rootEl.querySelectorAll('canvas').length;
+  const svgCount = rootEl.querySelectorAll('svg').length;
+  const explicitTexts = isDocBody && typeof window.TEXTS === 'function' ? (window.TEXTS(window.__currentSeekT || 0) || []) : null;
+  return {
+    blocks,
+    shapes,
+    explicitTexts,
+    rootBg: rootBg.slice(0, 3).map((v) => Math.round(v)).concat([+rootBg[3].toFixed(2)]),
+    accentColors: [...accentSet.values()],
+    canvasCount,
+    svgCount,
+  };
 }
 """
 
@@ -266,8 +387,13 @@ def _evaluate_scene_samples(
     scene_duration: float,
     step: float,
     region_norm: list[float] | None,
+    *,
+    enforce_stage_budget: bool = False,
+    max_stage_text: int = 4,
+    warn_stage_text: int = 2,
+    run_readcheck: bool = True,
 ) -> tuple[list[dict], list[dict], set[tuple[str, tuple[float, ...]]]]:
-    """Evaluate motionmaxxing G5 slop rules and on-screen text read-time holds for one scene."""
+    """Evaluate motionmaxxing G5 slop rules, AI-default tells, and on-screen text read-time holds for one scene/stage."""
     slop_hits: list[dict] = []
     seen_rules: set[tuple[str, str]] = set()
     pinned_candidates: set[tuple[str, tuple[float, ...]]] = set()
@@ -313,12 +439,57 @@ def _evaluate_scene_samples(
         max_fs = max((b['fs'] for b in free), default=0.0)
         ui_clusters: dict[str, set[str]] = {}
 
+        if enforce_stage_budget:
+            active_non_chrome = [b for b in blocks if not b['allowChrome']]
+            count = len(active_non_chrome)
+            if count > max_stage_text:
+                record(
+                    'B1', 'FAIL', t, f'{count} text blocks on stage',
+                    f'stage overloaded with {count} active non-caption text blocks (max {max_stage_text})',
+                    [0, 0, 1, 1],
+                )
+            elif count > warn_stage_text:
+                record(
+                    'B1', 'WARN', t, f'{count} text blocks on stage',
+                    f'stage has {count} active non-caption text blocks (clean-frame default recommends <= {warn_stage_text})',
+                    [0, 0, 1, 1],
+                )
+
+        # A1: AI-default palette/type archetype calibration (advisory WARN; brief always wins).
+        root_bg = snap.get('rootBg') or [0, 0, 0, 0]
+        accents = snap.get('accentColors') or []
+        if len(root_bg) >= 4 and root_bg[3] >= 0.8:
+            bg_rgb = root_bg[:3]
+            if (
+                math.dist(bg_rgb, CREAM_GROUND) <= 22
+                and any(b.get('serif') and b['fs'] >= 0.04 for b in blocks)
+                and any(math.dist(c, ref) <= 40 for c in accents for ref in TERRACOTTA_ACCENTS)
+            ):
+                record(
+                    'A1', 'WARN', t, 'warm-cream + serif + terracotta',
+                    'matches AI-default archetype (warm cream + serif + terracotta) — confirm explicit in brief/frame.md',
+                    [0, 0, 1, 1],
+                )
+            if max(bg_rgb) <= 28 and (
+                any(math.dist(c, ref) <= 55 for c in accents for ref in ACID_GREEN_ACCENTS)
+                or any(math.dist(c, ref) <= 45 for c in accents for ref in VERMILION_ACCENTS)
+            ):
+                record(
+                    'A1', 'WARN', t, 'near-black + acid/vermilion',
+                    'matches AI-default archetype (near-black + acid-green/vermilion) — confirm explicit in brief/frame.md',
+                    [0, 0, 1, 1],
+                )
+
         for b in blocks:
             txt = b['text']
             x0, y0, x1, y1 = b['bbox']
             cx, cy = (x0 + x1) / 2.0, (y0 + y1) / 2.0
             if not b['allowChrome'] and is_stable(b):
                 pinned_candidates.add((txt, tuple(round(v, 2) for v in b['bbox'])))
+
+            # C8: off-canvas meta/illustrative/source stamps inside frame/stage (including pills)
+            if not b['allowChrome'] and b['fs'] <= 0.045 and META_STAMP_RE.search(txt):
+                record('C8', 'FAIL', t, txt, 'off-canvas meta/illustrative/source stamp inside stage', b['bbox'])
 
             # Vibe-coded UI tells (V1, V2, V4, V5)
             if not b['uiCaptured']:
@@ -348,6 +519,22 @@ def _evaluate_scene_samples(
             if b['fs'] <= 0.06 and META_RE.search(txt):
                 record('C4', 'FAIL', t, txt, 'production metadata text on screen', b['bbox'])
 
+            # C5: template micro-chrome strings (middle-dot chain, WORD — fragment, trailing →)
+            if b['fs'] <= 0.05 and MIDDLE_DOT_CHAIN_RE.match(txt):
+                record('C5', 'FAIL', t, txt, 'middle-dot template meta chain (A · B · C)', b['bbox'])
+            elif b['fs'] <= 0.045 and EMDASH_TAG_RE.match(txt):
+                record('C5', 'FAIL', t, txt, 'spaced em-dash template tag (WORD — fragment)', b['bbox'])
+            elif b['fs'] <= 0.045 and TRAILING_ARROW_RE.search(txt):
+                record('C5', 'FAIL', t, txt, 'trailing arrow micro-chrome label (→)', b['bbox'])
+
+            # T2: single-word italic/accented headline tell (advisory WARN)
+            if b['fs'] >= 0.045 and b.get('singleWordAccent'):
+                record(
+                    'T2', 'WARN', t, txt,
+                    'single-word italic/color accent inside headline — confirm intentional per board spec, not AI default',
+                    b['bbox'],
+                )
+
             # T1: letter-by-letter typed headline (>= 5% H growing mid-word)
             if b['fs'] >= 0.05 and idx + 1 < len(samples):
                 grew = next(
@@ -372,6 +559,37 @@ def _evaluate_scene_samples(
         for uid, kinds in ui_clusters.items():
             if len(kinds) >= 2:
                 record('V5', 'FAIL', t, uid, f'vibe-coded UI cluster ({", ".join(sorted(kinds))})', [0, 0, 1, 1])
+
+        # S1: SaaS-card kit (3+ identical rounded top-level cards on stage)
+        top_cards = [
+            s for s in snap['shapes']
+            if s['selfSurface'] and not s['inUi'] and not s['media']
+            and not s['allowChrome'] and not s.get('uiCaptured')
+            and s.get('radius', 0) >= 6
+            and 0.025 <= (s['bbox'][2] - s['bbox'][0]) * (s['bbox'][3] - s['bbox'][1]) <= 0.34
+        ]
+        if len(top_cards) >= 3:
+            for anchor in top_cards:
+                cluster = [c for c in top_cards if abs(c.get('radius', 0) - anchor.get('radius', 0)) <= 2.5]
+                if len(cluster) < 3:
+                    continue
+                ws = [max(1.0, c['w']) for c in cluster]
+                hs = [max(1.0, c['h']) for c in cluster]
+                uniform_size = (max(ws) / min(ws) <= 1.25) and (max(hs) / min(hs) <= 1.35)
+                shadow_count = sum(1 for c in cluster if c.get('hasShadow'))
+                if uniform_size or shadow_count >= 3:
+                    ubox = [
+                        min(c['bbox'][0] for c in cluster),
+                        min(c['bbox'][1] for c in cluster),
+                        max(c['bbox'][2] for c in cluster),
+                        max(c['bbox'][3] for c in cluster),
+                    ]
+                    record(
+                        'S1', 'FAIL', t, f'{len(cluster)} uniform rounded cards',
+                        f'SaaS-card kit ({len(cluster)} uniform rounded cards on stage)',
+                        ubox,
+                    )
+                    break
 
         # C7 kicker over headline & D1 slide-deck layout (left-anchored headline + right media + subline/kicker)
         kickers: dict[str, dict] = {}
@@ -428,6 +646,11 @@ def _evaluate_scene_samples(
         if grow >= 0.12 and ups >= 3 and downs == 0:
             record('P1', 'FAIL', series[0][0], f'bar#{sid}', f'progress-bar chrome growing {min(widths):.2f}->{max(widths):.2f}W', series[0][2])
 
+    read_issues: list[dict] = []
+    if not run_readcheck:
+        slop_hits.sort(key=lambda h: (0 if h['severity'] == 'FAIL' else 1, h['time_s'], h['rule']))
+        return slop_hits, read_issues, pinned_candidates
+
     # Evaluate on-screen text read-time (readcheck) across samples.
     seen_texts: dict[str, dict] = {}
     partial_texts: dict[str, dict] = {}
@@ -472,7 +695,6 @@ def _evaluate_scene_samples(
             if key not in present_keys:
                 entry['ended'] = True
 
-    read_issues: list[dict] = []
     for key, p in partial_texts.items():
         if key not in seen_texts:
             read_issues.append({
@@ -510,6 +732,7 @@ def _evaluate_scene_samples(
                 'reason': f'tight hold {hold:.2f}s vs recommended {need:.2f}s',
             })
 
+    slop_hits.sort(key=lambda h: (0 if h['severity'] == 'FAIL' else 1, h['time_s'], h['rule']))
     return slop_hits, read_issues, pinned_candidates
 
 
@@ -638,7 +861,9 @@ def lint_production_dom(production: Path, *, step: float = 0.15) -> dict:
                     'note': 'identical non-caption label/pill pinned at the same coordinates across 3+ consecutive scenes (mark intentional board chrome with data-board-chrome)',
                 })
 
+    all_slop.sort(key=lambda h: (0 if h['severity'] == 'FAIL' else 1, h['scene'], h['time_s'], h['rule']))
     slop_fails = [h for h in all_slop if h['severity'] == 'FAIL']
+    slop_warns = [h for h in all_slop if h['severity'] == 'WARN']
     read_fails = [r for r in all_read if r['severity'] == 'FAIL']
     comp_sha = composition_digest(video)
     report = {
@@ -649,6 +874,7 @@ def lint_production_dom(production: Path, *, step: float = 0.15) -> dict:
         'g5_anti_slop': {
             'status': 'passed' if not slop_fails else 'failed',
             'fail_count': len(slop_fails),
+            'warning_count': len(slop_warns),
             'hits': all_slop,
         },
         'readcheck': {
@@ -664,19 +890,196 @@ def lint_production_dom(production: Path, *, step: float = 0.15) -> dict:
     return report
 
 
+def _parse_viewport(raw: str | None, html_text: str) -> tuple[int, int]:
+    if raw:
+        m = re.match(r'^\s*(\d+)\s*[xX×]\s*(\d+)\s*$', raw)
+        if not m:
+            raise ValueError(f'Invalid --viewport "{raw}" (expected WxH, e.g. 1440x1080)')
+        return int(m.group(1)), int(m.group(2))
+    vm = re.search(r'<meta[^>]+name=["\']viewport["\'][^>]+content=["\'][^"\']*width\s*=\s*(\d{3,4})', html_text, flags=re.I)
+    if vm:
+        return int(vm.group(1)), 1200
+    return 1440, 1080
+
+
+def lint_html_dom(
+    html_path: Path,
+    *,
+    stage_selector: str | None = None,
+    viewport: str | None = None,
+    samples: int = 2,
+    sample_interval: float = 0.35,
+    max_stage_text: int = 4,
+    out: Path | None = None,
+) -> dict:
+    """Run headless Chromium Gate G5 anti-slop checks on a style-board, direction-peek, or standalone visual HTML."""
+    from playwright.sync_api import sync_playwright
+
+    html_path = Path(html_path).resolve()
+    if not html_path.is_file():
+        raise FileNotFoundError(f'HTML file not found: {html_path}')
+    html_text = html_path.read_text(encoding='utf-8')
+    width, height = _parse_viewport(viewport, html_text)
+
+    # If the HTML lives in a subfolder (e.g. boards/<slug>/social/branding.html) and references ../assets, serve its parent.
+    serve_dir = html_path.parent
+    rel_url = html_path.name
+    if '../' in html_text and (html_path.parent.parent / 'assets').is_dir():
+        serve_dir = html_path.parent.parent
+        rel_url = f'{html_path.parent.name}/{html_path.name}'
+
+    server = _serve_directory(serve_dir)
+    port = server.server_address[1]
+    target_url = f'http://127.0.0.1:{port}/{rel_url}'
+
+    all_slop: list[dict] = []
+    canvas_only_stages: list[str] = []
+    resolved_selector: str | None = None
+    mode = 'html_full_page'
+    stages_checked = 0
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(viewport={'width': width, 'height': height}, device_scale_factor=1)
+            page = context.new_page()
+            page.goto(target_url, wait_until='load', timeout=30000)
+            page.evaluate('() => document.fonts ? document.fonts.ready : Promise.resolve()')
+
+            candidates = [stage_selector] if stage_selector else list(DEFAULT_STAGE_SELECTORS)
+            stage_infos: list[dict] = []
+            for sel in candidates:
+                found = page.evaluate(
+                    """(s) => [...document.querySelectorAll(s)].map((el, i) => {
+                        const r = el.getBoundingClientRect();
+                        const st = window.getComputedStyle(el);
+                        const vis = st.display !== 'none' && st.visibility !== 'hidden' && r.width >= 80 && r.height >= 80;
+                        const label = el.getAttribute('data-stage') || el.id || `stage-${i + 1}`;
+                        return { index: i, label, visible: vis };
+                    }).filter((x) => x.visible)""",
+                    sel,
+                )
+                if found:
+                    resolved_selector = sel
+                    stage_infos = found
+                    mode = 'html_stages'
+                    break
+
+            if not stage_infos:
+                stage_infos = [{'index': 0, 'label': html_path.stem, 'visible': True}]
+            seen_labels: dict[str, int] = {}
+            for st in stage_infos:
+                base = st['label']
+                seen_labels[base] = seen_labels.get(base, 0) + 1
+                if seen_labels[base] > 1:
+                    st['label'] = f'{base}-{seen_labels[base]}'
+
+            n_samples = max(1, int(samples))
+            per_stage_samples: dict[str, list[tuple[float, dict]]] = {st['label']: [] for st in stage_infos}
+            for s_idx in range(n_samples):
+                t = round(s_idx * sample_interval, 3)
+                if s_idx > 0 and sample_interval > 0:
+                    page.wait_for_timeout(int(sample_interval * 1000))
+                for st in stage_infos:
+                    opts = {'selector': resolved_selector, 'index': st['index']} if resolved_selector else None
+                    snap = page.evaluate(PAGE_SCAN_JS, opts)
+                    per_stage_samples[st['label']].append((t, snap))
+
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    stages_checked = len(stage_infos)
+    dur = max(sample_interval, (max(1, int(samples)) - 1) * sample_interval)
+    for st in stage_infos:
+        label = st['label']
+        st_samples = per_stage_samples[label]
+        total_blocks = sum(len(snap['blocks']) for _, snap in st_samples)
+        max_canvas = max((snap.get('canvasCount', 0) for _, snap in st_samples), default=0)
+        max_svg = max((snap.get('svgCount', 0) for _, snap in st_samples), default=0)
+        if total_blocks == 0 and max_canvas > 0 and max_svg == 0:
+            canvas_only_stages.append(label)
+        slop_hits, _, _ = _evaluate_scene_samples(
+            label,
+            st_samples,
+            dur,
+            sample_interval,
+            None,
+            enforce_stage_budget=(mode == 'html_stages'),
+            max_stage_text=max_stage_text,
+            run_readcheck=False,
+        )
+        all_slop.extend(slop_hits)
+
+    all_slop.sort(key=lambda h: (0 if h['severity'] == 'FAIL' else 1, h['scene'], h['time_s'], h['rule']))
+    slop_fails = [h for h in all_slop if h['severity'] == 'FAIL']
+    slop_warns = [h for h in all_slop if h['severity'] == 'WARN']
+    report = {
+        'status': 'passed' if not slop_fails else 'failed',
+        'mode': mode,
+        'html_path': str(html_path),
+        'stage_selector': resolved_selector,
+        'stages_checked': stages_checked,
+        'canvas_only_stages': canvas_only_stages,
+        'g5_anti_slop': {
+            'status': 'passed' if not slop_fails else 'failed',
+            'fail_count': len(slop_fails),
+            'warning_count': len(slop_warns),
+            'hits': all_slop,
+        },
+    }
+    if out is not None:
+        out_path = Path(out).resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    return report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--production', type=Path, required=True, help='Path to productions/<slug>')
-    parser.add_argument('--step', type=float, default=0.15, help='Timeline sample step in seconds (default: 0.15)')
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument('--production', type=Path, help='Path to productions/<slug>')
+    target.add_argument('--html', type=Path, help='Path to a style-board, direction-peek, or standalone visual HTML file')
+    parser.add_argument('--step', type=float, default=0.15, help='Timeline sample step in seconds for --production (default: 0.15)')
+    parser.add_argument('--stage-selector', type=str, default=None, help='CSS selector for sample stages in --html mode (default: auto-detect data-stage/.stage/.study-frame/.frame-wrap)')
+    parser.add_argument('--viewport', type=str, default=None, help='Viewport WxH for --html mode (e.g. 1440x1080)')
+    parser.add_argument('--samples', type=int, default=2, help='Number of snapshots per stage in --html mode (default: 2)')
+    parser.add_argument('--sample-interval', type=float, default=0.35, help='Seconds between snapshots in --html mode (default: 0.35)')
+    parser.add_argument('--max-stage-text', type=int, default=4, help='Max active non-caption text blocks per stage before B1 FAIL in --html stage mode (default: 4)')
+    parser.add_argument('--out', type=Path, default=None, help='Optional JSON output path in --html mode')
     args = parser.parse_args()
-    report = lint_production_dom(args.production, step=args.step)
-    print(json.dumps({
-        'status': report['status'],
-        'scenes_checked': report['scenes_checked'],
-        'g5_fails': report['g5_anti_slop']['fail_count'],
-        'readcheck_fails': report['readcheck']['fail_count'],
-        'composition_sha256': report['composition_sha256'],
-    }, ensure_ascii=False, indent=2))
+
+    if args.production is not None:
+        report = lint_production_dom(args.production, step=args.step)
+        print(json.dumps({
+            'status': report['status'],
+            'scenes_checked': report['scenes_checked'],
+            'g5_fails': report['g5_anti_slop']['fail_count'],
+            'g5_warnings': report['g5_anti_slop']['warning_count'],
+            'readcheck_fails': report['readcheck']['fail_count'],
+            'composition_sha256': report['composition_sha256'],
+        }, ensure_ascii=False, indent=2))
+    else:
+        report = lint_html_dom(
+            args.html,
+            stage_selector=args.stage_selector,
+            viewport=args.viewport,
+            samples=args.samples,
+            sample_interval=args.sample_interval,
+            max_stage_text=args.max_stage_text,
+            out=args.out,
+        )
+        print(json.dumps({
+            'status': report['status'],
+            'mode': report['mode'],
+            'stage_selector': report['stage_selector'],
+            'stages_checked': report['stages_checked'],
+            'canvas_only_stages': report['canvas_only_stages'],
+            'g5_fails': report['g5_anti_slop']['fail_count'],
+            'g5_warnings': report['g5_anti_slop']['warning_count'],
+            'hits': report['g5_anti_slop']['hits'],
+        }, ensure_ascii=False, indent=2))
     raise SystemExit(0 if report['status'] == 'passed' else 1)
 
 

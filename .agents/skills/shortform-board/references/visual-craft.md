@@ -27,7 +27,32 @@ Typography, palette, illustration, and medium must serve this board's audience a
 
 Ground the treatment in supplied references, the subject's materials or visual culture, and the intended audience experience. If an open brief needs outside visual input, inspect a small relevant reference set before settling the direction. Record source links and observed features separately from proposed adaptations in `DIRECTION.md`; reference-video analysis stays with `video-to-board`.
 
-Make the visual idea testable: describe what gives this board its character and how composition, form, type, and color express it. Compare this plan with the brief before implementation. Rework choices that could be transferred unchanged to an unrelated subject without losing meaning. When alternatives are useful, vary their visual structure or storytelling as well as surface styling.
+### Calibrate against AI-default archetypes
+
+Where the brief or an analyzed reference pins down a look, follow the brief—even when it overlaps a familiar aesthetic. Where an axis is left open, spend that freedom on the subject's own material world instead of falling into one of these five generated-design defaults:
+
+1. **Warm cream + serif + terracotta:** off-white/cream ground (near `#F4F1EA`), high-contrast serif display, and terracotta/warm-clay accent (near `#D97757`).
+2. **Near-black + acid/vermilion:** tinted dark ground (`#0B0B0B` / `#111`) paired with a single bright acid-green or vermilion accent and monospace chrome.
+3. **Fake broadsheet:** hairline grid rules, zero border-radius, and dense newspaper columns applied to non-editorial subjects.
+4. **SaaS-card kit:** content chopped into 3+ identical rounded cards with one uniform border-radius, soft grey drop shadows (`rgba(0,0,0,.1)`), and decorative gradient washes.
+5. **Template micro-chrome & default type tells:** middle-dot meta strings (`A · B · C`), spaced em-dash tags (`WORD — fragment`), trailing arrows (`→`) on labels, numbered markers (`01 / 02`) on non-sequential items, and reflexively accenting a single word in italic or accent color inside every headline.
+
+Apply two positive design disciplines instead:
+
+- **Structural devices encode information:** Use borders, dividers, eyebrows, and numbering only when the content carries a real boundary, taxonomy, or sequence; otherwise omit them.
+- **Spend your boldness in one place:** Commit to one memorable focal decision (silhouette, physical mark-making medium, typographic scale, or signature motion move) and keep everything around it quiet and disciplined.
+
+### Two-pass plan and Swap-Test (gate before coding)
+
+Before writing HTML, SVG, Canvas, or 3D code for a new board, direction peek, or visual revamp, work in two explicit passes:
+
+1. **Pass 1 — Compact visual plan:** Write a brief token and structure plan in working notes or `DIRECTION.md`:
+   - **Palette:** 4–6 named hex roles grounded in the subject's materials or visual culture.
+   - **Type:** 1–2 distinct families and their explicit roles (never add an unused monospace role).
+   - **Layout concept:** one-sentence spatial idea + rough frame map or ASCII wireframe showing hero dominance (`>= 40%`) and alignment.
+   - **One bold bet:** the single visual or physical mechanic that makes this board unmistakable.
+   - **Cross-board check:** scan existing boards (`tracker_db.py boards list` and their `frame.md`) so a new board does not silently recycle an existing board's palette or visual archetype unless continuity was requested.
+2. **Pass 2 — Swap-Test critique:** Substitute an unrelated topic into this plan. If the palette, typography, or layout would transfer unchanged without losing meaning—or lands on one of the five AI-default archetypes unasked—revise the generic choice and record what changed and why before writing code.
 
 For static studies, retain the design rationale in board-local Markdown, either in `DIRECTION.md` or a linked study file. Export a reviewable PNG and a PDF when requested or useful. Integrate the selected treatment into the editable board source and canonical `frame.md`; the study does not replace the reusable package. Keep only references and assets actually useful to the direction, with their provenance and applicable licenses.
 
@@ -62,7 +87,8 @@ Inspect the actual exports at board scale and the sample compositions at phone v
 - **Specificity:** identify the visible decisions that connect the design to this subject and audience. Rework interchangeable motifs or layout habits where the brief leaves room.
 - **Communication:** the focal image, spatial relationship, or action carries the intended idea. Hide all on-screen text to verify the picture communicates the beat on its own; cut redundant titles, subtitles, or callouts rather than explaining the visual in prose.
 - **Range:** samples address distinct needs while sharing the same illustration, type, and material language. Similarity follows identity rather than duplication of one layout.
-- **Craft:** hierarchy, spacing, contrast, font rendering, safe-zone clearance, and intended overlaps remain readable at viewing size. Confirm the sample frames honor the [clean-frame default](#clean-frame-and-text-restraint-default) and HyperFrames' [banned defaults](../../hyperframes/references/spec.md#banned-by-default) (zero unrequested headers, footers, corner tags, `01/02` counters, or off-canvas metadata stamped inside the frame). Refine the existing composition before adding elements to solve a weak focal point.
+- **Craft:** hierarchy, spacing, contrast, font rendering, safe-zone clearance, and intended overlaps remain readable at viewing size. Confirm the sample frames honor the [clean-frame default](#clean-frame-and-text-restraint-default) and HyperFrames' [banned defaults](../../hyperframes/references/spec.md#banned-by-default) (zero unrequested headers, footers, corner tags, `01/02` counters, micro-chrome tells, or off-canvas metadata stamped inside the frame). For HTML/SVG style boards and direction peeks whose stages use DOM text, run `python .agents/skills/shortform-production/scripts/dom_lint.py --html <file>` (marking sample frames with `data-stage`) to catch chrome, uniform card kits, and stage text-budget leaks automatically. Refine the existing composition before adding elements to solve a weak focal point.
+- **Subtractive pass (Chanel rule):** after inspecting the first rendered draft, identify and remove at least one non-essential accessory (extra label, decorative border/pill, card wrapper, secondary accent, or redundant ornament) before presenting—or note explicitly why every remaining element carries irreplaceable meaning.
 - **Fidelity:** source, exports, and `frame.md` agree, and the result respects the accepted constraints and requested revision scope.
 
 Fix observed weaknesses and inspect the affected export again. In the existing visual review notes in `DIRECTION.md`, record the inspected revision, specific findings, corrections, and any remaining limits. Present the result at `shortform-board`'s existing visual checkpoint; this review adds no separate approval gate. Colors, font names, or a checklist score alone do not establish visual quality.
