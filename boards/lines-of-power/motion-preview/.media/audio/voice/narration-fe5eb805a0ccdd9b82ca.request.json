@@ -1,0 +1,31 @@
+{
+  "provider": "fish_audio",
+  "voice": "c3958f083c2d407982263c77cfa831e3",
+  "model": "s3-pro-free",
+  "request_sha256": "fe5eb805a0ccdd9b82cafd2fa87dd76f9c67a3a2aef26afea659566e91c162ef",
+  "path": ".media/audio/voice/narration-fe5eb805a0ccdd9b82ca.mp3",
+  "cache_hit": false,
+  "transport": "fish_audio_api",
+  "api": {
+    "endpoint": "/v1/tts",
+    "model": "s3-pro-free"
+  },
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lines-of-power",
+    "path": "boards/lines-of-power/AUDIO.json",
+    "key": "voice_id"
+  },
+  "payload": {
+    "provider": "fish_audio",
+    "voice_id": "c3958f083c2d407982263c77cfa831e3",
+    "model_id": "s3-pro-free",
+    "text": "[calm] In 218 BC, Hannibal drove his army across the Alps straight into Italy. [measured] Over the mountain passes, Carthaginian cavalry covered sixty-five kilometers a day while ox wagons crawled at eighteen. [dramatic] At Cannae, his bowing center trapped nearly eighty-six thousand Romans inside a double encirclement. [calm] Polybius recorded they were surrounded on every side, cut down where they stood. [measured] Yet because Rome commanded two hundred twenty warships offshore, victory on land never starved the capital.",
+    "language_code": "en",
+    "output_format": "mp3_44100_128",
+    "latency": "normal",
+    "normalize": true
+  },
+  "audio_sha256": "f253eb302da4785c3d6c69f64c37111781cc4815a26c598c0265857c92522c7b",
+  "alignment_sha256": "7625fe79b595c04f7ac279324605995ef571451a2f11bdbf169f08c74b4c5dad"
+}

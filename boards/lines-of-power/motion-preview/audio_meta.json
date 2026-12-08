@@ -1,532 +1,500 @@
 {
-  "provider": "fish_audio",
-  "transport": "fish_audio_api",
+  "tts_provider": "fish_audio",
+  "voice_id": "c3958f083c2d407982263c77cfa831e3",
   "tts_model": "s3-pro-free",
-  "voice": "c3958f083c2d407982263c77cfa831e3",
-  "voice_name": "Documentary (UK)",
   "voice_resolution": {
     "source": "board_config",
     "board": "lines-of-power",
     "path": "boards/lines-of-power/AUDIO.json",
     "key": "voice_id"
   },
-  "lang": "en",
-  "alignment_method": "ctc_wav2vec2_forced",
-  "align_model": "facebook/wav2vec2-base-960h",
-  "listening": "agent",
-  "asr_note": "faster-whisper VAD skipped 0-19s on deep British baritone; all 72/72 words verified cleanly by native agent listening and forced-aligned via facebook/wav2vec2-base-960h CTC.",
+  "request_sha256": "fe5eb805a0ccdd9b82cafd2fa87dd76f9c67a3a2aef26afea659566e91c162ef",
   "voices": [
     {
       "id": "narration",
-      "path": ".media/audio/voice/narration-ff16bd08208eba35aeca.mp3",
-      "audio_sha256": "4984ab8ede1002313f60ff7b1b8decb2f70f19ae70693cddac0bf4bf7f9ced3d",
-      "duration": 31.1118,
+      "path": ".media/audio/voice/narration-fe5eb805a0ccdd9b82ca.mp3",
+      "duration_s": 32.783625,
       "words": [
         {
+          "id": "w0000",
           "text": "In",
-          "start": 0.06,
-          "end": 0.6202,
-          "score": 0.5735,
-          "id": "w0000"
+          "start": 0.08,
+          "end": 0.1401
         },
         {
-          "text": "1453,",
-          "start": 0.6202,
-          "end": 0.6803,
-          "score": 0.5,
-          "id": "w0001"
+          "id": "w0001",
+          "text": "218",
+          "start": 0.1401,
+          "end": 1.2408
         },
         {
-          "text": "the",
-          "start": 0.6803,
-          "end": 1.2405,
-          "score": 0.3547,
-          "id": "w0002"
+          "id": "w0002",
+          "text": "BC,",
+          "start": 1.2408,
+          "end": 1.7011
         },
         {
-          "text": "Ottoman",
-          "start": 1.9007,
-          "end": 2.2208,
-          "score": 0.6128,
-          "id": "w0003"
+          "id": "w0003",
+          "text": "Hannibal",
+          "start": 2.2614,
+          "end": 2.6617
         },
         {
-          "text": "Empire",
-          "start": 2.3209,
-          "end": 2.741,
-          "score": 0.6456,
-          "id": "w0004"
-        },
-        {
-          "text": "surrounded",
-          "start": 2.8011,
-          "end": 3.2812,
-          "score": 0.7238,
-          "id": "w0005"
-        },
-        {
-          "text": "Constantinople",
-          "start": 3.3613,
-          "end": 4.2016,
-          "score": 0.5711,
-          "id": "w0006"
-        },
-        {
-          "text": "across",
-          "start": 4.3016,
-          "end": 4.5817,
-          "score": 0.7267,
-          "id": "w0007"
-        },
-        {
-          "text": "two",
-          "start": 4.6818,
-          "end": 4.8819,
-          "score": 0.5123,
-          "id": "w0008"
-        },
-        {
-          "text": "continents.",
-          "start": 5.0019,
-          "end": 5.4821,
-          "score": 0.5963,
-          "id": "w0009"
-        },
-        {
-          "text": "Yet",
-          "start": 6.2424,
-          "end": 6.4224,
-          "score": 0.4734,
-          "id": "w0010"
-        },
-        {
-          "text": "for",
-          "start": 6.5025,
-          "end": 6.6225,
-          "score": 0.6112,
-          "id": "w0011"
-        },
-        {
-          "text": "a",
-          "start": 6.6825,
-          "end": 6.7025,
-          "score": 0.9997,
-          "id": "w0012"
-        },
-        {
-          "text": "thousand",
-          "start": 6.7826,
-          "end": 7.2027,
-          "score": 0.6887,
-          "id": "w0013"
-        },
-        {
-          "text": "years,",
-          "start": 7.2628,
-          "end": 7.6029,
-          "score": 0.7102,
-          "id": "w0014"
-        },
-        {
-          "text": "its",
-          "start": 8.0631,
-          "end": 8.1831,
-          "score": 0.8769,
-          "id": "w0015"
-        },
-        {
-          "text": "triple",
-          "start": 8.2831,
-          "end": 8.6233,
-          "score": 0.5977,
-          "id": "w0016"
-        },
-        {
-          "text": "stone",
-          "start": 8.6833,
-          "end": 8.9834,
-          "score": 0.566,
-          "id": "w0017"
-        },
-        {
-          "text": "walls",
-          "start": 9.0634,
-          "end": 9.4236,
-          "score": 0.572,
-          "id": "w0018"
-        },
-        {
-          "text": "had",
-          "start": 9.4836,
-          "end": 9.6237,
-          "score": 0.7253,
-          "id": "w0019"
-        },
-        {
-          "text": "stopped",
-          "start": 9.6837,
-          "end": 10.0038,
-          "score": 0.6512,
-          "id": "w0020"
-        },
-        {
-          "text": "every",
-          "start": 10.2039,
-          "end": 10.464,
-          "score": 0.6324,
-          "id": "w0021"
-        },
-        {
-          "text": "invading",
-          "start": 10.564,
-          "end": 11.0042,
-          "score": 0.6343,
-          "id": "w0022"
-        },
-        {
-          "text": "army.",
-          "start": 11.1642,
-          "end": 11.3843,
-          "score": 0.565,
-          "id": "w0023"
-        },
-        {
-          "text": "Inside",
-          "start": 12.0446,
-          "end": 12.4247,
-          "score": 0.6288,
-          "id": "w0024"
-        },
-        {
-          "text": "the",
-          "start": 12.4647,
-          "end": 12.5448,
-          "score": 0.8347,
-          "id": "w0025"
-        },
-        {
-          "text": "harbor,",
-          "start": 12.5848,
-          "end": 12.9249,
-          "score": 0.6279,
-          "id": "w0026"
-        },
-        {
-          "text": "Venetian",
-          "start": 13.3251,
-          "end": 13.7652,
-          "score": 0.6842,
-          "id": "w0027"
-        },
-        {
-          "text": "witness",
-          "start": 13.8252,
-          "end": 14.2254,
-          "score": 0.5582,
-          "id": "w0028"
-        },
-        {
-          "text": "Nicolo",
-          "start": 14.2854,
-          "end": 14.6856,
-          "score": 0.362,
-          "id": "w0029"
-        },
-        {
-          "text": "Barbaro",
-          "start": 14.7256,
-          "end": 15.2058,
-          "score": 0.4352,
-          "id": "w0030"
-        },
-        {
-          "text": "wrote",
-          "start": 15.5859,
-          "end": 15.786,
-          "score": 0.7965,
-          "id": "w0031"
-        },
-        {
-          "text": "that",
-          "start": 15.826,
-          "end": 15.9461,
-          "score": 0.8754,
-          "id": "w0032"
-        },
-        {
-          "text": "a",
-          "start": 16.0061,
-          "end": 16.0261,
-          "score": 0.9999,
-          "id": "w0033"
-        },
-        {
-          "text": "single",
-          "start": 16.1261,
-          "end": 16.4863,
-          "score": 0.518,
-          "id": "w0034"
-        },
-        {
-          "text": "stone",
-          "start": 16.5663,
-          "end": 16.9064,
-          "score": 0.5655,
-          "id": "w0035"
-        },
-        {
-          "text": "shot",
-          "start": 16.9864,
-          "end": 17.2265,
-          "score": 0.5357,
-          "id": "w0036"
-        },
-        {
-          "text": "shattered",
-          "start": 17.5467,
-          "end": 17.8868,
-          "score": 0.7226,
-          "id": "w0037"
-        },
-        {
-          "text": "seven",
-          "start": 18.0068,
-          "end": 18.307,
-          "score": 0.6281,
-          "id": "w0038"
-        },
-        {
-          "text": "feet",
-          "start": 18.407,
-          "end": 18.6471,
-          "score": 0.6466,
-          "id": "w0039"
-        },
-        {
-          "text": "of",
-          "start": 18.7071,
-          "end": 18.7471,
-          "score": 0.9998,
-          "id": "w0040"
-        },
-        {
-          "text": "masonry.",
-          "start": 18.8472,
-          "end": 19.3073,
-          "score": 0.5585,
-          "id": "w0041"
-        },
-        {
-          "text": "Outnumbered",
-          "start": 19.9876,
-          "end": 20.4678,
-          "score": 0.6669,
-          "id": "w0042"
-        },
-        {
-          "text": "roughly",
-          "start": 20.5278,
-          "end": 20.8279,
-          "score": 0.697,
-          "id": "w0043"
-        },
-        {
-          "text": "ten",
-          "start": 20.9279,
-          "end": 21.128,
-          "score": 0.4178,
-          "id": "w0044"
-        },
-        {
-          "text": "to",
-          "start": 21.188,
-          "end": 21.2881,
-          "score": 0.5855,
-          "id": "w0045"
-        },
-        {
-          "text": "one,",
-          "start": 21.4481,
-          "end": 21.5682,
-          "score": 0.5941,
-          "id": "w0046"
-        },
-        {
-          "text": "the",
-          "start": 22.0084,
-          "end": 22.0884,
-          "score": 0.9953,
-          "id": "w0047"
-        },
-        {
-          "text": "defenders",
-          "start": 22.1284,
-          "end": 22.5886,
-          "score": 0.58,
-          "id": "w0048"
-        },
-        {
-          "text": "could",
-          "start": 22.6486,
-          "end": 22.7887,
-          "score": 0.8999,
-          "id": "w0049"
-        },
-        {
-          "text": "no",
-          "start": 22.8487,
-          "end": 22.9687,
-          "score": 0.3395,
-          "id": "w0050"
-        },
-        {
-          "text": "longer",
-          "start": 23.0287,
-          "end": 23.2888,
-          "score": 0.7399,
-          "id": "w0051"
-        },
-        {
-          "text": "rebuild",
-          "start": 23.3689,
-          "end": 23.8491,
-          "score": 0.5658,
-          "id": "w0052"
-        },
-        {
-          "text": "the",
-          "start": 23.9091,
-          "end": 23.9691,
-          "score": 0.9998,
-          "id": "w0053"
-        },
-        {
-          "text": "walls",
-          "start": 24.0291,
-          "end": 24.3693,
-          "score": 0.7133,
-          "id": "w0054"
-        },
-        {
-          "text": "overnight.",
-          "start": 24.4693,
-          "end": 24.9095,
-          "score": 0.7001,
-          "id": "w0055"
-        },
-        {
-          "text": "On",
-          "start": 25.5897,
-          "end": 25.6497,
-          "score": 0.75,
-          "id": "w0056"
-        },
-        {
-          "text": "May",
-          "start": 25.7098,
-          "end": 25.8498,
-          "score": 0.7269,
-          "id": "w0057"
-        },
-        {
-          "text": "twenty-ninth,",
-          "start": 25.9298,
-          "end": 26.4901,
-          "score": 0.6826,
-          "id": "w0058"
-        },
-        {
-          "text": "Mehmed",
-          "start": 26.9302,
-          "end": 27.3104,
-          "score": 0.2741,
-          "id": "w0059"
-        },
-        {
+          "id": "w0004",
           "text": "drove",
-          "start": 27.3904,
-          "end": 27.6505,
-          "score": 0.6064,
-          "id": "w0060"
+          "start": 2.7417,
+          "end": 2.9819
         },
         {
+          "id": "w0005",
           "text": "his",
-          "start": 27.7105,
-          "end": 27.8306,
-          "score": 0.5225,
-          "id": "w0061"
+          "start": 3.0219,
+          "end": 3.142
         },
         {
-          "text": "regiments",
-          "start": 27.8906,
-          "end": 28.3107,
-          "score": 0.5949,
-          "id": "w0062"
+          "id": "w0006",
+          "text": "army",
+          "start": 3.282,
+          "end": 3.4822
         },
         {
-          "text": "through",
-          "start": 28.3508,
-          "end": 28.5508,
-          "score": 0.9767,
-          "id": "w0063"
+          "id": "w0007",
+          "text": "across",
+          "start": 3.5622,
+          "end": 3.8424
         },
         {
+          "id": "w0008",
           "text": "the",
-          "start": 28.5909,
-          "end": 28.6509,
-          "score": 0.9987,
-          "id": "w0064"
+          "start": 3.8824,
+          "end": 3.9825
         },
         {
-          "text": "Saint",
-          "start": 28.7109,
-          "end": 28.911,
-          "score": 0.6979,
-          "id": "w0065"
+          "id": "w0009",
+          "text": "Alps",
+          "start": 4.1226,
+          "end": 4.3427
         },
         {
-          "text": "Romanus",
-          "start": 28.971,
-          "end": 29.4312,
-          "score": 0.3807,
-          "id": "w0066"
+          "id": "w0010",
+          "text": "straight",
+          "start": 4.5828,
+          "end": 4.883
         },
         {
-          "text": "breach",
-          "start": 29.4912,
-          "end": 29.7713,
-          "score": 0.4839,
-          "id": "w0067"
+          "id": "w0011",
+          "text": "into",
+          "start": 4.9431,
+          "end": 5.1032
         },
         {
-          "text": "to",
-          "start": 29.9314,
-          "end": 30.0314,
-          "score": 0.6251,
-          "id": "w0068"
+          "id": "w0012",
+          "text": "Italy.",
+          "start": 5.2032,
+          "end": 5.4834
         },
         {
-          "text": "take",
-          "start": 30.1114,
-          "end": 30.3315,
-          "score": 0.4663,
-          "id": "w0069"
+          "id": "w0013",
+          "text": "Over",
+          "start": 6.3239,
+          "end": 6.464
         },
         {
+          "id": "w0014",
           "text": "the",
-          "start": 30.3915,
-          "end": 30.4716,
-          "score": 0.8334,
-          "id": "w0070"
+          "start": 6.504,
+          "end": 6.5841
         },
         {
-          "text": "city.",
-          "start": 30.5316,
-          "end": 30.8317,
-          "score": 0.3489,
-          "id": "w0071"
+          "id": "w0015",
+          "text": "mountain",
+          "start": 6.6241,
+          "end": 6.9443
+        },
+        {
+          "id": "w0016",
+          "text": "passes,",
+          "start": 7.0043,
+          "end": 7.4246
+        },
+        {
+          "id": "w0017",
+          "text": "Carthaginian",
+          "start": 7.9049,
+          "end": 8.5853
+        },
+        {
+          "id": "w0018",
+          "text": "cavalry",
+          "start": 8.6654,
+          "end": 9.0856
+        },
+        {
+          "id": "w0019",
+          "text": "covered",
+          "start": 9.1857,
+          "end": 9.4459
+        },
+        {
+          "id": "w0020",
+          "text": "sixty-five",
+          "start": 9.5459,
+          "end": 10.1663
+        },
+        {
+          "id": "w0021",
+          "text": "kilometers",
+          "start": 10.2263,
+          "end": 10.7267
+        },
+        {
+          "id": "w0022",
+          "text": "a",
+          "start": 10.7867,
+          "end": 10.8267
+        },
+        {
+          "id": "w0023",
+          "text": "day",
+          "start": 10.8667,
+          "end": 11.1069
+        },
+        {
+          "id": "w0024",
+          "text": "while",
+          "start": 11.5472,
+          "end": 11.7273
+        },
+        {
+          "id": "w0025",
+          "text": "ox",
+          "start": 11.8674,
+          "end": 12.0475
+        },
+        {
+          "id": "w0026",
+          "text": "wagons",
+          "start": 12.0875,
+          "end": 12.4477
+        },
+        {
+          "id": "w0027",
+          "text": "crawled",
+          "start": 12.5878,
+          "end": 12.948
+        },
+        {
+          "id": "w0028",
+          "text": "at",
+          "start": 13.0081,
+          "end": 13.0481
+        },
+        {
+          "id": "w0029",
+          "text": "eighteen.",
+          "start": 13.1682,
+          "end": 13.6084
+        },
+        {
+          "id": "w0030",
+          "text": "At",
+          "start": 14.529,
+          "end": 14.5891
+        },
+        {
+          "id": "w0031",
+          "text": "Cannae,",
+          "start": 14.6691,
+          "end": 15.0894
+        },
+        {
+          "id": "w0032",
+          "text": "his",
+          "start": 15.4496,
+          "end": 15.5697
+        },
+        {
+          "id": "w0033",
+          "text": "bowing",
+          "start": 15.6697,
+          "end": 15.9699
+        },
+        {
+          "id": "w0034",
+          "text": "center",
+          "start": 15.9699,
+          "end": 16.3709
+        },
+        {
+          "id": "w0035",
+          "text": "trapped",
+          "start": 16.431,
+          "end": 16.7114
+        },
+        {
+          "id": "w0036",
+          "text": "nearly",
+          "start": 16.7915,
+          "end": 17.0318
+        },
+        {
+          "id": "w0037",
+          "text": "eighty-six",
+          "start": 17.1519,
+          "end": 17.7727
+        },
+        {
+          "id": "w0038",
+          "text": "thousand",
+          "start": 17.8928,
+          "end": 18.3534
+        },
+        {
+          "id": "w0039",
+          "text": "Romans",
+          "start": 18.4135,
+          "end": 18.794
+        },
+        {
+          "id": "w0040",
+          "text": "inside",
+          "start": 18.8941,
+          "end": 19.2145
+        },
+        {
+          "id": "w0041",
+          "text": "a",
+          "start": 19.2545,
+          "end": 19.2946
+        },
+        {
+          "id": "w0042",
+          "text": "double",
+          "start": 19.3947,
+          "end": 19.655
+        },
+        {
+          "id": "w0043",
+          "text": "encirclement.",
+          "start": 19.7151,
+          "end": 20.3359
+        },
+        {
+          "id": "w0044",
+          "text": "Polybius",
+          "start": 21.1169,
+          "end": 21.5975
+        },
+        {
+          "id": "w0045",
+          "text": "recorded",
+          "start": 21.6575,
+          "end": 22.058
+        },
+        {
+          "id": "w0046",
+          "text": "they",
+          "start": 22.1181,
+          "end": 22.2383
+        },
+        {
+          "id": "w0047",
+          "text": "were",
+          "start": 22.2783,
+          "end": 22.3784
+        },
+        {
+          "id": "w0048",
+          "text": "surrounded",
+          "start": 22.4185,
+          "end": 22.8791
+        },
+        {
+          "id": "w0049",
+          "text": "on",
+          "start": 22.9592,
+          "end": 23.0192
+        },
+        {
+          "id": "w0050",
+          "text": "every",
+          "start": 23.1995,
+          "end": 23.4398
+        },
+        {
+          "id": "w0051",
+          "text": "side,",
+          "start": 23.5199,
+          "end": 23.8402
+        },
+        {
+          "id": "w0052",
+          "text": "cut",
+          "start": 24.3008,
+          "end": 24.5011
+        },
+        {
+          "id": "w0053",
+          "text": "down",
+          "start": 24.5812,
+          "end": 24.8014
+        },
+        {
+          "id": "w0054",
+          "text": "where",
+          "start": 24.8815,
+          "end": 25.0217
+        },
+        {
+          "id": "w0055",
+          "text": "they",
+          "start": 25.0618,
+          "end": 25.1619
+        },
+        {
+          "id": "w0056",
+          "text": "stood.",
+          "start": 25.222,
+          "end": 25.4823
+        },
+        {
+          "id": "w0057",
+          "text": "Yet",
+          "start": 26.2232,
+          "end": 26.3434
+        },
+        {
+          "id": "w0058",
+          "text": "because",
+          "start": 26.4034,
+          "end": 26.6838
+        },
+        {
+          "id": "w0059",
+          "text": "Rome",
+          "start": 26.7839,
+          "end": 27.0442
+        },
+        {
+          "id": "w0060",
+          "text": "commanded",
+          "start": 27.1043,
+          "end": 27.5048
+        },
+        {
+          "id": "w0061",
+          "text": "two",
+          "start": 27.625,
+          "end": 27.7852
+        },
+        {
+          "id": "w0062",
+          "text": "hundred",
+          "start": 27.8653,
+          "end": 28.1256
+        },
+        {
+          "id": "w0063",
+          "text": "twenty",
+          "start": 28.2057,
+          "end": 28.5261
+        },
+        {
+          "id": "w0064",
+          "text": "warships",
+          "start": 28.5862,
+          "end": 29.0868
+        },
+        {
+          "id": "w0065",
+          "text": "offshore,",
+          "start": 29.1469,
+          "end": 29.5874
+        },
+        {
+          "id": "w0066",
+          "text": "victory",
+          "start": 30.1481,
+          "end": 30.4885
+        },
+        {
+          "id": "w0067",
+          "text": "on",
+          "start": 30.5686,
+          "end": 30.6287
+        },
+        {
+          "id": "w0068",
+          "text": "land",
+          "start": 30.7088,
+          "end": 31.0292
+        },
+        {
+          "id": "w0069",
+          "text": "never",
+          "start": 31.2695,
+          "end": 31.5098
+        },
+        {
+          "id": "w0070",
+          "text": "starved",
+          "start": 31.5098,
+          "end": 31.9566
+        },
+        {
+          "id": "w0071",
+          "text": "the",
+          "start": 31.997,
+          "end": 32.0575
+        },
+        {
+          "id": "w0072",
+          "text": "capital.",
+          "start": 32.0978,
+          "end": 32.5214
         }
-      ]
+      ],
+      "alignment_method": "ctc_wav2vec2_forced",
+      "align_model": "facebook/wav2vec2-base-960h",
+      "asr_model": "faster-whisper:base.en",
+      "asr_verification": {
+        "passed": true,
+        "similarity": 0.9589,
+        "threshold": 0.9,
+        "numbers_matched": true,
+        "tags_spoken": [],
+        "number_mismatches": [],
+        "clipped_edges": [],
+        "mismatches": [
+          {
+            "op": "insert",
+            "expected": [],
+            "heard": [
+              "they",
+              "were",
+              "surrounded",
+              "on",
+              "every",
+              "side"
+            ],
+            "expected_range": [
+              63,
+              63
+            ]
+          }
+        ],
+        "expected_token_count": 70,
+        "observed_token_count": 76
+      }
     }
-  ]
+  ],
+  "sfx": [],
+  "bgm": null,
+  "bgm_pending": false,
+  "total_duration_s": 32.783625,
+  "tts_transport": "fish_audio_api",
+  "api": {
+    "endpoint": "/v1/tts",
+    "model": "s3-pro-free"
+  }
 }

@@ -1,0 +1,19 @@
+{
+  "provider": "fish_audio",
+  "board": "lines-of-power",
+  "lang": "en",
+  "voice": "c3958f083c2d407982263c77cfa831e3",
+  "voice_resolution": {
+    "source": "board_config",
+    "board": "lines-of-power",
+    "path": "boards/lines-of-power/AUDIO.json",
+    "key": "voice_id"
+  },
+  "tts_model": "s3-pro-free",
+  "lines": [
+    {
+      "id": "narration",
+      "text": "[calm] In 1453, the Ottoman Empire surrounded Constantinople across two continents. [measured] Yet for a thousand years, its triple stone walls had stopped every invading army. [calm] Inside the harbor, Venetian witness Nicolo Barbaro wrote that a single stone shot shattered seven feet of masonry. [measured] Outnumbered roughly ten to one, the defenders could no longer rebuild the walls overnight. [dramatic] On May twenty-ninth, Mehmed drove his regiments through the Saint Romanus breach to take the city."
+    }
+  ]
+}

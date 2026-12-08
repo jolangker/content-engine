@@ -1,11 +1,11 @@
-"""Build the 32.0s 48 kHz stereo audio mix for lines-of-power motion-preview (v3 draft · Chiaroscuro Living Atlas).
+"""Build the 33.6s 48 kHz stereo audio mix for lines-of-power motion-preview (v4 · Kinetic Obsidian 2.5D).
 
-Enforces the board's mandatory voice-first LUFS-calibrated mixing contract (`frame.md` v3):
-  1. Pre-normalize Fish Audio `Documentary (UK)` narration (`≈ -27 LUFS` raw) to `-14.5 LUFS` (`TP <= -1.5 dBTP`).
-  2. Pre-normalize orchestral BGM (`assets/bgm/bgm-imperial-siege.mp3`) to `-37.0 LUFS` with vocal-pocket EQ
-     (`-3.5 dB @ 1.8 kHz`, `lowpass 6.5 kHz`) and sidechain ducking driven by normalized VO (`>= 20 dB` headroom).
-  3. Place restrained breath-aligned SFX cues (map surge, zoom dive, parchment wipe, wax seal, artillery siege)
-     beneath `-14.5 LUFS` VO so zero cue masks speech.
+Enforces the board's mandatory voice-first LUFS-calibrated mixing contract (`frame.md` v4):
+  1. Pre-normalize Fish Audio `Documentary (UK)` narration to `-14.5 LUFS` (`TP <= -1.5 dBTP`).
+  2. Pre-normalize orchestral BGM (`assets/bgm/bgm-campaign-march.mp3`) independently to `-37.0 LUFS`
+     with vocal-pocket EQ (`-3.5 dB @ 1.8 kHz`, `lowpass 6.5 kHz`) and sidechain ducking driven by
+     normalized VO (`VO - BGM_ducked >= 20.0 dB` asserted programmatically).
+  3. Place restrained breath- and event-aligned SFX cues beneath `-14.5 LUFS` VO so zero cue masks speech.
   4. Master via two-pass EBU R128 loudnorm (`I=-14.0 LUFS`, `TP=-1.2 dBTP`) + export sidecar `subtitles.vtt`.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-DURATION = 32.0
+DURATION = 33.6
 SR = 48000
 VO_TARGET_LUFS = -14.5
 BGM_TARGET_LUFS = -37.0
@@ -49,10 +49,10 @@ def resolve_board_assets(start: Path) -> Path:
     cur = start
     for _ in range(6):
         cand = cur / "assets"
-        if (cand / "bgm" / "bgm-imperial-siege.mp3").is_file():
+        if (cand / "bgm" / "bgm-campaign-march.mp3").is_file():
             return cand
         cur = cur.parent
-    raise FileNotFoundError("Could not locate board assets/bgm/bgm-imperial-siege.mp3")
+    raise FileNotFoundError("Could not locate board assets/bgm/bgm-campaign-march.mp3")
 
 
 def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
@@ -64,15 +64,15 @@ def export_sidecar_vtt(words: list[dict], vtt_path: Path) -> None:
         return f"{hh:02d}:{mm:02d}:{ss:02d}.{mmm:03d}"
 
     chunks = [
-        (0, 10),   # In 1453, the Ottoman Empire surrounded Constantinople across two continents.
-        (10, 15),  # Yet for a thousand years,
-        (15, 24),  # its triple stone walls had stopped every invading army.
-        (24, 31),  # Inside the harbor, Venetian witness Nicolo Barbaro
-        (31, 42),  # wrote that a single stone shot shattered seven feet of masonry.
-        (42, 47),  # Outnumbered roughly ten to one,
-        (47, 56),  # the defenders could no longer rebuild the walls overnight.
-        (56, 65),  # On May twenty-ninth, Mehmed drove his regiments through
-        (65, 72),  # the Saint Romanus breach to take the city.
+        (0, 13),   # In 218 BC, Hannibal drove his army across the Alps straight into Italy.
+        (13, 24),  # Over the mountain passes, Carthaginian cavalry covered sixty-five kilometers a day
+        (24, 30),  # while ox wagons crawled at eighteen.
+        (30, 39),  # At Cannae, his bowing center trapped nearly eighty-six thousand
+        (39, 44),  # Romans inside a double encirclement.
+        (44, 52),  # Polybius recorded they were surrounded on every side,
+        (52, 57),  # cut down where they stood.
+        (57, 66),  # Yet because Rome commanded two hundred twenty warships offshore,
+        (66, 73),  # victory on land never starved the capital.
     ]
     lines = ["WEBVTT", ""]
     for idx, (a, b) in enumerate(chunks, 1):
@@ -90,27 +90,26 @@ def main() -> None:
     meta = json.loads((mp_dir / "audio_meta.json").read_text(encoding="utf-8"))
     vo_src = mp_dir / meta["voices"][0]["path"]
     assets_root = resolve_board_assets(mp_dir)
-    bgm_src = assets_root / "bgm" / "bgm-siege-climax.mp3"
+    bgm_src = assets_root / "bgm" / "bgm-campaign-march.mp3"
     sfx_dir = assets_root / "sfx"
 
     export_sidecar_vtt(meta["voices"][0]["words"], mp_dir / "subtitles.vtt")
 
-    # Breath-aligned frame-locked SFX cues calibrated cleanly beneath -14.5 LUFS VO
+    # Breath- and visual-event-aligned SFX calibrated cleanly beneath -14.5 LUFS VO
     cues = [
-        {"t": 0.02,  "file": "war-drum-hit.mp3",     "gain_db": -16.5},
-        {"t": 0.36,  "file": "whoosh.mp3",           "gain_db": -21.0},
-        {"t": 5.54,  "file": "whoosh-cinematic.mp3", "gain_db": -18.5, "trim": 1.1},
-        {"t": 5.86,  "file": "impact-bass-1.mp3",    "gain_db": -17.0},
-        {"t": 11.48, "file": "map-unfold.mp3",       "gain_db": -15.0},
-        {"t": 17.46, "file": "whoosh-short.mp3",     "gain_db": -22.0},
-        {"t": 19.34, "file": "click.mp3",            "gain_db": -18.0},
-        {"t": 19.65, "file": "impact-bass-2.mp3",    "gain_db": -18.5},
-        {"t": 21.62, "file": "click-soft.mp3",       "gain_db": -19.0},
-        {"t": 25.02, "file": "whoosh-cinematic.mp3", "gain_db": -18.0, "trim": 1.0},
-        {"t": 25.25, "file": "war-drum-hit.mp3",     "gain_db": -16.0},
-        {"t": 26.58, "file": "cannon-siege.mp3",     "gain_db": -15.5},
-        {"t": 29.78, "file": "impact-bass-1.mp3",    "gain_db": -17.5},
-        {"t": 30.88, "file": "war-horn.mp3",         "gain_db": -20.5, "trim": 1.1},
+        {"t": 0.02,  "file": "war-drum-hit.mp3",     "gain_db": -17.0},
+        {"t": 1.85,  "file": "whoosh.mp3",           "gain_db": -22.0},
+        {"t": 5.85,  "file": "whoosh-cinematic.mp3", "gain_db": -19.5, "trim": 1.0},
+        {"t": 7.65,  "file": "cavalry-gallop.mp3",   "gain_db": -22.5, "trim": 2.4},
+        {"t": 13.95, "file": "whoosh-cinematic.mp3", "gain_db": -18.5, "trim": 1.0},
+        {"t": 14.35, "file": "war-drum-hit.mp3",     "gain_db": -16.5},
+        {"t": 14.85, "file": "arrow-volley.mp3",     "gain_db": -21.0, "trim": 1.6},
+        {"t": 18.75, "file": "sword-clash.mp3",      "gain_db": -20.5, "trim": 1.3},
+        {"t": 20.68, "file": "map-unfold.mp3",       "gain_db": -16.0},
+        {"t": 25.85, "file": "whoosh-short.mp3",     "gain_db": -21.0},
+        {"t": 26.25, "file": "ship-creak.mp3",       "gain_db": -21.5, "trim": 2.0},
+        {"t": 30.65, "file": "impact-bass-1.mp3",    "gain_db": -18.0},
+        {"t": 32.55, "file": "war-horn.mp3",         "gain_db": -21.5, "trim": 1.0},
     ]
 
     with tempfile.TemporaryDirectory() as td:
@@ -139,11 +138,11 @@ def main() -> None:
             check=True,
         )
 
-        # 2. Pre-normalize BGM independently to -37.0 LUFS with vocal-pocket EQ + sidechain ducking under normalized VO
+        # 2. Pre-normalize BGM independently to -37.0 LUFS with vocal-pocket EQ + sidechain ducking
         bgm_eq = (
-            f"atrim=start=2.0:duration={DURATION},asetpts=PTS-STARTPTS,"
+            f"atrim=start=4.0:duration={DURATION},asetpts=PTS-STARTPTS,"
             "equalizer=f=1800:t=q:w=0.9:g=-3.5,lowpass=f=6500,"
-            f"afade=t=in:st=0:d=0.6,afade=t=out:st={DURATION - 1.4:.2f}:d=1.4"
+            f"afade=t=in:st=0:d=0.6,afade=t=out:st={DURATION - 1.5:.2f}:d=1.5"
         )
         bgm_m = measure_lufs(bgm_src, bgm_eq)
         subprocess.run(

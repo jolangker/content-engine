@@ -1,20 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Lines of Power — Style Board (Revision 3 · Chiaroscuro Living Atlas)</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lines of Power — Revision 4 Style Board (Kinetic Obsidian 2.5D)</title>
 <style>
   @font-face {
-    font-family: "Barlow Condensed";
-    src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
-    font-weight: 600;
+    font-family: "Fraunces";
+    src: url("assets/fonts/Fraunces-Variable.ttf") format("truetype");
+    font-weight: 100 900;
     font-style: normal;
   }
   @font-face {
-    font-family: "Barlow Condensed";
-    src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
-    font-weight: 700;
+    font-family: "Fraunces";
+    src: url("assets/fonts/Fraunces-Italic-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("assets/fonts/PlusJakartaSans-Variable.ttf") format("truetype");
+    font-weight: 200 800;
     font-style: normal;
+  }
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("assets/fonts/PlusJakartaSans-Italic-Variable.ttf") format("truetype");
+    font-weight: 200 800;
+    font-style: italic;
   }
   @font-face {
     font-family: "Barlow Condensed";
@@ -22,874 +35,1226 @@
     font-weight: 800;
     font-style: normal;
   }
-  @font-face {
-    font-family: "Barlow Condensed";
-    src: url("assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
-    font-weight: 800;
-    font-style: italic;
-  }
-  @font-face {
-    font-family: "JetBrains Mono";
-    src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
-  }
-  @font-face {
-    font-family: "Newsreader";
-    src: url("assets/fonts/Newsreader-Italic.ttf") format("truetype");
-    font-weight: 100 900;
-    font-style: italic;
-  }
-  @font-face {
-    font-family: "Newsreader";
-    src: url("assets/fonts/Newsreader.ttf") format("truetype");
-    font-weight: 100 900;
-    font-style: normal;
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #080E15;
+    color: #F2F4F6;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    width: 1680px;
-    background: #070A0F;
-    color: #F3F6FA;
+  .board {
+    width: 1600px;
+    margin: 0 auto;
+    padding: 56px 64px 72px;
+    background: #0A1119;
+  }
+
+  /* Masthead */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(226, 236, 246, 0.14);
+    margin-bottom: 44px;
+  }
+
+  .masthead h1 {
+    margin: 0 0 8px;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 46px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: #F2F4F6;
+  }
+
+  .masthead .lead {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #9EB0C2;
+    max-width: 680px;
+  }
+
+  .meta-stack {
+    text-align: right;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #9EB0C2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-stack strong {
+    color: #D9A74A;
+    font-weight: 600;
+  }
+
+  /* Section chrome */
+  .section {
+    margin-bottom: 52px;
+  }
+  .section:last-child {
+    margin-bottom: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(226, 236, 246, 0.10);
+  }
+
+  .section-title {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: -0.015em;
+    color: #F2F4F6;
+  }
+
+  .section-note {
+    margin: 0;
+    font-size: 13.5px;
+    color: #8E9DAE;
+  }
+
+  /* 01. Palette & Typography */
+  .foundations-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: start;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 14px;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .swatch-chip {
+    height: 64px;
+    width: 100%;
+    position: relative;
+  }
+
+  .swatch-chip.bordered {
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  }
+
+  .swatch-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #EDF2F7;
+    line-height: 1.25;
+  }
+
+  .swatch-hex {
+    font-size: 12px;
+    color: #8E9DAE;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .swatch-role {
+    font-size: 12px;
+    color: #748596;
+    line-height: 1.35;
+  }
+
+  .type-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-left: 32px;
+    border-left: 1px solid rgba(226, 236, 246, 0.10);
+  }
+
+  .type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .type-meta {
+    font-size: 12px;
+    color: #8E9DAE;
+  }
+
+  .t-fraunces {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 32px;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    color: #F2F4F6;
+  }
+
+  .t-fraunces-italic {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.28;
+    color: #DDE5EE;
+  }
+
+  .t-jakarta {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+    color: #EDF2F7;
+  }
+
+  .t-thumb-only {
     font-family: "Barlow Condensed", sans-serif;
-    padding: 48px 54px 56px;
+    font-weight: 800;
+    font-size: 34px;
+    letter-spacing: 0.02em;
+    color: #D9A74A;
+    line-height: 1.0;
+  }
+
+  /* 02. Sculpted Unit Roster */
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+
+  .icon-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .icon-plate {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #0F1C2A;
+    display: block;
+  }
+
+  .icon-caption {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13px;
+    color: #E2EAF2;
+    font-weight: 600;
+  }
+
+  .icon-caption span {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #7D8FA2;
+  }
+
+  /* 03. Clean 16:9 Hero Stage Studies */
+  .studies-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 24px;
+  }
+
+  .study-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .study-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #060D14;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .study-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .study-foot h3 {
+    margin: 0;
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    font-size: 17.5px;
+    color: #F2F4F6;
+  }
+
+  .study-foot p {
+    margin: 0;
+    font-size: 13px;
+    color: #8E9DAE;
+  }
+
+  /* 04. 4-Pose Motion Sequence */
+  .sequence-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .pose-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pose-frame {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    display: block;
+    background: #060D14;
+  }
+
+  .pose-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #EDF2F7;
+  }
+
+  .pose-sub {
+    font-size: 12px;
+    color: #8394A6;
     line-height: 1.4;
   }
 
-  .masthead {
+  /* 05. YouTube Thumbnail Trio */
+  .thumb-grid {
     display: grid;
-    grid-template-columns: 1.38fr 1fr;
-    gap: 36px;
-    padding-bottom: 28px;
-    border-bottom: 1px solid rgba(232, 185, 58, 0.26);
-    align-items: end;
-  }
-  .eyebrow {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #E8B93A;
-    margin-bottom: 10px;
-  }
-  h1 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 68px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    line-height: 0.96;
-    color: #F3F6FA;
-  }
-  h1 span { color: #E8B93A; font-style: italic; }
-  .subtitle {
-    margin-top: 14px;
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 17px;
-    font-weight: 400;
-    color: #B4BECB;
-    max-width: 850px;
-    line-height: 1.48;
-  }
-  .subtitle code {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 13px;
-    color: #F2D785;
-  }
-  .meta-box {
-    background: rgba(11, 15, 22, 0.96);
-    border: 1px solid rgba(232, 185, 58, 0.34);
-    border-left: 4px solid #E8B93A;
-    border-radius: 10px;
-    padding: 20px 24px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px 20px;
-  }
-  .meta-box b {
-    display: block;
-    font-family: "JetBrains Mono", monospace;
-    color: #E8B93A;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 3px;
-  }
-  .meta-box span {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 12.2px;
-    color: #E6ECF4;
-    font-weight: 500;
-  }
-
-  .section { margin-top: 34px; }
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 14px;
-  }
-  .section-head h2 {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 25px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #F3F6FA;
-    white-space: nowrap;
-  }
-  .panel .section-head h2 { font-size: 22px; }
-  .section-head p {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11.8px;
-    color: #93A0B2;
   }
 
-  /* Dual-World Palette strip (14 swatches across 2 worlds) */
-  .palette-grid {
-    display: grid;
-    grid-template-columns: repeat(14, 1fr);
+  .thumb-card {
+    display: flex;
+    flex-direction: column;
     gap: 8px;
   }
-  .swatch {
-    background: #0E131B;
-    border: 1px solid rgba(243, 246, 250, 0.12);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-  .swatch.vellum-card {
-    border-color: rgba(236, 226, 204, 0.36);
-  }
-  .swatch-chip { height: 52px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .swatch-info { padding: 7px 8px; }
-  .swatch-name {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 13.2px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-    color: #F3F6FA;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .swatch-hex {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10px;
-    font-weight: 500;
-    color: #96A3B4;
-  }
 
-  .spec-row {
-    display: grid;
-    grid-template-columns: 1.06fr 0.94fr;
-    gap: 24px;
-  }
-  .panel {
-    background: #0E131B;
-    border: 1px solid rgba(243, 246, 250, 0.12);
-    border-radius: 12px;
-    padding: 20px 24px;
-  }
-  .type-item {
-    padding: 9px 0;
-    border-bottom: 1px solid rgba(243, 246, 250, 0.08);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-  }
-  .type-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .type-item:first-child { padding-top: 0; }
-  .type-meta {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10.8px;
-    color: #93A0B2;
-    text-align: right;
-    min-width: 245px;
-  }
-  .type-meta strong {
-    display: block;
-    color: #E8B93A;
-    font-size: 10.2px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 2px;
-  }
-
-  .sample-chrono {
-    display: inline-block;
-    background: rgba(11, 15, 22, 0.94);
-    border: 1.6px solid rgba(232, 185, 58, 0.58);
-    border-radius: 999px;
-    padding: 4px 26px;
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 26px;
-    color: #E8B93A;
-  }
-  .sample-polity {
-    font-family: "Barlow Condensed", sans-serif;
-    font-weight: 800;
-    font-style: italic;
-    font-size: 34px;
-    letter-spacing: 0.05em;
-    color: #F3F6FA;
-  }
-  .sample-chronicle {
-    display: inline-block;
-    background: #ECE2CC;
-    color: #1C1915;
-    padding: 4px 14px;
-    border-radius: 5px;
-    border-left: 3.5px solid #C43140;
-    font-family: "Newsreader", Georgia, serif;
-    font-style: italic;
-    font-weight: 600;
-    font-size: 23px;
-  }
-  .sample-stat {
-    font-family: "JetBrains Mono", monospace;
-    font-weight: 700;
-    font-size: 26px;
-    letter-spacing: -0.02em;
-    color: #F2D785;
-  }
-  .sample-water {
-    font-family: "Newsreader", Georgia, serif;
-    font-style: italic;
-    font-size: 21px;
-    letter-spacing: 0.28em;
-    color: rgba(195, 214, 236, 0.68);
-  }
-
-  /* Six Independent Studies (2 x 3 Grid spanning ALL Hybrid Pillars!) */
-  .studies-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-  }
-  .study-card {
-    background: #0E131B;
-    border: 1px solid rgba(243, 246, 250, 0.14);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .study-card.vellum-accent {
-    border-color: rgba(236, 226, 204, 0.34);
-  }
-  .study-canvas-wrap {
+  .thumb-img {
     width: 100%;
     aspect-ratio: 16 / 9;
-    background: #080C12;
-    position: relative;
-  }
-  .study-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
-  .study-caption {
-    padding: 13px 18px 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    border-top: 1px solid rgba(243, 246, 250, 0.1);
-  }
-  .study-caption b {
-    font-family: "Barlow Condensed", sans-serif;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 0.02em;
-    color: #F3F6FA;
-  }
-  .study-caption em {
-    font-family: "JetBrains Mono", monospace;
-    font-style: normal;
-    color: #E8B93A;
-    font-size: 10.8px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-  .study-caption p {
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 13.5px;
-    color: #9AA8B8;
-    margin-top: 4px;
+    object-fit: cover;
+    display: block;
+    background: #060D14;
   }
 
-  /* Bottom row: Thumbnail + 4-Pose Hybrid Motion Strip */
-  .bottom-grid {
-    display: grid;
-    grid-template-columns: 0.82fr 1.18fr;
-    gap: 24px;
+  .thumb-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #EDF2F7;
   }
-  .poses-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 12px;
+
+  .thumb-sub {
+    font-size: 12.5px;
+    color: #8394A6;
   }
-  .pose-box {
-    background: #080C12;
-    border: 1px solid rgba(243, 246, 250, 0.14);
-    border-radius: 9px;
-    overflow: hidden;
+
+  @media print {
+    @page { size: 1600px auto; margin: 0; }
+    body { background: #0A1119; }
   }
-  .pose-box canvas { width: 100%; aspect-ratio: 16 / 9; display: block; }
-  .pose-label {
-    padding: 8px 10px;
-    font-family: "Newsreader", Georgia, serif;
-    font-size: 11.5px;
-    color: #B4BECB;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    line-height: 1.35;
-  }
-  .pose-label strong {
-    font-family: "JetBrains Mono", monospace;
-    color: #E8B93A;
-    display: block;
-    font-size: 10px;
-    margin-bottom: 2px;
-  }
-  .audio-note {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    background: rgba(11, 15, 22, 0.88);
-    border-left: 3px solid #E8B93A;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10.8px;
-    color: #9EAAB9;
-    line-height: 1.5;
-  }
-  .audio-note b { color: #F3F6FA; }
-  .thumb-sub-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .thumb-mini {
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(232, 185, 58, 0.24);
-    background: #080C12;
-  }
-  .thumb-mini img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
-  .thumb-mini-cap {
-    padding: 5px 8px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 9.5px;
-    color: #C7D1DE;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .thumb-mini-cap b { color: #E8B93A; }
 </style>
 </head>
 <body>
-
+<div class="board">
   <header class="masthead">
     <div>
-      <div class="eyebrow">Reusable Creative Board · Revision 3 Approved · Chiaroscuro Living Atlas (50/50 Hybrid Documentary)</div>
-      <h1>LINES OF <span>POWER</span></h1>
-      <p class="subtitle">
-        A unified two-world historical documentary system pairing <code>~45%</code> sculpted Obsidian DEM cartography with <code>~55%</code>
-        eye-level <code>2.5D</code> chiaroscuro oil cutaways, illuminated Warm Archival Vellum chronicle plates, off-map system diagrams, and selective
-        low-angle Blender 5.2 / Three.js <code>3D</code> battle dioramas (<code>1920×1080 @ 30fps</code>).
-      </p>
+      <h1>Lines of Power</h1>
+      <p class="lead">Revision 4 — Kinetic Obsidian 2.5D. An 85–95% map-dominated living historical documentary with shadow-casting campaign vectors, sculpted 3-tone silhouettes, and borderless full-bleed cinema apertures.</p>
     </div>
-    <div class="meta-box">
-      <div><b>Slug &amp; Revision</b><span>lines-of-power · editorial v2 / visual v3</span></div>
-      <div><b>Hybrid Quota Rule</b><span>≤ 50% Overhead Maps · Max 3 Map Run</span></div>
-      <div><b>Typography (SIL OFL)</b><span>Barlow Condensed · Newsreader · JetBrains Mono</span></div>
-      <div><b>Master &amp; Voice</b><span>Zero burned captions · Documentary UK (Fish s3-pro)</span></div>
+    <div class="meta-stack">
+      <div><strong>Editorial v3 / Visual v4</strong></div>
+      <div>1920 × 1080 at 30 fps, 10–22.5 min</div>
+      <div>English global master, Fish Audio Documentary (UK)</div>
+      <div>Sidecar .srt / .vtt subtitles only</div>
     </div>
   </header>
 
-  <!-- 1. Dual-World Palette -->
   <section class="section">
     <div class="section-head">
-      <h2>1. Dual-World Palette — Obsidian War-Room &amp; Warm Archival Vellum (v3)</h2>
-      <p>Dark sculpted maps, chiaroscuro cutaways, and 3D stone dioramas deliberately alternate with Warm Vellum (#ECE2CC) tonal breaks to prevent long-form visual fatigue.</p>
+      <h2 class="section-title">Color system and typography</h2>
+      <p class="section-note">Cool Abyssal Slate base with warm amber-dusk battle light and Cool Mineral-Stone eyewitness breaks — zero warm-cream AI clichés, zero JetBrains Mono in video</p>
     </div>
-    <div class="palette-grid" id="palette-grid"></div>
-  </section>
-
-  <!-- 2. Typography & Hybrid Primitives -->
-  <section class="section">
-    <div class="spec-row">
-      <div class="panel">
-        <div class="section-head" style="margin-bottom:10px">
-          <h2>2. Typography Hierarchy (SIL OFL)</h2>
-          <p>Barlow Condensed · Newsreader · JetBrains Mono</p>
+    <div class="foundations-grid">
+      <div class="swatch-grid">
+        <div class="swatch">
+          <div class="swatch-chip bordered" style="background:#0A131C"></div>
+          <div class="swatch-name">Abyssal Sea</div>
+          <div class="swatch-hex">#0A131C</div>
+          <div class="swatch-role">Deep ocean canvas and shadow ground</div>
         </div>
-        <div class="type-item">
-          <div><span class="sample-chrono">1453</span></div>
-          <div class="type-meta"><strong>Brass Chronometer Pill (Map Chrome)</strong>JetBrains Mono 700 · 34px · #E8B93A</div>
+        <div class="swatch">
+          <div class="swatch-chip bordered" style="background:#122436"></div>
+          <div class="swatch-name">Abyssal Shelf</div>
+          <div class="swatch-hex">#122436</div>
+          <div class="swatch-role">Coastal bathymetry and sea gradients</div>
         </div>
-        <div class="type-item">
-          <div><span class="sample-polity">OTTOMAN EMPIRE</span></div>
-          <div class="type-meta"><strong>Polity, Title &amp; Charter Display</strong>Barlow Condensed 800 Italic · 28–48px</div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:linear-gradient(135deg,#768696 0%,#475461 55%,#222B34 100%)"></div>
+          <div class="swatch-name">Basalt Relief</div>
+          <div class="swatch-hex">#475461</div>
+          <div class="swatch-role">0.55× directional 315° DEM hillshade</div>
         </div>
-        <div class="type-item">
-          <div><span class="sample-chronicle">“shattered seven feet of masonry.”</span></div>
-          <div class="type-meta"><strong>Chronicle Quote &amp; Diagram Lead</strong>Newsreader 600 Italic · 42–44px · #1C1915</div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#BA2836"></div>
+          <div class="swatch-name">Venetian Crimson</div>
+          <div class="swatch-hex">#BA2836</div>
+          <div class="swatch-role">Challenger surge, pincers, quote brush</div>
         </div>
-        <div class="type-item">
-          <div><span class="sample-stat">≈ 60 000 – 80 000</span></div>
-          <div class="type-meta"><strong>Epistemic Range &amp; Scale Readout</strong>JetBrains Mono 700 · 32px · #F2D785</div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#2665AD"></div>
+          <div class="swatch-name">Maritime Cobalt</div>
+          <div class="swatch-hex">#2665AD</div>
+          <div class="swatch-role">Rival state territory and naval patrols</div>
         </div>
-        <div class="type-item">
-          <div><span class="sample-water">SEA OF MARMARA</span></div>
-          <div class="type-meta"><strong>Hydrographic Water Label</strong>Newsreader Italic · 24px · +0.28em</div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#D9A74A"></div>
+          <div class="swatch-name">Warm Brass</div>
+          <div class="swatch-hex">#D9A74A</div>
+          <div class="swatch-role">Elevated campaign lines and map pins</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:#F2F4F6"></div>
+          <div class="swatch-name">Chalk Ivory</div>
+          <div class="swatch-hex">#F2F4F6</div>
+          <div class="swatch-role">Primary titles, date anchor, coastlines</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-chip" style="background:linear-gradient(135deg,#EDF1F5 0%,#CFD8E0 100%)"></div>
+          <div class="swatch-name">Cool Mineral Stone</div>
+          <div class="swatch-hex">#E4E9EE</div>
+          <div class="swatch-role">3–5 s eyewitness luminance breath</div>
         </div>
       </div>
 
-      <div class="panel">
-        <div class="section-head" style="margin-bottom:10px">
-          <h2>3. Cartographic, Vellum &amp; 3D Primitives</h2>
-          <p>Heraldry, wax seal, ink highlight, spatial pin &amp; campaign spline</p>
+      <div class="type-stack">
+        <div class="type-row">
+          <div class="type-meta">Fraunces 600 — Aperture titles and bottom date anchor (sentence case)</div>
+          <div class="t-fraunces">Battle of Cannae, 216 BC</div>
         </div>
-        <canvas id="primitives-canvas" width="1080" height="470" style="width:100%;height:auto;border-radius:9px;background:#080C12;border:1px solid rgba(232,185,58,0.22)"></canvas>
+        <div class="type-row">
+          <div class="type-meta">Fraunces 500 Italic — Eyewitness primary sources and river labels</div>
+          <div class="t-fraunces-italic">“The Romans were surrounded on every side, cut down where they stood.”</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Plus Jakarta Sans 500/600 — Map labels and tabular figures</div>
+          <div class="t-jakarta">50,000 against 86,000 — 65 km a day over the pass</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta">Barlow Condensed 800 — Restricted strictly to 1280 × 720 YouTube browse thumbnails</div>
+          <div class="t-thumb-only">1,000 YEARS SHATTERED</div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Six Independent 16:9 Stage Studies -->
   <section class="section">
     <div class="section-head">
-      <h2>4. Independent 16:9 Stage Studies Across All Hybrid Pillars (Illustrative Copy)</h2>
-      <p>Exercising every v3 mode—from Natural Earth DEM maps to real chiaroscuro oil art, copperplate vellum chronicles, off-map system diagrams, and Blender 5.2 Cycles 3D PBR.</p>
+      <h2 class="section-title">Sculpted historical silhouettes</h2>
+      <p class="section-note">12 non-cartoon 3-tone miniatures from unit-icons.js — directional 315° light and grounded shadows, zero NATO X-boxes or black comic outlines</p>
+    </div>
+    <div id="iconGrid" class="icon-grid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Hero stage studies</h2>
+      <p class="section-note">Four clean 16:9 frames rendered directly by geo-theaters.js, cartography-kit.js, and unit-icons.js — map stays live beneath every aperture</p>
     </div>
     <div class="studies-grid">
-      <div class="study-card">
-        <div class="study-canvas-wrap"><canvas id="study-a" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study A · Sculpted Obsidian DEM Theater Map</b>
-            <p>Natural Earth coastlines, 315° directional DEM hillshade, satin washes, blockade medallions, and brass chronometer (~45% budget).</p>
-          </div>
-          <em>THEATER-MAP · 1511</em>
+      <article class="study-card">
+        <canvas id="study1" class="study-frame" width="1280" height="720"></canvas>
+        <div class="study-foot">
+          <h3>Living map and multi-vector surge</h3>
+          <p>macro-surge and theater-flow — overscanned 2.5D relief, carved rivers, elevated chevron line, and patrolling fleets</p>
         </div>
-      </div>
-
-      <div class="study-card">
-        <div class="study-canvas-wrap"><canvas id="study-b" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study B · Eye-Level 2.5D Chiaroscuro Oil Cutaway</b>
-            <p>Full-bleed romantic chiaroscuro painting with subtle slow parallax drift, rising fire embers, single brass-ruled anchor &amp; reconstruction tag.</p>
-          </div>
-          <em>PAINTERLY-CUTAWAY · 1453</em>
+      </article>
+      <article class="study-card">
+        <canvas id="study2" class="study-frame" width="1280" height="720"></canvas>
+        <div class="study-foot">
+          <h3>Sloped Alpine pass aperture</h3>
+          <p>cinema-aperture — real mountain slope speed contrast with synchronized parallax and zero dashboard progress bars</p>
         </div>
-      </div>
-
-      <div class="study-card vellum-accent">
-        <div class="study-canvas-wrap"><canvas id="study-c" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study C · Illuminated Warm Vellum Chronicle Plate</b>
-            <p>Light tonal palate cleanser (#ECE2CC): copperplate engraving cartouche, Newsreader Italic eyewitness quote, vermilion highlight &amp; crimson wax seal.</p>
-          </div>
-          <em>CHRONICLE-PLATE · 1453</em>
+      </article>
+      <article class="study-card">
+        <canvas id="study3" class="study-frame" width="1280" height="720"></canvas>
+        <div class="study-foot">
+          <h3>Warm-lit Battle of Cannae aperture</h3>
+          <p>battle-map-25d into cinema-aperture — amber-dusk temperature shift, river valley terrain, and true formation density</p>
         </div>
-      </div>
-
-      <div class="study-card vellum-accent">
-        <div class="study-canvas-wrap"><canvas id="study-d" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study D · Off-Map System Diagram (Warm Vellum Logistics)</b>
-            <p>Graduated 0–100 km scale ruler with engraved mounted-archer string vs ox-wagon supply train—keeping non-geographic mechanics off the map.</p>
-          </div>
-          <em>SYSTEM-DIAGRAM · LIGHT</em>
+      </article>
+      <article class="study-card">
+        <canvas id="study4" class="study-frame" width="1280" height="720"></canvas>
+        <div class="study-foot">
+          <h3>Cool mineral-stone eyewitness breath</h3>
+          <p>cinema-aperture — 3–5 s lithograph luminance relief anchored to Rome while the dark living map stays active beneath</p>
         </div>
-      </div>
-
-      <div class="study-card">
-        <div class="study-canvas-wrap"><canvas id="study-e" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study E · Off-Map System Diagram (Obsidian Astrolabe Desk)</b>
-            <p>Institutional &amp; succession fractures staged as brass-studded vellum charters over an astrolabe-engraved obsidian war-room surface.</p>
-          </div>
-          <em>SYSTEM-DIAGRAM · DARK</em>
-        </div>
-      </div>
-
-      <div class="study-card">
-        <div class="study-canvas-wrap"><canvas id="study-f" width="1920" height="1080"></canvas></div>
-        <div class="study-caption">
-          <div>
-            <b>Study F · Selective Low-Angle 3D Battle Diorama (Blender 5.2 PBR)</b>
-            <p>Cycles PBR limestone bastions, moat reflections, firelit breach rubble &amp; cypress groves composited with pixel-locked brass arcs &amp; spatial pin.</p>
-          </div>
-          <em>DIORAMA-3D · 1453</em>
-        </div>
-      </div>
+      </article>
     </div>
   </section>
 
-  <!-- 4. Thumbnail & 4-Pillar Hybrid Motion Strip -->
   <section class="section">
-    <div class="bottom-grid">
-      <div class="panel">
-        <div class="section-head" style="margin-bottom:10px">
-          <h2>5. YouTube Thumbnail Trio</h2>
-          <p>Opt A Primary · Opt B &amp; C · ≤ 4 words</p>
-        </div>
-        <div class="study-canvas-wrap" style="border-radius:10px;overflow:hidden;border:1.5px solid rgba(232,185,58,0.45)">
-          <img id="thumb-primary" src="assets/thumbnails/thumb-A-chiaroscuro-split.png" alt="Primary Option A" style="width:100%;aspect-ratio:16/9;display:block;object-fit:cover" />
-        </div>
-        <div class="thumb-sub-row">
-          <div class="thumb-mini">
-            <img id="thumb-var-b" src="assets/thumbnails/thumb-B-cinema-poster.png" alt="Variant B Cinema Poster" />
-            <div class="thumb-mini-cap"><b>VARIANT B:</b> Cinema Paradox Poster</div>
-          </div>
-          <div class="thumb-mini">
-            <img id="thumb-var-c" src="assets/thumbnails/thumb-C-vellum-interrupt.png" alt="Variant C Warm Vellum" />
-            <div class="thumb-mini-cap"><b>VARIANT C:</b> Warm Vellum Feed Interrupt</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="section-head" style="margin-bottom:6px">
-          <h2>6. Hybrid Motion Vocabulary (4-Pillar Pilot Sequence)</h2>
-          <p>Map → Eye-Level Cutaway → Vellum Break → Low-Angle 3D Diorama</p>
-        </div>
-        <div class="poses-row">
-          <div class="pose-box">
-            <canvas id="pose-1" width="960" height="540"></canvas>
-            <div class="pose-label">
-              <strong>Pose 1 · Map Hook</strong>
-              1453 Bosphorus DEM encirclement surge &amp; zoom dive.
-            </div>
-          </div>
-          <div class="pose-box">
-            <canvas id="pose-2" width="960" height="540"></canvas>
-            <div class="pose-label">
-              <strong>Pose 2 · Oil Cutaway</strong>
-              Ground-level chiaroscuro parallax &amp; rising fire embers.
-            </div>
-          </div>
-          <div class="pose-box">
-            <canvas id="pose-3" width="960" height="540"></canvas>
-            <div class="pose-label">
-              <strong>Pose 3 · Vellum Wipe</strong>
-              Parchment sheet sweep into Barbaro quote &amp; wax seal.
-            </div>
-          </div>
-          <div class="pose-box">
-            <canvas id="pose-4" width="960" height="540"></canvas>
-            <div class="pose-label">
-              <strong>Pose 4 · 3D Diorama</strong>
-              Low-angle Cycles PBR bank with golden ballistic arcs.
-            </div>
-          </div>
-        </div>
-        <div class="audio-note">
-          <b>Hybrid Pacing &amp; Audio Contract (Revision 3 Approved):</b> Overhead maps capped at <b>≤ 50%</b> (max 3 consecutive map scenes; <code>max_same_shot_run: 2</code>), Warm Vellum breaks required across Acts II–V, and 1–2 selective Blender/Three.js 3D battle sets per episode. Packaging ships <b>3 YouTube Test &amp; Compare thumbnails</b> (Option A primary + Variants B &amp; C, optional 3D Option D swap). Voice-first mix: Fish Audio <b>Documentary UK</b> at <code>-14.5 LUFS</code> over sidechained orchestral BGM at <code>-37 LUFS</code> (<code>≥ 20 dB</code> VO headroom).
-        </div>
-      </div>
+    <div class="section-head">
+      <h2 class="section-title">Four-scale motion choreography</h2>
+      <p class="section-note">Continuous 2.5D camera movement keeps static holds under 2.5 seconds across long-form chapters</p>
+    </div>
+    <div class="sequence-grid">
+      <article class="pose-card">
+        <canvas id="pose1" class="pose-frame" width="960" height="540"></canvas>
+        <div class="pose-title">1. Moving hook frame (0.5 s)</div>
+        <div class="pose-sub">Living vectors, crimson surge, and naval patrol already active on Frame 0.</div>
+      </article>
+      <article class="pose-card">
+        <canvas id="pose2" class="pose-frame" width="960" height="540"></canvas>
+        <div class="pose-title">2. Steep 2.5D battle dive</div>
+        <div class="pose-sub">Camera tilts to 0.72 under warm amber dusk for direct on-map combat and volleys.</div>
+      </article>
+      <article class="pose-card">
+        <canvas id="pose3" class="pose-frame" width="960" height="540"></canvas>
+        <div class="pose-title">3. Maritime strait aperture</div>
+        <div class="pose-sub">Rocky headland, watchtower, rowing triremes turning back cargo ships.</div>
+      </article>
+      <article class="pose-card">
+        <canvas id="pose4" class="pose-frame" width="960" height="540"></canvas>
+        <div class="pose-title">4. Act VI causal synthesis</div>
+        <div class="pose-sub">Macro pullback linking numbered brass drivers (1–2–3) before circular bookend.</div>
+      </article>
     </div>
   </section>
 
-  <script src="assets/map-kit/geo-theaters.js"></script>
-  <script src="assets/map-kit/cartography-kit.js"></script>
-  <script src="assets/map-kit/board-studies.js"></script>
-  <script src="assets/editorial-kit.js"></script>
-  <script>
-    (async function () {
-      const K = window.CartographyKit;
-      const G = window.GeoTheaters;
-      const S = window.BoardStudies;
-      const E = window.EditorialKit;
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">YouTube 3-slot Test &amp; Compare thumbnails</h2>
+      <p class="section-note">1280 × 720 browse packaging — Barlow Condensed 800, maximum 4 non-redundant words, clear of bottom-right timestamp</p>
+    </div>
+    <div class="thumb-grid">
+      <article class="thumb-card">
+        <img class="thumb-img" src="assets/thumbnails/thumb-A-chiaroscuro-split.png" alt="Option A Chiaroscuro Split primary thumbnail" />
+        <div class="thumb-title">Primary — Option A (Chiaroscuro Split)</div>
+        <div class="thumb-sub">Glowing theater encirclement map paired with gaze-cued historical portrait.</div>
+      </article>
+      <article class="thumb-card">
+        <img class="thumb-img" src="assets/thumbnails/thumb-B-cinema-poster.png" alt="Option B Cinema Poster variant thumbnail" />
+        <div class="thumb-title">Variant B — Cinema Event Poster</div>
+        <div class="thumb-sub">High-contrast turning-point scene with directional trajectory arrow and curiosity gap.</div>
+      </article>
+      <article class="thumb-card">
+        <img class="thumb-img" src="assets/thumbnails/thumb-C-vellum-interrupt.png" alt="Option C Light Pattern-Interrupt variant thumbnail" />
+        <div class="thumb-title">Variant C — Light Pattern-Interrupt</div>
+        <div class="thumb-sub">Bright lithograph map and numerical ratio clash cutting through dark YouTube feeds.</div>
+      </article>
+    </div>
+  </section>
+</div>
 
-      function loadImg(src) {
-        return new Promise((resolve) => {
-          const im = new Image();
-          im.onload = () => resolve(im);
-          im.onerror = () => resolve(null);
-          im.src = src;
-        });
+<script src="assets/map-kit/geo-theaters.js"></script>
+<script src="assets/map-kit/unit-icons.js"></script>
+<script src="assets/map-kit/cartography-kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  const CK = window.CartographyKit;
+  const UI = window.UnitIcons;
+  const THEATER = window.GeoTheaters.ottoman_macro;
+  const BBOX = [5.8, 36.6, 20.6, 46.6];
+
+  const ITALIAN_RIVERS = [
+    [[7.3, 44.8], [8.6, 45.1], [10.1, 45.05], [11.6, 44.92], [12.45, 44.95]],
+    [[12.05, 43.8], [12.35, 42.9], [12.50, 42.1], [12.25, 41.75]],
+    [[11.7, 43.75], [11.25, 43.77], [10.28, 43.68]],
+    [[15.1, 40.9], [15.7, 41.1], [16.22, 41.36]],
+  ];
+
+  const ROMAN_ITALY = [
+    [8.9, 44.3], [9.6, 44.6], [10.6, 44.8], [11.7, 44.8], [12.5, 44.5], [13.2, 43.9],
+    [14.2, 42.8], [15.3, 42.0], [16.5, 41.9], [18.8, 40.2], [18.0, 39.4], [16.9, 37.8],
+    [15.4, 37.8], [14.8, 40.2], [12.4, 41.4], [10.6, 42.5], [9.8, 43.9], [9.2, 44.2],
+  ];
+
+  const MAIN_ROUTE = [[6.7, 45.2], [8.3, 45.0], [9.8, 44.9], [11.2, 44.2], [12.2, 43.2], [13.7, 43.3], [14.7, 42.3], [15.5, 41.7], [16.15, 41.30]];
+  const FLEET_ROUTE = [[10.5, 37.8], [11.4, 39.1], [11.7, 40.4], [11.9, 41.35]];
+
+  const ALPS_GEO = [7.65, 45.02];
+  const ROME_GEO = [12.48, 41.90];
+  const CANNAE_GEO = [16.15, 41.30];
+  const SEA_GEO = [11.45, 40.15];
+
+  function traceLand(ctx, proj) {
+    ctx.beginPath();
+    const polys = THEATER.land || [];
+    for (let i = 0; i < polys.length; i++) {
+      const ring = polys[i].outer;
+      if (!ring || ring.length < 3) continue;
+      for (let k = 0; k < ring.length; k++) {
+        const [x, y] = proj.project(ring[k][0], ring[k][1]);
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
       }
+      ctx.closePath();
+    }
+  }
 
-      async function loadJson(src) {
-        try {
-          const r = await fetch(src);
-          return r.ok ? await r.json() : null;
-        } catch (_) {
-          return null;
-        }
+  function renderIconRoster() {
+    const specs = [
+      { id: 'warship', label: 'Warship', role: 'Galley / trireme', faction: 'rome', opts: { wake: true, scale: 3.8 }, dy: 162 },
+      { id: 'merchantShip', label: 'Merchant vessel', role: 'Trade / convoy', faction: 'venice', opts: { scale: 4.4 }, dy: 166 },
+      { id: 'blockade', label: 'Harbor blockade', role: 'Towers + iron chain', faction: 'byzantine', opts: { scale: 3.6 }, dy: 184 },
+      { id: 'infantry', label: 'Infantry cohort', role: 'Shield-wall + spears', faction: 'rome', opts: { ranks: 2, scale: 4.1 }, dy: 168 },
+      { id: 'cavalry', label: 'Cavalry lancer', role: 'Flank / charge', faction: 'carthage', opts: { scale: 4.0 }, dy: 164 },
+      { id: 'archers', label: 'Skirmish archers', role: 'Volley / screen', faction: 'mongol', opts: { scale: 4.4 }, dy: 160 },
+      { id: 'elephant', label: 'War elephant', role: 'Shock / heavy', faction: 'carthage', opts: { scale: 4.0 }, dy: 166 },
+      { id: 'fortress', label: 'Limestone fortress', role: 'Bastion / capital', faction: 'rome', opts: { scale: 4.2 }, dy: 196 },
+      { id: 'siege', label: 'Siege bombard', role: 'Breach / artillery', faction: 'ottoman', opts: { scale: 4.3 }, dy: 164 },
+      { id: 'crown', label: 'Sovereign crown', role: 'Dynasty / ruler', faction: 'persia', opts: { scale: 4.6 }, dy: 162 },
+      { id: 'wagon', label: 'Supply wagon', role: 'Ox logistics train', faction: 'neutral', opts: { scale: 4.2 }, dy: 166 },
+      { id: 'treasury', label: 'Imperial treasury', role: 'Silver / trade wealth', faction: 'neutral', opts: { scale: 4.6 }, dy: 164 },
+    ];
+
+    const host = document.getElementById('iconGrid');
+    host.innerHTML = '';
+    specs.forEach((sp, idx) => {
+      const cell = document.createElement('div');
+      cell.className = 'icon-cell';
+      const cv = document.createElement('canvas');
+      cv.className = 'icon-plate';
+      cv.width = 480;
+      cv.height = 300;
+      const c = cv.getContext('2d');
+
+      const bg = c.createRadialGradient(210, 115, 24, 240, 150, 290);
+      if (sp.id === 'warship' || sp.id === 'merchantShip' || sp.id === 'blockade') {
+        bg.addColorStop(0, '#1B3E5D');
+        bg.addColorStop(1, '#091420');
+      } else {
+        bg.addColorStop(0, '#273440');
+        bg.addColorStop(1, '#0E161E');
       }
+      c.fillStyle = bg;
+      c.fillRect(0, 0, 480, 300);
 
-      const [mehmed2, constantine11, mehmedOil, siegeOil, engravingImg, dioramaHero, camJson] = await Promise.all([
-        loadImg('assets/portraits/mehmed-duel.png'),
-        loadImg('assets/portraits/constantine-duel.png'),
-        loadImg('assets/portraits/mehmed-oil.png'),
-        loadImg('assets/cutaways/constantinople-siege-painting.jpg'),
-        loadImg('assets/cutaways/chronicle-engraving-1453.jpg'),
-        loadImg('assets/3d/diorama-hero-study.png'),
-        loadJson('assets/3d/diorama-camera.json'),
-      ]);
-      // Ensure approved thumbnail Trio <img> tags finish decoding before capture
-      await Promise.all(
-        ['thumb-primary', 'thumb-var-b', 'thumb-var-c'].map((id) => {
-          const el = document.getElementById(id);
-          if (!el) return Promise.resolve();
-          if (el.complete && el.naturalWidth > 0) return Promise.resolve();
-          return new Promise((res) => { el.onload = res; el.onerror = res; });
-        })
-      );
-      window.PortraitImages = { mehmed2, constantine11, mehmedOil };
-
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
-
-      // 1. Dual-World 14-Swatch Palette matching v3 frame.md 1:1
-      const swatches = [
-        ['Obsidian Sea', '#080C12', false],
-        ['Ocean Shelf', '#132030', false],
-        ['Obsidian Desk', '#11161E', false],
-        ['DEM Relief', '#4A515B', false],
-        ['Frontier White', '#F3F6FA', false],
-        ['Brushed Brass', '#E8B93A', false],
-        ['Crimson Wash', '#C43140', false],
-        ['Warm Vellum', '#ECE2CC', true],
-        ['Vellum Shade', '#DFD2B6', true],
-        ['Iron-Gall Ink', '#1C1915', true],
-        ['Prussian Ink', '#2A4868', true],
-        ['3D Limestone', '#DFD7C5', false],
-        ['Terracotta', '#8E4A3A', false],
-        ['Thumb Navy', '#0F2744', false],
-      ];
-      const pg = document.getElementById('palette-grid');
-      swatches.forEach(([name, hex, isVellum]) => {
-        const el = document.createElement('div');
-        el.className = 'swatch' + (isVellum ? ' vellum-card' : '');
-        el.innerHTML = `<div class="swatch-chip" style="background:${hex}"></div><div class="swatch-info"><span class="swatch-name">${name}</span><span class="swatch-hex">${hex}</span></div>`;
-        pg.appendChild(el);
+      // Subtle elevation rings behind unit
+      c.strokeStyle = 'rgba(226, 238, 250, 0.06)';
+      c.lineWidth = 1.4;
+      [74, 118].forEach((r) => {
+        c.beginPath();
+        c.ellipse(240, 165, r * 1.45, r * 0.62, 0, 0, Math.PI * 2);
+        c.stroke();
       });
 
-      // 2. Hybrid Primitives Showcase (Dark Map + Warm Vellum Strip + Wax Seal + 3D Pin)
-      {
-        const c = document.getElementById('primitives-canvas');
-        const ctx = c.getContext('2d');
-        const W = c.width, H = c.height;
-        ctx.fillStyle = '#080C12';
-        ctx.fillRect(0, 0, W, H);
+      UI.draw(c, sp.id, 240, sp.dy, Object.assign({
+        faction: sp.faction,
+        t: 1.4 + idx * 0.3,
+      }, sp.opts));
 
-        // Left half: Dark War-Room primitives
-        ctx.strokeStyle = 'rgba(165, 198, 232, 0.05)';
-        ctx.lineWidth = 1;
-        for (let x = 60; x < 580; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
-        for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(580, y); ctx.stroke(); }
+      const cap = document.createElement('div');
+      cap.className = 'icon-caption';
+      cap.innerHTML = `${sp.label}<span>${sp.role}</span>`;
+      cell.appendChild(cv);
+      cell.appendChild(cap);
+      host.appendChild(cell);
+    });
+  }
 
-        ctx.save();
-        ctx.scale(1.16, 1.16);
-        K.drawDiamondEmblem(ctx, 56, 62, 28, 'crescent', '#8E1B28', 'MEHMED II', 'right');
-        K.drawParchmentMedallion(ctx, 68, 196, 42, 'ship', { blocked: true });
-        K.drawParchmentMedallion(ctx, 168, 196, 42, 'cannon', { goldRim: true, number: 1 });
-        K.drawSpatialPin(ctx, 256, 232, 'ST. ROMANUS BREACH', '3D SPATIAL PIN', {
-          side: 'right',
-          stemHeight: 68,
-          accent: K.PALETTE.chronoGold,
+  function renderMapStage(canvas, opts) {
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width;
+    const H = canvas.height;
+    const s = W / 1920;
+    const t = opts.t || 2.8;
+
+    const base = CK.getOverscanBaseMapCanvas('italy_v4_board', W, H, THEATER, BBOX, {
+      bleed: 0.45,
+      demScale: 0.55,
+      rivers: ITALIAN_RIVERS,
+    });
+    const proj = base.proj;
+    const cam = CK.createCamera25D(W, H, opts.fx, opts.fy, opts.zoom, opts.tiltY, opts.bank);
+
+    ctx.fillStyle = '#070E15';
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    cam.applyTransform(ctx);
+    ctx.drawImage(base.canvas, -base.padX, -base.padY);
+
+    // Subtle drifting ocean currents
+    ctx.strokeStyle = 'rgba(165, 208, 244, 0.13)';
+    ctx.lineWidth = 1.8 * s;
+    for (let i = 0; i < 18; i++) {
+      const rx = ((CK.hash2(i * 13, 5) * W * 1.5 + t * 26 * s) % (W * 1.5)) - W * 0.25;
+      const ry = CK.hash2(i * 29, 17) * H;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.quadraticCurveTo(rx + 24 * s, ry + Math.sin(t * 2 + i) * 4 * s, rx + 48 * s, ry);
+      ctx.stroke();
+    }
+
+    // Smooth clipped Roman Republic territory + dynamic crimson conquest surge
+    ctx.save();
+    traceLand(ctx, proj);
+    ctx.clip();
+
+    ctx.beginPath();
+    ROMAN_ITALY.forEach(([lo, la], i) => {
+      const [x, y] = proj.project(lo, la);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(38, 101, 173, 0.42)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(232, 242, 255, 0.55)';
+    ctx.lineWidth = 2.2 * s;
+    ctx.stroke();
+
+    if (opts.routeProg > 0.04) {
+      CK.drawLivingLine(ctx, proj, MAIN_ROUTE, opts.routeProg, t, {
+        mode: 'frontline',
+        color: 'rgba(186, 40, 54, 0.44)',
+        width: 78,
+      });
+    }
+    ctx.restore();
+    ctx.restore();
+
+    // Elevated shadow-casting living campaign line
+    let lineInfo = null;
+    if (opts.routeProg > 0.02) {
+      lineInfo = CK.drawLivingLine(ctx, proj, MAIN_ROUTE, opts.routeProg, t, {
+        mode: 'assault',
+        cam25d: cam,
+        color: CK.PALETTE.warmBrass,
+        width: 7.2,
+        altitude: 22,
+      });
+      if (opts.showSpearhead && lineInfo) {
+        UI.draw(ctx, 'cavalry', lineInfo.endPoint[0], lineInfo.endPoint[1] - 18 * s, {
+          faction: 'carthage',
+          scale: 1.72 * s,
+          t,
         });
-        ctx.restore();
+      }
+    }
 
-        const fakeProj = { width: W * 1.1, project: (x, y) => [x, y] };
-        K.drawCampaignArrow(ctx, fakeProj, [[48, 376], [240, 344], [472, 336]], 1.0, {
-          color: K.PALETTE.chronoGold, width: 14, headLength: 32, headWidth: 22,
+    // Roman naval patrol
+    if (opts.showFleet) {
+      const seaInfo = CK.drawLivingLine(ctx, proj, FLEET_ROUTE, 1.0, t, {
+        mode: 'maritime',
+        cam25d: cam,
+        width: 3.2,
+      });
+      if (seaInfo && seaInfo.points.length > 20) {
+        const p1 = seaInfo.points[Math.floor(seaInfo.points.length * 0.68)];
+        const p2 = seaInfo.points[Math.floor(seaInfo.points.length * 0.44)];
+        UI.draw(ctx, 'warship', p1[0], p1[1], { faction: 'rome', scale: 1.82 * s, wake: true, t });
+        UI.draw(ctx, 'warship', p2[0] - 34 * s, p2[1] + 24 * s, { faction: 'rome', scale: 1.56 * s, wake: true, t: t + 0.35 });
+      }
+    }
+
+    // Rome fortress + clean label
+    const [rx, ry] = proj.project(ROME_GEO[0], ROME_GEO[1]);
+    const [rsx, rsy] = cam.projectPoint(rx, ry, 0);
+    if (opts.showRome !== false && rsx > 60 * s && rsx < W * 0.48 && rsy > 70 * s && rsy < H - 90 * s) {
+      UI.draw(ctx, 'fortress', rsx, rsy - 2 * s, { faction: 'rome', scale: 1.65 * s, t });
+      CK.drawQuietMapLabel(ctx, rsx - 32 * s, rsy - 7 * s, 'Rome', { align: 'right', fontSize: 28 });
+    }
+
+    // Warm dusk atmospheric shift
+    const [cx, cy] = proj.project(CANNAE_GEO[0], CANNAE_GEO[1]);
+    const [csx, csy] = cam.projectPoint(cx, cy, 0);
+    if (opts.warmMood > 0) {
+      const wg = ctx.createRadialGradient(csx, csy, 30 * s, csx, csy, W * 0.55);
+      wg.addColorStop(0, `rgba(218, 128, 52, ${0.22 * opts.warmMood})`);
+      wg.addColorStop(0.55, `rgba(148, 42, 48, ${0.10 * opts.warmMood})`);
+      wg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = wg;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    if (typeof opts.afterMap === 'function') {
+      opts.afterMap(ctx, W, H, s, proj, cam);
+    }
+
+    CK.applyRadialVignette(ctx, W, H, 0.42);
+    CK.applyFilmGrain(ctx, W, H);
+
+    if (opts.dateStr) {
+      CK.drawEditorialDate(ctx, W, H, opts.dateStr);
+    }
+  }
+
+  function renderAllCanvases() {
+    renderIconRoster();
+
+    const probeProj = CK.createProjection(BBOX, 1280, 720, 0);
+    const [alpsX, alpsY] = probeProj.project(ALPS_GEO[0], ALPS_GEO[1]);
+    const [romeX, romeY] = probeProj.project(ROME_GEO[0], ROME_GEO[1]);
+    const [cannaeX, cannaeY] = probeProj.project(CANNAE_GEO[0], CANNAE_GEO[1]);
+    const [seaX, seaY] = probeProj.project(SEA_GEO[0], SEA_GEO[1]);
+
+    // Study 1: Living Map & Multi-Vector Surge
+    renderMapStage(document.getElementById('study1'), {
+      fx: 1280 * 0.47, fy: 720 * 0.47, zoom: 1.15, tiltY: 0.90, bank: 0.014,
+      routeProg: 0.86, showSpearhead: true, showFleet: true, t: 2.9, dateStr: '218 BC',
+    });
+
+    // Study 2: Sloped Alpine Pass Aperture
+    renderMapStage(document.getElementById('study2'), {
+      fx: alpsX + 220, fy: alpsY + 120, zoom: 1.30, tiltY: 0.90, bank: 0.012,
+      routeProg: 1.0, showSpearhead: false, showFleet: false, t: 6.1, dateStr: '218 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const [ax, ay] = proj.project(ALPS_GEO[0], ALPS_GEO[1]);
+        const [apx, apy] = cam.projectPoint(ax, ay, 0);
+        const rect = { x: W * 0.43, y: H * 0.10, w: W * 0.51, h: H * 0.70 };
+        CK.drawCinemaAperture(ctx, W, H, apx, apy, rect, 1.0, 6.1, (x, y, w, h, sc) => {
+          const sky = ctx.createLinearGradient(0, y, 0, y + h);
+          sky.addColorStop(0, '#0D1926');
+          sky.addColorStop(0.45, '#1F3346');
+          sky.addColorStop(1, '#111921');
+          ctx.fillStyle = sky;
+          ctx.fillRect(x, y, w, h);
+
+          function drawRange(baseY, amp, freq, seed, col, rimA) {
+            ctx.beginPath();
+            ctx.moveTo(x, y + h);
+            const pts = [];
+            for (let i = 0; i <= 72; i++) {
+              const fx = i / 72;
+              const n = CK.ridgedFbm(fx * freq + seed, seed * 0.8, 4) * 0.76 + CK.noise2(fx * freq * 2.5, seed) * 0.24;
+              const py = baseY - n * amp;
+              const rx = x + fx * w;
+              pts.push([rx, py]);
+              ctx.lineTo(rx, py);
+            }
+            ctx.lineTo(x + w, y + h);
+            ctx.closePath();
+            ctx.fillStyle = col;
+            ctx.fill();
+            if (rimA > 0) {
+              ctx.strokeStyle = `rgba(235, 244, 252, ${rimA})`;
+              ctx.lineWidth = 2.4 * sc;
+              ctx.beginPath();
+              for (let i = 1; i < pts.length; i++) {
+                if (pts[i][1] < pts[i - 1][1]) {
+                  ctx.moveTo(pts[i - 1][0], pts[i - 1][1]);
+                  ctx.lineTo(pts[i][0], pts[i][1]);
+                }
+              }
+              ctx.stroke();
+            }
+          }
+          drawRange(y + h * 0.44, 230 * sc, 2.7, 3.1, '#192B3C', 0.25);
+          drawRange(y + h * 0.52, 168 * sc, 3.5, 7.6, '#233546', 0.14);
+
+          const mist = ctx.createLinearGradient(0, y + h * 0.30, 0, y + h * 0.50);
+          mist.addColorStop(0, 'rgba(196, 218, 238, 0)');
+          mist.addColorStop(1, 'rgba(196, 218, 238, 0.15)');
+          ctx.fillStyle = mist;
+          ctx.fillRect(x, y + h * 0.30, w, h * 0.20);
+
+          const x0 = x + 68 * sc, x1 = x + w - 68 * sc, sw = x1 - x0;
+          const passPts = CK.sampleSpline([[x0, y + h * 0.50], [x0 + sw * 0.32, y + h * 0.44], [x0 + sw * 0.66, y + h * 0.40], [x1, y + h * 0.43]], 60);
+          ctx.fillStyle = '#172430';
+          ctx.beginPath();
+          ctx.moveTo(x, y + h);
+          ctx.lineTo(x, passPts[0][1] + 9 * sc);
+          passPts.forEach((p) => ctx.lineTo(p[0], p[1]));
+          ctx.lineTo(x + w, passPts[passPts.length - 1][1] + 6 * sc);
+          ctx.lineTo(x + w, y + h);
+          ctx.closePath();
+          ctx.fill();
+
+          const cIdx = 46;
+          ctx.strokeStyle = 'rgba(242,244,246,0.16)';
+          ctx.lineWidth = 2.4 * sc;
+          ctx.beginPath();
+          passPts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+          ctx.stroke();
+
+          ctx.strokeStyle = '#D9A74A';
+          ctx.lineWidth = 4.8 * sc;
+          ctx.beginPath();
+          for (let i = 0; i <= cIdx; i++) i ? ctx.lineTo(passPts[i][0], passPts[i][1]) : ctx.moveTo(passPts[i][0], passPts[i][1]);
+          ctx.stroke();
+
+          UI.draw(ctx, 'cavalry', passPts[cIdx][0], passPts[cIdx][1] - 26 * sc, { faction: 'carthage', scale: 2.04 * sc, t: 6.1 });
+          UI.draw(ctx, 'cavalry', passPts[cIdx - 6][0], passPts[cIdx - 6][1] - 24 * sc, { faction: 'carthage', scale: 1.82 * sc, t: 6.4 });
+
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.font = `700 ${Math.round(33 * sc)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = '#F2D694';
+          ctx.fillText('65 km a day', x0, y + h * 0.56);
+          ctx.font = `400 ${Math.round(21.5 * sc)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = 'rgba(226,234,242,0.72)';
+          ctx.fillText('Carthaginian cavalry', x0 + 210 * sc, y + h * 0.565);
+
+          const roadPts = CK.sampleSpline([[x0, y + h * 0.72], [x0 + sw * 0.45, y + h * 0.70], [x1, y + h * 0.71]], 60);
+          ctx.fillStyle = '#101821';
+          ctx.beginPath();
+          ctx.moveTo(x, y + h);
+          ctx.lineTo(x, roadPts[0][1]);
+          roadPts.forEach((p) => ctx.lineTo(p[0], p[1]));
+          ctx.lineTo(x + w, roadPts[roadPts.length - 1][1]);
+          ctx.lineTo(x + w, y + h);
+          ctx.closePath();
+          ctx.fill();
+
+          const wIdx = 14;
+          ctx.strokeStyle = 'rgba(130, 175, 224, 0.22)';
+          ctx.lineWidth = 2.4 * sc;
+          ctx.beginPath();
+          roadPts.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+          ctx.stroke();
+
+          ctx.strokeStyle = '#4B8CE0';
+          ctx.lineWidth = 4.4 * sc;
+          ctx.beginPath();
+          for (let i = 0; i <= wIdx; i++) i ? ctx.lineTo(roadPts[i][0], roadPts[i][1]) : ctx.moveTo(roadPts[i][0], roadPts[i][1]);
+          ctx.stroke();
+
+          UI.draw(ctx, 'wagon', roadPts[wIdx][0], roadPts[wIdx][1] - 24 * sc, { scale: 1.96 * sc, t: 6.1 });
+
+          ctx.font = `700 ${Math.round(33 * sc)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = '#A8CCF5';
+          ctx.fillText('18 km a day', x0, y + h * 0.77);
+          ctx.font = `400 ${Math.round(21.5 * sc)}px "Plus Jakarta Sans", sans-serif`;
+          ctx.fillStyle = 'rgba(226,234,242,0.72)';
+          ctx.fillText('Ox supply train', x0 + 210 * sc, y + h * 0.775);
+
+          CK.drawQuietApertureTitle(ctx, x, y, w, h, sc, 'Speed across the Alps', null, 1.0);
         });
-        K.drawTargetRings(ctx, 504, 334, 1.0, 0.22, K.PALETTE.chronoGold);
+      },
+    });
 
-        // Right half: Warm Archival Vellum inset showcasing v3 Editorial Primitives!
+    // Study 3: Warm-Lit Battle of Cannae Aperture
+    renderMapStage(document.getElementById('study3'), {
+      fx: cannaeX + 190, fy: cannaeY + 10, zoom: 1.36, tiltY: 0.86, bank: 0.022,
+      routeProg: 1.0, showSpearhead: false, showFleet: false, warmMood: 1.0, t: 10.6, dateStr: '216 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const [cx, cy] = proj.project(CANNAE_GEO[0], CANNAE_GEO[1]);
+        const [csx, csy] = cam.projectPoint(cx, cy, 0);
+        const rect = { x: W * 0.44, y: H * 0.10, w: W * 0.50, h: H * 0.70 };
+        CK.drawCinemaAperture(ctx, W, H, csx, csy, rect, 1.0, 10.6, (x, y, w, h, sc) => {
+          const bg = ctx.createLinearGradient(x, y, x + w, y + h);
+          bg.addColorStop(0, '#27332A');
+          bg.addColorStop(0.52, '#363C2E');
+          bg.addColorStop(1, '#1B211A');
+          ctx.fillStyle = bg;
+          ctx.fillRect(x, y, w, h);
+
+          const sun = ctx.createRadialGradient(x + w * 0.26, y + h * 0.36, 15 * sc, x + w * 0.38, y + h * 0.46, w * 0.65);
+          sun.addColorStop(0, 'rgba(232, 182, 106, 0.16)');
+          sun.addColorStop(1, 'rgba(232, 182, 106, 0)');
+          ctx.fillStyle = sun;
+          ctx.fillRect(x, y, w, h);
+
+          for (let i = 5; i >= 0; i--) {
+            ctx.fillStyle = `rgba(218, 198, 158, ${0.025 + (5 - i) * 0.008})`;
+            ctx.beginPath();
+            ctx.ellipse(x + w * 0.76, y + h * 0.82, (142 + i * 78) * sc, (84 + i * 45) * sc, -0.22, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(235, 224, 198, 0.08)';
+            ctx.lineWidth = 1.5 * sc;
+            ctx.stroke();
+          }
+
+          ctx.save();
+          ctx.strokeStyle = 'rgba(186, 168, 132, 0.28)';
+          ctx.lineWidth = 68 * sc;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(x - 30 * sc, y + 135 * sc);
+          ctx.bezierCurveTo(x + w * 0.32, y + 72 * sc, x + w * 0.68, y + 170 * sc, x + w + 30 * sc, y + 98 * sc);
+          ctx.stroke();
+          ctx.strokeStyle = '#255F8F';
+          ctx.lineWidth = 33 * sc;
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(196, 232, 255, 0.30)';
+          ctx.lineWidth = 3.0 * sc;
+          ctx.setLineDash([24 * sc, 21 * sc]);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+
+          ctx.font = `italic 500 ${Math.round(21.5 * sc)}px "Fraunces", Georgia, serif`;
+          ctx.fillStyle = 'rgba(202, 232, 252, 0.72)';
+          ctx.fillText('Ofanto river', x + w * 0.68, y + 98 * sc);
+
+          const midY = y + h * 0.49;
+          const dust = ctx.createRadialGradient(x + w * 0.50, midY, 12 * sc, x + w * 0.50, midY, 156 * sc);
+          dust.addColorStop(0, 'rgba(222, 194, 146, 0.22)');
+          dust.addColorStop(1, 'rgba(222, 194, 146, 0)');
+          ctx.fillStyle = dust;
+          ctx.beginPath();
+          ctx.arc(x + w * 0.50, midY, 156 * sc, 0, Math.PI * 2);
+          ctx.fill();
+
+          const pBat = 0.86;
+          [-1, 1].forEach((sg) => {
+            const pts = [
+              [x + w * 0.73, midY + sg * 132 * sc],
+              [x + w * 0.44, midY + sg * 192 * sc],
+              [x + w * 0.16, midY + sg * 147 * sc],
+              [x + w * 0.14, midY + sg * 36 * sc],
+            ];
+            const curve = CK.sampleSpline(pts, 52);
+            const k = Math.floor(51 * pBat);
+            for (let i = 1; i <= k; i++) {
+              const f = i / Math.max(1, k);
+              ctx.strokeStyle = `rgba(194, 43, 56, ${0.18 + 0.72 * f})`;
+              ctx.lineWidth = (3.0 + 7.8 * f) * sc;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(curve[i - 1][0], curve[i - 1][1]);
+              ctx.lineTo(curve[i][0], curve[i][1]);
+              ctx.stroke();
+            }
+            for (let d = 1; d <= 3; d++) {
+              const dp = curve[Math.max(0, k - d * 3)];
+              ctx.fillStyle = `rgba(224, 204, 168, ${(0.24 - d * 0.06) * pBat})`;
+              ctx.beginPath();
+              ctx.arc(dp[0] + 9 * sc, dp[1] + 14 * sc, (6 + d * 5.2) * sc, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            UI.draw(ctx, 'cavalry', curve[k][0], curve[k][1], { faction: 'carthage', flip: true, scale: 2.06 * sc, t: 10.6 });
+          });
+
+          const romX = CK.lerp(x + w * 0.25, x + w * 0.44, pBat);
+          const sq = 0.80;
+          [[-51, -36], [-51, 36], [0, -33], [0, 33], [48, -27], [48, 27]].forEach(([ox, oy], i) => {
+            UI.draw(ctx, 'infantry', romX + ox * sc * sq, midY + oy * sc * sq, { faction: 'rome', ranks: 2, scale: 1.86 * sc, t: 10.6 + i * 0.18 });
+          });
+
+          const bowX = CK.lerp(x + w * 0.65, x + w * 0.76, pBat);
+          UI.draw(ctx, 'infantry', bowX, midY, { faction: 'carthage', ranks: 1, scale: 2.04 * sc, t: 10.7 });
+          const wingX = CK.lerp(x + w * 0.66, x + w * 0.57, pBat);
+          [-1, 1].forEach((sg, idx) => {
+            UI.draw(ctx, 'infantry', wingX, midY + sg * 86 * sc, { faction: 'carthage', ranks: 2, scale: 1.95 * sc, t: 10.6 + idx * 0.3 });
+          });
+
+          for (let v = 0; v < 4; v++) {
+            const vp = 0.72 - v * 0.12;
+            const sx = bowX - 24 * sc, sy = midY - 45 * sc + v * 30 * sc;
+            const ex = romX + 48 * sc, ey = midY - 27 * sc + v * 18 * sc;
+            const px = CK.lerp(sx, ex, vp), py = CK.lerp(sy, ey, vp) - Math.sin(vp * Math.PI) * 54 * sc;
+            ctx.strokeStyle = 'rgba(246, 212, 138, 0.62)';
+            ctx.lineWidth = 2.8 * sc;
+            ctx.beginPath();
+            ctx.moveTo(sx, sy);
+            ctx.quadraticCurveTo((sx + ex) * 0.5, (sy + ey) * 0.5 - 56 * sc, px, py);
+            ctx.stroke();
+          }
+
+          CK.drawQuietApertureTitle(ctx, x, y, w, h, sc, 'Battle of Cannae', '50,000 against 86,000', 1.0);
+        });
+      },
+    });
+
+    // Study 4: Cool Mineral-Stone Eyewitness Aperture
+    renderMapStage(document.getElementById('study4'), {
+      fx: romeX + 195, fy: romeY + 12, zoom: 1.32, tiltY: 0.90, bank: -0.011,
+      routeProg: 1.0, showSpearhead: false, showFleet: false, t: 13.6, dateStr: '216 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const [rx, ry] = proj.project(ROME_GEO[0], ROME_GEO[1]);
+        const [rsx, rsy] = cam.projectPoint(rx, ry, 0);
+        const rect = { x: W * 0.45, y: H * 0.16, w: W * 0.48, h: H * 0.56 };
+        CK.drawCinemaAperture(ctx, W, H, rsx, rsy, rect, 1.0, 13.6, (x, y, w, h, sc) => {
+          CK.drawMineralEyewitnessInterior(ctx, x, y, w, h, sc, {
+            lines: [
+              '“The Romans were',
+              'surrounded on every side,',
+              'cut down where they stood.”',
+            ],
+            attribution: 'Polybius, Histories, Book III',
+            highlightLineIndex: 1,
+            highlightProgress: 1.0,
+          });
+        }, { lightMineral: true });
+      },
+    });
+
+    // Motion Sequence Strip (4 poses at 960 x 540)
+    const seqProj = CK.createProjection(BBOX, 960, 540, 0);
+    const [sqCanX, sqCanY] = seqProj.project(CANNAE_GEO[0], CANNAE_GEO[1]);
+    const [sqSeaX, sqSeaY] = seqProj.project(SEA_GEO[0], SEA_GEO[1]);
+
+    // Pose 1: Early moving hook frame
+    renderMapStage(document.getElementById('pose1'), {
+      fx: 960 * 0.45, fy: 540 * 0.46, zoom: 1.06, tiltY: 0.95, bank: -0.016,
+      routeProg: 0.36, showSpearhead: true, showFleet: true, t: 1.0, dateStr: '218 BC',
+    });
+
+    // Pose 2: Steep 2.5D Battle Dive
+    renderMapStage(document.getElementById('pose2'), {
+      fx: sqCanX + 6, fy: sqCanY - 4, zoom: 1.68, tiltY: 0.72, bank: 0.036,
+      routeProg: 1.0, showSpearhead: false, showFleet: false, warmMood: 1.0, showRome: false, t: 8.3, dateStr: '216 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const [cx, cy] = proj.project(CANNAE_GEO[0], CANNAE_GEO[1]);
+        const r1 = cam.projectPoint(cx - 26, cy - 12, 0);
+        const r2 = cam.projectPoint(cx - 22, cy + 12, 0);
+        const c1 = cam.projectPoint(cx + 28, cy, 0);
+        const f1 = cam.projectPoint(cx - 4, cy - 30, 0);
+        const f2 = cam.projectPoint(cx - 4, cy + 30, 0);
+        UI.draw(ctx, 'infantry', r1[0], r1[1], { faction: 'rome', ranks: 2, scale: 2.15 * s, t: 8.3 });
+        UI.draw(ctx, 'infantry', r2[0], r2[1], { faction: 'rome', ranks: 2, scale: 2.15 * s, t: 8.5 });
+        UI.draw(ctx, 'infantry', c1[0], c1[1], { faction: 'carthage', ranks: 1, scale: 2.25 * s, t: 8.4 });
+        UI.draw(ctx, 'cavalry', f1[0], f1[1], { faction: 'carthage', flip: true, scale: 2.2 * s, t: 8.3 });
+        UI.draw(ctx, 'cavalry', f2[0], f2[1], { faction: 'carthage', flip: true, scale: 2.2 * s, t: 8.55 });
+        for (let v = 0; v < 4; v++) {
+          const vp = 0.72 - v * 0.1;
+          const p0 = cam.projectPoint(cx + 26, cy - 12 + v * 8, 16);
+          const pM = cam.projectPoint(cx + 2, cy - 8 + v * 6, 110);
+          const pC = cam.projectPoint(CK.lerp(cx + 26, cx - 18, vp), CK.lerp(cy - 12 + v * 8, cy - 6 + v * 5, vp), Math.sin(vp * Math.PI) * 102);
+          ctx.strokeStyle = 'rgba(248, 206, 114, 0.82)';
+          ctx.lineWidth = 3.4 * s;
+          ctx.beginPath();
+          ctx.moveTo(p0[0], p0[1]);
+          ctx.quadraticCurveTo(pM[0], pM[1], pC[0], pC[1]);
+          ctx.stroke();
+        }
+      },
+    });
+
+    // Pose 3: Maritime Control Aperture
+    renderMapStage(document.getElementById('pose3'), {
+      fx: sqSeaX + 160, fy: sqSeaY - 12, zoom: 1.29, tiltY: 0.89, bank: 0.015,
+      routeProg: 1.0, showSpearhead: false, showFleet: true, t: 16.0, dateStr: '215 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const [sx, sy] = proj.project(SEA_GEO[0], SEA_GEO[1]);
+        const [spx, spy] = cam.projectPoint(sx, sy, 0);
+        const rect = { x: W * 0.44, y: H * 0.10, w: W * 0.50, h: H * 0.70 };
+        CK.drawCinemaAperture(ctx, W, H, spx, spy, rect, 1.0, 16.0, (x, y, w, h, sc) => {
+          const sea = ctx.createRadialGradient(x + w * 0.40, y + h * 0.34, 30 * sc, x + w * 0.5, y + h * 0.5, w * 0.76);
+          sea.addColorStop(0, '#1B4466');
+          sea.addColorStop(0.56, '#102942');
+          sea.addColorStop(1, '#081523');
+          ctx.fillStyle = sea;
+          ctx.fillRect(x, y, w, h);
+
+          const headland = [
+            [x + w * 0.64, y], [x + w * 0.68, y + 45 * sc], [x + w * 0.75, y + 72 * sc],
+            [x + w * 0.79, y + 126 * sc], [x + w * 0.90, y + 153 * sc], [x + w, y + 189 * sc], [x + w, y],
+          ];
+          ctx.save();
+          ctx.beginPath();
+          headland.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])));
+          ctx.closePath();
+          ctx.strokeStyle = 'rgba(64, 146, 186, 0.34)';
+          ctx.lineWidth = 42 * sc;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.fillStyle = '#333F46';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(222, 236, 248, 0.32)';
+          ctx.lineWidth = 2.0 * sc;
+          ctx.stroke();
+          ctx.restore();
+
+          UI.draw(ctx, 'fortress', x + w * 0.86, y + 96 * sc, { faction: 'rome', scale: 1.95 * sc, t: 16.0 });
+
+          const patrolX = x + w * 0.56;
+          ctx.strokeStyle = 'rgba(138, 200, 255, 0.42)';
+          ctx.lineWidth = 3.0 * sc;
+          ctx.setLineDash([12 * sc, 10 * sc]);
+          ctx.beginPath();
+          ctx.moveTo(patrolX - 15 * sc, y + 63 * sc);
+          ctx.quadraticCurveTo(patrolX + 69 * sc, y + h * 0.44, patrolX - 42 * sc, y + h * 0.78);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          [[patrolX + 12 * sc, y + h * 0.25, 2.3], [patrolX + 51 * sc, y + h * 0.44, 2.45], [patrolX - 9 * sc, y + h * 0.62, 2.25]].forEach(([gx, gy, scU], idx) => {
+            UI.draw(ctx, 'warship', gx, gy, { faction: 'rome', flip: true, wake: true, scale: scU * sc, t: 16.0 + idx * 0.35 });
+          });
+
+          [[x + w * 0.24, y + h * 0.34], [x + w * 0.19, y + h * 0.52]].forEach(([mx, my], idx) => {
+            UI.draw(ctx, 'merchantShip', mx, my, { scale: 2.0 * sc, t: 16.0 + idx * 0.4 });
+          });
+
+          CK.drawQuietApertureTitle(ctx, x, y, w, h, sc, 'Control of the sea', '220 Roman warships sealing the strait', 1.0);
+        });
+      },
+    });
+
+    // Pose 4: Act VI Synthesis Pullback (1-2-3 numbered brass markers)
+    renderMapStage(document.getElementById('pose4'), {
+      fx: 960 * 0.47, fy: 540 * 0.49, zoom: 1.03, tiltY: 0.96, bank: -0.015,
+      routeProg: 1.0, showSpearhead: false, showFleet: true, t: 17.5, dateStr: '218–215 BC',
+      afterMap(ctx, W, H, s, proj, cam) {
+        const pins = [
+          { num: '1', geo: ALPS_GEO, label: 'Alpine speed', align: 'left', dx: 44 },
+          { num: '2', geo: CANNAE_GEO, label: 'Cannae encirclement', align: 'right', dx: -44 },
+          { num: '3', geo: SEA_GEO, label: 'Roman sea blockade', align: 'left', dx: 44 },
+        ];
+        const scrPins = pins.map((p) => {
+          const [mx, my] = proj.project(p.geo[0], p.geo[1]);
+          return cam.projectPoint(mx, my, 10);
+        });
         ctx.save();
+        ctx.strokeStyle = 'rgba(217, 167, 74, 0.55)';
+        ctx.lineWidth = 3.2 * s;
+        ctx.setLineDash([12 * s, 9 * s]);
         ctx.beginPath();
-        ctx.roundRect(576, 22, 482, 426, 10);
-        ctx.clip();
-        ctx.drawImage(E.getVellumCanvas(482, 426), 576, 22);
-        // Sample Vermilion Brush Highlight
-        ctx.fillStyle = 'rgba(196, 49, 64, 0.20)';
-        ctx.fillRect(614, 78, 346, 38);
-        ctx.fillStyle = '#C43140';
-        ctx.fillRect(614, 114, 346, 3);
-        ctx.font = 'italic 600 31px "Newsreader", Georgia, serif';
-        ctx.fillStyle = '#1C1915';
-        ctx.fillText('“seven feet of solid wall”', 620, 106);
-
-        ctx.font = '700 13px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#4A3F32';
-        ctx.fillText('VERMILION INK HIGHLIGHT · NEWSREADER', 616, 146);
-
-        // Embossed Wax Seal + Mini Brass-Studded Charter Card
-        E.drawWaxSeal(ctx, 686, 276, 52, '1453', 1.0);
-        ctx.fillStyle = '#11161E';
-        ctx.beginPath(); ctx.roundRect(782, 200, 236, 154, 7); ctx.fill();
-        ctx.fillStyle = '#ECE2CC';
-        ctx.beginPath(); ctx.roundRect(804, 220, 192, 114, 4); ctx.fill();
-        ctx.fillStyle = '#C43140';
-        ctx.fillRect(804, 220, 192, 42);
-        ctx.fillStyle = '#ECE2CC';
-        ctx.beginPath(); ctx.arc(898, 241, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#C43140';
-        ctx.beginPath(); ctx.arc(902, 241, 8.2, 0, Math.PI * 2); ctx.fill();
-        ctx.font = '800 22px "Barlow Condensed", sans-serif';
-        ctx.fillStyle = '#1C1915';
-        ctx.textAlign = 'center';
-        ctx.fillText('VELLUM CHARTER', 900, 298);
-        ctx.font = '500 12px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#4A3F32';
-        ctx.fillText('WAX SEAL & SYSTEM CARD', 814, 412);
-        ctx.textAlign = 'left';
+        ctx.moveTo(scrPins[0][0], scrPins[0][1]);
+        ctx.quadraticCurveTo(W * 0.55, H * 0.25, scrPins[1][0], scrPins[1][1]);
+        ctx.quadraticCurveTo(W * 0.52, H * 0.74, scrPins[2][0], scrPins[2][1]);
+        ctx.stroke();
+        ctx.setLineDash([]);
         ctx.restore();
 
-        ctx.font = '700 13px "JetBrains Mono", monospace';
-        ctx.fillStyle = '#9BA8B9';
-        ctx.textAlign = 'center';
-        ctx.fillText('CARTOGRAPHIC & 3D PINS', 284, 434);
-        ctx.textAlign = 'left';
-      }
-
-      // 3. Render Six Independent 16:9 Stage Studies
-      // Study A: Sculpted Obsidian DEM Theater Map (Malacca 1511)
-      S.renderStudyMalacca(document.getElementById('study-a'));
-
-      // Study B: Eye-Level 2.5D Chiaroscuro Oil Cutaway (1453 Siege of Constantinople)
-      {
-        const c = document.getElementById('study-b');
-        E.drawPainterlyCutaway(c.getContext('2d'), c.width, c.height, siegeOil, {
-          progress: 0.45,
-          timeSec: 2.2,
-          title: 'THEODOSIAN WALLS · 1453',
-          reconstructed: true,
-          embers: true,
+        pins.forEach((p, idx) => {
+          const [sx, sy] = scrPins[idx];
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.85)';
+          ctx.shadowBlur = 22 * s;
+          ctx.fillStyle = '#0D1721';
+          ctx.beginPath();
+          ctx.arc(sx, sy, 34 * s, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = CK.PALETTE.warmBrass;
+          ctx.lineWidth = 4.2 * s;
+          ctx.stroke();
+          ctx.shadowColor = 'transparent';
+          ctx.font = `600 ${Math.round(36 * s)}px "Fraunces", Georgia, serif`;
+          ctx.fillStyle = CK.PALETTE.chalkIvory;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(p.num, sx, sy + 2 * s);
+          ctx.restore();
+          CK.drawQuietMapLabel(ctx, sx + p.dx * s, sy, p.label, { fontSize: 32, align: p.align });
         });
-      }
+      },
+    });
+  }
 
-      // Study C: Illuminated Warm Archival Vellum Chronicle Plate (1453 Barbaro)
-      {
-        const c = document.getElementById('study-c');
-        E.drawChroniclePlate(c.getContext('2d'), c.width, c.height, {
-          engravingImg,
-          quoteLines: ['A single stone shot', 'shattered seven feet', 'of solid masonry.'],
-          highlightLineIndex: 2,
-          highlightProgress: 1.0,
-          enterProgress: 1.0,
-          sealProgress: 1.0,
-          citation: 'NICOLÒ BARBARO · VENETIAN DIARY, MAY 1453',
-          sealText: '1453',
-        });
-      }
-
-      // Study D: Off-Map System Diagram (Warm Vellum Logistics)
-      {
-        const c = document.getElementById('study-d');
-        E.drawScaleComparison(c.getContext('2d'), c.width, c.height, {
-          title: '4× Daily Reach on Grass Alone',
-          progress: 1.0,
-          animPhase: 1.6,
-        });
-      }
-
-      // Study E: Off-Map System Diagram (Obsidian Astrolabe Desk Succession)
-      {
-        const c = document.getElementById('study-e');
-        E.drawSuccessionDesk(c.getContext('2d'), c.width, c.height, {
-          title: 'One Crown Splits Into Four Khanates',
-          rootLabel: 'GREAT KHAN · 1260',
-          branchProgress: 1.0,
-          splitProgress: 1.0,
-          cardsProgress: 1.0,
-        });
-      }
-
-      // Study F: Selective Low-Angle 3D Battle Diorama (Real Blender 5.2 Cycles PBR + Pixel-Locked Brass Overlay)
-      {
-        const c = document.getElementById('study-f');
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#0B1018';
-        ctx.fillRect(0, 0, c.width, c.height);
-        if (dioramaHero && dioramaHero.complete && dioramaHero.naturalWidth > 0) {
-          ctx.drawImage(dioramaHero, 0, 0, c.width, c.height);
-        }
-        const anchors = (camJson && camJson.hero_anchors) ? camJson.hero_anchors : {
-          breach_crest: [960, 480],
-          bombard_muzzle: [940, 810],
-          regiment_w2: [520, 770],
-        };
-        E.drawDioramaOverlay(ctx, c.width, c.height, anchors, {
-          pinLabel: 'ST. ROMANUS BREACH',
-          pinSub: 'BLENDER 5.2 PBR · 1453',
-          pinProgress: 1.0,
-          shot1Progress: 1.0,
-          shot2Progress: 0.78,
-          impactAge: 0.18,
-        });
-      }
-
-      // 4. YouTube Browse Thumbnail Trio (Option A Primary + Variants B & C loaded as crisp <img> tags in Panel 5)
-
-      // 5. Four-Pose Hybrid Motion Strip (Map -> Oil Cutaway -> Vellum Chronicle -> 3D Diorama)
-      {
-        // Pose 1: 1453 Constantinople Encirclement Map (Natural Earth DEM)
-        const p1 = document.getElementById('pose-1');
-        const c1 = p1.getContext('2d');
-        const bbox = [20.5, 36.2, 36.8, 44.5];
-        const b1 = K.getBaseMapCanvas('pose1_v3', p1.width, p1.height, G.aegean_anatolia, bbox, 'strategic');
-        c1.drawImage(b1.canvas, 0, 0);
-        K.drawTerritories(c1, G.aegean_anatolia, b1.proj, [
-          { coords: S.POLITIES.ottoman1451_anatolia, color: K.PALETTE.imperialCrimson, washOpacity: 0.80 },
-          { coords: S.POLITIES.ottoman1451_balkans, color: K.PALETTE.imperialCrimson, washOpacity: 0.80 },
-          { coords: S.POLITIES.byzantine1453, color: K.PALETTE.dynasticViolet, washOpacity: 0.90 },
-        ], p1.width, p1.height);
-        K.drawCampaignArrow(c1, b1.proj, [[26.4, 41.65], [27.6, 41.38], [28.72, 41.06]], 1.0, { color: K.PALETTE.chronoGold, width: 14 });
-        K.drawCampaignArrow(c1, b1.proj, [[30.5, 40.15], [29.65, 40.78], [29.15, 41.02]], 1.0, { color: '#F3F6FA', width: 13 });
-        const [cx1, cy1] = b1.proj.project(28.97, 41.01);
-        K.drawTargetRings(c1, cx1, cy1, 1.0, 0.22, K.PALETTE.chronoGold);
-        K.drawCityPin(c1, cx1, cy1 - 32, 'CONSTANTINOPLE', { darkPill: true, align: 'right' });
-        K.applyRadialVignette(c1, p1.width, p1.height, 0.34);
-        K.drawChronometerCanvas(c1, p1.width, p1.height, '1453');
-
-        // Pose 2: 2.5D Oil Cutaway
-        const p2 = document.getElementById('pose-2');
-        E.drawPainterlyCutaway(p2.getContext('2d'), p2.width, p2.height, siegeOil, {
-          progress: 0.55, timeSec: 2.4, title: 'THEODOSIAN WALLS · 1453', reconstructed: false, embers: true,
-        });
-
-        // Pose 3: Warm Vellum Chronicle Plate
-        const p3 = document.getElementById('pose-3');
-        E.drawChroniclePlate(p3.getContext('2d'), p3.width, p3.height, {
-          engravingImg,
-          quoteLines: ['A single stone shot', 'shattered seven feet', 'of solid masonry.'],
-          highlightLineIndex: 2,
-          highlightProgress: 1.0,
-          citation: 'NICOLÒ BARBARO · 1453',
-          sealText: '1453',
-        });
-
-        // Pose 4: Low-Angle 3D Diorama
-        const p4 = document.getElementById('pose-4');
-        const c4 = p4.getContext('2d');
-        c4.fillStyle = '#0B1018';
-        c4.fillRect(0, 0, p4.width, p4.height);
-        if (dioramaHero && dioramaHero.complete && dioramaHero.naturalWidth > 0) {
-          c4.drawImage(dioramaHero, 0, 0, p4.width, p4.height);
-        }
-        const anchors = (camJson && camJson.hero_anchors) ? camJson.hero_anchors : {
-          breach_crest: [960, 480], bombard_muzzle: [940, 810], regiment_w2: [520, 770],
-        };
-        E.drawDioramaOverlay(c4, p4.width, p4.height, anchors, {
-          pinLabel: 'ST. ROMANUS BREACH', pinSub: '', pinProgress: 1.0, shot1Progress: 1.0, shot2Progress: 0.72, impactAge: 0.22,
-        });
-      }
-
-      window.__BOARD_RENDERED__ = true;
-    })();
-  </script>
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(renderAllCanvases);
+  } else {
+    renderAllCanvases();
+  }
+})();
+</script>
 </body>
 </html>

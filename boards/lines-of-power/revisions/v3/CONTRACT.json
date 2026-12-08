@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "board": "lines-of-power",
+  "revision": "editorial v2 / visual v3",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 600,
+    "max": 1350
+  },
+  "scene_count": {
+    "min": 60,
+    "max": 130
+  },
+  "narration": {
+    "words": {
+      "min": 1400,
+      "max": 3300
+    },
+    "max_words_per_scene": 38
+  },
+  "hook": {
+    "first_sentence_max_seconds": 4.5,
+    "first_motion_max_seconds": 0.6,
+    "turn": {
+      "markers": [
+        "but",
+        "yet",
+        "however",
+        "how",
+        "why"
+      ],
+      "max_seconds": 42.0
+    }
+  },
+  "motion": {
+    "max_static_seconds": 4.5,
+    "min_active_area": 0.015,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
+  "storyboard": {
+    "max_same_shot_run": 2
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.5,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
+  },
+  "voice": {
+    "lang": "en",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "hey guys",
+      "welcome back to",
+      "in today's video",
+      "before we dive in",
+      "smash that like button",
+      "don't forget to subscribe",
+      "game-changer",
+      "mind-blowing"
+    ],
+    "wont_claim": [
+      "exact casualty count",
+      "historians universally agree",
+      "proved beyond doubt"
+    ],
+    "signature_phrases": [
+      "because",
+      "which meant",
+      "yet"
+    ]
+  },
+  "packaging": {
+    "shared": false,
+    "platforms": [
+      "youtube_long"
+    ],
+    "require_chapters": true,
+    "max_title_chars": 100,
+    "max_cover_words": 4
+  },
+  "judged": [
+    {
+      "id": "paradox-dual-thesis-hook",
+      "rule": "Act I opens directly on a populated map or crisis moment, pairs it quickly with a human-scale cutaway contrast, poses a dual causal question (how it expanded/won and why it fell/shifted), and resets the chronometer to the starting baseline.",
+      "source": "EDITORIAL.md#hook-duration-and-pace"
+    },
+    {
+      "id": "geographic-bottleneck-baseline",
+      "rule": "Act II anchors the conflict in concrete geography (blocked sea access, strait, mountain pass, river basin, or taxed trade route) before campaign expansion begins.",
+      "source": "EDITORIAL.md#six-act-causal-structure-with-hybrid-5050-staging"
+    },
+    {
+      "id": "shaded-relief-map-identity",
+      "rule": "Map scenes pair stepped bathymetric obsidian sea (#080C12 / #132030 / #1D3047) and sculpted 315-degree DEM basalt hillshade (#4A515B) with luminous satin imperial washes bordered in crisp 2px off-white (#F3F6FA) and a persistent bottom-center smoked-glass brass chronometer pill (#E8B93A in JetBrains Mono) marked data-board-chrome.",
+      "source": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay"
+    },
+    {
+      "id": "hybrid-map-ceiling",
+      "rule": "Pure overhead map views (macro-map + theater-map combined) stay at or below 50% of total episode duration, and no stretch runs more than 3 consecutive overhead map scenes (counting macro-map and theater-map as one family) before cutting to an off-map mode.",
+      "source": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline"
+    },
+    {
+      "id": "non-geographic-off-map",
+      "rule": "Explanations of military organization, logistics ratios, economic/fiscal forces, dynastic succession politics, siege/engineering mechanics, or eyewitness primary-source quotes are staged off-map on system-diagram or chronicle-plate rather than pasted as badges over a map.",
+      "source": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline"
+    },
+    {
+      "id": "tonal-and-perspective-rhythm",
+      "rule": "The film breaks dark top-down visual fatigue through both eye-level painterly-cutaway scenes (~20-25%), Warm Archival Vellum (#ECE2CC) tonal breaks in every middle act (Acts II-V via chronicle-plate or system-diagram), and at least one selective low-angle 3D battle diorama set (diorama-3d) with Blender/Three.js PBR staging.",
+      "source": "frame.md#seven-stage-modes-and-quota-targets"
+    },
+    {
+      "id": "epistemic-ranges-on-screen",
+      "rule": "Debated historical troop counts, casualties, or population estimates are qualified in narration and shown on screen with explicit approximations or ranges (e.g. ≈ 47 000, 60 000 – 80 000, 40 000+) rather than false single-number precision.",
+      "source": "EDITORIAL.md#epistemic-rigor-and-sourcing"
+    },
+    {
+      "id": "clean-global-visual-master",
+      "rule": "No spoken narration captions are burned into the 1920x1080 frame; all on-screen cartographic, chronicle, diagram, and 3D labels are concise English, and timed subtitles are packaged separately as sidecar .srt/.vtt.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    },
+    {
+      "id": "numbered-causal-synthesis",
+      "rule": "Act VI synthesizes the episode's core causal explanation through numbered gold-rimmed medallions (1, 2, 3) on the map and closes with a circular geographic bookend without hard subscribe/like prompts.",
+      "source": "EDITORIAL.md#six-act-causal-structure-with-hybrid-5050-staging"
+    },
+    {
+      "id": "clear-documentary-english",
+      "rule": "Narration uses plain, vivid, globally intelligible documentary English anchored in physical geography and cause-and-effect connectors, defining foreign institutional terms on first use.",
+      "source": "EDITORIAL.md#voice-anchors-and-spoken-english-craft"
+    },
+    {
+      "id": "voice-led-bgm-headroom",
+      "rule": "Narration is strictly the dominant foreground layer at all times: VO is pre-normalized near -14.5 LUFS before mixing while every orchestral BGM segment is pre-normalized individually to -36 to -38 LUFS with vocal-pocket EQ and sidechain ducking under normalized VO so BGM sits at least 20 dB below speech (never competing with or masking the narrator), verified by measured stem headroom and native listening across both quiet and climax acts.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    },
+    {
+      "id": "high-ctr-thumbnail-trio",
+      "rule": "YouTube packaging delivers 3 distinct 1280x720 high-CTR thumbnails for Test & Compare (Option A Chiaroscuro Split primary exports/thumbnail.png plus 2 complementary variants exports/thumbnail-b.png and exports/thumbnail-c.png from Option B Cinema Poster, Option C Warm Vellum Pattern-Interrupt, or optional Option D 3D Diorama), each using <= 4 non-redundant curiosity/stakes/ratio words clear of the bottom-right YouTube timestamp zone.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#dual-world-visual-philosophy",
+    "duration_seconds": "EDITORIAL.md#hook-duration-and-pace",
+    "scene_count": "EDITORIAL.md#hook-duration-and-pace",
+    "narration.words": "EDITORIAL.md#hook-duration-and-pace",
+    "narration.max_words_per_scene": "EDITORIAL.md#hook-duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-duration-and-pace",
+    "hook.first_motion_max_seconds": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay",
+    "hook.turn": "EDITORIAL.md#hook-duration-and-pace",
+    "motion.max_static_seconds": "EDITORIAL.md#hook-duration-and-pace",
+    "motion.min_active_area": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay",
+    "storyboard.max_same_shot_run": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline",
+    "captions.region": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
+    "audio": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
+    "voice": "EDITORIAL.md#voice-anchors-and-spoken-english-craft",
+    "packaging": "EDITORIAL.md#epistemic-rigor-and-sourcing"
+  }
+}

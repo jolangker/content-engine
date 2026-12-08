@@ -1,15 +1,31 @@
 /**
- * Lines of Power — Obsidian Elevation Cartographic & 2.5D Diorama Engine (v2)
- * Pairs Natural Earth CC0 vector coastlines (window.GeoTheaters) with sculpted
- * 315-degree DEM hypsometric hillshade + contour bands, stepped bathymetry,
- * luminous satin washes, Smoked-Glass Tactical Wing Bezels, 2.5D fortification
- * dioramas with cast shadows, brass spatial leader pins, and JetBrains Mono
- * epistemic telemetry. Zero Math.random(); 100% seek-deterministic.
+ * Lines of Power — Kinetic Obsidian 2.5D Cartographic Engine (v4, backward-compatible with v2/v3)
+ * Pairs Natural Earth CC0 vector coastlines (window.GeoTheaters) with overscan 2.5D
+ * pitch-tilt/banking cameras, 0.55x sharp 315-degree DEM hillshade + carved rivers,
+ * elevated shadow-casting living campaign lines with streaming chevrons, borderless
+ * full-bleed Cinema Apertures, cool mineral-stone eyewitness plates, and organic film grain.
+ * Zero Math.random(); 100% seek-deterministic.
  */
 (function (global) {
   'use strict';
 
   const PALETTE = {
+    // v4 Kinetic Obsidian 2.5D canonical tokens
+    abyssalSea: '#0A131C',
+    abyssalShelf: '#122436',
+    abyssalShoal: '#1E3C5C',
+    basaltRelief: '#475461',
+    basaltLit: '#768696',
+    basaltShadow: '#222B34',
+    venetianCrimson: '#BA2836',
+    maritimeCobalt: '#2665AD',
+    warmBrass: '#D9A74A',
+    chalkIvory: '#F2F4F6',
+    mineralStone: '#E4E9EE',
+    mineralShade: '#CFD8E0',
+    mineralInk: '#141E28',
+    mineralMuted: '#4A5A6B',
+    // Legacy v2/v3 tokens preserved for backward compatibility
     ocean: '#080C12',
     oceanShelf: '#132030',
     oceanShoal: '#1D3047',
@@ -19,18 +35,17 @@
     reliefShadow: '#252B33',
     tacticalEarth: '#222B21',
     tacticalRidge: '#585641',
-    frontier: '#F3F6FA',
+    frontier: '#F2F4F6',
     chronoBg: '#0B0F16',
-    chronoGold: '#E8B93A',
+    chronoGold: '#D9A74A',
     statGold: '#F2D785',
     parchment: '#EAE0CA',
-    imperialCrimson: '#C43140',
-    imperialAmber: '#C7882C',
-    maritimeCobalt: '#3C74C4',
-    dynasticViolet: '#824EB0',
-    steppeTeal: '#3DA896',
+    imperialCrimson: '#BA2836',
+    imperialAmber: '#BC7F26',
+    dynasticViolet: '#7846A6',
+    steppeTeal: '#349987',
     blockadeRed: '#E03B36',
-    goldBorder: '#DFB958',
+    goldBorder: '#D9A74A',
   };
 
   function clamp(v, lo, hi) {
@@ -1747,17 +1762,732 @@
     ctx.restore();
   }
 
+  // =========================================================================
+  // v4 KINETIC OBSIDIAN 2.5D PRIMITIVES
+  // Zero AI-slop HUD cards, zero JetBrains Mono in video, zero Math.random().
+  // =========================================================================
+
+  function easeOutCubic(x) {
+    const t = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function easeOutQuart(x) {
+    const t = clamp(x, 0, 1);
+    return 1 - Math.pow(1 - t, 4);
+  }
+
+  function span(t, a, b) {
+    if (b <= a) return t >= a ? 1 : 0;
+    return clamp((t - a) / (b - a), 0, 1);
+  }
+
+  function createCamera25D(width, height, focusX, focusY, zoom, tiltY, bankRot, opts) {
+    const o = opts || {};
+    const z = zoom == null ? 1 : zoom;
+    const ty = tiltY == null ? 0.94 : tiltY;
+    const bank = bankRot == null ? 0 : bankRot;
+    const centerY = o.centerY != null ? o.centerY : height * 0.52;
+    const perspDepth = o.perspDepth != null ? o.perspDepth : height * 1.9;
+    const s = width / 1920;
+
+    return {
+      width,
+      height,
+      fx: focusX,
+      fy: focusY,
+      zoom: z,
+      tiltY: ty,
+      bank,
+      centerY,
+      applyTransform(ctx) {
+        ctx.translate(width * 0.5, centerY);
+        ctx.scale(1, ty);
+        ctx.rotate(bank);
+        ctx.scale(z, z);
+        ctx.translate(-focusX, -focusY);
+      },
+      projectPoint(mx, my, altitudePx) {
+        const dx = (mx - focusX) * z;
+        const dy = (my - focusY) * z;
+        const cr = Math.cos(bank);
+        const sr = Math.sin(bank);
+        const rx = dx * cr - dy * sr;
+        const ry = (dx * sr + dy * cr) * ty;
+        const persp = 1 + (ry / perspDepth);
+        return [
+          width * 0.5 + rx * persp,
+          centerY + ry * persp - (altitudePx || 0) * s * persp,
+        ];
+      },
+    };
+  }
+
+  function _traceTheaterLandWithOffset(ctx, theater, proj, padX, padY) {
+    ctx.beginPath();
+    const polys = Array.isArray(theater) ? theater : (theater && theater.land ? theater.land : []);
+    for (let i = 0; i < polys.length; i++) {
+      const ring = Array.isArray(polys[i]) ? polys[i] : polys[i].outer;
+      if (!ring || ring.length < 3) continue;
+      for (let k = 0; k < ring.length; k++) {
+        const [x, y] = proj.project(ring[k][0], ring[k][1]);
+        if (k === 0) ctx.moveTo(x + padX, y + padY);
+        else ctx.lineTo(x + padX, y + padY);
+      }
+      ctx.closePath();
+    }
+  }
+
+  function _traceTheaterLakesWithOffset(ctx, theater, proj, padX, padY) {
+    if (!theater || !theater.lakes || !theater.lakes.length) return false;
+    ctx.beginPath();
+    for (let i = 0; i < theater.lakes.length; i++) {
+      const ring = theater.lakes[i].outer;
+      if (!ring || ring.length < 3) continue;
+      for (let k = 0; k < ring.length; k++) {
+        const [x, y] = proj.project(ring[k][0], ring[k][1]);
+        if (k === 0) ctx.moveTo(x + padX, y + padY);
+        else ctx.lineTo(x + padX, y + padY);
+      }
+      ctx.closePath();
+    }
+    return true;
+  }
+
+  function drawRivers(ctx, proj, riversGeo, opts) {
+    if (!riversGeo || !riversGeo.length) return;
+    const o = opts || {};
+    const padX = o.padX || 0;
+    const padY = o.padY || 0;
+    const s = (o.scaleRef || proj.width) / 1920;
+    const steps = o.steps || 30;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let r = 0; r < riversGeo.length; r++) {
+      const river = riversGeo[r];
+      if (!river || river.length < 2) continue;
+      const screenPts = river.map(([lo, la]) => {
+        const p = proj.project(lo, la);
+        return [p[0] + padX, p[1] + padY];
+      });
+      const dense = sampleSpline(screenPts, steps);
+
+      // Subtle dark channel incision
+      ctx.strokeStyle = o.color || 'rgba(18, 46, 74, 0.78)';
+      ctx.lineWidth = (o.width || 2.6) * s;
+      ctx.beginPath();
+      for (let i = 0; i < dense.length; i++) {
+        if (i === 0) ctx.moveTo(dense[i][0], dense[i][1]);
+        else ctx.lineTo(dense[i][0], dense[i][1]);
+      }
+      ctx.stroke();
+
+      // Delicate water glint along river spine
+      ctx.strokeStyle = o.glintColor || 'rgba(130, 186, 226, 0.22)';
+      ctx.lineWidth = Math.max(0.7, (o.width || 2.6) * 0.36 * s);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function getOverscanBaseMapCanvas(cacheKey, width, height, theater, bbox, opts) {
+    const o = opts || {};
+    const bleed = o.bleed != null ? o.bleed : 0.45;
+    const demScale = o.demScale != null ? o.demScale : 0.55;
+    const mode = o.mode || 'strategic';
+    const riverKey = o.rivers ? o.rivers.length : 0;
+    const fullKey = `v4:${cacheKey}:${width}x${height}:${bbox.join(',')}:${bleed}:${demScale}:${mode}:r${riverKey}`;
+    if (_surfaceCache.has(fullKey)) return _surfaceCache.get(fullKey);
+
+    const padX = Math.round(width * bleed);
+    const padY = Math.round(height * bleed);
+    const cw = width + padX * 2;
+    const ch = height + padY * 2;
+    const s = width / 1920;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext('2d');
+    const proj = createProjection(bbox, width, height, 0);
+
+    // 1. Deep Abyssal Slate ocean radial wash
+    const g = ctx.createRadialGradient(
+      padX + width * 0.48, padY + height * 0.48, 40 * s,
+      padX + width * 0.48, padY + height * 0.48, cw * 0.64
+    );
+    if (mode === 'dusk') {
+      g.addColorStop(0, '#182A3B');
+      g.addColorStop(0.56, '#0E1925');
+      g.addColorStop(1, '#070D14');
+    } else {
+      g.addColorStop(0, PALETTE.abyssalShelf);
+      g.addColorStop(0.56, '#0B1622');
+      g.addColorStop(1, '#060D14');
+    }
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // 2. Subtle hydrographic lat/lon graticule across open sea
+    const spanLon = Math.max(0.08, bbox[2] - bbox[0]);
+    const stepDeg = o.graticuleStepDeg || (spanLon < 2 ? 0.25 : (spanLon < 22 ? 2 : 5));
+    const lonStart = Math.floor((bbox[0] - spanLon * bleed) / stepDeg) * stepDeg;
+    const lonEnd = Math.ceil((bbox[2] + spanLon * bleed) / stepDeg) * stepDeg;
+    const spanLat = Math.max(0.08, bbox[3] - bbox[1]);
+    const latStart = Math.floor((bbox[1] - spanLat * bleed) / stepDeg) * stepDeg;
+    const latEnd = Math.ceil((bbox[3] + spanLat * bleed) / stepDeg) * stepDeg;
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(176, 208, 236, 0.045)';
+    ctx.lineWidth = Math.max(0.8, 1.2 * s);
+    for (let lon = lonStart; lon <= lonEnd; lon += stepDeg) {
+      const [x0, y0] = proj.project(lon, latStart);
+      const [x1, y1] = proj.project(lon, latEnd);
+      ctx.beginPath();
+      ctx.moveTo(x0 + padX, y0 + padY);
+      ctx.lineTo(x1 + padX, y1 + padY);
+      ctx.stroke();
+    }
+    for (let lat = latStart; lat <= latEnd; lat += stepDeg) {
+      const [x0, y0] = proj.project(lonStart, lat);
+      const [x1, y1] = proj.project(lonEnd, lat);
+      ctx.beginPath();
+      ctx.moveTo(x0 + padX, y0 + padY);
+      ctx.lineTo(x1 + padX, y1 + padY);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. 3-tier bathymetric shelf halos hugging exact Natural Earth coastlines
+    ctx.save();
+    ctx.lineJoin = 'round';
+    const shelves = [
+      [58 * s, 'rgba(17, 36, 56, 0.34)'],
+      [28 * s, 'rgba(26, 54, 82, 0.44)'],
+      [11 * s, 'rgba(42, 78, 114, 0.48)'],
+    ];
+    for (let i = 0; i < shelves.length; i++) {
+      _traceTheaterLandWithOffset(ctx, theater, proj, padX, padY);
+      ctx.strokeStyle = shelves[i][1];
+      ctx.lineWidth = Math.max(1.5, shelves[i][0]);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 4. High-definition directional 315-degree DEM relief + delicate elevation contours
+    const rw = Math.max(360, Math.round(cw * demScale));
+    const rh = Math.max(200, Math.round(ch * demScale));
+    const rc = document.createElement('canvas');
+    rc.width = rw;
+    rc.height = rh;
+    const rctx = rc.getContext('2d');
+    const img = rctx.createImageData(rw, rh);
+    const d = img.data;
+
+    const scaleFreq = spanLon < 0.5 ? 64.0 : (spanLon < 22 ? 1.08 : 0.52);
+    const elevGrid = new Float32Array(rw * rh);
+    for (let y = 0; y < rh; y++) {
+      const wy = (y / demScale) - padY;
+      for (let x = 0; x < rw; x++) {
+        const wx = (x / demScale) - padX;
+        const [lon, lat] = proj.unproject(wx, wy);
+        elevGrid[y * rw + x] = elevationAt(lon, lat, scaleFreq);
+      }
+    }
+
+    const gradMul = spanLon < 0.5 ? 16.0 : 19.5;
+    for (let y = 0; y < rh; y++) {
+      const ym = Math.max(0, y - 1);
+      const yp = Math.min(rh - 1, y + 1);
+      for (let x = 0; x < rw; x++) {
+        const xm = Math.max(0, x - 1);
+        const xp = Math.min(rw - 1, x + 1);
+        const e = elevGrid[y * rw + x];
+        const gx = (elevGrid[y * rw + xp] - elevGrid[y * rw + xm]) * gradMul;
+        const gy = (elevGrid[yp * rw + x] - elevGrid[ym * rw + x]) * gradMul;
+        const shade = clamp(0.52 - gx * 0.68 - gy * 0.68 + e * 0.24, 0.08, 1.0);
+        const contour = Math.abs(((e * 10.5) % 1) - 0.5) < 0.032 ? 10 : 0;
+        const idx = (y * rw + x) * 4;
+        if (mode === 'tactical') {
+          d[idx]     = clamp(Math.round(lerp(36, 118, shade) + contour), 0, 255);
+          d[idx + 1] = clamp(Math.round(lerp(44, 126, shade) + contour), 0, 255);
+          d[idx + 2] = clamp(Math.round(lerp(42, 116, shade) + contour), 0, 255);
+        } else {
+          d[idx]     = clamp(Math.round(lerp(34, 128, shade) + contour), 0, 255);
+          d[idx + 1] = clamp(Math.round(lerp(42, 140, shade) + contour), 0, 255);
+          d[idx + 2] = clamp(Math.round(lerp(52, 154, shade) + contour), 0, 255);
+        }
+        d[idx + 3] = 255;
+      }
+    }
+    rctx.putImageData(img, 0, 0);
+
+    // 5. Clip sculpted DEM relief + carved rivers + inland lakes to Natural Earth land
+    ctx.save();
+    _traceTheaterLandWithOffset(ctx, theater, proj, padX, padY);
+    ctx.clip();
+    ctx.drawImage(rc, 0, 0, cw, ch);
+
+    if (o.rivers && o.rivers.length) {
+      drawRivers(ctx, proj, o.rivers, { padX, padY, scaleRef: width });
+    }
+
+    if (_traceTheaterLakesWithOffset(ctx, theater, proj, padX, padY)) {
+      ctx.fillStyle = PALETTE.abyssalSea;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(182, 214, 240, 0.24)';
+      ctx.lineWidth = Math.max(0.8, 1.1 * s);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 6. Crisp high-contrast coastline hairline
+    ctx.save();
+    _traceTheaterLandWithOffset(ctx, theater, proj, padX, padY);
+    ctx.strokeStyle = 'rgba(226, 238, 250, 0.28)';
+    ctx.lineWidth = Math.max(0.9, 1.65 * s);
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    ctx.restore();
+
+    const result = { canvas, proj, padX, padY, width, height, canvasWidth: cw, canvasHeight: ch };
+    _surfaceCache.set(fullKey, result);
+    return result;
+  }
+
+  function drawLivingLine(ctx, proj, geoPts, progress, t, opts) {
+    const p = clamp(progress, 0, 1);
+    if (p <= 0.01 || !geoPts || geoPts.length < 2) return null;
+    const o = opts || {};
+    const mode = o.mode || 'assault';
+    const cam = o.cam25d || null;
+    const s = (cam ? cam.width : proj.width) / 1920;
+    const steps = o.steps || 110;
+
+    const mapPts = geoPts.map(([lo, la]) => proj.project(lo, la));
+    const dense = sampleSpline(mapPts, steps);
+    const endIdx = Math.max(2, Math.floor((dense.length - 1) * p));
+    const color = o.color || (mode === 'maritime' ? '#7CC2FC' : (mode === 'frontline' ? PALETTE.venetianCrimson : PALETTE.warmBrass));
+
+    const toScreen = (pt, alt) => (cam ? cam.projectPoint(pt[0], pt[1], alt || 0) : pt);
+
+    if (mode === 'maritime') {
+      const scrPts = [];
+      for (let i = 0; i <= endIdx; i++) scrPts.push(toScreen(dense[i], 0));
+      ctx.save();
+      ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+      ctx.strokeStyle = o.strokeColor || 'rgba(128, 194, 252, 0.50)';
+      ctx.lineWidth = (o.width || 3.2) * s;
+      ctx.lineCap = 'round';
+      ctx.setLineDash([(o.dash || 12) * s, (o.gap || 10) * s]);
+      ctx.lineDashOffset = -(t || 0) * (o.flowSpeed || 36) * s;
+      ctx.beginPath();
+      for (let i = 0; i < scrPts.length; i++) {
+        if (i === 0) ctx.moveTo(scrPts[i][0], scrPts[i][1]);
+        else ctx.lineTo(scrPts[i][0], scrPts[i][1]);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      const tip = scrPts[scrPts.length - 1];
+      const prev = scrPts[Math.max(0, scrPts.length - 3)];
+      return { endPoint: tip, endAngle: Math.atan2(tip[1] - prev[1], tip[0] - prev[0]), points: scrPts };
+    }
+
+    if (mode === 'frontline') {
+      const pulse = 1 + 0.05 * Math.sin((t || 0) * 3.8);
+      ctx.save();
+      ctx.globalAlpha = o.alpha == null ? 0.44 : o.alpha;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = (o.width || 78) * s * pulse;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (let i = 0; i <= endIdx; i++) {
+        const sp = toScreen(dense[i], 0);
+        if (i === 0) ctx.moveTo(sp[0], sp[1]);
+        else ctx.lineTo(sp[0], sp[1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+      const tip = toScreen(dense[endIdx], 0);
+      const prev = toScreen(dense[Math.max(0, endIdx - 3)], 0);
+      return { endPoint: tip, endAngle: Math.atan2(tip[1] - prev[1], tip[0] - prev[0]), points: dense.slice(0, endIdx + 1) };
+    }
+
+    // Elevated shadow-casting assault or flank line
+    const baseAlt = o.baseAltitude != null ? o.baseAltitude : 5;
+    const peakAlt = o.altitude != null ? o.altitude : (mode === 'flank' ? 12 : 22);
+    const groundPts = [];
+    const liftedPts = [];
+    for (let i = 0; i <= endIdx; i++) {
+      const f = i / Math.max(1, dense.length - 1);
+      const alt = baseAlt + Math.sin(f * Math.PI) * peakAlt;
+      groundPts.push(toScreen(dense[i], 0));
+      liftedPts.push(toScreen(dense[i], alt));
+    }
+
+    const coreW = (o.width || (mode === 'flank' ? 6.0 : 7.2)) * s;
+    ctx.save();
+    ctx.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // 1. Cast terrain shadow on ground plane
+    ctx.strokeStyle = 'rgba(4, 9, 15, 0.60)';
+    ctx.lineWidth = coreW * 2.1;
+    ctx.beginPath();
+    for (let i = 0; i < groundPts.length; i++) {
+      const gx = groundPts[i][0] + 8 * s;
+      const gy = groundPts[i][1] + 9 * s;
+      if (i === 0) ctx.moveTo(gx, gy);
+      else ctx.lineTo(gx, gy);
+    }
+    ctx.stroke();
+
+    // 2. Crisp dark obsidian casing + glowing campaign core
+    if (mode === 'flank') {
+      for (let i = 1; i < liftedPts.length; i++) {
+        const f = i / Math.max(1, liftedPts.length - 1);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = (o.alpha == null ? 1 : o.alpha) * (0.22 + 0.78 * f);
+        ctx.lineWidth = coreW * (0.35 + 0.85 * f);
+        ctx.beginPath();
+        ctx.moveTo(liftedPts[i - 1][0], liftedPts[i - 1][1]);
+        ctx.lineTo(liftedPts[i][0], liftedPts[i][1]);
+        ctx.stroke();
+      }
+    } else {
+      ctx.strokeStyle = '#091119';
+      ctx.lineWidth = coreW * 1.85;
+      ctx.beginPath();
+      for (let i = 0; i < liftedPts.length; i++) {
+        if (i === 0) ctx.moveTo(liftedPts[i][0], liftedPts[i][1]);
+        else ctx.lineTo(liftedPts[i][0], liftedPts[i][1]);
+      }
+      ctx.stroke();
+
+      ctx.strokeStyle = color;
+      ctx.lineWidth = coreW;
+      ctx.stroke();
+
+      // 3. Continuously streaming chevron pulses along spine
+      if (o.chevrons !== false) {
+        const step = o.chevronStep || 9;
+        const flow = ((t || 0) * (o.chevronSpeed || 24)) % step;
+        ctx.strokeStyle = o.chevronColor || '#FFF9E8';
+        ctx.lineWidth = Math.max(1.2, coreW * 0.36);
+        for (let i = Math.floor(flow); i < liftedPts.length - 3; i += step) {
+          if (i < 2) continue;
+          const aPt = liftedPts[i];
+          const bPt = liftedPts[i + 2];
+          const ang = Math.atan2(bPt[1] - aPt[1], bPt[0] - aPt[0]);
+          ctx.save();
+          ctx.translate(aPt[0], aPt[1]);
+          ctx.rotate(ang);
+          ctx.beginPath();
+          ctx.moveTo(-5.8 * s, -4.6 * s);
+          ctx.lineTo(3.4 * s, 0);
+          ctx.lineTo(-5.8 * s, 4.6 * s);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+    }
+
+    // Optional clean arrowhead when requested (default off when unit icon rides tip)
+    const tip = liftedPts[liftedPts.length - 1];
+    const prev = liftedPts[Math.max(0, liftedPts.length - 4)];
+    const endAngle = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
+    if (o.arrowHead) {
+      const hs = coreW * 2.2;
+      ctx.save();
+      ctx.translate(tip[0], tip[1]);
+      ctx.rotate(endAngle);
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(hs * 0.9, 0);
+      ctx.lineTo(-hs * 0.65, -hs * 0.62);
+      ctx.lineTo(-hs * 0.35, 0);
+      ctx.lineTo(-hs * 0.65, hs * 0.62);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    ctx.restore();
+    return { endPoint: tip, endAngle, points: liftedPts };
+  }
+
+  function drawCinemaAperture(ctx, width, height, pinX, pinY, rect, openProgress, t, drawInterior, opts) {
+    const p = clamp(openProgress, 0, 1);
+    if (p <= 0.005) return;
+    const o = opts || {};
+    const s = width / 1920;
+    const { x, y, w, h } = rect;
+    const lightMineral = !!o.lightMineral;
+
+    ctx.save();
+    // 1. Anchored map pin ring + warm brass point
+    const pulse = 1 + 0.14 * Math.sin((t || 0) * 5.2);
+    ctx.globalAlpha = clamp(p * 2.5, 0, 1);
+    ctx.strokeStyle = 'rgba(242, 244, 246, 0.78)';
+    ctx.lineWidth = 2.2 * s;
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 15.5 * s * pulse, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = PALETTE.warmBrass;
+    ctx.beginPath();
+    ctx.arc(pinX, pinY, 6.4 * s, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (p > 0.02) {
+      // 2. Curved cartographic pin tether into plate anchor edge
+      const anchorFromRight = pinX > x + w * 0.5;
+      const edgeX = anchorFromRight ? (x + w * p) : x;
+      const anchorY = y + h * (o.anchorYFrac != null ? o.anchorYFrac : 0.52);
+      const midX = lerp(pinX, edgeX, 0.56);
+      const startOffset = anchorFromRight ? -17 * s : 17 * s;
+
+      ctx.strokeStyle = `rgba(242, 244, 246, ${0.56 * p})`;
+      ctx.lineWidth = 2.1 * s;
+      ctx.beginPath();
+      ctx.moveTo(pinX + startOffset, pinY);
+      ctx.bezierCurveTo(midX, pinY, midX, anchorY, edgeX, anchorY);
+      ctx.stroke();
+
+      // 3. Soft radial atmospheric veil so map recedes gently behind lifted plate
+      const veil = ctx.createRadialGradient(
+        x + w * 0.5, y + h * 0.5, w * 0.2,
+        x + w * 0.5, y + h * 0.5, w * 0.85
+      );
+      veil.addColorStop(0, `rgba(4, 9, 15, ${0.42 * p})`);
+      veil.addColorStop(1, 'rgba(4, 9, 15, 0)');
+      ctx.fillStyle = veil;
+      ctx.fillRect(0, 0, width, height);
+
+      // 4. Full-bleed edge-to-edge lifted plate (ZERO 4-sided UI border, ZERO rounded widget card!)
+      const curW = w * p;
+      ctx.save();
+      ctx.shadowColor = 'rgba(2, 6, 12, 0.86)';
+      ctx.shadowBlur = 72 * s;
+      ctx.shadowOffsetX = -9 * s;
+      ctx.shadowOffsetY = 32 * s;
+      ctx.fillStyle = lightMineral ? PALETTE.mineralStone : '#0F171F';
+      ctx.fillRect(x, y, curW, h);
+      ctx.shadowColor = 'transparent';
+
+      ctx.beginPath();
+      ctx.rect(x, y, curW, h);
+      ctx.clip();
+
+      if (typeof drawInterior === 'function') {
+        drawInterior(x, y, w, h, s);
+      }
+
+      // Subtle top-edge specular catchlight ONLY (studio cinema plate discipline)
+      ctx.fillStyle = lightMineral ? 'rgba(255, 255, 255, 0.65)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.fillRect(x, y, curW, 2.0 * s);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawQuietApertureTitle(ctx, x, y, w, h, s, title, meta, alpha) {
+    if (alpha != null && alpha <= 0.01) return;
+    const scale = s || (ctx.canvas.width / 1920);
+    ctx.save();
+    ctx.globalAlpha = alpha == null ? 1 : clamp(alpha, 0, 1);
+
+    const scrimH = 180 * scale;
+    const sc = ctx.createLinearGradient(0, y + h - scrimH, 0, y + h);
+    sc.addColorStop(0, 'rgba(8, 14, 20, 0)');
+    sc.addColorStop(1, 'rgba(8, 14, 20, 0.84)');
+    ctx.fillStyle = sc;
+    ctx.fillRect(x, y + h - scrimH, w, scrimH);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = `600 ${Math.round(50 * scale)}px "Fraunces", Georgia, serif`;
+    ctx.fillStyle = PALETTE.chalkIvory;
+    ctx.fillText(title, x + 42 * scale, y + h - (meta ? 68 : 42) * scale);
+
+    if (meta) {
+      ctx.font = `500 ${Math.round(23 * scale)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = 'rgba(226, 234, 242, 0.78)';
+      ctx.fillText(meta, x + 42 * scale, y + h - 32 * scale);
+    }
+    ctx.restore();
+  }
+
+  function drawMineralEyewitnessInterior(ctx, x, y, w, h, s, opts) {
+    const o = opts || {};
+    const scale = s || (ctx.canvas.width / 1920);
+    const lines = o.lines || [];
+    const attribution = o.attribution || '';
+    const hlProgress = o.highlightProgress == null ? 1 : clamp(o.highlightProgress, 0, 1);
+    const hlIndex = o.highlightLineIndex == null ? 1 : o.highlightLineIndex;
+    const txtAlpha = o.textAlpha == null ? 1 : clamp(o.textAlpha, 0, 1);
+
+    // 1. Cool lithograph mineral stone plate (ZERO warm cream / terracotta AI cliché)
+    const pg = ctx.createRadialGradient(
+      x + w * 0.35, y + h * 0.30, 30 * scale,
+      x + w * 0.5, y + h * 0.5, w * 0.75
+    );
+    pg.addColorStop(0, '#EDF1F5');
+    pg.addColorStop(0.65, '#E1E7ED');
+    pg.addColorStop(1, PALETTE.mineralShade);
+    ctx.fillStyle = pg;
+    ctx.fillRect(x, y, w, h);
+
+    // 2. Quiet copperplate engraved compass arcs in cool slate
+    ctx.save();
+    ctx.strokeStyle = 'rgba(30, 48, 66, 0.11)';
+    ctx.lineWidth = 1.8 * scale;
+    const gx = x + w - 122 * scale;
+    const gy = y + 124 * scale;
+    const radii = [50, 86, 130];
+    for (let i = 0; i < radii.length; i++) {
+      ctx.beginPath();
+      ctx.arc(gx, gy, radii[i] * scale, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    for (let a = 0; a < 8; a++) {
+      const ang = (a * Math.PI) / 4;
+      ctx.beginPath();
+      ctx.moveTo(gx + Math.cos(ang) * 32 * scale, gy + Math.sin(ang) * 32 * scale);
+      ctx.lineTo(gx + Math.cos(ang) * 140 * scale, gy + Math.sin(ang) * 140 * scale);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 3. Animated Venetian crimson brush wash behind key quote line
+    ctx.save();
+    ctx.globalAlpha = txtAlpha;
+    const fontSize = Math.round((o.fontSize || 52) * scale);
+    const lineHeight = Math.round((o.lineHeight || 74) * scale);
+    const startX = x + 62 * scale;
+    const startY = y + (o.topOffset || 182) * scale;
+
+    ctx.font = `italic 500 ${fontSize}px "Fraunces", Georgia, serif`;
+    if (hlIndex >= 0 && hlIndex < lines.length && hlProgress > 0.01) {
+      const hlWidth = ctx.measureText(lines[hlIndex]).width + 18 * scale;
+      const hlY = startY + hlIndex * lineHeight - fontSize * 0.80;
+      ctx.fillStyle = o.highlightColor || 'rgba(186, 40, 54, 0.18)';
+      ctx.fillRect(startX - 4 * scale, hlY, hlWidth * hlProgress, fontSize * 1.06);
+    }
+
+    // 4. High-contrast Fraunces italic primary-source quote
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = PALETTE.mineralInk;
+    for (let i = 0; i < lines.length; i++) {
+      ctx.fillText(lines[i], startX, startY + i * lineHeight);
+    }
+
+    // 5. Quiet sentence-case attribution
+    if (attribution) {
+      ctx.font = `500 ${Math.round(22.5 * scale)}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillStyle = PALETTE.mineralMuted;
+      ctx.fillText(attribution, startX, y + h - 56 * scale);
+    }
+    ctx.restore();
+  }
+
+  function drawEditorialDate(ctx, width, height, yearText, opts) {
+    if (!yearText) return;
+    const o = opts || {};
+    const s = width / 1920;
+    ctx.save();
+    ctx.globalAlpha = o.alpha == null ? 1 : clamp(o.alpha, 0, 1);
+    ctx.font = `600 ${Math.round((o.fontSize || 33) * s)}px "Fraunces", Georgia, serif`;
+    ctx.fillStyle = o.color || 'rgba(242, 244, 246, 0.90)';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.92)';
+    ctx.shadowBlur = 20 * s;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(yearText, width * 0.5, height - (o.bottomOffset || 52) * s);
+    ctx.restore();
+  }
+
+  function drawQuietMapLabel(ctx, x, y, text, opts) {
+    if (!text) return;
+    const o = opts || {};
+    const s = ctx.canvas.width / 1920;
+    ctx.save();
+    ctx.globalAlpha = o.alpha == null ? 1 : clamp(o.alpha, 0, 1);
+    if (o.italic) {
+      ctx.font = `italic ${o.weight || 500} ${Math.round((o.fontSize || 24) * s)}px "Fraunces", Georgia, serif`;
+    } else {
+      ctx.font = `${o.weight || 600} ${Math.round((o.fontSize || 27) * s)}px "Plus Jakarta Sans", sans-serif`;
+    }
+    ctx.fillStyle = o.color || 'rgba(242, 244, 246, 0.90)';
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.90)';
+    ctx.shadowBlur = 14 * s;
+    ctx.textAlign = o.align || 'left';
+    ctx.textBaseline = o.baseline || 'middle';
+    ctx.fillText(text, x, y);
+    ctx.restore();
+  }
+
+  let _grainCanvas = null;
+  function applyFilmGrain(ctx, width, height, alphaByte) {
+    if (!_grainCanvas) {
+      const gc = document.createElement('canvas');
+      gc.width = 128;
+      gc.height = 128;
+      const gctx = gc.getContext('2d');
+      const img = gctx.createImageData(128, 128);
+      const d = img.data;
+      const a = alphaByte == null ? 9 : alphaByte;
+      for (let y = 0; y < 128; y++) {
+        for (let x = 0; x < 128; x++) {
+          const v = Math.round(hash2(x * 13 + 7, y * 29 + 3) * 255);
+          const idx = (y * 128 + x) * 4;
+          d[idx] = d[idx + 1] = d[idx + 2] = v;
+          d[idx + 3] = a;
+        }
+      }
+      gctx.putImageData(img, 0, 0);
+      _grainCanvas = gc;
+    }
+    ctx.save();
+    ctx.fillStyle = ctx.createPattern(_grainCanvas, 'repeat');
+    ctx.fillRect(0, 0, width, height);
+    ctx.restore();
+  }
+
   global.CartographyKit = {
     PALETTE,
     clamp,
     lerp,
+    span,
+    hash2,
+    noise2,
+    ridgedFbm,
     easeOutExpo,
+    easeOutCubic,
+    easeOutQuart,
     easeInOutCubic,
     springSnap,
+    sampleSpline,
     createProjection,
+    createCamera25D,
     getBaseMapCanvas,
+    getOverscanBaseMapCanvas,
+    drawRivers,
     drawTerritories,
+    drawLivingLine,
+    drawCinemaAperture,
+    drawQuietApertureTitle,
+    drawMineralEyewitnessInterior,
+    drawEditorialDate,
+    drawQuietMapLabel,
     applyRadialVignette,
+    applyFilmGrain,
+    // Legacy v2/v3 helpers preserved
     drawCampaignArrow,
     drawTargetRings,
     drawDiamondEmblem,

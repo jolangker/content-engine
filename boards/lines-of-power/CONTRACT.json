@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "lines-of-power",
-  "revision": "editorial v2 / visual v3",
+  "revision": "editorial v3 / visual v4",
   "format": {
     "width": 1920,
     "height": 1080,
@@ -40,13 +40,13 @@
     }
   },
   "motion": {
-    "max_static_seconds": 4.5,
+    "max_static_seconds": 2.5,
     "min_active_area": 0.015,
     "max_end_hold_seconds": 3.5,
     "max_empty_frame_run": 3
   },
   "storyboard": {
-    "max_same_shot_run": 2
+    "max_same_shot_run": 3
   },
   "captions": {
     "region": null
@@ -102,48 +102,48 @@
   "judged": [
     {
       "id": "paradox-dual-thesis-hook",
-      "rule": "Act I opens directly on a populated map or crisis moment, pairs it quickly with a human-scale cutaway contrast, poses a dual causal question (how it expanded/won and why it fell/shifted), and resets the chronometer to the starting baseline.",
+      "rule": "Act I opens directly on a populated, already-moving living map (flowing campaign lines and fleets within 0.6 s), poses a dual causal question (how it expanded/won and why it fell/shifted), and glides smoothly to the starting geographic baseline.",
       "source": "EDITORIAL.md#hook-duration-and-pace"
     },
     {
       "id": "geographic-bottleneck-baseline",
-      "rule": "Act II anchors the conflict in concrete geography (blocked sea access, strait, mountain pass, river basin, or taxed trade route) before campaign expansion begins.",
-      "source": "EDITORIAL.md#six-act-causal-structure-with-hybrid-5050-staging"
+      "rule": "Act II anchors the conflict in concrete geography (mountain pass, strait, river basin, or maritime bottleneck) on the living map and deepens the constraint through a pinned physical-terrain Cinema Aperture before campaign expansion begins.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
     },
     {
-      "id": "shaded-relief-map-identity",
-      "rule": "Map scenes pair stepped bathymetric obsidian sea (#080C12 / #132030 / #1D3047) and sculpted 315-degree DEM basalt hillshade (#4A515B) with luminous satin imperial washes bordered in crisp 2px off-white (#F3F6FA) and a persistent bottom-center smoked-glass brass chronometer pill (#E8B93A in JetBrains Mono) marked data-board-chrome.",
-      "source": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay"
+      "id": "map-dominated-living-atlas",
+      "rule": "At least 85-95% of episode runtime stays grounded inside the continuous 2.5D living map (macro-surge, theater-flow, battle-map-25d, synthesis-map, and pin-anchored cinema-aperture beats where 40-50% of the live map remains visible). Full-screen static illustrations (> 3 s) and separate off-map 3D diorama sets are not used.",
+      "source": "EDITORIAL.md#map-dominated-pacing-and-visual-variety"
     },
     {
-      "id": "hybrid-map-ceiling",
-      "rule": "Pure overhead map views (macro-map + theater-map combined) stay at or below 50% of total episode duration, and no stretch runs more than 3 consecutive overhead map scenes (counting macro-map and theater-map as one family) before cutting to an off-map mode.",
-      "source": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline"
+      "id": "kinetic-lines-and-on-map-combat",
+      "rule": "Campaign routes and battles feel continuously alive on overscanned Natural Earth 0.55x DEM relief with carved rivers: elevated shadow-casting 3D assault lines stream chevron pulses, territory surges breathe organically, and climax battles dive into tilted 2.5D warm amber-dusk clashes with sculpted armies and parabolic volley arcs.",
+      "source": "frame.md#living-25d-cartographic-engine"
     },
     {
-      "id": "non-geographic-off-map",
-      "rule": "Explanations of military organization, logistics ratios, economic/fiscal forces, dynastic succession politics, siege/engineering mechanics, or eyewitness primary-source quotes are staged off-map on system-diagram or chronicle-plate rather than pasted as badges over a map.",
-      "source": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline"
+      "id": "sculpted-historical-silhouettes",
+      "rule": "All armies, ships, fortifications, supply wagons, and blockades use unmistakable 3-tone sculpted non-cartoon historical silhouettes from unit-icons.js (war galleys with sails and wakes, multi-rank shield infantry, galloping cavalry, limestone watchtowers) with zero abstract NATO X-boxes, zero circle+X badges, and zero thick black cartoon outlines.",
+      "source": "frame.md#sculpted-historical-unit-silhouettes"
     },
     {
-      "id": "tonal-and-perspective-rhythm",
-      "rule": "The film breaks dark top-down visual fatigue through both eye-level painterly-cutaway scenes (~20-25%), Warm Archival Vellum (#ECE2CC) tonal breaks in every middle act (Acts II-V via chronicle-plate or system-diagram), and at least one selective low-angle 3D battle diorama set (diorama-3d) with Blender/Three.js PBR staging.",
-      "source": "frame.md#seven-stage-modes-and-quota-targets"
+      "id": "borderless-cinema-apertures",
+      "rule": "Map-anchored popups are full-bleed borderless Cinema Apertures lifted by deep cast shadow, subtle top catchlight only, and a curved brass-pin tether—showing real terrain/formation geometry or 3-5 s Cool Mineral-Stone (#E4E9EE) eyewitness plates in sentence-case Fraunces + Plus Jakarta Sans, with zero dark glass SaaS cards, zero 4-sided borders, zero pill progress bars, zero KPI grids, zero JetBrains Mono labels, and zero warm-cream/terracotta clichés.",
+      "source": "frame.md#full-bleed-cinema-apertures-and-anti-slop-discipline"
     },
     {
       "id": "epistemic-ranges-on-screen",
-      "rule": "Debated historical troop counts, casualties, or population estimates are qualified in narration and shown on screen with explicit approximations or ranges (e.g. ≈ 47 000, 60 000 – 80 000, 40 000+) rather than false single-number precision.",
+      "rule": "Debated historical troop counts, casualties, or population estimates are qualified in narration and shown on screen with explicit approximations or ranges (e.g. ≈ 50,000 against 86,000, 60,000-80,000, 40,000+) in tabular Plus Jakarta Sans numerals rather than false single-number precision.",
       "source": "EDITORIAL.md#epistemic-rigor-and-sourcing"
     },
     {
       "id": "clean-global-visual-master",
-      "rule": "No spoken narration captions are burned into the 1920x1080 frame; all on-screen cartographic, chronicle, diagram, and 3D labels are concise English, and timed subtitles are packaged separately as sidecar .srt/.vtt.",
+      "rule": "No spoken narration captions are burned into the 1920x1080 frame; on-screen text stays restrained in sentence-case Fraunces and Plus Jakarta Sans alongside the quiet bottom-center Fraunces date anchor (data-board-chrome), and timed English subtitles ship separately as sidecar .srt/.vtt.",
       "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
     },
     {
       "id": "numbered-causal-synthesis",
-      "rule": "Act VI synthesizes the episode's core causal explanation through numbered gold-rimmed medallions (1, 2, 3) on the map and closes with a circular geographic bookend without hard subscribe/like prompts.",
-      "source": "EDITORIAL.md#six-act-causal-structure-with-hybrid-5050-staging"
+      "rule": "Act VI synthesizes the episode's core causal explanation through numbered brass synthesis markers (1, 2, 3) connected by animated causal arcs on synthesis-map and closes with a circular geographic bookend without hard subscribe/like prompts.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
     },
     {
       "id": "clear-documentary-english",
@@ -157,22 +157,22 @@
     },
     {
       "id": "high-ctr-thumbnail-trio",
-      "rule": "YouTube packaging delivers 3 distinct 1280x720 high-CTR thumbnails for Test & Compare (Option A Chiaroscuro Split primary exports/thumbnail.png plus 2 complementary variants exports/thumbnail-b.png and exports/thumbnail-c.png from Option B Cinema Poster, Option C Warm Vellum Pattern-Interrupt, or optional Option D 3D Diorama), each using <= 4 non-redundant curiosity/stakes/ratio words clear of the bottom-right YouTube timestamp zone.",
+      "rule": "YouTube packaging delivers 3 distinct 1280x720 high-CTR thumbnails for Test & Compare (Option A Chiaroscuro Split primary exports/thumbnail.png plus 2 complementary variants exports/thumbnail-b.png and exports/thumbnail-c.png from Option B Cinema Poster and Option C Light Pattern-Interrupt Ratio Clash), each using Barlow Condensed 800 and <= 4 non-redundant curiosity/stakes/ratio words clear of the bottom-right YouTube timestamp zone.",
       "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
     }
   ],
   "sources": {
-    "format": "frame.md#dual-world-visual-philosophy",
+    "format": "frame.md#living-atlas-visual-philosophy",
     "duration_seconds": "EDITORIAL.md#hook-duration-and-pace",
     "scene_count": "EDITORIAL.md#hook-duration-and-pace",
     "narration.words": "EDITORIAL.md#hook-duration-and-pace",
     "narration.max_words_per_scene": "EDITORIAL.md#hook-duration-and-pace",
     "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-duration-and-pace",
-    "hook.first_motion_max_seconds": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay",
+    "hook.first_motion_max_seconds": "frame.md#living-25d-cartographic-engine",
     "hook.turn": "EDITORIAL.md#hook-duration-and-pace",
-    "motion.max_static_seconds": "EDITORIAL.md#hook-duration-and-pace",
-    "motion.min_active_area": "frame.md#cartographic-medium-macro-map-theater-map-duel-overlay",
-    "storyboard.max_same_shot_run": "EDITORIAL.md#hybrid-visual-pacing-and-off-map-discipline",
+    "motion.max_static_seconds": "EDITORIAL.md#map-dominated-pacing-and-visual-variety",
+    "motion.min_active_area": "frame.md#living-25d-cartographic-engine",
+    "storyboard.max_same_shot_run": "EDITORIAL.md#map-dominated-pacing-and-visual-variety",
     "captions.region": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
     "audio": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
     "voice": "EDITORIAL.md#voice-anchors-and-spoken-english-craft",

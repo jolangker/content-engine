@@ -1,0 +1,1052 @@
+{
+  "audio_sha256": "f253eb302da4785c3d6c69f64c37111781cc4815a26c598c0265857c92522c7b",
+  "alignment_method": "ctc_wav2vec2_forced",
+  "asr_model": "faster-whisper:base.en",
+  "align_model": "facebook/wav2vec2-base-960h",
+  "language": "en",
+  "duration": 32.7836,
+  "asr_verification": {
+    "passed": true,
+    "similarity": 0.9589,
+    "threshold": 0.9,
+    "numbers_matched": true,
+    "tags_spoken": [],
+    "number_mismatches": [],
+    "clipped_edges": [],
+    "mismatches": [
+      {
+        "op": "insert",
+        "expected": [],
+        "heard": [
+          "they",
+          "were",
+          "surrounded",
+          "on",
+          "every",
+          "side"
+        ],
+        "expected_range": [
+          63,
+          63
+        ]
+      }
+    ],
+    "expected_token_count": 70,
+    "observed_token_count": 76
+  },
+  "words": [
+    {
+      "text": "In",
+      "start": 0.08,
+      "end": 0.1401,
+      "score": 0.75,
+      "id": "w0000"
+    },
+    {
+      "text": "218",
+      "start": 0.1401,
+      "end": 1.2408,
+      "score": 0.5,
+      "id": "w0001"
+    },
+    {
+      "text": "BC,",
+      "start": 1.2408,
+      "end": 1.7011,
+      "score": 0.0883,
+      "id": "w0002"
+    },
+    {
+      "text": "Hannibal",
+      "start": 2.2614,
+      "end": 2.6617,
+      "score": 0.5726,
+      "id": "w0003"
+    },
+    {
+      "text": "drove",
+      "start": 2.7417,
+      "end": 2.9819,
+      "score": 0.6364,
+      "id": "w0004"
+    },
+    {
+      "text": "his",
+      "start": 3.0219,
+      "end": 3.142,
+      "score": 0.8087,
+      "id": "w0005"
+    },
+    {
+      "text": "army",
+      "start": 3.282,
+      "end": 3.4822,
+      "score": 0.6656,
+      "id": "w0006"
+    },
+    {
+      "text": "across",
+      "start": 3.5622,
+      "end": 3.8424,
+      "score": 0.6392,
+      "id": "w0007"
+    },
+    {
+      "text": "the",
+      "start": 3.8824,
+      "end": 3.9825,
+      "score": 0.9975,
+      "id": "w0008"
+    },
+    {
+      "text": "Alps",
+      "start": 4.1226,
+      "end": 4.3427,
+      "score": 0.6802,
+      "id": "w0009"
+    },
+    {
+      "text": "straight",
+      "start": 4.5828,
+      "end": 4.883,
+      "score": 0.7783,
+      "id": "w0010"
+    },
+    {
+      "text": "into",
+      "start": 4.9431,
+      "end": 5.1032,
+      "score": 0.7862,
+      "id": "w0011"
+    },
+    {
+      "text": "Italy.",
+      "start": 5.2032,
+      "end": 5.4834,
+      "score": 0.6013,
+      "id": "w0012"
+    },
+    {
+      "text": "Over",
+      "start": 6.3239,
+      "end": 6.464,
+      "score": 0.9153,
+      "id": "w0013"
+    },
+    {
+      "text": "the",
+      "start": 6.504,
+      "end": 6.5841,
+      "score": 0.9567,
+      "id": "w0014"
+    },
+    {
+      "text": "mountain",
+      "start": 6.6241,
+      "end": 6.9443,
+      "score": 0.8249,
+      "id": "w0015"
+    },
+    {
+      "text": "passes,",
+      "start": 7.0043,
+      "end": 7.4246,
+      "score": 0.4241,
+      "id": "w0016"
+    },
+    {
+      "text": "Carthaginian",
+      "start": 7.9049,
+      "end": 8.5853,
+      "score": 0.4811,
+      "id": "w0017"
+    },
+    {
+      "text": "cavalry",
+      "start": 8.6654,
+      "end": 9.0856,
+      "score": 0.4133,
+      "id": "w0018"
+    },
+    {
+      "text": "covered",
+      "start": 9.1857,
+      "end": 9.4459,
+      "score": 0.8166,
+      "id": "w0019"
+    },
+    {
+      "text": "sixty-five",
+      "start": 9.5459,
+      "end": 10.1663,
+      "score": 0.5646,
+      "id": "w0020"
+    },
+    {
+      "text": "kilometers",
+      "start": 10.2263,
+      "end": 10.7267,
+      "score": 0.5367,
+      "id": "w0021"
+    },
+    {
+      "text": "a",
+      "start": 10.7867,
+      "end": 10.8267,
+      "score": 0.5114,
+      "id": "w0022"
+    },
+    {
+      "text": "day",
+      "start": 10.8667,
+      "end": 11.1069,
+      "score": 0.5449,
+      "id": "w0023"
+    },
+    {
+      "text": "while",
+      "start": 11.5472,
+      "end": 11.7273,
+      "score": 0.8814,
+      "id": "w0024"
+    },
+    {
+      "text": "ox",
+      "start": 11.8674,
+      "end": 12.0475,
+      "score": 0.4094,
+      "id": "w0025"
+    },
+    {
+      "text": "wagons",
+      "start": 12.0875,
+      "end": 12.4477,
+      "score": 0.5364,
+      "id": "w0026"
+    },
+    {
+      "text": "crawled",
+      "start": 12.5878,
+      "end": 12.948,
+      "score": 0.6231,
+      "id": "w0027"
+    },
+    {
+      "text": "at",
+      "start": 13.0081,
+      "end": 13.0481,
+      "score": 0.9991,
+      "id": "w0028"
+    },
+    {
+      "text": "eighteen.",
+      "start": 13.1682,
+      "end": 13.6084,
+      "score": 0.7122,
+      "id": "w0029"
+    },
+    {
+      "text": "At",
+      "start": 14.529,
+      "end": 14.5891,
+      "score": 0.7538,
+      "id": "w0030"
+    },
+    {
+      "text": "Cannae,",
+      "start": 14.6691,
+      "end": 15.0894,
+      "score": 0.359,
+      "id": "w0031"
+    },
+    {
+      "text": "his",
+      "start": 15.4496,
+      "end": 15.5697,
+      "score": 0.7924,
+      "id": "w0032"
+    },
+    {
+      "text": "bowing",
+      "start": 15.6697,
+      "end": 15.9699,
+      "score": 0.7303,
+      "id": "w0033"
+    },
+    {
+      "text": "center",
+      "start": 15.9699,
+      "end": 16.3709,
+      "score": 0.5813,
+      "id": "w0034"
+    },
+    {
+      "text": "trapped",
+      "start": 16.431,
+      "end": 16.7114,
+      "score": 0.7711,
+      "id": "w0035"
+    },
+    {
+      "text": "nearly",
+      "start": 16.7915,
+      "end": 17.0318,
+      "score": 0.8236,
+      "id": "w0036"
+    },
+    {
+      "text": "eighty-six",
+      "start": 17.1519,
+      "end": 17.7727,
+      "score": 0.6749,
+      "id": "w0037"
+    },
+    {
+      "text": "thousand",
+      "start": 17.8928,
+      "end": 18.3534,
+      "score": 0.7139,
+      "id": "w0038"
+    },
+    {
+      "text": "Romans",
+      "start": 18.4135,
+      "end": 18.794,
+      "score": 0.6495,
+      "id": "w0039"
+    },
+    {
+      "text": "inside",
+      "start": 18.8941,
+      "end": 19.2145,
+      "score": 0.6469,
+      "id": "w0040"
+    },
+    {
+      "text": "a",
+      "start": 19.2545,
+      "end": 19.2946,
+      "score": 0.8157,
+      "id": "w0041"
+    },
+    {
+      "text": "double",
+      "start": 19.3947,
+      "end": 19.655,
+      "score": 0.6984,
+      "id": "w0042"
+    },
+    {
+      "text": "encirclement.",
+      "start": 19.7151,
+      "end": 20.3359,
+      "score": 0.6733,
+      "id": "w0043"
+    },
+    {
+      "text": "Polybius",
+      "start": 21.1169,
+      "end": 21.5975,
+      "score": 0.37,
+      "id": "w0044"
+    },
+    {
+      "text": "recorded",
+      "start": 21.6575,
+      "end": 22.058,
+      "score": 0.6207,
+      "id": "w0045"
+    },
+    {
+      "text": "they",
+      "start": 22.1181,
+      "end": 22.2383,
+      "score": 0.875,
+      "id": "w0046"
+    },
+    {
+      "text": "were",
+      "start": 22.2783,
+      "end": 22.3784,
+      "score": 0.8749,
+      "id": "w0047"
+    },
+    {
+      "text": "surrounded",
+      "start": 22.4185,
+      "end": 22.8791,
+      "score": 0.6485,
+      "id": "w0048"
+    },
+    {
+      "text": "on",
+      "start": 22.9592,
+      "end": 23.0192,
+      "score": 0.7504,
+      "id": "w0049"
+    },
+    {
+      "text": "every",
+      "start": 23.1995,
+      "end": 23.4398,
+      "score": 0.7381,
+      "id": "w0050"
+    },
+    {
+      "text": "side,",
+      "start": 23.5199,
+      "end": 23.8402,
+      "score": 0.6469,
+      "id": "w0051"
+    },
+    {
+      "text": "cut",
+      "start": 24.3008,
+      "end": 24.5011,
+      "score": 0.4347,
+      "id": "w0052"
+    },
+    {
+      "text": "down",
+      "start": 24.5812,
+      "end": 24.8014,
+      "score": 0.7079,
+      "id": "w0053"
+    },
+    {
+      "text": "where",
+      "start": 24.8815,
+      "end": 25.0217,
+      "score": 0.9993,
+      "id": "w0054"
+    },
+    {
+      "text": "they",
+      "start": 25.0618,
+      "end": 25.1619,
+      "score": 0.9993,
+      "id": "w0055"
+    },
+    {
+      "text": "stood.",
+      "start": 25.222,
+      "end": 25.4823,
+      "score": 0.657,
+      "id": "w0056"
+    },
+    {
+      "text": "Yet",
+      "start": 26.2232,
+      "end": 26.3434,
+      "score": 0.6112,
+      "id": "w0057"
+    },
+    {
+      "text": "because",
+      "start": 26.4034,
+      "end": 26.6838,
+      "score": 0.7141,
+      "id": "w0058"
+    },
+    {
+      "text": "Rome",
+      "start": 26.7839,
+      "end": 27.0442,
+      "score": 0.4291,
+      "id": "w0059"
+    },
+    {
+      "text": "commanded",
+      "start": 27.1043,
+      "end": 27.5048,
+      "score": 0.648,
+      "id": "w0060"
+    },
+    {
+      "text": "two",
+      "start": 27.625,
+      "end": 27.7852,
+      "score": 0.6111,
+      "id": "w0061"
+    },
+    {
+      "text": "hundred",
+      "start": 27.8653,
+      "end": 28.1256,
+      "score": 0.8735,
+      "id": "w0062"
+    },
+    {
+      "text": "twenty",
+      "start": 28.2057,
+      "end": 28.5261,
+      "score": 0.7034,
+      "id": "w0063"
+    },
+    {
+      "text": "warships",
+      "start": 28.5862,
+      "end": 29.0868,
+      "score": 0.6013,
+      "id": "w0064"
+    },
+    {
+      "text": "offshore,",
+      "start": 29.1469,
+      "end": 29.5874,
+      "score": 0.6475,
+      "id": "w0065"
+    },
+    {
+      "text": "victory",
+      "start": 30.1481,
+      "end": 30.4885,
+      "score": 0.6696,
+      "id": "w0066"
+    },
+    {
+      "text": "on",
+      "start": 30.5686,
+      "end": 30.6287,
+      "score": 0.7529,
+      "id": "w0067"
+    },
+    {
+      "text": "land",
+      "start": 30.7088,
+      "end": 31.0292,
+      "score": 0.4202,
+      "id": "w0068"
+    },
+    {
+      "text": "never",
+      "start": 31.2695,
+      "end": 31.5098,
+      "score": 0.6095,
+      "id": "w0069"
+    },
+    {
+      "text": "starved",
+      "start": 31.5098,
+      "end": 31.9566,
+      "score": 0.6064,
+      "id": "w0070"
+    },
+    {
+      "text": "the",
+      "start": 31.997,
+      "end": 32.0575,
+      "score": 0.9937,
+      "id": "w0071"
+    },
+    {
+      "text": "capital.",
+      "start": 32.0978,
+      "end": 32.5214,
+      "score": 0.5596,
+      "id": "w0072"
+    }
+  ],
+  "segments": [
+    {
+      "text": "in 218 BC, Hannibal drove his army across the Alps straight into Italy. Over the mountain passes, Carthaginian cavalry covered sixty-five kilometers a day while ox wagons crawled at eighteen. At Cannae, his bowing center trapped nearly eighty-six thousand Romans inside a double encirclement. Polybius recorded they were surrounded on every side, cut down where they stood, yet because Rome commanded two hundred twenty warships offshore, they were surrounded on every side.",
+      "start": 0.0,
+      "end": 29.62,
+      "words": [
+        {
+          "text": "in",
+          "start": 0.0,
+          "end": 0.1,
+          "probability": 0.017
+        },
+        {
+          "text": "218",
+          "start": 0.1,
+          "end": 0.66,
+          "probability": 0.9006
+        },
+        {
+          "text": "BC,",
+          "start": 0.66,
+          "end": 1.54,
+          "probability": 0.8811
+        },
+        {
+          "text": "Hannibal",
+          "start": 2.08,
+          "end": 2.44,
+          "probability": 0.9862
+        },
+        {
+          "text": "drove",
+          "start": 2.44,
+          "end": 2.78,
+          "probability": 0.9986
+        },
+        {
+          "text": "his",
+          "start": 2.78,
+          "end": 3.06,
+          "probability": 0.9982
+        },
+        {
+          "text": "army",
+          "start": 3.06,
+          "end": 3.38,
+          "probability": 0.9885
+        },
+        {
+          "text": "across",
+          "start": 3.38,
+          "end": 3.72,
+          "probability": 0.9984
+        },
+        {
+          "text": "the",
+          "start": 3.72,
+          "end": 3.94,
+          "probability": 0.9987
+        },
+        {
+          "text": "Alps",
+          "start": 3.94,
+          "end": 4.2,
+          "probability": 0.994
+        },
+        {
+          "text": "straight",
+          "start": 4.2,
+          "end": 4.7,
+          "probability": 0.7642
+        },
+        {
+          "text": "into",
+          "start": 4.7,
+          "end": 5.0,
+          "probability": 0.994
+        },
+        {
+          "text": "Italy.",
+          "start": 5.0,
+          "end": 5.42,
+          "probability": 0.9983
+        },
+        {
+          "text": "Over",
+          "start": 6.16,
+          "end": 6.34,
+          "probability": 0.9963
+        },
+        {
+          "text": "the",
+          "start": 6.34,
+          "end": 6.54,
+          "probability": 0.9964
+        },
+        {
+          "text": "mountain",
+          "start": 6.54,
+          "end": 6.7,
+          "probability": 0.9894
+        },
+        {
+          "text": "passes,",
+          "start": 6.7,
+          "end": 7.22,
+          "probability": 0.9892
+        },
+        {
+          "text": "Carthaginian",
+          "start": 7.78,
+          "end": 8.48,
+          "probability": 0.9828
+        },
+        {
+          "text": "cavalry",
+          "start": 8.48,
+          "end": 8.76,
+          "probability": 0.9761
+        },
+        {
+          "text": "covered",
+          "start": 8.76,
+          "end": 9.32,
+          "probability": 0.9911
+        },
+        {
+          "text": "sixty",
+          "start": 9.32,
+          "end": 9.62,
+          "probability": 0.0226
+        },
+        {
+          "text": "-five",
+          "start": 9.62,
+          "end": 10.12,
+          "probability": 0.9052
+        },
+        {
+          "text": "kilometers",
+          "start": 10.12,
+          "end": 10.36,
+          "probability": 0.419
+        },
+        {
+          "text": "a",
+          "start": 10.36,
+          "end": 10.76,
+          "probability": 0.9921
+        },
+        {
+          "text": "day",
+          "start": 10.76,
+          "end": 11.0,
+          "probability": 0.9996
+        },
+        {
+          "text": "while",
+          "start": 11.0,
+          "end": 11.66,
+          "probability": 0.5795
+        },
+        {
+          "text": "ox",
+          "start": 11.66,
+          "end": 11.88,
+          "probability": 0.3777
+        },
+        {
+          "text": "wagons",
+          "start": 11.88,
+          "end": 12.3,
+          "probability": 0.4973
+        },
+        {
+          "text": "crawled",
+          "start": 12.3,
+          "end": 12.7,
+          "probability": 0.9957
+        },
+        {
+          "text": "at",
+          "start": 12.7,
+          "end": 13.0,
+          "probability": 0.9979
+        },
+        {
+          "text": "eighteen.",
+          "start": 13.0,
+          "end": 13.32,
+          "probability": 0.6902
+        },
+        {
+          "text": "At",
+          "start": 14.42,
+          "end": 14.54,
+          "probability": 0.9971
+        },
+        {
+          "text": "Cannae,",
+          "start": 14.54,
+          "end": 14.98,
+          "probability": 0.5148
+        },
+        {
+          "text": "his",
+          "start": 15.38,
+          "end": 15.52,
+          "probability": 0.998
+        },
+        {
+          "text": "bowing",
+          "start": 15.52,
+          "end": 15.86,
+          "probability": 0.8507
+        },
+        {
+          "text": "center",
+          "start": 15.86,
+          "end": 16.28,
+          "probability": 0.3407
+        },
+        {
+          "text": "trapped",
+          "start": 16.28,
+          "end": 16.52,
+          "probability": 0.9822
+        },
+        {
+          "text": "nearly",
+          "start": 16.52,
+          "end": 16.94,
+          "probability": 0.997
+        },
+        {
+          "text": "eighty",
+          "start": 16.94,
+          "end": 17.2,
+          "probability": 0.5376
+        },
+        {
+          "text": "-six",
+          "start": 17.2,
+          "end": 17.72,
+          "probability": 0.9319
+        },
+        {
+          "text": "thousand",
+          "start": 17.72,
+          "end": 18.26,
+          "probability": 0.932
+        },
+        {
+          "text": "Romans",
+          "start": 18.26,
+          "end": 18.5,
+          "probability": 0.9733
+        },
+        {
+          "text": "inside",
+          "start": 18.5,
+          "end": 19.04,
+          "probability": 0.9972
+        },
+        {
+          "text": "a",
+          "start": 19.04,
+          "end": 19.26,
+          "probability": 0.9976
+        },
+        {
+          "text": "double",
+          "start": 19.26,
+          "end": 19.56,
+          "probability": 0.987
+        },
+        {
+          "text": "encirclement.",
+          "start": 19.56,
+          "end": 20.22,
+          "probability": 0.8685
+        },
+        {
+          "text": "Polybius",
+          "start": 21.02,
+          "end": 21.5,
+          "probability": 0.8944
+        },
+        {
+          "text": "recorded",
+          "start": 21.5,
+          "end": 21.82,
+          "probability": 0.9911
+        },
+        {
+          "text": "they",
+          "start": 21.82,
+          "end": 22.18,
+          "probability": 0.9841
+        },
+        {
+          "text": "were",
+          "start": 22.18,
+          "end": 22.32,
+          "probability": 0.997
+        },
+        {
+          "text": "surrounded",
+          "start": 22.32,
+          "end": 22.72,
+          "probability": 0.9987
+        },
+        {
+          "text": "on",
+          "start": 22.72,
+          "end": 22.96,
+          "probability": 0.9975
+        },
+        {
+          "text": "every",
+          "start": 22.96,
+          "end": 23.22,
+          "probability": 0.9965
+        },
+        {
+          "text": "side,",
+          "start": 23.22,
+          "end": 23.78,
+          "probability": 0.9965
+        },
+        {
+          "text": "cut",
+          "start": 24.2,
+          "end": 24.36,
+          "probability": 0.9908
+        },
+        {
+          "text": "down",
+          "start": 24.36,
+          "end": 24.68,
+          "probability": 0.9971
+        },
+        {
+          "text": "where",
+          "start": 24.68,
+          "end": 24.94,
+          "probability": 0.9937
+        },
+        {
+          "text": "they",
+          "start": 24.94,
+          "end": 25.1,
+          "probability": 0.9983
+        },
+        {
+          "text": "stood,",
+          "start": 25.1,
+          "end": 25.38,
+          "probability": 0.9991
+        },
+        {
+          "text": "yet",
+          "start": 25.94,
+          "end": 26.28,
+          "probability": 0.9944
+        },
+        {
+          "text": "because",
+          "start": 26.28,
+          "end": 26.58,
+          "probability": 0.9745
+        },
+        {
+          "text": "Rome",
+          "start": 26.58,
+          "end": 26.84,
+          "probability": 0.9978
+        },
+        {
+          "text": "commanded",
+          "start": 26.84,
+          "end": 27.32,
+          "probability": 0.9974
+        },
+        {
+          "text": "two",
+          "start": 27.32,
+          "end": 27.68,
+          "probability": 0.7671
+        },
+        {
+          "text": "hundred",
+          "start": 27.68,
+          "end": 28.04,
+          "probability": 0.9506
+        },
+        {
+          "text": "twenty",
+          "start": 28.04,
+          "end": 28.42,
+          "probability": 0.9314
+        },
+        {
+          "text": "warships",
+          "start": 28.42,
+          "end": 28.76,
+          "probability": 0.9847
+        },
+        {
+          "text": "offshore,",
+          "start": 28.76,
+          "end": 29.18,
+          "probability": 0.9138
+        },
+        {
+          "text": "they",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.1031
+        },
+        {
+          "text": "were",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.2176
+        },
+        {
+          "text": "surrounded",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.0577
+        },
+        {
+          "text": "on",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.0895
+        },
+        {
+          "text": "every",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.4054
+        },
+        {
+          "text": "side.",
+          "start": 29.62,
+          "end": 29.63,
+          "probability": 0.7973
+        }
+      ]
+    },
+    {
+      "text": "victory on land never starved the capital.",
+      "start": 29.62,
+      "end": 32.3,
+      "words": [
+        {
+          "text": "victory",
+          "start": 29.62,
+          "end": 30.26,
+          "probability": 0.299
+        },
+        {
+          "text": "on",
+          "start": 30.26,
+          "end": 30.58,
+          "probability": 0.9953
+        },
+        {
+          "text": "land",
+          "start": 30.58,
+          "end": 30.86,
+          "probability": 0.992
+        },
+        {
+          "text": "never",
+          "start": 30.86,
+          "end": 31.42,
+          "probability": 0.9775
+        },
+        {
+          "text": "starved",
+          "start": 31.42,
+          "end": 31.68,
+          "probability": 0.9016
+        },
+        {
+          "text": "the",
+          "start": 31.68,
+          "end": 32.02,
+          "probability": 0.9902
+        },
+        {
+          "text": "capital.",
+          "start": 32.02,
+          "end": 32.3,
+          "probability": 0.8596
+        }
+      ]
+    }
+  ]
+}

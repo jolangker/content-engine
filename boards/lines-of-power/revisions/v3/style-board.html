@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lines of Power — Style Board (Revision 3 · Chiaroscuro Living Atlas)</title>
+<style>
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/BarlowCondensed-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/BarlowCondensed-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/BarlowCondensed-ExtraBold.ttf") format("truetype");
+    font-weight: 800;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Barlow Condensed";
+    src: url("assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf") format("truetype");
+    font-weight: 800;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "JetBrains Mono";
+    src: url("assets/fonts/JetBrainsMono-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("assets/fonts/Newsreader-Italic.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+  }
+  @font-face {
+    font-family: "Newsreader";
+    src: url("assets/fonts/Newsreader.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1680px;
+    background: #070A0F;
+    color: #F3F6FA;
+    font-family: "Barlow Condensed", sans-serif;
+    padding: 48px 54px 56px;
+    line-height: 1.4;
+  }
+
+  .masthead {
+    display: grid;
+    grid-template-columns: 1.38fr 1fr;
+    gap: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(232, 185, 58, 0.26);
+    align-items: end;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #E8B93A;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 68px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 0.96;
+    color: #F3F6FA;
+  }
+  h1 span { color: #E8B93A; font-style: italic; }
+  .subtitle {
+    margin-top: 14px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: #B4BECB;
+    max-width: 850px;
+    line-height: 1.48;
+  }
+  .subtitle code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px;
+    color: #F2D785;
+  }
+  .meta-box {
+    background: rgba(11, 15, 22, 0.96);
+    border: 1px solid rgba(232, 185, 58, 0.34);
+    border-left: 4px solid #E8B93A;
+    border-radius: 10px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 20px;
+  }
+  .meta-box b {
+    display: block;
+    font-family: "JetBrains Mono", monospace;
+    color: #E8B93A;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 3px;
+  }
+  .meta-box span {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12.2px;
+    color: #E6ECF4;
+    font-weight: 500;
+  }
+
+  .section { margin-top: 34px; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 14px;
+  }
+  .section-head h2 {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #F3F6FA;
+    white-space: nowrap;
+  }
+  .panel .section-head h2 { font-size: 22px; }
+  .section-head p {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.8px;
+    color: #93A0B2;
+  }
+
+  /* Dual-World Palette strip (14 swatches across 2 worlds) */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: 8px;
+  }
+  .swatch {
+    background: #0E131B;
+    border: 1px solid rgba(243, 246, 250, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .swatch.vellum-card {
+    border-color: rgba(236, 226, 204, 0.36);
+  }
+  .swatch-chip { height: 52px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .swatch-info { padding: 7px 8px; }
+  .swatch-name {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 13.2px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #F3F6FA;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .swatch-hex {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: #96A3B4;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    gap: 24px;
+  }
+  .panel {
+    background: #0E131B;
+    border: 1px solid rgba(243, 246, 250, 0.12);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .type-item {
+    padding: 9px 0;
+    border-bottom: 1px solid rgba(243, 246, 250, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .type-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .type-item:first-child { padding-top: 0; }
+  .type-meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.8px;
+    color: #93A0B2;
+    text-align: right;
+    min-width: 245px;
+  }
+  .type-meta strong {
+    display: block;
+    color: #E8B93A;
+    font-size: 10.2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 2px;
+  }
+
+  .sample-chrono {
+    display: inline-block;
+    background: rgba(11, 15, 22, 0.94);
+    border: 1.6px solid rgba(232, 185, 58, 0.58);
+    border-radius: 999px;
+    padding: 4px 26px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 26px;
+    color: #E8B93A;
+  }
+  .sample-polity {
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 34px;
+    letter-spacing: 0.05em;
+    color: #F3F6FA;
+  }
+  .sample-chronicle {
+    display: inline-block;
+    background: #ECE2CC;
+    color: #1C1915;
+    padding: 4px 14px;
+    border-radius: 5px;
+    border-left: 3.5px solid #C43140;
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 23px;
+  }
+  .sample-stat {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: #F2D785;
+  }
+  .sample-water {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    letter-spacing: 0.28em;
+    color: rgba(195, 214, 236, 0.68);
+  }
+
+  /* Six Independent Studies (2 x 3 Grid spanning ALL Hybrid Pillars!) */
+  .studies-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .study-card {
+    background: #0E131B;
+    border: 1px solid rgba(243, 246, 250, 0.14);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .study-card.vellum-accent {
+    border-color: rgba(236, 226, 204, 0.34);
+  }
+  .study-canvas-wrap {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #080C12;
+    position: relative;
+  }
+  .study-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
+  .study-caption {
+    padding: 13px 18px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    border-top: 1px solid rgba(243, 246, 250, 0.1);
+  }
+  .study-caption b {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #F3F6FA;
+  }
+  .study-caption em {
+    font-family: "JetBrains Mono", monospace;
+    font-style: normal;
+    color: #E8B93A;
+    font-size: 10.8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .study-caption p {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 13.5px;
+    color: #9AA8B8;
+    margin-top: 4px;
+  }
+
+  /* Bottom row: Thumbnail + 4-Pose Hybrid Motion Strip */
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 24px;
+  }
+  .poses-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .pose-box {
+    background: #080C12;
+    border: 1px solid rgba(243, 246, 250, 0.14);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .pose-box canvas { width: 100%; aspect-ratio: 16 / 9; display: block; }
+  .pose-label {
+    padding: 8px 10px;
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 11.5px;
+    color: #B4BECB;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    line-height: 1.35;
+  }
+  .pose-label strong {
+    font-family: "JetBrains Mono", monospace;
+    color: #E8B93A;
+    display: block;
+    font-size: 10px;
+    margin-bottom: 2px;
+  }
+  .audio-note {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(11, 15, 22, 0.88);
+    border-left: 3px solid #E8B93A;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10.8px;
+    color: #9EAAB9;
+    line-height: 1.5;
+  }
+  .audio-note b { color: #F3F6FA; }
+  .thumb-sub-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .thumb-mini {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(232, 185, 58, 0.24);
+    background: #080C12;
+  }
+  .thumb-mini img { width: 100%; aspect-ratio: 16 / 9; display: block; object-fit: cover; }
+  .thumb-mini-cap {
+    padding: 5px 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 9.5px;
+    color: #C7D1DE;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .thumb-mini-cap b { color: #E8B93A; }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">Reusable Creative Board · Revision 3 Approved · Chiaroscuro Living Atlas (50/50 Hybrid Documentary)</div>
+      <h1>LINES OF <span>POWER</span></h1>
+      <p class="subtitle">
+        A unified two-world historical documentary system pairing <code>~45%</code> sculpted Obsidian DEM cartography with <code>~55%</code>
+        eye-level <code>2.5D</code> chiaroscuro oil cutaways, illuminated Warm Archival Vellum chronicle plates, off-map system diagrams, and selective
+        low-angle Blender 5.2 / Three.js <code>3D</code> battle dioramas (<code>1920×1080 @ 30fps</code>).
+      </p>
+    </div>
+    <div class="meta-box">
+      <div><b>Slug &amp; Revision</b><span>lines-of-power · editorial v2 / visual v3</span></div>
+      <div><b>Hybrid Quota Rule</b><span>≤ 50% Overhead Maps · Max 3 Map Run</span></div>
+      <div><b>Typography (SIL OFL)</b><span>Barlow Condensed · Newsreader · JetBrains Mono</span></div>
+      <div><b>Master &amp; Voice</b><span>Zero burned captions · Documentary UK (Fish s3-pro)</span></div>
+    </div>
+  </header>
+
+  <!-- 1. Dual-World Palette -->
+  <section class="section">
+    <div class="section-head">
+      <h2>1. Dual-World Palette — Obsidian War-Room &amp; Warm Archival Vellum (v3)</h2>
+      <p>Dark sculpted maps, chiaroscuro cutaways, and 3D stone dioramas deliberately alternate with Warm Vellum (#ECE2CC) tonal breaks to prevent long-form visual fatigue.</p>
+    </div>
+    <div class="palette-grid" id="palette-grid"></div>
+  </section>
+
+  <!-- 2. Typography & Hybrid Primitives -->
+  <section class="section">
+    <div class="spec-row">
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:10px">
+          <h2>2. Typography Hierarchy (SIL OFL)</h2>
+          <p>Barlow Condensed · Newsreader · JetBrains Mono</p>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-chrono">1453</span></div>
+          <div class="type-meta"><strong>Brass Chronometer Pill (Map Chrome)</strong>JetBrains Mono 700 · 34px · #E8B93A</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-polity">OTTOMAN EMPIRE</span></div>
+          <div class="type-meta"><strong>Polity, Title &amp; Charter Display</strong>Barlow Condensed 800 Italic · 28–48px</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-chronicle">“shattered seven feet of masonry.”</span></div>
+          <div class="type-meta"><strong>Chronicle Quote &amp; Diagram Lead</strong>Newsreader 600 Italic · 42–44px · #1C1915</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-stat">≈ 60 000 – 80 000</span></div>
+          <div class="type-meta"><strong>Epistemic Range &amp; Scale Readout</strong>JetBrains Mono 700 · 32px · #F2D785</div>
+        </div>
+        <div class="type-item">
+          <div><span class="sample-water">SEA OF MARMARA</span></div>
+          <div class="type-meta"><strong>Hydrographic Water Label</strong>Newsreader Italic · 24px · +0.28em</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:10px">
+          <h2>3. Cartographic, Vellum &amp; 3D Primitives</h2>
+          <p>Heraldry, wax seal, ink highlight, spatial pin &amp; campaign spline</p>
+        </div>
+        <canvas id="primitives-canvas" width="1080" height="470" style="width:100%;height:auto;border-radius:9px;background:#080C12;border:1px solid rgba(232,185,58,0.22)"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Six Independent 16:9 Stage Studies -->
+  <section class="section">
+    <div class="section-head">
+      <h2>4. Independent 16:9 Stage Studies Across All Hybrid Pillars (Illustrative Copy)</h2>
+      <p>Exercising every v3 mode—from Natural Earth DEM maps to real chiaroscuro oil art, copperplate vellum chronicles, off-map system diagrams, and Blender 5.2 Cycles 3D PBR.</p>
+    </div>
+    <div class="studies-grid">
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-a" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study A · Sculpted Obsidian DEM Theater Map</b>
+            <p>Natural Earth coastlines, 315° directional DEM hillshade, satin washes, blockade medallions, and brass chronometer (~45% budget).</p>
+          </div>
+          <em>THEATER-MAP · 1511</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-b" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study B · Eye-Level 2.5D Chiaroscuro Oil Cutaway</b>
+            <p>Full-bleed romantic chiaroscuro painting with subtle slow parallax drift, rising fire embers, single brass-ruled anchor &amp; reconstruction tag.</p>
+          </div>
+          <em>PAINTERLY-CUTAWAY · 1453</em>
+        </div>
+      </div>
+
+      <div class="study-card vellum-accent">
+        <div class="study-canvas-wrap"><canvas id="study-c" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study C · Illuminated Warm Vellum Chronicle Plate</b>
+            <p>Light tonal palate cleanser (#ECE2CC): copperplate engraving cartouche, Newsreader Italic eyewitness quote, vermilion highlight &amp; crimson wax seal.</p>
+          </div>
+          <em>CHRONICLE-PLATE · 1453</em>
+        </div>
+      </div>
+
+      <div class="study-card vellum-accent">
+        <div class="study-canvas-wrap"><canvas id="study-d" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study D · Off-Map System Diagram (Warm Vellum Logistics)</b>
+            <p>Graduated 0–100 km scale ruler with engraved mounted-archer string vs ox-wagon supply train—keeping non-geographic mechanics off the map.</p>
+          </div>
+          <em>SYSTEM-DIAGRAM · LIGHT</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-e" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study E · Off-Map System Diagram (Obsidian Astrolabe Desk)</b>
+            <p>Institutional &amp; succession fractures staged as brass-studded vellum charters over an astrolabe-engraved obsidian war-room surface.</p>
+          </div>
+          <em>SYSTEM-DIAGRAM · DARK</em>
+        </div>
+      </div>
+
+      <div class="study-card">
+        <div class="study-canvas-wrap"><canvas id="study-f" width="1920" height="1080"></canvas></div>
+        <div class="study-caption">
+          <div>
+            <b>Study F · Selective Low-Angle 3D Battle Diorama (Blender 5.2 PBR)</b>
+            <p>Cycles PBR limestone bastions, moat reflections, firelit breach rubble &amp; cypress groves composited with pixel-locked brass arcs &amp; spatial pin.</p>
+          </div>
+          <em>DIORAMA-3D · 1453</em>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Thumbnail & 4-Pillar Hybrid Motion Strip -->
+  <section class="section">
+    <div class="bottom-grid">
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:10px">
+          <h2>5. YouTube Thumbnail Trio</h2>
+          <p>Opt A Primary · Opt B &amp; C · ≤ 4 words</p>
+        </div>
+        <div class="study-canvas-wrap" style="border-radius:10px;overflow:hidden;border:1.5px solid rgba(232,185,58,0.45)">
+          <img id="thumb-primary" src="assets/thumbnails/thumb-A-chiaroscuro-split.png" alt="Primary Option A" style="width:100%;aspect-ratio:16/9;display:block;object-fit:cover" />
+        </div>
+        <div class="thumb-sub-row">
+          <div class="thumb-mini">
+            <img id="thumb-var-b" src="assets/thumbnails/thumb-B-cinema-poster.png" alt="Variant B Cinema Poster" />
+            <div class="thumb-mini-cap"><b>VARIANT B:</b> Cinema Paradox Poster</div>
+          </div>
+          <div class="thumb-mini">
+            <img id="thumb-var-c" src="assets/thumbnails/thumb-C-vellum-interrupt.png" alt="Variant C Warm Vellum" />
+            <div class="thumb-mini-cap"><b>VARIANT C:</b> Warm Vellum Feed Interrupt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="section-head" style="margin-bottom:6px">
+          <h2>6. Hybrid Motion Vocabulary (4-Pillar Pilot Sequence)</h2>
+          <p>Map → Eye-Level Cutaway → Vellum Break → Low-Angle 3D Diorama</p>
+        </div>
+        <div class="poses-row">
+          <div class="pose-box">
+            <canvas id="pose-1" width="960" height="540"></canvas>
+            <div class="pose-label">
+              <strong>Pose 1 · Map Hook</strong>
+              1453 Bosphorus DEM encirclement surge &amp; zoom dive.
+            </div>
+          </div>
+          <div class="pose-box">
+            <canvas id="pose-2" width="960" height="540"></canvas>
+            <div class="pose-label">
+              <strong>Pose 2 · Oil Cutaway</strong>
+              Ground-level chiaroscuro parallax &amp; rising fire embers.
+            </div>
+          </div>
+          <div class="pose-box">
+            <canvas id="pose-3" width="960" height="540"></canvas>
+            <div class="pose-label">
+              <strong>Pose 3 · Vellum Wipe</strong>
+              Parchment sheet sweep into Barbaro quote &amp; wax seal.
+            </div>
+          </div>
+          <div class="pose-box">
+            <canvas id="pose-4" width="960" height="540"></canvas>
+            <div class="pose-label">
+              <strong>Pose 4 · 3D Diorama</strong>
+              Low-angle Cycles PBR bank with golden ballistic arcs.
+            </div>
+          </div>
+        </div>
+        <div class="audio-note">
+          <b>Hybrid Pacing &amp; Audio Contract (Revision 3 Approved):</b> Overhead maps capped at <b>≤ 50%</b> (max 3 consecutive map scenes; <code>max_same_shot_run: 2</code>), Warm Vellum breaks required across Acts II–V, and 1–2 selective Blender/Three.js 3D battle sets per episode. Packaging ships <b>3 YouTube Test &amp; Compare thumbnails</b> (Option A primary + Variants B &amp; C, optional 3D Option D swap). Voice-first mix: Fish Audio <b>Documentary UK</b> at <code>-14.5 LUFS</code> over sidechained orchestral BGM at <code>-37 LUFS</code> (<code>≥ 20 dB</code> VO headroom).
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/map-kit/geo-theaters.js"></script>
+  <script src="assets/map-kit/cartography-kit.js"></script>
+  <script src="assets/map-kit/board-studies.js"></script>
+  <script src="assets/editorial-kit.js"></script>
+  <script>
+    (async function () {
+      const K = window.CartographyKit;
+      const G = window.GeoTheaters;
+      const S = window.BoardStudies;
+      const E = window.EditorialKit;
+
+      function loadImg(src) {
+        return new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => resolve(null);
+          im.src = src;
+        });
+      }
+
+      async function loadJson(src) {
+        try {
+          const r = await fetch(src);
+          return r.ok ? await r.json() : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      const [mehmed2, constantine11, mehmedOil, siegeOil, engravingImg, dioramaHero, camJson] = await Promise.all([
+        loadImg('assets/portraits/mehmed-duel.png'),
+        loadImg('assets/portraits/constantine-duel.png'),
+        loadImg('assets/portraits/mehmed-oil.png'),
+        loadImg('assets/cutaways/constantinople-siege-painting.jpg'),
+        loadImg('assets/cutaways/chronicle-engraving-1453.jpg'),
+        loadImg('assets/3d/diorama-hero-study.png'),
+        loadJson('assets/3d/diorama-camera.json'),
+      ]);
+      // Ensure approved thumbnail Trio <img> tags finish decoding before capture
+      await Promise.all(
+        ['thumb-primary', 'thumb-var-b', 'thumb-var-c'].map((id) => {
+          const el = document.getElementById(id);
+          if (!el) return Promise.resolve();
+          if (el.complete && el.naturalWidth > 0) return Promise.resolve();
+          return new Promise((res) => { el.onload = res; el.onerror = res; });
+        })
+      );
+      window.PortraitImages = { mehmed2, constantine11, mehmedOil };
+
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      // 1. Dual-World 14-Swatch Palette matching v3 frame.md 1:1
+      const swatches = [
+        ['Obsidian Sea', '#080C12', false],
+        ['Ocean Shelf', '#132030', false],
+        ['Obsidian Desk', '#11161E', false],
+        ['DEM Relief', '#4A515B', false],
+        ['Frontier White', '#F3F6FA', false],
+        ['Brushed Brass', '#E8B93A', false],
+        ['Crimson Wash', '#C43140', false],
+        ['Warm Vellum', '#ECE2CC', true],
+        ['Vellum Shade', '#DFD2B6', true],
+        ['Iron-Gall Ink', '#1C1915', true],
+        ['Prussian Ink', '#2A4868', true],
+        ['3D Limestone', '#DFD7C5', false],
+        ['Terracotta', '#8E4A3A', false],
+        ['Thumb Navy', '#0F2744', false],
+      ];
+      const pg = document.getElementById('palette-grid');
+      swatches.forEach(([name, hex, isVellum]) => {
+        const el = document.createElement('div');
+        el.className = 'swatch' + (isVellum ? ' vellum-card' : '');
+        el.innerHTML = `<div class="swatch-chip" style="background:${hex}"></div><div class="swatch-info"><span class="swatch-name">${name}</span><span class="swatch-hex">${hex}</span></div>`;
+        pg.appendChild(el);
+      });
+
+      // 2. Hybrid Primitives Showcase (Dark Map + Warm Vellum Strip + Wax Seal + 3D Pin)
+      {
+        const c = document.getElementById('primitives-canvas');
+        const ctx = c.getContext('2d');
+        const W = c.width, H = c.height;
+        ctx.fillStyle = '#080C12';
+        ctx.fillRect(0, 0, W, H);
+
+        // Left half: Dark War-Room primitives
+        ctx.strokeStyle = 'rgba(165, 198, 232, 0.05)';
+        ctx.lineWidth = 1;
+        for (let x = 60; x < 580; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+        for (let y = 60; y < H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(580, y); ctx.stroke(); }
+
+        ctx.save();
+        ctx.scale(1.16, 1.16);
+        K.drawDiamondEmblem(ctx, 56, 62, 28, 'crescent', '#8E1B28', 'MEHMED II', 'right');
+        K.drawParchmentMedallion(ctx, 68, 196, 42, 'ship', { blocked: true });
+        K.drawParchmentMedallion(ctx, 168, 196, 42, 'cannon', { goldRim: true, number: 1 });
+        K.drawSpatialPin(ctx, 256, 232, 'ST. ROMANUS BREACH', '3D SPATIAL PIN', {
+          side: 'right',
+          stemHeight: 68,
+          accent: K.PALETTE.chronoGold,
+        });
+        ctx.restore();
+
+        const fakeProj = { width: W * 1.1, project: (x, y) => [x, y] };
+        K.drawCampaignArrow(ctx, fakeProj, [[48, 376], [240, 344], [472, 336]], 1.0, {
+          color: K.PALETTE.chronoGold, width: 14, headLength: 32, headWidth: 22,
+        });
+        K.drawTargetRings(ctx, 504, 334, 1.0, 0.22, K.PALETTE.chronoGold);
+
+        // Right half: Warm Archival Vellum inset showcasing v3 Editorial Primitives!
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(576, 22, 482, 426, 10);
+        ctx.clip();
+        ctx.drawImage(E.getVellumCanvas(482, 426), 576, 22);
+        // Sample Vermilion Brush Highlight
+        ctx.fillStyle = 'rgba(196, 49, 64, 0.20)';
+        ctx.fillRect(614, 78, 346, 38);
+        ctx.fillStyle = '#C43140';
+        ctx.fillRect(614, 114, 346, 3);
+        ctx.font = 'italic 600 31px "Newsreader", Georgia, serif';
+        ctx.fillStyle = '#1C1915';
+        ctx.fillText('“seven feet of solid wall”', 620, 106);
+
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#4A3F32';
+        ctx.fillText('VERMILION INK HIGHLIGHT · NEWSREADER', 616, 146);
+
+        // Embossed Wax Seal + Mini Brass-Studded Charter Card
+        E.drawWaxSeal(ctx, 686, 276, 52, '1453', 1.0);
+        ctx.fillStyle = '#11161E';
+        ctx.beginPath(); ctx.roundRect(782, 200, 236, 154, 7); ctx.fill();
+        ctx.fillStyle = '#ECE2CC';
+        ctx.beginPath(); ctx.roundRect(804, 220, 192, 114, 4); ctx.fill();
+        ctx.fillStyle = '#C43140';
+        ctx.fillRect(804, 220, 192, 42);
+        ctx.fillStyle = '#ECE2CC';
+        ctx.beginPath(); ctx.arc(898, 241, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#C43140';
+        ctx.beginPath(); ctx.arc(902, 241, 8.2, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '800 22px "Barlow Condensed", sans-serif';
+        ctx.fillStyle = '#1C1915';
+        ctx.textAlign = 'center';
+        ctx.fillText('VELLUM CHARTER', 900, 298);
+        ctx.font = '500 12px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#4A3F32';
+        ctx.fillText('WAX SEAL & SYSTEM CARD', 814, 412);
+        ctx.textAlign = 'left';
+        ctx.restore();
+
+        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#9BA8B9';
+        ctx.textAlign = 'center';
+        ctx.fillText('CARTOGRAPHIC & 3D PINS', 284, 434);
+        ctx.textAlign = 'left';
+      }
+
+      // 3. Render Six Independent 16:9 Stage Studies
+      // Study A: Sculpted Obsidian DEM Theater Map (Malacca 1511)
+      S.renderStudyMalacca(document.getElementById('study-a'));
+
+      // Study B: Eye-Level 2.5D Chiaroscuro Oil Cutaway (1453 Siege of Constantinople)
+      {
+        const c = document.getElementById('study-b');
+        E.drawPainterlyCutaway(c.getContext('2d'), c.width, c.height, siegeOil, {
+          progress: 0.45,
+          timeSec: 2.2,
+          title: 'THEODOSIAN WALLS · 1453',
+          reconstructed: true,
+          embers: true,
+        });
+      }
+
+      // Study C: Illuminated Warm Archival Vellum Chronicle Plate (1453 Barbaro)
+      {
+        const c = document.getElementById('study-c');
+        E.drawChroniclePlate(c.getContext('2d'), c.width, c.height, {
+          engravingImg,
+          quoteLines: ['A single stone shot', 'shattered seven feet', 'of solid masonry.'],
+          highlightLineIndex: 2,
+          highlightProgress: 1.0,
+          enterProgress: 1.0,
+          sealProgress: 1.0,
+          citation: 'NICOLÒ BARBARO · VENETIAN DIARY, MAY 1453',
+          sealText: '1453',
+        });
+      }
+
+      // Study D: Off-Map System Diagram (Warm Vellum Logistics)
+      {
+        const c = document.getElementById('study-d');
+        E.drawScaleComparison(c.getContext('2d'), c.width, c.height, {
+          title: '4× Daily Reach on Grass Alone',
+          progress: 1.0,
+          animPhase: 1.6,
+        });
+      }
+
+      // Study E: Off-Map System Diagram (Obsidian Astrolabe Desk Succession)
+      {
+        const c = document.getElementById('study-e');
+        E.drawSuccessionDesk(c.getContext('2d'), c.width, c.height, {
+          title: 'One Crown Splits Into Four Khanates',
+          rootLabel: 'GREAT KHAN · 1260',
+          branchProgress: 1.0,
+          splitProgress: 1.0,
+          cardsProgress: 1.0,
+        });
+      }
+
+      // Study F: Selective Low-Angle 3D Battle Diorama (Real Blender 5.2 Cycles PBR + Pixel-Locked Brass Overlay)
+      {
+        const c = document.getElementById('study-f');
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#0B1018';
+        ctx.fillRect(0, 0, c.width, c.height);
+        if (dioramaHero && dioramaHero.complete && dioramaHero.naturalWidth > 0) {
+          ctx.drawImage(dioramaHero, 0, 0, c.width, c.height);
+        }
+        const anchors = (camJson && camJson.hero_anchors) ? camJson.hero_anchors : {
+          breach_crest: [960, 480],
+          bombard_muzzle: [940, 810],
+          regiment_w2: [520, 770],
+        };
+        E.drawDioramaOverlay(ctx, c.width, c.height, anchors, {
+          pinLabel: 'ST. ROMANUS BREACH',
+          pinSub: 'BLENDER 5.2 PBR · 1453',
+          pinProgress: 1.0,
+          shot1Progress: 1.0,
+          shot2Progress: 0.78,
+          impactAge: 0.18,
+        });
+      }
+
+      // 4. YouTube Browse Thumbnail Trio (Option A Primary + Variants B & C loaded as crisp <img> tags in Panel 5)
+
+      // 5. Four-Pose Hybrid Motion Strip (Map -> Oil Cutaway -> Vellum Chronicle -> 3D Diorama)
+      {
+        // Pose 1: 1453 Constantinople Encirclement Map (Natural Earth DEM)
+        const p1 = document.getElementById('pose-1');
+        const c1 = p1.getContext('2d');
+        const bbox = [20.5, 36.2, 36.8, 44.5];
+        const b1 = K.getBaseMapCanvas('pose1_v3', p1.width, p1.height, G.aegean_anatolia, bbox, 'strategic');
+        c1.drawImage(b1.canvas, 0, 0);
+        K.drawTerritories(c1, G.aegean_anatolia, b1.proj, [
+          { coords: S.POLITIES.ottoman1451_anatolia, color: K.PALETTE.imperialCrimson, washOpacity: 0.80 },
+          { coords: S.POLITIES.ottoman1451_balkans, color: K.PALETTE.imperialCrimson, washOpacity: 0.80 },
+          { coords: S.POLITIES.byzantine1453, color: K.PALETTE.dynasticViolet, washOpacity: 0.90 },
+        ], p1.width, p1.height);
+        K.drawCampaignArrow(c1, b1.proj, [[26.4, 41.65], [27.6, 41.38], [28.72, 41.06]], 1.0, { color: K.PALETTE.chronoGold, width: 14 });
+        K.drawCampaignArrow(c1, b1.proj, [[30.5, 40.15], [29.65, 40.78], [29.15, 41.02]], 1.0, { color: '#F3F6FA', width: 13 });
+        const [cx1, cy1] = b1.proj.project(28.97, 41.01);
+        K.drawTargetRings(c1, cx1, cy1, 1.0, 0.22, K.PALETTE.chronoGold);
+        K.drawCityPin(c1, cx1, cy1 - 32, 'CONSTANTINOPLE', { darkPill: true, align: 'right' });
+        K.applyRadialVignette(c1, p1.width, p1.height, 0.34);
+        K.drawChronometerCanvas(c1, p1.width, p1.height, '1453');
+
+        // Pose 2: 2.5D Oil Cutaway
+        const p2 = document.getElementById('pose-2');
+        E.drawPainterlyCutaway(p2.getContext('2d'), p2.width, p2.height, siegeOil, {
+          progress: 0.55, timeSec: 2.4, title: 'THEODOSIAN WALLS · 1453', reconstructed: false, embers: true,
+        });
+
+        // Pose 3: Warm Vellum Chronicle Plate
+        const p3 = document.getElementById('pose-3');
+        E.drawChroniclePlate(p3.getContext('2d'), p3.width, p3.height, {
+          engravingImg,
+          quoteLines: ['A single stone shot', 'shattered seven feet', 'of solid masonry.'],
+          highlightLineIndex: 2,
+          highlightProgress: 1.0,
+          citation: 'NICOLÒ BARBARO · 1453',
+          sealText: '1453',
+        });
+
+        // Pose 4: Low-Angle 3D Diorama
+        const p4 = document.getElementById('pose-4');
+        const c4 = p4.getContext('2d');
+        c4.fillStyle = '#0B1018';
+        c4.fillRect(0, 0, p4.width, p4.height);
+        if (dioramaHero && dioramaHero.complete && dioramaHero.naturalWidth > 0) {
+          c4.drawImage(dioramaHero, 0, 0, p4.width, p4.height);
+        }
+        const anchors = (camJson && camJson.hero_anchors) ? camJson.hero_anchors : {
+          breach_crest: [960, 480], bombard_muzzle: [940, 810], regiment_w2: [520, 770],
+        };
+        E.drawDioramaOverlay(c4, p4.width, p4.height, anchors, {
+          pinLabel: 'ST. ROMANUS BREACH', pinSub: '', pinProgress: 1.0, shot1Progress: 1.0, shot2Progress: 0.72, impactAge: 0.22,
+        });
+      }
+
+      window.__BOARD_RENDERED__ = true;
+    })();
+  </script>
+</body>
+</html>

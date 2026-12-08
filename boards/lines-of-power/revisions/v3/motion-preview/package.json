@@ -1,0 +1,8 @@
+{
+  "name": "lines-of-power-motion-preview",
+  "private": true,
+  "scripts": {
+    "check": "npx hyperframes check",
+    "render": "npx hyperframes render --fps 30 --quality delivery -o ../motion-preview.mp4"
+  }
+}
