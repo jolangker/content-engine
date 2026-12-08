@@ -1,9 +1,10 @@
-"""Shopee affiliate catalog manager and content-package validator.
+"""Shopee affiliate catalog manager, portal browser query CLI, and package validator.
 
-Manages per-board `AFFILIATE.json` catalogs (no live scraping of shopee.co.id)
-and enforces strict valid Shopee URL, no-placeholder, disclosure, caption-length,
-and hashtag rules on `CONTENT_PACKAGE.md` when affiliate mode is active.
-Uses only the Python standard library.
+Manages per-board `AFFILIATE.json` catalogs, optionally queries the user's own
+authenticated `affiliate.shopee.co.id` portal via Playwright (`shopee_browser.py`,
+no public scraping and no anti-bot/CAPTCHA bypass), and enforces strict valid
+Shopee URL, no-placeholder, disclosure, caption-length, and hashtag rules on
+`CONTENT_PACKAGE.md` when affiliate mode is active.
 """
 from __future__ import annotations
 
@@ -15,6 +16,8 @@ from pathlib import Path
 import re
 import sys
 import urllib.parse
+
+import shopee_browser
 
 ALLOWED_SHOPEE_HOSTS = frozenset({
     's.shopee.co.id',
@@ -370,9 +373,94 @@ def check_package_markdown(
     }
 
 
+def _upsert_catalog_entry(path: Path, entry: dict, *, update: bool) -> dict:
+    if path.is_file():
+        catalog = load_catalog(path)
+    else:
+        board_slug = path.parent.name
+        catalog = {
+            'schema_version': 1,
+            'provider': 'shopee',
+            'board': board_slug,
+            'products': [],
+        }
+
+    entry_errors = validate_product_entry(entry, len(catalog['products']))
+    if entry_errors:
+        raise ValueError('; '.join(entry_errors))
+
+    existing_idx = next(
+        (i for i, p in enumerate(catalog['products']) if p['id'] == entry['id']),
+        None,
+    )
+    action = 'added'
+    if existing_idx is not None:
+        if not update:
+            raise ValueError(
+                f'Product id {entry["id"]!r} already exists; pass --update to overwrite'
+            )
+        catalog['products'][existing_idx] = entry
+        action = 'updated'
+    else:
+        catalog['products'].append(entry)
+
+    save_catalog(path, catalog)
+    return {
+        'status': 'ok',
+        'action': action,
+        'path': str(path),
+        'catalog_sha256': file_sha256(path),
+        'product': entry,
+    }
+
+
+def _add_browser_args(parser: argparse.ArgumentParser, *, include_headless: bool = True) -> None:
+    parser.add_argument(
+        '--cdp-url',
+        default=None,
+        help='Connect to a running Chrome instance via CDP (e.g. http://127.0.0.1:9222; defaults to SHOPEE_BROWSER_CDP_URL)',
+    )
+    parser.add_argument(
+        '--profile-dir',
+        type=Path,
+        default=None,
+        help='Local persistent Playwright profile directory (defaults to SHOPEE_BROWSER_PROFILE_DIR or ~/.cache/...)',
+    )
+    if include_headless:
+        parser.add_argument(
+            '--headless',
+            action='store_true',
+            help='Run local profile browser headless (ignored in CDP mode)',
+        )
+    parser.add_argument(
+        '--timeout-ms',
+        type=int,
+        default=shopee_browser.DEFAULT_TIMEOUT_MS,
+        help=f'Per-step Playwright timeout in milliseconds (default: {shopee_browser.DEFAULT_TIMEOUT_MS})',
+    )
+    parser.add_argument(
+        '--keep-tab',
+        action='store_true',
+        help='Keep newly opened tab open in CDP Chrome after command finishes',
+    )
+
+
+def _resolve_origin_url(url: str | None, shop_id: str | None, item_id: str | None) -> str:
+    if url and url.strip():
+        ok, err = is_valid_shopee_url(url.strip())
+        if not ok:
+            raise ValueError(f'Invalid Shopee URL: {err}')
+        return url.strip()
+    if shop_id and item_id:
+        if not (str(shop_id).isdigit() and str(item_id).isdigit()):
+            raise ValueError('--shop-id and --item-id must be numeric')
+        return shopee_browser.canonical_product_url(shop_id, item_id)
+    raise ValueError('Provide --url or both --shop-id and --item-id')
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description='Manage board Shopee AFFILIATE.json catalogs and verify affiliate CONTENT_PACKAGE.md.'
+        description='Manage board Shopee AFFILIATE.json catalogs, query the affiliate portal, and verify CONTENT_PACKAGE.md.'
     )
     parser.add_argument('--root', type=Path, default=None, help='Project root directory (defaults to auto-detected workspace root)')
     sub = parser.add_subparsers(dest='command', required=True)
@@ -411,6 +499,72 @@ def _build_parser() -> argparse.ArgumentParser:
     p_pkg.add_argument('--allow-ad-hashtags', action='store_true',
                        help='Allow #ad / #affiliate hashtags (disabled by default for budidaya-di-halaman)')
 
+    # Playwright portal browser commands (authenticated affiliate.shopee.co.id only)
+    p_bstatus = sub.add_parser('browser-status', help='Check Playwright browser connection and Shopee Affiliate login state')
+    _add_browser_args(p_bstatus)
+    p_bstatus.add_argument('--no-navigate', action='store_true',
+                           help='Inspect an already-open affiliate.shopee.co.id tab without navigating')
+
+    p_blogin = sub.add_parser('browser-login', help='Open a headed browser profile for manual Shopee Affiliate login')
+    _add_browser_args(p_blogin, include_headless=False)
+    p_blogin.add_argument('--wait-seconds', type=int, default=300,
+                          help='Max seconds to wait for manual login completion (default: 300)')
+
+    p_bprobe = sub.add_parser('browser-probe', help='Inspect sanitized portal JSON endpoints and UI selectors for calibration')
+    _add_browser_args(p_bprobe)
+    p_bprobe.add_argument('--keyword', default=None, help='Optional test keyword to submit on product_offer')
+    p_bprobe.add_argument('--include-custom-link', action='store_true', help='Also inspect /offer/custom_link controls')
+    p_bprobe.add_argument('--out', type=Path, default=None, help='Optional file path to save sanitized probe JSON')
+
+    p_search = sub.add_parser('search', help='Query products on your logged-in Shopee Affiliate portal via Playwright')
+    _add_browser_args(p_search)
+    p_search.add_argument('--keyword', required=True, help='Shopee Indonesia search keyword')
+    p_search.add_argument('--sort', choices=shopee_browser.SORT_CHOICES, default='relevance',
+                          help='Sort order for returned products (default: relevance)')
+    p_search.add_argument('--limit', type=int, default=shopee_browser.DEFAULT_SEARCH_LIMIT,
+                          help=f'Max results to return (1..{shopee_browser.MAX_SEARCH_LIMIT}, default: {shopee_browser.DEFAULT_SEARCH_LIMIT})')
+    p_search.add_argument('--min-rating', type=float, default=None, help='Minimum star rating (e.g. 4.7)')
+    p_search.add_argument('--min-sales', type=int, default=None, help='Minimum units sold (e.g. 50)')
+    p_search.add_argument('--min-price', type=int, default=None, dest='min_price_idr', help='Minimum price in IDR')
+    p_search.add_argument('--max-price', type=int, default=None, dest='max_price_idr', help='Maximum price in IDR')
+    p_search.add_argument('--min-commission', type=float, default=None, dest='min_commission_pct',
+                          help='Minimum commission rate in percent (e.g. 5.0)')
+    p_search.add_argument('--xtra-only', action='store_true', help='Only return products with Seller/Komisi XTRA')
+    p_search.add_argument('--shop-type', action='append', dest='shop_types', choices=shopee_browser.SHOP_TYPE_CHOICES,
+                          default=[], help='Repeatable shop type filter (mall, star_plus, star, regular)')
+    p_search.add_argument('--download-images', type=Path, default=None,
+                          help='Optional local folder to download product thumbnails for visual inspection')
+
+    p_shorten = sub.add_parser('shorten', help='Generate a tracked s.shopee.co.id link via the portal Custom Link page')
+    _add_browser_args(p_shorten)
+    p_shorten.add_argument('--url', default=None, help='Shopee product URL to convert')
+    p_shorten.add_argument('--shop-id', default=None, help='Shopee numeric shop_id (used with --item-id)')
+    p_shorten.add_argument('--item-id', default=None, help='Shopee numeric item_id (used with --shop-id)')
+    p_shorten.add_argument('--sub-id', action='append', dest='sub_ids', default=[],
+                           help=f'Repeatable Sub_id tracking tag (up to {shopee_browser.MAX_SUB_IDS})')
+
+    p_import = sub.add_parser('import-item', help='Generate a tracked affiliate shortlink (if needed) and save to AFFILIATE.json')
+    _add_browser_args(p_import)
+    p_import.add_argument('target', help='Board slug, board directory, or AFFILIATE.json path')
+    p_import.add_argument('--id', required=True, dest='product_id', help='Unique lowercase product slug')
+    p_import.add_argument('--name', required=True, help='Product name (rupiah price tokens auto-stripped unless --no-clean-name)')
+    p_import.add_argument('--category', required=True, help='Functional category (e.g. shading, aeration, plumbing)')
+    p_import.add_argument('--specs', required=True, dest='functional_specs', help='Verified concise functional specifications')
+    p_import.add_argument('--use-case', action='append', dest='use_cases', required=True,
+                          help='Repeatable build use case tag')
+    p_import.add_argument('--visual-notes', default='', help='Physical shape/color cues for illustration')
+    p_import.add_argument('--url', default=None, help='Shopee product URL or existing s.shopee.co.id shortlink')
+    p_import.add_argument('--shop-id', default=None, help='Shopee numeric shop_id (used with --item-id)')
+    p_import.add_argument('--item-id', default=None, help='Shopee numeric item_id (used with --shop-id)')
+    p_import.add_argument('--sub-id', action='append', dest='sub_ids', default=[],
+                          help=f'Repeatable Sub_id tag (up to {shopee_browser.MAX_SUB_IDS}; defaults to [board_slug] or [board_slug, episode])')
+    p_import.add_argument('--episode', default=None, help='Optional episode slug added as Sub_id 2 when --sub-id is omitted')
+    p_import.add_argument('--no-sub-ids', action='store_true', help='Do not attach default board/episode Sub_id tags')
+    p_import.add_argument('--force-shorten', action='store_true', help='Always regenerate shortlink via portal even if --url is already a shortlink')
+    p_import.add_argument('--no-clean-name', action='store_true', help='Keep --name exact instead of stripping rupiah price tokens')
+    p_import.add_argument('--inactive', action='store_true', help='Mark entry inactive')
+    p_import.add_argument('--update', action='store_true', help='Update existing entry with matching id')
+
     return parser
 
 
@@ -447,16 +601,6 @@ def main(argv: list[str] | None = None) -> int:
             }
         elif cmd == 'add':
             path = resolve_catalog_path(args.target, args.root)
-            if path.is_file():
-                catalog = load_catalog(path)
-            else:
-                board_slug = path.parent.name
-                catalog = {
-                    'schema_version': 1,
-                    'provider': 'shopee',
-                    'board': board_slug,
-                    'products': [],
-                }
             entry = {
                 'id': args.product_id.strip(),
                 'name': args.name.strip(),
@@ -468,33 +612,7 @@ def main(argv: list[str] | None = None) -> int:
                 'active': not args.inactive,
                 'added_at': date.today().isoformat(),
             }
-            entry_errors = validate_product_entry(entry, len(catalog['products']))
-            if entry_errors:
-                raise ValueError('; '.join(entry_errors))
-
-            existing_idx = next(
-                (i for i, p in enumerate(catalog['products']) if p['id'] == entry['id']),
-                None,
-            )
-            action = 'added'
-            if existing_idx is not None:
-                if not args.update:
-                    raise ValueError(
-                        f'Product id {entry["id"]!r} already exists; pass --update to overwrite'
-                    )
-                catalog['products'][existing_idx] = entry
-                action = 'updated'
-            else:
-                catalog['products'].append(entry)
-
-            save_catalog(path, catalog)
-            result = {
-                'status': 'ok',
-                'action': action,
-                'path': str(path),
-                'catalog_sha256': file_sha256(path),
-                'product': entry,
-            }
+            result = _upsert_catalog_entry(path, entry, update=args.update)
         elif cmd == 'match':
             path = resolve_catalog_path(args.target, args.root)
             catalog = load_catalog(path)
@@ -521,8 +639,142 @@ def main(argv: list[str] | None = None) -> int:
             report['path'] = str(pkg_path)
             print(json.dumps(report, ensure_ascii=False, indent=2))
             return 0 if report['status'] == 'ok' else 1
+        elif cmd == 'browser-status':
+            cfg = shopee_browser.resolve_browser_config(
+                root=args.root,
+                cdp_url=args.cdp_url,
+                profile_dir=args.profile_dir,
+                headless=args.headless,
+                timeout_ms=args.timeout_ms,
+                keep_tab=args.keep_tab,
+            )
+            result = shopee_browser.check_browser_status(cfg, navigate=not args.no_navigate)
+        elif cmd == 'browser-login':
+            cfg = shopee_browser.resolve_browser_config(
+                root=args.root,
+                cdp_url=args.cdp_url,
+                profile_dir=args.profile_dir,
+                headless=False,
+                timeout_ms=args.timeout_ms,
+                keep_tab=args.keep_tab,
+            )
+            result = shopee_browser.interactive_profile_login(cfg, wait_seconds=args.wait_seconds)
+        elif cmd == 'browser-probe':
+            cfg = shopee_browser.resolve_browser_config(
+                root=args.root,
+                cdp_url=args.cdp_url,
+                profile_dir=args.profile_dir,
+                headless=args.headless,
+                timeout_ms=args.timeout_ms,
+                keep_tab=args.keep_tab,
+            )
+            result = shopee_browser.probe_portal(
+                cfg,
+                keyword=args.keyword,
+                include_custom_link=args.include_custom_link,
+            )
+            if args.out is not None:
+                args.out.parent.mkdir(parents=True, exist_ok=True)
+                args.out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                result['saved_to'] = str(args.out.resolve())
+        elif cmd == 'search':
+            cfg = shopee_browser.resolve_browser_config(
+                root=args.root,
+                cdp_url=args.cdp_url,
+                profile_dir=args.profile_dir,
+                headless=args.headless,
+                timeout_ms=args.timeout_ms,
+                keep_tab=args.keep_tab,
+            )
+            result = shopee_browser.search_portal_products(
+                cfg,
+                keyword=args.keyword,
+                sort_by=args.sort,
+                limit=args.limit,
+                min_rating=args.min_rating,
+                min_sales=args.min_sales,
+                min_price_idr=args.min_price_idr,
+                max_price_idr=args.max_price_idr,
+                min_commission_pct=args.min_commission_pct,
+                xtra_only=args.xtra_only,
+                shop_types=args.shop_types,
+                download_images_dir=args.download_images,
+            )
+        elif cmd == 'shorten':
+            origin_url = _resolve_origin_url(args.url, args.shop_id, args.item_id)
+            cfg = shopee_browser.resolve_browser_config(
+                root=args.root,
+                cdp_url=args.cdp_url,
+                profile_dir=args.profile_dir,
+                headless=args.headless,
+                timeout_ms=args.timeout_ms,
+                keep_tab=args.keep_tab,
+            )
+            short_report = shopee_browser.generate_shortlink_in_browser(
+                cfg,
+                origin_url=origin_url,
+                sub_ids=args.sub_ids,
+            )
+            ok, err = is_valid_shopee_url(short_report['short_url'])
+            if not ok:
+                raise ValueError(f'Portal returned invalid Shopee shortlink: {err}')
+            result = short_report
+        elif cmd == 'import-item':
+            path = resolve_catalog_path(args.target, args.root)
+            board_slug = load_catalog(path)['board'] if path.is_file() else path.parent.name
+            origin_url = _resolve_origin_url(args.url, args.shop_id, args.item_id)
+            host = (urllib.parse.urlparse(origin_url).hostname or '').lower()
+            already_shortlink = host in shopee_browser.ALLOWED_SHORTLINK_HOSTS
+
+            sub_ids: list[str] = []
+            if not args.no_sub_ids:
+                if args.sub_ids:
+                    sub_ids = list(args.sub_ids)
+                else:
+                    sub_ids = [board_slug]
+                    if args.episode:
+                        sub_ids.append(args.episode)
+
+            shortlink_meta: dict | None = None
+            final_url = origin_url
+            if args.force_shorten or not already_shortlink:
+                cfg = shopee_browser.resolve_browser_config(
+                    root=args.root,
+                    cdp_url=args.cdp_url,
+                    profile_dir=args.profile_dir,
+                    headless=args.headless,
+                    timeout_ms=args.timeout_ms,
+                    keep_tab=args.keep_tab,
+                )
+                shortlink_meta = shopee_browser.generate_shortlink_in_browser(
+                    cfg,
+                    origin_url=origin_url,
+                    sub_ids=sub_ids,
+                )
+                final_url = shortlink_meta['short_url']
+
+            raw_name = args.name.strip()
+            final_name = raw_name if args.no_clean_name else shopee_browser.clean_product_name(raw_name)
+            entry = {
+                'id': args.product_id.strip(),
+                'name': final_name,
+                'category': args.category.strip(),
+                'use_cases': [u.strip() for u in args.use_cases if u.strip()],
+                'shopee_url': final_url,
+                'functional_specs': args.functional_specs.strip(),
+                'visual_notes': args.visual_notes.strip(),
+                'active': not args.inactive,
+                'added_at': date.today().isoformat(),
+            }
+            upsert = _upsert_catalog_entry(path, entry, update=args.update)
+            if shortlink_meta is not None:
+                upsert['shortlink'] = shortlink_meta
+            result = upsert
         else:
             raise ValueError(f'Unknown command: {cmd}')
+    except shopee_browser.HumanActionRequiredError as exc:
+        print(json.dumps(exc.to_dict(), ensure_ascii=False, indent=2))
+        return shopee_browser.EXIT_HUMAN_ACTION_REQUIRED
     except Exception as exc:
         err = {'status': 'error', 'message': str(exc)}
         print(json.dumps(err, ensure_ascii=False, indent=2), file=sys.stderr)

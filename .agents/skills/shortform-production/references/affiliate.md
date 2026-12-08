@@ -10,9 +10,10 @@ Read this guide when a production opts into affiliate mode via `--affiliate`, `-
   - *Default quota:* select **1 hero product per episode** during topic discovery, product-first intake, and topic-first matching. The validator (`affiliate.py`) still permits up to 3 items when the user explicitly supplies or requests 2–3 products.
   - *Product-first:* anchor the episode around 1 hero product supplied or selected by the user (add complementary catalog items up to 3 total only when explicitly requested).
   - *Topic-first:* design the build naturally first, then match 1 key depicted hero item (or up to 3 if explicitly requested) from active entries in `boards/<slug>/AFFILIATE.json` (plus any user-supplied ad-hoc items).
-- **Strict valid links only (no placeholders, no scraping):**
+- **Strict valid links only (no placeholders, no public scraping, no anti-bot bypass):**
   - Only accept verified HTTPS Shopee URLs on `s.shopee.co.id`, `shopee.co.id`, `www.shopee.co.id`, or `shp.ee` with a non-empty product/shortlink path.
-  - **Never scrape `shopee.co.id`** or fabricate specs from a bare shortlink. Capture `name`, `functional_specs`, `visual_notes`, `category`, and `use_cases` from user-pasted product descriptions/specs or user-supplied screenshots of the Shopee product page. If the user provides only a bare URL for an item not yet in `AFFILIATE.json`, stop and ask for pasted specs or a screenshot before continuing.
+  - **Never scrape public `shopee.co.id` pages** or fabricate specs from a bare shortlink. When an authenticated Shopee Affiliate portal browser session is configured (`affiliate.shopee.co.id` via Chrome CDP or a local Playwright profile; see [Authenticated portal query](#authenticated-portal-query-playwright)), the agent may search offers and generate tracked `s.shopee.co.id` links through `affiliate.py`. Otherwise, capture `name`, `functional_specs`, `visual_notes`, `category`, and `use_cases` from user-pasted product descriptions/specs or user-supplied screenshots. If the user provides only a bare URL for an item not yet in `AFFILIATE.json`, stop and ask for pasted specs or a screenshot before continuing.
+  - **Never bypass CAPTCHA, OTP, or login gates:** if the portal browser reports `status: "needs_human_action"` (exit code `2`), stop immediately and ask the user to complete login or verification directly in their visible Chrome window.
   - **Never write placeholder links** (`[ISI_LINK_SHOPEE]`, `TBD`, `TODO`, etc.). If affiliate mode is active and zero valid-link items match the episode, stop and report a concrete blocker.
 
 ## Product selection criteria (default for discovery & matching)
@@ -55,6 +56,74 @@ Each entry in `products` uses:
 - `added_at`: `YYYY-MM-DD`
 
 Ad-hoc products provided only for one episode do not have to be added to `AFFILIATE.json` unless the user asks to save them, though they must pass the same URL and spec rules.
+
+## Authenticated portal query (Playwright)
+
+When Shopee Affiliate Open API credentials are unavailable, `affiliate.py` (backed by `shopee_browser.py`) can query the user's own authenticated **`affiliate.shopee.co.id`** portal using vanilla Playwright (no stealth/evasion patches, no public `shopee.co.id` scraping, and no CAPTCHA solving). Run portal commands with the Python interpreter that has `playwright` installed (for example `/home/jolley/apps/content-engine/.venv/bin/python`).
+
+### Connection modes
+
+1. **Chrome CDP (recommended — lowest friction & works from headless servers):**
+   - Start desktop Chrome on the user's machine with `--remote-debugging-port=9222` and a dedicated `--user-data-dir` (Chrome 136+ requires a non-default profile directory for remote debugging). Log into `https://affiliate.shopee.co.id` and keep two tabs open: `https://affiliate.shopee.co.id/offer/product_offer` (for `search`) and `https://affiliate.shopee.co.id/offer/custom_link` (for `shorten`). Keeping both tabs open avoids full-page `page.goto()` reloads that can trigger Shopee traffic verification.
+   - Convenience laptop launchers handle Chrome startup, both portal tabs, and SSH reverse forwarding in one command:
+     - macOS/Linux: `.agents/skills/shortform-production/scripts/shopee_cdp_tunnel.sh <user>@<vm-host>` (or `--no-ssh` locally)
+     - Windows PowerShell: `.agents/skills/shortform-production/scripts/shopee_cdp_tunnel.ps1 <user>@<vm-host>` (or `-NoSsh` locally)
+   - Pass `--cdp-url http://127.0.0.1:9222` or configure `SHOPEE_BROWSER_CDP_URL` in Doppler/`.env`.
+   - Commands reuse matching open portal tabs when available (and never close the user's browser or reused tabs; if a newly opened tab hits login/CAPTCHA, it is left open so the user can complete verification directly).
+   - Note: Shopee Indonesia's Custom Link `Sub_id` tags accept alphanumeric characters (`a-z`, `A-Z`, `0-9`) only; `affiliate.py` automatically converts hyphenated slugs (e.g. `budidaya-di-halaman` → `budidayaDiHalaman`).
+2. **Local persistent Playwright profile (for machines with a GUI display):**
+   - Run `browser-login` once to sign in manually in a visible Chromium window; the session is persisted outside Git (default `~/.cache/content-engine/shopee-affiliate-profile`, configurable via `--profile-dir` or `SHOPEE_BROWSER_PROFILE_DIR`).
+
+### Portal commands
+
+```bash
+# 1. Verify connection and login state
+python .agents/skills/shortform-production/scripts/affiliate.py browser-status --cdp-url http://127.0.0.1:9222
+
+# (Profile mode only, GUI required) Manual one-time login
+python .agents/skills/shortform-production/scripts/affiliate.py browser-login
+
+# 2. Optional one-time calibration check if Shopee changes portal markup/endpoints
+python .agents/skills/shortform-production/scripts/affiliate.py browser-probe --cdp-url http://127.0.0.1:9222 --keyword "thermostat digital" --include-custom-link
+
+# 3. Search product offers (observes portal JSON first, DOM fallback second)
+python .agents/skills/shortform-production/scripts/affiliate.py search \
+  --cdp-url http://127.0.0.1:9222 \
+  --keyword "thermostat digital w3001" \
+  --sort commission \
+  --xtra-only \
+  --min-rating 4.7 \
+  --min-sales 50 \
+  --limit 10 \
+  --download-images /tmp/shopee-thumbs
+
+# 4. Generate a tracked s.shopee.co.id shortlink via /offer/custom_link
+python .agents/skills/shortform-production/scripts/affiliate.py shorten \
+  --cdp-url http://127.0.0.1:9222 \
+  --shop-id 123456789 \
+  --item-id 23456789012 \
+  --sub-id budidaya-di-halaman \
+  --sub-id inkubator-telur
+
+# 5. Shorten (when given a raw product URL or shop/item IDs) and save directly to boards/<slug>/AFFILIATE.json
+python .agents/skills/shortform-production/scripts/affiliate.py import-item budidaya-di-halaman \
+  --cdp-url http://127.0.0.1:9222 \
+  --shop-id 123456789 \
+  --item-id 23456789012 \
+  --episode inkubator-telur \
+  --id thermostat-w3001 \
+  --name "Thermostat Digital W3001 220V" \
+  --category tools \
+  --specs "Digital temperature controller 220V AC with waterproof probe sensor" \
+  --use-case "penetasan telur otomatis" \
+  --visual-notes "White rectangular module with red LED display and metal probe wire"
+```
+
+### Handling login / OTP / CAPTCHA gates
+
+- Whenever Shopee redirects to login, prompts for OTP, or shows a verification/CAPTCHA challenge, `affiliate.py` stops immediately and outputs JSON with `"status": "needs_human_action"` and **exit code `2`**.
+- Do **not** retry in a loop or attempt to bypass/solve the gate. Report the blocker and URL to the user so they can complete login or verification directly in their visible Chrome window, then resume once confirmed.
+- Portal results provide title, price range, sales, rating, commission rate, shop tier, thumbnail image (`--download-images` can be inspected with `read_file` for `visual_notes`), and tracked shortlinks; they do **not** replace verified `functional_specs`. Never fabricate detailed store specs beyond what is verified from the listing title, product photo, user input, or technical research.
 
 ## Persist the snapshot in `EPISODE.md`
 
