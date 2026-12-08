@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "board": "lines-of-power",
+  "revision": "editorial v3 / visual v4",
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.0
+  },
+  "duration_seconds": {
+    "min": 600,
+    "max": 1350
+  },
+  "scene_count": {
+    "min": 60,
+    "max": 130
+  },
+  "narration": {
+    "words": {
+      "min": 1400,
+      "max": 3300
+    },
+    "max_words_per_scene": 38
+  },
+  "hook": {
+    "first_sentence_max_seconds": 4.5,
+    "first_motion_max_seconds": 0.6,
+    "turn": {
+      "markers": [
+        "but",
+        "yet",
+        "however",
+        "how",
+        "why"
+      ],
+      "max_seconds": 42.0
+    }
+  },
+  "motion": {
+    "max_static_seconds": 2.5,
+    "min_active_area": 0.015,
+    "max_end_hold_seconds": 3.5,
+    "max_empty_frame_run": 3
+  },
+  "storyboard": {
+    "max_same_shot_run": 3
+  },
+  "captions": {
+    "region": null
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "use",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.5,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
+  },
+  "voice": {
+    "lang": "en",
+    "address_mode": "narrative",
+    "banned_phrases": [
+      "hey guys",
+      "welcome back to",
+      "in today's video",
+      "before we dive in",
+      "smash that like button",
+      "don't forget to subscribe",
+      "game-changer",
+      "mind-blowing"
+    ],
+    "wont_claim": [
+      "exact casualty count",
+      "historians universally agree",
+      "proved beyond doubt"
+    ],
+    "signature_phrases": [
+      "because",
+      "which meant",
+      "yet"
+    ]
+  },
+  "packaging": {
+    "shared": false,
+    "platforms": [
+      "youtube_long"
+    ],
+    "require_chapters": true,
+    "max_title_chars": 100,
+    "max_cover_words": 4
+  },
+  "judged": [
+    {
+      "id": "paradox-dual-thesis-hook",
+      "rule": "Act I opens directly on a populated, already-moving living map (flowing campaign lines and fleets within 0.6 s), poses a dual causal question (how it expanded/won and why it fell/shifted), and glides smoothly to the starting geographic baseline.",
+      "source": "EDITORIAL.md#hook-duration-and-pace"
+    },
+    {
+      "id": "geographic-bottleneck-baseline",
+      "rule": "Act II anchors the conflict in concrete geography (mountain pass, strait, river basin, or maritime bottleneck) on the living map and deepens the constraint through a pinned physical-terrain Cinema Aperture before campaign expansion begins.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
+    },
+    {
+      "id": "map-dominated-living-atlas",
+      "rule": "At least 85-95% of episode runtime stays grounded inside the continuous 2.5D living map (macro-surge, theater-flow, battle-map-25d, synthesis-map, and pin-anchored cinema-aperture beats where 40-50% of the live map remains visible). Full-screen static illustrations (> 3 s) and separate off-map 3D diorama sets are not used.",
+      "source": "EDITORIAL.md#map-dominated-pacing-and-visual-variety"
+    },
+    {
+      "id": "kinetic-lines-and-on-map-combat",
+      "rule": "Campaign routes and battles feel continuously alive on overscanned Natural Earth 0.55x DEM relief with carved rivers: elevated shadow-casting 3D assault lines stream chevron pulses, territory surges breathe organically, and climax battles dive into tilted 2.5D warm amber-dusk clashes with sculpted armies and parabolic volley arcs.",
+      "source": "frame.md#living-25d-cartographic-engine"
+    },
+    {
+      "id": "sculpted-historical-silhouettes",
+      "rule": "All armies, ships, fortifications, supply wagons, and blockades use unmistakable 3-tone sculpted non-cartoon historical silhouettes from unit-icons.js (war galleys with sails and wakes, multi-rank shield infantry, galloping cavalry, limestone watchtowers) with zero abstract NATO X-boxes, zero circle+X badges, and zero thick black cartoon outlines.",
+      "source": "frame.md#sculpted-historical-unit-silhouettes"
+    },
+    {
+      "id": "borderless-cinema-apertures",
+      "rule": "Map-anchored popups are full-bleed borderless Cinema Apertures lifted by deep cast shadow, subtle top catchlight only, and a curved brass-pin tether—showing real terrain/formation geometry or 3-5 s Cool Mineral-Stone (#E4E9EE) eyewitness plates in sentence-case Fraunces + Plus Jakarta Sans, with zero dark glass SaaS cards, zero 4-sided borders, zero pill progress bars, zero KPI grids, zero JetBrains Mono labels, and zero warm-cream/terracotta clichés.",
+      "source": "frame.md#full-bleed-cinema-apertures-and-anti-slop-discipline"
+    },
+    {
+      "id": "epistemic-ranges-on-screen",
+      "rule": "Debated historical troop counts, casualties, or population estimates are qualified in narration and shown on screen with explicit approximations or ranges (e.g. ≈ 50,000 against 86,000, 60,000-80,000, 40,000+) in tabular Plus Jakarta Sans numerals rather than false single-number precision.",
+      "source": "EDITORIAL.md#epistemic-rigor-and-sourcing"
+    },
+    {
+      "id": "clean-global-visual-master",
+      "rule": "No spoken narration captions are burned into the 1920x1080 frame; on-screen text stays restrained in sentence-case Fraunces and Plus Jakarta Sans alongside the quiet bottom-center Fraunces date anchor (data-board-chrome), and timed English subtitles ship separately as sidecar .srt/.vtt.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    },
+    {
+      "id": "numbered-causal-synthesis",
+      "rule": "Act VI synthesizes the episode's core causal explanation through numbered brass synthesis markers (1, 2, 3) connected by animated causal arcs on synthesis-map and closes with a circular geographic bookend without hard subscribe/like prompts.",
+      "source": "EDITORIAL.md#six-act-causal-structure"
+    },
+    {
+      "id": "clear-documentary-english",
+      "rule": "Narration uses plain, vivid, globally intelligible documentary English anchored in physical geography and cause-and-effect connectors, defining foreign institutional terms on first use.",
+      "source": "EDITORIAL.md#voice-anchors-and-spoken-english-craft"
+    },
+    {
+      "id": "voice-led-bgm-headroom",
+      "rule": "Narration is strictly the dominant foreground layer at all times: VO is pre-normalized near -14.5 LUFS before mixing while every orchestral BGM segment is pre-normalized individually to -36 to -38 LUFS with vocal-pocket EQ and sidechain ducking under normalized VO so BGM sits at least 20 dB below speech (never competing with or masking the narrator), verified by measured stem headroom and native listening across both quiet and climax acts.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    },
+    {
+      "id": "high-ctr-thumbnail-trio",
+      "rule": "YouTube packaging delivers 3 distinct 1280x720 high-CTR thumbnails for Test & Compare (Option A Chiaroscuro Split primary exports/thumbnail.png plus 2 complementary variants exports/thumbnail-b.png and exports/thumbnail-c.png from Option B Cinema Poster and Option C Light Pattern-Interrupt Ratio Clash), each using Barlow Condensed 800 and <= 4 non-redundant curiosity/stakes/ratio words clear of the bottom-right YouTube timestamp zone.",
+      "source": "frame.md#typography-chrome-audio-and-youtube-thumbnail"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#living-atlas-visual-philosophy",
+    "duration_seconds": "EDITORIAL.md#hook-duration-and-pace",
+    "scene_count": "EDITORIAL.md#hook-duration-and-pace",
+    "narration.words": "EDITORIAL.md#hook-duration-and-pace",
+    "narration.max_words_per_scene": "EDITORIAL.md#hook-duration-and-pace",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-duration-and-pace",
+    "hook.first_motion_max_seconds": "frame.md#living-25d-cartographic-engine",
+    "hook.turn": "EDITORIAL.md#hook-duration-and-pace",
+    "motion.max_static_seconds": "EDITORIAL.md#map-dominated-pacing-and-visual-variety",
+    "motion.min_active_area": "frame.md#living-25d-cartographic-engine",
+    "storyboard.max_same_shot_run": "EDITORIAL.md#map-dominated-pacing-and-visual-variety",
+    "captions.region": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
+    "audio": "frame.md#typography-chrome-audio-and-youtube-thumbnail",
+    "voice": "EDITORIAL.md#voice-anchors-and-spoken-english-craft",
+    "packaging": "EDITORIAL.md#epistemic-rigor-and-sourcing"
+  }
+}
