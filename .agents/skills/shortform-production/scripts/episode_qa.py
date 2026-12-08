@@ -767,6 +767,7 @@ def gate(production, stage, film=None, dom_lint=False):
             lang=s_res.get('lang'),
             total_words=s_res.get('total_words'),
             hook=s_res.get('hook'),
+            story_loop=s_res.get('story_loop'),
             warnings=s_res.get('warnings', []),
         )
         out = production / 'verification' / 'quality-gate-script.json'

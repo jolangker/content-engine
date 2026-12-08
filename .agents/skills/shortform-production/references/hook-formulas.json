@@ -201,6 +201,26 @@
       ]
     },
     {
+      "id": "ticking-cost",
+      "name": "Compounding Clock / Ticking Cost",
+      "layer": "stop_scroll",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "Attach a verifiable recurring cost, penalty, or compounding loss to a real clock (per hour, day, month, or cycle) so inaction feels immediately urgent.",
+      "example_id": "Telat lapor bikin denda naik 5% tiap bulan, sampai seperempat total tagihanmu.",
+      "example_en": "Not filing costs you 5% of what you owe every month, up to a quarter of it.",
+      "fails_when": "Fails if the rate, cap, or clock is fabricated or omits scope/jurisdiction from SOURCES.md.",
+      "match_id": [
+        "\\b(?:tiap|setiap|per)\\s+(?:detik|menit|jam|hari|minggu|bulan|tahun|siklus)\\b",
+        "\\b(?:denda|rugi|biaya|bunga|hilang|susut)\\b.{1,40}\\b(?:tiap|setiap|per|naik|bertambah|lipat)\\b",
+        "\\bmakin\\s+lama\\b"
+      ],
+      "match_en": [
+        "\\b(?:every|each|per)\\s+(?:second|minute|hour|day|week|month|year|cycle)\\b",
+        "\\b(?:costs?|loses?|penalty|interest|compounds?)\\b.{1,40}\\b(?:every|per|each|up to|faster)\\b",
+        "\\bthe\\s+longer\\s+you\\s+wait\\b"
+      ]
+    },
+    {
       "id": "curiosity-gap",
       "name": "Curiosity Gap",
       "layer": "retention",
@@ -367,6 +387,26 @@
       "match_en": [
         "\\bin\\s+(?:the next\\s+|under\\s+)?\\d+\\s+(?:seconds|minutes)\\b",
         "\\bby the end of this video\\b"
+      ]
+    },
+    {
+      "id": "head-fake-contrast",
+      "name": "Head Fake / Expectation Snap",
+      "layer": "retention",
+      "best_platforms": ["instagram", "facebook", "tiktok", "youtube_shorts", "youtube_long"],
+      "shape": "State the intuitive assumption the viewer expects (A), then snap sharply to the counter-intuitive reality (B).",
+      "example_id": "Kamu kira masalah utamanya kurang modal — risiko terbesarnya justru salah urutan kerja.",
+      "example_en": "You think the risk is not having the money — the bigger risk is not filing.",
+      "fails_when": "Fails if assumption A feels contrived or if B is not backed by a concrete mechanism or receipt right after.",
+      "match_id": [
+        "\\b(?:kamu|lo|anda|kita)\\s+(?:kira|pikir|sangka)\\b",
+        "\\bkelihatannya\\b.{2,50}\\b(?:padahal|ternyata|justru|nyatanya)\\b",
+        "\\b(?:risiko|masalah|bahaya)\\s+(?:terbesarnya|sebenarnya)\\s+(?:justru|adalah)\\b"
+      ],
+      "match_en": [
+        "\\byou\\s+(?:think|assume|expect)\\b.{2,60}\\b(?:bigger|real|actual|instead|but|—|-)\\b",
+        "\\bit\\s+(?:looks|seems)\\s+like\\b.{2,50}\\b(?:but|yet|actually|turns out)\\b",
+        "\\bthe\\s+(?:bigger|real|actual)\\s+(?:risk|threat|cost|culprit)\\s+is\\b"
       ]
     }
   ]

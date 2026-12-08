@@ -113,14 +113,16 @@ STAKE_EN_RE = re.compile(
     r'\b(?:lose|lost|wasting|waste|quit|fail|failed|fails|broke|broken|cost|costs|risk|before|'
     r'stop|never|die|dies|dying|dead|collapse|collapsed|fell|wrong|mistake|trap|scam|stolen|'
     r'missing|buffer|buffering|slow|drain|leaking|leak|but|yet|however|instead|except|without|'
-    r'danger|warning|fracture|fractured|vanished|siege|shattered|destroyed|crushed|halted|overturned)\b',
+    r'danger|warning|fracture|fractured|vanished|siege|shattered|destroyed|crushed|halted|overturned|'
+    r'penalty|fine|owe|owes|debt|delay|interest|hurt|hurts)\b',
     re.I,
 )
 STAKE_ID_RE = re.compile(
     r'\b(?:rugi|gagal|mati|bocor|bau|kabur|stres|hilang|lemas|pecah|kering|surut|bahaya|ancaman|'
     r'jebakan|penipuan|salah|keliru|rusak|keruh|beracun|menyumbat|sumbat|anjlok|runtuh|kalah|'
     r'jatuh|stop|berhenti|jangan|bukan|tapi|tetapi|namun|padahal|ternyata|malah|justru|tanpa|'
-    r'megap-megap|jepit|menggigit|panas|kepanasan|dingin|boros|mahal|lambat|lemot)\b',
+    r'megap-megap|jepit|menggigit|panas|kepanasan|dingin|boros|mahal|lambat|lemot|'
+    r'denda|telat|risiko|bunga|utang|tagihan|susut)\b',
     re.I,
 )
 
@@ -133,6 +135,81 @@ CURIOSITY_ID_RE = re.compile(
     r'\b(?:kenapa|mengapa|gimana|bagaimana|apa|apakah|siapa|mana|sampai|sebelum|tapi|tetapi|'
     r'namun|padahal|ternyata|jarang|belum|bukan|cuma|hanya|satu|justru|malah|tiba-tiba|tanpa|'
     r'tersembunyi|bedanya|nyatanya)\b',
+    re.I,
+)
+
+REHOOK_EN_RE = re.compile(
+    r'(?:'
+    r'\b(?:but|yet|however|except|instead|until|wait|worse|suddenly)\b'
+    r'|\b(?:turns out|the catch|the problem is|even worse|even more|not so fast|'
+    r'that(?:\'s| is) only half|here(?:\'s| is) the twist|what happens next|'
+    r'remember (?:that|this)|comes back in|in step \d+|in the next)\b'
+    r')',
+    re.I,
+)
+REHOOK_ID_RE = re.compile(
+    r'(?:'
+    r'\b(?:tapi|tetapi|namun|padahal|ternyata|masalahnya|anehnya|justru|malah|giliran|'
+    r'celakanya|sayangnya|tiba-tiba)\b'
+    r'|\b(?:tunggu dulu|belum selesai|bukan cuma itu|lebih parahnya|yang lebih mengejutkan|'
+    r'itu baru|ingat (?:bagian|detail|kartu|angka|tanda) ini|nanti (?:kembali|muncul)|'
+    r'di tahap berikutnya|di langkah berikutnya|gara-gara itu)\b'
+    r')',
+    re.I,
+)
+
+HEAD_FAKE_EN_RE = re.compile(
+    r'(?:'
+    r'\b(?:you|most people|everyone)\s+(?:think|assume|expect|believe)\b'
+    r'|\bit\s+(?:looks|seems|sounds)\s+like\b'
+    r'|\bthe\s+(?:bigger|real|actual|true)\s+(?:risk|threat|cost|problem|culprit|reason)\s+is\b'
+    r'|\b(?:turns out|on the contrary|the opposite)\b'
+    r')',
+    re.I,
+)
+HEAD_FAKE_ID_RE = re.compile(
+    r'(?:'
+    r'\b(?:kamu|lo|anda|kita|banyak orang|kebanyakan orang|siapa pun(?:\s+pasti)?)\s+(?:kira|mengira|pikir|sangka)\b'
+    r'|\b(?:kelihatannya|terlihat seperti|sepintas|sekilas)\b'
+    r'|\b(?:risiko|masalah|bahaya|penyebab)\s+(?:terbesarnya|sebenarnya|utamanya)\s+(?:justru|adalah|bukan)\b'
+    r'|\b(?:padahal|ternyata|nyatanya|sebaliknya)\b'
+    r')',
+    re.I,
+)
+
+URGENCY_CLOCK_EN_RE = re.compile(
+    r'(?:'
+    r'\b(?:every|each|per)\s+(?:second|minute|hour|day|week|month|year|cycle)\b'
+    r'|\bwithin\s+\d+\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?)\b'
+    r'|\b(?:the longer you wait|before it(?:\'s| is) too late|compounds?|up to a quarter)\b'
+    r')',
+    re.I,
+)
+URGENCY_CLOCK_ID_RE = re.compile(
+    r'(?:'
+    r'\b(?:tiap|setiap|per)\s+(?:detik|menit|jam|hari|minggu|bulan|tahun|siklus)\b'
+    r'|\bdalam\s+\d+\s+(?:detik|menit|jam|hari|minggu|bulan)\b'
+    r'|\b(?:makin lama|sebelum terlambat|terus bertambah|terus naik|besok paginya)\b'
+    r')',
+    re.I,
+)
+
+PROOF_EN_RE = re.compile(
+    r'(?:'
+    r'\b(?:according to|study|journal|published in|report|survey|dataset|official|source|'
+    r'irs|ftc|cdc|who|fda|nasa|noaa|university|fMRI|measurement|measured|experiment|trial|receipt)\b'
+    r'|\b(?:two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|hundred|thousand|million|billion|quarter|half)\s+'
+    r'(?:percent|times|x|days?|weeks?|months?|years?|hours?|minutes?|seconds?|miles?|kilometers?|meters?|pounds?|kilograms?|grams?|dollars?|people|troops)\b'
+    r')',
+    re.I,
+)
+PROOF_ID_RE = re.compile(
+    r'(?:'
+    r'\b(?:menurut|riset|studi|penelitian|jurnal|survei|data|resmi|sumber|'
+    r'bps|bmkg|bpom|kkp|kemenkeu|djp|ftc|who|universitas|pengukuran|diukur|uji coba|bukti)\b'
+    r'|\b(?:dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|belas|puluh|ratus|ribu|juta|miliar|setengah|seperempat)\s+'
+    r'(?:persen|kali|kilo|kilogram|gram|liter|meter|senti|milimeter|ppt|rupiah|hari|minggu|bulan|tahun|jam|menit|detik|ekor|orang|unit)\b'
+    r')',
     re.I,
 )
 
@@ -344,11 +421,13 @@ def _curiosity_score(text: str, lang: str) -> tuple[int, bool]:
     self_re = SELF_ANSWERING_ID_RE if lang == 'id' else SELF_ANSWERING_EN_RE
     hits = len(cur_re.findall(text))
     q_bonus = 18 if text.strip().endswith('?') or first.endswith('?') else 0
-    # Unexplained contrast turn ("... . Tapi/But <observable shortfall>" without "because/karena") opens a strong causal loop.
+    # Unexplained contrast turn ("... . Tapi/But <observable shortfall>" without "because/karena")
+    # or an explicit Head Fake expectation flip ("You think X — the bigger risk is Y") opens a strong causal loop.
     hinge_re = re.compile(r'\b(?:tapi|tetapi|namun|padahal|ternyata|but|yet|however)\b', re.I)
     turn_m = hinge_re.search(text)
     unexplained_turn = bool(turn_m and stake_re.search(text[turn_m.end():]) and not self_re.search(text[turn_m.start():]))
-    turn_bonus = 22 if unexplained_turn else 0
+    head_fake_open = bool(_has_head_fake_cue(text, lang) and not self_re.search(text))
+    turn_bonus = 22 if (unexplained_turn or head_fake_open) else 0
     self_answered = bool(self_re.search(first))
     penalty = -26 if self_answered else 0
     score = 26 + min(56, hits * 18) + q_bonus + turn_bonus + penalty
@@ -596,6 +675,7 @@ def parse_script_md(text: str) -> dict[str, Any]:
 
     scenes: list[dict[str, Any]] = []
     cur: dict[str, Any] | None = None
+    cur_chapter: str | None = None
     in_narration = False
     in_onscreen_section = False
     cover_lines: list[str] = []
@@ -604,6 +684,11 @@ def parse_script_md(text: str) -> dict[str, Any]:
         stripped = raw.strip()
         if re.match(r'^##\s+on-screen\b', stripped, re.I):
             in_onscreen_section = True
+            in_narration = False
+            continue
+        if has_explicit_scenes and chapter_head_re.match(stripped):
+            cur_chapter = stripped.lstrip('# ').strip()
+            in_onscreen_section = False
             in_narration = False
             continue
         if stripped.startswith('## ') and not scene_head_re.match(stripped):
@@ -631,6 +716,7 @@ def parse_script_md(text: str) -> dict[str, Any]:
             cur = {
                 'id': scene_id,
                 'heading': stripped.lstrip('# ').strip(),
+                'chapter': cur_chapter,
                 'narration_lines': [],
                 'on_screen': None,
                 'has_visual_beats': False,
@@ -744,6 +830,93 @@ def _estimate_voice_wps(production_dir: Path) -> float:
         except (ValueError, KeyError, TypeError, OSError):
             pass
     return 2.4
+
+
+def _has_rehook_cue(text: str, lang: str) -> bool:
+    if not text:
+        return False
+    if '?' in text:
+        return True
+    primary = REHOOK_ID_RE if lang == 'id' else REHOOK_EN_RE
+    secondary = REHOOK_EN_RE if lang == 'id' else REHOOK_ID_RE
+    return bool(primary.search(text) or secondary.search(text))
+
+
+def _has_head_fake_cue(text: str, lang: str) -> bool:
+    if not text:
+        return False
+    primary = HEAD_FAKE_ID_RE if lang == 'id' else HEAD_FAKE_EN_RE
+    secondary = HEAD_FAKE_EN_RE if lang == 'id' else HEAD_FAKE_ID_RE
+    return bool(primary.search(text) or secondary.search(text))
+
+
+def analyze_story_loop(
+    scenes: list[dict[str, Any]],
+    *,
+    lang: str = 'id',
+    full_narration: str = '',
+) -> dict[str, Any]:
+    """Analyze body-script Story Loop (re-hooks, head-fake contrast, chapter handoffs) and Illusion of Novelty signals."""
+    narr_scenes = [s for s in scenes if s.get('narration')]
+    interior = narr_scenes[1:-1] if len(narr_scenes) >= 3 else []
+
+    rehook_scenes: list[str] = []
+    flat_run = 0
+    max_flat_run = 0
+    for s in interior:
+        if _has_rehook_cue(s['narration'], lang) or _has_head_fake_cue(s['narration'], lang):
+            rehook_scenes.append(s['id'])
+            flat_run = 0
+        else:
+            flat_run += 1
+            if flat_run > max_flat_run:
+                max_flat_run = flat_run
+
+    head_fake_scenes = [s['id'] for s in narr_scenes if _has_head_fake_cue(s['narration'], lang)]
+
+    # Group scenes by chapter heading (preserving order) to inspect long-form chapter boundaries.
+    chapter_groups: list[tuple[str, list[dict[str, Any]]]] = []
+    for s in narr_scenes:
+        ch = s.get('chapter')
+        if not ch:
+            continue
+        if not chapter_groups or chapter_groups[-1][0] != ch:
+            chapter_groups.append((ch, [s]))
+        else:
+            chapter_groups[-1][1].append(s)
+
+    flat_chapter_transitions: list[str] = []
+    if len(chapter_groups) >= 2:
+        for (ch_a, scenes_a), (ch_b, scenes_b) in zip(chapter_groups, chapter_groups[1:]):
+            seam_text = f"{scenes_a[-1]['narration']} {scenes_b[0]['narration']}"
+            if not (_has_rehook_cue(seam_text, lang) or _has_head_fake_cue(seam_text, lang)):
+                flat_chapter_transitions.append(f'{ch_a} -> {ch_b}')
+
+    text_all = full_narration or ' '.join(s['narration'] for s in narr_scenes)
+    urgency_primary = URGENCY_CLOCK_ID_RE if lang == 'id' else URGENCY_CLOCK_EN_RE
+    urgency_alt = URGENCY_CLOCK_EN_RE if lang == 'id' else URGENCY_CLOCK_ID_RE
+    proof_primary = PROOF_ID_RE if lang == 'id' else PROOF_EN_RE
+    proof_alt = PROOF_EN_RE if lang == 'id' else PROOF_ID_RE
+
+    has_contrast = bool(head_fake_scenes) or bool(re.search(r'\b(?:bukan|tapi|tetapi|namun|padahal|ternyata|justru|but|instead|actually|turns out|yet|however)\b', text_all, re.I))
+    has_urgency_clock = bool(urgency_primary.search(text_all) or urgency_alt.search(text_all))
+    has_concrete_proof = bool(CONCRETE_RE.search(text_all) or proof_primary.search(text_all) or proof_alt.search(text_all))
+
+    return {
+        'narrated_scene_count': len(narr_scenes),
+        'interior_scene_count': len(interior),
+        'rehook_count': len(rehook_scenes),
+        'rehook_scenes': rehook_scenes,
+        'max_flat_interior_run': max_flat_run,
+        'head_fake_scenes': head_fake_scenes,
+        'chapter_count': len(chapter_groups),
+        'flat_chapter_transitions': flat_chapter_transitions,
+        'novelty_signals': {
+            'contrast': has_contrast,
+            'urgency_clock': has_urgency_clock,
+            'concrete_proof': has_concrete_proof,
+        },
+    }
 
 
 def lint_script_text(
@@ -920,6 +1093,32 @@ def lint_script_text(
                 'detail': f'Closing scene stacks {len(ctas_hit)} asks ({", ".join(ctas_hit)}); keep the close to one clear ask.',
             })
 
+    # 7. Story Loop & Illusion of Novelty body-retention telemetry (advisory; skipped when narration is omitted)
+    audio_cfg = contract.get('audio') or {}
+    narration_omitted = str(audio_cfg.get('narration', '')).strip().lower() == 'omit'
+    story_loop = analyze_story_loop(scenes, lang=lang, full_narration=parsed['full_narration'])
+    if not narration_omitted:
+        if story_loop['narrated_scene_count'] >= 4 and total_words >= 100 and story_loop['rehook_count'] == 0:
+            warnings.append({
+                'rule': 'missing-mid-rehook',
+                'detail': 'No mid-script re-hook, open question, or tension turn detected across interior scenes; consider chaining a new loop before attention flattens.',
+            })
+        if story_loop['chapter_count'] >= 2 and total_words >= 350 and story_loop['flat_chapter_transitions']:
+            warnings.append({
+                'rule': 'flat-chapter-transition',
+                'detail': f'Chapter handoffs without a visible re-hook/question cue: {", ".join(story_loop["flat_chapter_transitions"][:4])}.',
+            })
+        if story_loop['narrated_scene_count'] >= 5 and total_words >= 140 and not story_loop['novelty_signals']['contrast']:
+            warnings.append({
+                'rule': 'missing-head-fake',
+                'detail': 'No expectation-vs-reality contrast or head-fake pivot detected across the script; check whether subverting assumption A -> B sharpens retention.',
+            })
+        if total_words >= 120 and not story_loop['novelty_signals']['concrete_proof']:
+            warnings.append({
+                'rule': 'low-novelty-proof',
+                'detail': 'No concrete numbers or primary-source proof cues detected in narration (advisory; disregard on pure fictional parables or satire).',
+            })
+
     failed = any(c['status'] == 'failed' for c in checks)
     return {
         'status': 'failed' if failed else 'passed',
@@ -929,6 +1128,7 @@ def lint_script_text(
         'total_words': total_words,
         'est_narration_seconds': round(total_words / max(1.0, float(wps or 2.4)), 1),
         'hook': hook_result,
+        'story_loop': story_loop,
         'checks': checks,
         'warnings': warnings,
     }
@@ -1004,6 +1204,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             _print_hook_report(res['hook'])
             print(f'\n  SCRIPT STATUS: {res["status"].upper()} ({res["total_words"]} words, ~{res["est_narration_seconds"]}s, {res["scene_count"]} scenes)')
+            sl = res.get('story_loop') or {}
+            if sl:
+                nov = sl.get('novelty_signals') or {}
+                print(
+                    f'  story_loop   rehooks={sl.get("rehook_count", 0)}/{sl.get("interior_scene_count", 0)} '
+                    f'head_fakes={len(sl.get("head_fake_scenes") or [])} '
+                    f'contrast={nov.get("contrast")} urgency={nov.get("urgency_clock")} proof={nov.get("concrete_proof")}'
+                )
             for c in res['checks']:
                 if c['status'] != 'passed':
                     print(f'    [FAIL] {c["id"]}: {c["detail"]}')

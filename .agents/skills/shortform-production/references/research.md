@@ -20,7 +20,7 @@ Claim verification is complete when every substantive factual claim has support 
 
 ## Write with script craft
 
-For every production, read [hook and script craft](script-craft.md) when writing or revising hooks or scripts. It owns the word budget, the three-part hook, writing for the ear and the cold read; this reference owns research, hook selection, review checkpoints, automation, and artifact storage.
+For every production, read [hook and script craft](script-craft.md) when writing or revising hooks or scripts. It owns the word budget, *Illusion of Novelty* reframing, the three-part hook, *Story Loop* body retention (stakes, big question, head fake, cascading re-hooks), writing for the ear, and the cold read; this reference owns research, hook selection, review checkpoints, automation, and artifact storage.
 
 Resolve voice, structure and limits from the current user instructions, the selected board, the production's contract and its brief. Reuse known inputs and ask only for material gaps. Keep authoritative hook choices in `EPISODE.md` and the script in `SCRIPT.md` under the production directory.
 
@@ -36,7 +36,7 @@ Active automation or explicit delegation of hook selection replaces the human ch
 
 ## Develop the script
 
-Use the selected hook and board or brief to determine structure, vocabulary, tone, pacing, and ending. [Budget the words](script-craft.md#budget-the-words-first) from the resolved voice's measured pace before drafting. Preserve the chosen opening and deliver its promise in the body and ending. Write the copy, dialogue, narration, or action required by the format. Assess the result against the intended audience experience and duration.
+Use the selected hook and board or brief to determine structure, vocabulary, tone, pacing, and ending. [Budget the words](script-craft.md#budget-the-words-first) from the resolved voice's measured pace before drafting. Preserve the chosen opening, build body tension through [Story Loop](script-craft.md#hold-attention-through-the-body-story-loop) turns and cascading re-hooks (unless the board's `EDITORIAL.md` locks another spine), and deliver the opening promise explicitly in the payoff. Write the copy, dialogue, narration, or action required by the format. Assess the result against the intended audience experience and duration.
 
 Keep narration or dialogue separate from exact on-screen copy when both are used. Label estimated timings and replace them with measured timings when available. Keep factual implications in visuals within the same evidence boundaries as the text.
 

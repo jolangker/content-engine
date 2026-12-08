@@ -171,6 +171,127 @@ class ScriptLintTests(unittest.TestCase):
             failed_ids = {c['id'] for c in bad_verdict['checks'] if c['status'] == 'failed'}
             self.assertIn('voice-guardrails', failed_ids)
             self.assertIn('stacked-cta', {w['rule'] for w in bad_verdict['warnings']})
+            self.assertIn('story_loop', verdict)
+
+    def test_novelty_and_head_fake_hook_formulas_classify_bilingually(self) -> None:
+        tc_id = script_lint.score_hook(
+            'Telat lapor bikin denda naik 5% tiap bulan, sampai seperempat total tagihanmu.',
+            lang='id',
+        )
+        tc_en = script_lint.score_hook(
+            'Not filing costs you 5% of what you owe every month, up to a quarter of it.',
+            lang='en',
+        )
+        hf_id = script_lint.score_hook(
+            'Kamu kira masalah utamanya kurang modal — risiko terbesarnya justru salah urutan kerja.',
+            lang='id',
+        )
+        hf_en = script_lint.score_hook(
+            'You think the risk is not having the money — the bigger risk is not filing.',
+            lang='en',
+        )
+        self.assertEqual(tc_id['formula']['id'], 'ticking-cost')
+        self.assertEqual(tc_en['formula']['id'], 'ticking-cost')
+        self.assertEqual(hf_id['formula']['id'], 'head-fake-contrast')
+        self.assertEqual(hf_en['formula']['id'], 'head-fake-contrast')
+        self.assertGreaterEqual(tc_en['properties']['STAKES'], 80)
+        self.assertGreaterEqual(hf_id['verdict'], 55)
+        self.assertGreaterEqual(hf_en['verdict'], 55)
+
+    def test_story_loop_and_novelty_warnings_vs_strong_cascading_script(self) -> None:
+        flat_script = (
+            '# Flat Guide\n\n'
+            '## Scene 1\n- **Narration:**\n'
+            '  Cara mengisi formulir laporan tahunan dengan rapi di rumah setiap sore hari bersama keluarga besar agar semua arsip rumah tetap tertata rapi sepanjang musim.\n\n'
+            '## Scene 2\n- **Narration:**\n'
+            '  Pertama siapkan map dokumen rapi di meja kerja lalu buka berkas lampiran utama sesuai urutan abjad di folder pribadi sambil duduk tenang di ruang tamu.\n\n'
+            '## Scene 3\n- **Narration:**\n'
+            '  Berikutnya tuliskan identitas lengkap pada kolom atas lembar catatan lalu simpan salinan kertas di laci lemari kayu sebelah meja belajar utama di kamar depan.\n\n'
+            '## Scene 4\n- **Narration:**\n'
+            '  Selanjutnya periksa kembali seluruh kolom isian agar semua baris terlihat bersih rapi sebelum dikirim lewat loket layanan umum setempat pada pagi hari kerja.\n\n'
+            '## Scene 5\n- **Narration:**\n'
+            '  Terakhir simpan tanda terima berkas di dompet supaya mudah dicari kembali saat dibutuhkan di kemudian hari oleh anggota keluarga maupun kerabat dekat di rumah.\n\n'
+            '## Scene 6\n- **Narration:**\n'
+            '  Demikian langkah sederhana merapikan dokumen bulanan supaya meja kerja tetap tertata bersih dan berkas lama selalu mudah ditemukan kapan saja saat diperlukan kembali.\n'
+        )
+        flat_res = script_lint.lint_script_text(flat_script, contract={'voice': {'lang': 'id'}})
+        flat_warns = {w['rule'] for w in flat_res['warnings']}
+        self.assertGreaterEqual(flat_res['total_words'], 140)
+        self.assertIn('missing-mid-rehook', flat_warns)
+        self.assertIn('missing-head-fake', flat_warns)
+        self.assertIn('low-novelty-proof', flat_warns)
+        self.assertEqual(flat_res['story_loop']['rehook_count'], 0)
+
+        # Silent/no-narration contract suppresses spoken story-loop advisories
+        silent_res = script_lint.lint_script_text(
+            flat_script,
+            contract={'voice': {'lang': 'id'}, 'audio': {'narration': 'omit'}},
+        )
+        silent_warns = {w['rule'] for w in silent_res['warnings']}
+        self.assertNotIn('missing-mid-rehook', silent_warns)
+        self.assertNotIn('missing-head-fake', silent_warns)
+        self.assertNotIn('low-novelty-proof', silent_warns)
+
+        # Strong Story Loop + Illusion of Novelty script passes cleanly without story-loop warnings
+        loop_script = (
+            '# Tax Penalty Illusion\n\n'
+            '## Scene 1 — Hook\n- **Narration:**\n'
+            '  The tax penalty that hurts most is not for paying late. Remember that number — it comes back in step three.\n\n'
+            '## Scene 2 — Head Fake\n- **Narration:**\n'
+            '  You think the risk is not having the money ready in April. The bigger risk is failing to file the form at all.\n\n'
+            '## Scene 3 — Urgency & Re-hook\n- **Narration:**\n'
+            '  Not filing costs you 5% of what you owe every month, up to 25%. Wait — how does that compare to paying late?\n\n'
+            '## Scene 4 — Bullseye Proof\n- **Narration:**\n'
+            '  According to official IRS pages, failure to pay is only 0.5% per month — ten times smaller than not filing.\n\n'
+            '## Scene 5 — Payoff\n- **Narration:**\n'
+            '  Even if you cannot pay the full balance yet, filing on time cuts the monthly penalty tenfold.\n'
+        )
+        loop_res = script_lint.lint_script_text(loop_script, contract={'voice': {'lang': 'en'}})
+        loop_warns = {w['rule'] for w in loop_res['warnings']}
+        self.assertEqual(loop_res['status'], 'passed')
+        self.assertNotIn('missing-mid-rehook', loop_warns)
+        self.assertNotIn('missing-head-fake', loop_warns)
+        self.assertNotIn('low-novelty-proof', loop_warns)
+        self.assertGreaterEqual(loop_res['story_loop']['rehook_count'], 2)
+        self.assertTrue(loop_res['story_loop']['novelty_signals']['contrast'])
+        self.assertTrue(loop_res['story_loop']['novelty_signals']['urgency_clock'])
+        self.assertTrue(loop_res['story_loop']['novelty_signals']['concrete_proof'])
+
+    def test_longform_chapter_transition_rehook_warning(self) -> None:
+        filler = 'The supply convoy moved slowly along the river valley carrying flour barrels and iron tools toward the fortress walls. ' * 4
+        flat_chapters = (
+            '# Longform Test\n\n'
+            '## Chapter 1 (`ch01`): Arrival\n\n'
+            f'### `s01` | `map` | Est. 0:00-0:30\n- **Narration:** In 1683, the army reached Vienna with 150,000 troops — yet one river bottleneck halted the push.\n\n'
+            f'### `s02` | `map` | Est. 0:30-1:00\n- **Narration:** {filler}\n\n'
+            '## Chapter 2 (`ch02`): Logistics\n\n'
+            f'### `s03` | `map` | Est. 1:00-1:30\n- **Narration:** {filler}\n\n'
+            f'### `s04` | `map` | Est. 1:30-2:00\n- **Narration:** {filler}\n\n'
+            '## Chapter 3 (`ch03`): Collapse\n\n'
+            f'### `s05` | `map` | Est. 2:00-2:30\n- **Narration:** {filler}\n\n'
+            f'### `s06` | `map` | Est. 2:30-3:00\n- **Narration:** {filler}\n'
+        )
+        contract = {
+            'format': {'width': 1920, 'height': 1080, 'fps': 30},
+            'duration_seconds': {'min': 600, 'max': 1200},
+            'voice': {'lang': 'en', 'address_mode': 'narrative'},
+        }
+        res_flat = script_lint.lint_script_text(flat_chapters, contract=contract)
+        self.assertIn('flat-chapter-transition', {w['rule'] for w in res_flat['warnings']})
+        self.assertEqual(res_flat['story_loop']['chapter_count'], 3)
+        self.assertEqual(len(res_flat['story_loop']['flat_chapter_transitions']), 2)
+
+        # Adding a re-hook at each chapter boundary clears the warning
+        hooked_chapters = flat_chapters.replace(
+            f'### `s02` | `map` | Est. 0:30-1:00\n- **Narration:** {filler}',
+            f'### `s02` | `map` | Est. 0:30-1:00\n- **Narration:** {filler} But why did the wagons stop three miles short of the gate?',
+        ).replace(
+            f'### `s04` | `map` | Est. 1:30-2:00\n- **Narration:** {filler}',
+            f'### `s04` | `map` | Est. 1:30-2:00\n- **Narration:** {filler} Turns out the real collapse started sixty miles upstream.',
+        )
+        res_hooked = script_lint.lint_script_text(hooked_chapters, contract=contract)
+        self.assertNotIn('flat-chapter-transition', {w['rule'] for w in res_hooked['warnings']})
+        self.assertEqual(res_hooked['story_loop']['flat_chapter_transitions'], [])
 
 
 class PackageLintTests(unittest.TestCase):
