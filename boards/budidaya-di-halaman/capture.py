@@ -1,4 +1,4 @@
-"""Render the Visual v6 style board, v6 feature section, thumbnail, income and phone views;
+"""Render the Visual v7 style board, v6 feature section, Thumbnail D study, crop check, income, and phone views;
 fails on browser errors, missing webfonts, horizontal overflow, or clipped text."""
 from pathlib import Path
 from PIL import Image
@@ -19,7 +19,7 @@ with sync_playwright() as p:
       dmSans: document.fonts.check('800 24px "DM Sans"'),
       bricolage: document.fonts.check('800 24px "Bricolage Grotesque"'),
       overflow: document.documentElement.scrollWidth > innerWidth,
-      clipped: [...document.querySelectorAll('.price-tag p, .thumb-panel h2, figcaption')]
+      clipped: [...document.querySelectorAll('.price-tag p, figcaption')]
         .filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)
     })"""
     )
@@ -31,7 +31,7 @@ with sync_playwright() as p:
     big = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1080 / width)
     big.goto(url, wait_until="load")
     big.evaluate("document.fonts.ready")
-    for name, sel in (("thumbnail-study.png", "#thumbnail"), ("income-study.png", "#market")):
+    for name, sel in (("thumbnail-study.png", "#thumbnail"), ("thumbnail-crop-study.png", "#crop"), ("income-study.png", "#market")):
         out = here / name
         big.locator(sel).locator("xpath=..").screenshot(path=str(out))
         Image.open(out).convert("RGB").resize((1080, 1920), Image.LANCZOS).save(out)

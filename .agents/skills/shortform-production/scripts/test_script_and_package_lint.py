@@ -427,6 +427,73 @@ class PackageLintTests(unittest.TestCase):
             self.assertEqual(verdict['chapters']['status'], 'passed')
             self.assertEqual(verdict['search_test']['missing_primary_count'], 0)
 
+    def test_upper_title_case_contract_allows_all_caps_and_rejects_lowercase(self) -> None:
+        # Default mode still rejects >4 all-caps words as shouting
+        default_caps = package_lint.check_title(
+            'TERNAK 2 KAMBING DI HALAMAN TANPA BAU! CEK KOLONGNYA',
+            cover='KANDANG KAMBING ANTI BAU!',
+            platforms=['instagram', 'youtube_shorts', 'facebook'],
+            max_cover_words=5,
+        )
+        self.assertIn('shouting', {i['rule'] for i in default_caps['issues'] if i['severity'] == 'FAIL'})
+
+        # With title_case="upper", ALL-CAPS passes cleanly and non-caps fails title-case
+        upper_ok = package_lint.check_title(
+            'TRIK ALAS MIRING INI BIKIN KANDANG KAMBING TETAP KERING!',
+            cover='KANDANG KAMBING ANTI BAU!',
+            platforms=['instagram', 'youtube_shorts', 'facebook'],
+            max_cover_words=5,
+            title_case='upper',
+        )
+        self.assertEqual([i for i in upper_ok['issues'] if i['severity'] == 'FAIL'], [])
+        self.assertGreaterEqual(upper_ok['score'], 85)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            prod = root / 'productions' / 'demo-caps'
+            prod.mkdir(parents=True)
+            (prod / 'CONTRACT.json').write_text(json.dumps({
+                'schema_version': 1,
+                'board': 'budidaya-di-halaman',
+                'voice': {'lang': 'id', 'banned_phrases': ['7 perbaikan'], 'wont_claim': ['pasti untung']},
+                'packaging': {
+                    'shared': True,
+                    'platforms': ['instagram', 'youtube_shorts', 'facebook'],
+                    'max_cover_words': 5,
+                    'title_case': 'upper',
+                },
+            }), encoding='utf-8')
+            (prod / 'CONTENT_PACKAGE.md').write_text(
+                '# Content Package\n\n'
+                '### Recommended Title\n\n'
+                '```text\n'
+                'TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!\n'
+                '```\n\n'
+                '### Shared Caption\n\n'
+                '```text\n'
+                'TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!\n\n'
+                'Banyak yang ragu ternak kambing di halaman gara-gara bau pesing dan kuku busuk. Di sini alas miring pemisah urin dan drum silase bikin kandang tetap kering.\n\n'
+                '#bikindihalaman #kandangkambing\n'
+                '```\n\n'
+                '## Thumbnail & Cover Artwork\n\n'
+                '- Headline: **`KANDANG KAMBING`** / **`ANTI BAU!`**\n',
+                encoding='utf-8',
+            )
+            passed_verdict = episode_qa.gate(prod, 'package')
+            self.assertEqual(passed_verdict['status'], 'passed')
+
+            # Lowercase/Title-Case title must fail title-format when title_case="upper"
+            (prod / 'CONTENT_PACKAGE.md').write_text(
+                (prod / 'CONTENT_PACKAGE.md').read_text(encoding='utf-8').replace(
+                    'TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!',
+                    'Trik Alas Miring Ini Bikin 2 Kambing Halaman Tetap Kering',
+                ),
+                encoding='utf-8',
+            )
+            failed_verdict = episode_qa.gate(prod, 'package')
+            self.assertEqual(failed_verdict['status'], 'failed')
+            self.assertIn('title-format', {c['id'] for c in failed_verdict['checks'] if c['status'] == 'failed'})
+
 
 if __name__ == '__main__':
     unittest.main()

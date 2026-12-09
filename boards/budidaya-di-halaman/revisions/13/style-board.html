@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Budidaya di Halaman — Visual v6 Style Board</title>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/BricolageGrotesque-Bold.ttf") format("truetype");
+      font-weight: 700 800;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "DM Sans";
+      src: url("assets/fonts/DM-Sans.ttf") format("truetype");
+      font-weight: 100 1000;
+      font-display: block;
+    }
+
+    :root {
+      --paper: #F6F1DD;
+      --ink: #1E2B25;
+      --sky: #EED9A4;
+      --sky-top: #485B73;
+      --hill: #8EB69C;
+      --ridge: #628E5C;
+      --grass: #76AD58;
+      --soil: #8C4828;
+      --deep-soil: #633221;
+      --sand: #C9915D;
+      --water: #46B5BC;
+      --liner: #1F5969;
+      --storm: #38465C;
+      --roof: #A64C35;
+      --yellow: #FFD44D;
+      --white: #FFF9E8;
+      --caption-outline: #281D18;
+      --rule: #C1C7A9;
+      --subtle: #46584A;
+      color: var(--ink);
+      background: var(--paper);
+      font: 500 16px/1.45 "DM Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 1440px; padding: 46px 52px 45px; margin: auto; }
+    h1, h2, p, figure { margin: 0; }
+    .intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      align-items: end;
+      gap: 30px;
+      padding-bottom: 26px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h1 {
+      font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+      font-size: clamp(48px, 6.5vw, 90px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: .94;
+    }
+    .intro p { max-width: 40ch; color: var(--subtle); padding-bottom: 3px; }
+    .studies {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      padding-top: 27px;
+    }
+    .studies-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+      padding-top: 20px;
+    }
+    .portrait {
+      aspect-ratio: 9 / 16;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: var(--sky);
+      container-type: inline-size;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+    .cover-words, .caption {
+      position: absolute;
+      inset-inline: 8.148148%;
+      text-align: center;
+      color: var(--white);
+    }
+    .cover-words { top: 12.3%; }
+    .cover-words h2 {
+      font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+      font-weight: 800;
+      font-size: 7.2222cqw;
+      letter-spacing: -.03em;
+      line-height: .98;
+      text-shadow: 0 .22em .4em rgba(24,33,44,0.42);
+    }
+    .cover-words strong, .caption strong { color: var(--yellow); font-weight: inherit; }
+    .cover-words p {
+      display: inline-block;
+      margin-top: .85em;
+      padding: .32em .8em .38em;
+      background: var(--yellow);
+      color: var(--ink);
+      border-radius: .32em;
+      font-size: 3.15cqw;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .caption {
+      top: 72.5%;
+      margin: 0;
+      font-size: 4.259259cqw;
+      font-weight: 800;
+      line-height: 1.12;
+      -webkit-text-stroke: .37037cqw var(--caption-outline);
+      paint-order: stroke fill;
+    }
+    figcaption { padding: 12px 0 0; font-weight: 800; font-size: 18px; line-height: 1.2; }
+    figcaption .study-name { font: inherit; }
+    figcaption .study-role {
+      display: block;
+      margin-top: 5px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--subtle);
+    }
+    .details {
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(0, 1.15fr);
+      gap: 44px;
+      border-top: 1px solid var(--rule);
+      margin-top: 29px;
+      padding-top: 23px;
+    }
+    .details h2 { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 24px; letter-spacing: -.025em; font-weight: 800; line-height: 1.2; }
+    .details p { color: var(--subtle); font-size: 14px; margin-top: 7px; }
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      margin: 15px 0 13px;
+    }
+    .swatch { display: block; min-width: 0; font-size: 12px; font-weight: 800; }
+    .swatch i { display: block; height: 35px; background: var(--swatch); margin-bottom: 5px; }
+    .swatch code { display: block; font: inherit; font-weight: 500; color: var(--subtle); }
+    .poses { margin-top: 13px; }
+    .pose-labels {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      margin-top: 5px;
+      color: var(--subtle);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .rev {
+      border-top: 2px solid var(--ink);
+      margin-top: 34px;
+      padding-top: 22px;
+    }
+    .rev-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
+    .rev-head h2 { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 34px; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+    .rev-head p { color: var(--subtle); font-size: 14px; max-width: 52ch; }
+    .rev .studies { padding-top: 20px; }
+    .price-tag {
+      position: absolute;
+      left: 37.037037%;
+      top: 30.9375%;
+      width: 37.037037%;
+      transform: rotate(-3deg);
+      transform-origin: 50% 0;
+    }
+    .price-tag .string { position: absolute; left: calc(50% - .14cqw); top: 0; width: .28cqw; height: 5.55cqw; background: #3E4A44; }
+    .price-tag .body {
+      position: relative;
+      margin-top: 3.9cqw;
+      padding: 2.8cqw 1.85cqw 1.7cqw;
+      background: var(--white);
+      color: var(--ink);
+      border: .37cqw solid var(--caption-outline);
+      border-radius: 1.67cqw;
+      box-shadow: 0 .74cqw 0 #281D1840;
+      text-align: center;
+    }
+    .price-tag .hole { position: absolute; top: .93cqw; left: calc(50% - .74cqw); width: 1.48cqw; height: 1.48cqw; border-radius: 50%; background: #D6DDB8; border: .28cqw solid var(--caption-outline); }
+    .price-tag .sum { font-size: 3.52cqw; font-weight: 900; letter-spacing: -.03em; line-height: 1.05; }
+    .price-tag .total { display: inline-block; margin-top: .74cqw; padding: .3cqw 1.3cqw .5cqw; background: var(--yellow); border-radius: 1cqw; font-size: 5cqw; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; }
+    .price-tag .note { font-size: 2.6cqw; font-weight: 700; color: var(--subtle); margin-top: .74cqw; line-height: 1.15; }
+    .thumb-panel {
+      position: absolute;
+      inset-inline: 7.4%;
+      top: 23.1%;
+      padding: 4.5cqw 3.8cqw 4.8cqw;
+      background: #281D18E8;
+      border-radius: 3cqw;
+      text-align: center;
+      color: var(--white);
+    }
+    .thumb-panel h2 {
+      font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+      font-size: 8.15cqw;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.02;
+    }
+    .thumb-panel strong { color: var(--yellow); font-weight: inherit; }
+    .crop-label {
+      position: absolute;
+      left: 3%;
+      font-size: 3.1cqw;
+      font-weight: 800;
+      color: var(--yellow);
+      text-shadow: 0 0 .6cqw #000;
+    }
+    .rev-details {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      gap: 44px;
+      border-top: 1px solid var(--rule);
+      margin-top: 29px;
+      padding-top: 23px;
+    }
+    .rev-details h2 { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-size: 24px; letter-spacing: -.025em; font-weight: 800; line-height: 1.2; }
+    .rev-details p { color: var(--subtle); font-size: 14px; margin-top: 7px; }
+    .sfx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .sfx-chips span {
+      display: inline-block;
+      padding: 4px 9px;
+      background: var(--white);
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    @media (max-width: 1000px) {
+      main { padding-inline: 30px; }
+      .intro { grid-template-columns: minmax(0, 1fr) 260px; }
+      .studies { gap: 15px; }
+      .details { gap: 25px; }
+    }
+    @media (max-width: 700px) {
+      main { padding: 27px 15px; max-width: 444px; }
+      .intro, .studies, .studies-two, .details, .rev-details { grid-template-columns: minmax(0, 1fr); }
+      .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+      .rev-head { display: block; }
+      .rev-head p { margin-top: 8px; }
+      .intro { gap: 13px; padding-bottom: 19px; }
+      h1 { font-size: clamp(43px, 11vw, 58px); }
+      .studies { gap: 23px; padding-top: 18px; }
+      .details { margin-top: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1 lang="id">Budidaya di Halaman</h1>
+      <p>Visual v6 — Kinetic Backyard Diorama. Lineless 2.5D cut-paper planes, 3-layer split cutaway housings, OKLCH weather &amp; dappled lighting, 2-bone IK keeper, and caption-safe Camera2D choreography.</p>
+    </header>
+
+    <section class="studies" aria-label="Independent portrait studies">
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="pond" role="img" aria-label="Lineless 2.5D diorama catfish pond in 3-layer split cutaway, with 2-bone IK keeper and house"></canvas>
+          <div class="cover-words" lang="id">
+            <h2>Bikin kolam lele<br><strong>di halaman sendiri</strong></h2>
+            <p>Lihat ke mana airnya mengalir</p>
+          </div>
+        </div>
+        <figcaption><span class="study-name" lang="id">Kolam lele</span><span class="study-role">Cover &amp; 2.5D diorama site overview</span></figcaption>
+      </figure>
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="hatchery" role="img" aria-label="A 3-layer split hatchery basin shaded by dappled paranet sunlight with rising bubbles"></canvas>
+          <p class="caption" lang="id">Gelembung naik<br>dari <strong>dasar.</strong></p>
+        </div>
+        <figcaption><span class="study-name" lang="id">Bak pembenihan</span><span class="study-role">3-layer split cutaway &amp; dappled light</span></figcaption>
+      </figure>
+      <figure>
+        <div class="portrait">
+          <canvas width="1080" height="1920" id="harvest" role="img" aria-label="Culture vat pouring through a fine mesh sieve into a specular aqua catch basin"></canvas>
+          <p class="caption" lang="id">Air lewat,<br>kutu air <strong>tertahan.</strong></p>
+        </div>
+        <figcaption><span class="study-name" lang="id">Panen pakan alami</span><span class="study-role">Material separation &amp; specular water</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="details" aria-label="Palette, typography, and motion poses">
+      <div>
+        <h2>Palette and type</h2>
+        <div class="palette" aria-label="Six primary diorama scene roles">
+          <span class="swatch" style="--swatch: var(--sky)"><i></i>Sun<code>#EED9A4</code></span>
+          <span class="swatch" style="--swatch: var(--grass)"><i></i>Grass<code>#76AD58</code></span>
+          <span class="swatch" style="--swatch: var(--soil)"><i></i>Terracotta<code>#8C4828</code></span>
+          <span class="swatch" style="--swatch: var(--water)"><i></i>Aqua<code>#46B5BC</code></span>
+          <span class="swatch" style="--swatch: var(--liner)"><i></i>Cavity<code>#1F5969</code></span>
+          <span class="swatch" style="--swatch: var(--yellow)"><i></i>Active Pop<code>#FFD44D</code></span>
+        </div>
+        <p>Bricolage Grotesque 800 for covers &amp; thumbnails; DM Sans 800 for progressive outlined captions. Sample scenes and copy are illustrative.</p>
+      </div>
+      <div>
+        <h2>Follow the flow</h2>
+        <p>Show the source, track laterally along the active route, and hold the result with grounded contact shadows.</p>
+        <canvas class="poses" id="flow" width="1296" height="240" role="img" aria-label="Three static diorama poses from filled pond to pipe channel and receiving pool"></canvas>
+        <div class="pose-labels"><span>Show the source</span><span>Follow the route</span><span>Hold the result</span></div>
+      </div>
+    </section>
+
+    <section class="rev" aria-label="Income, thumbnail, delivery">
+      <div class="rev-head">
+        <h2>Income, thumbnail &amp; crop check</h2>
+        <p>Figures and wording are illustrative; productions verify quantities and dated Indonesian prices.</p>
+      </div>
+      <div class="studies">
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="market" role="img" aria-label="The first harvest weighed on a hanging scale beside the finished diorama pond"></canvas>
+            <div class="price-tag" lang="id">
+              <span class="string"></span>
+              <div class="body">
+                <span class="hole"></span>
+                <p class="sum">10 kg × Rp25.000</p>
+                <p class="total">≈ Rp250.000</p>
+                <p class="note">estimasi harga pengepul<br>Nov 2026</p>
+              </div>
+            </div>
+            <p class="caption" lang="id">Panen pertama<br>bisa <strong>dijual.</strong></p>
+          </div>
+          <figcaption><span class="study-name" lang="id">Hasil jadi uang</span><span class="study-role">World-anchored tag on scale beam</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="thumbnail" role="img" aria-label="T1 Before/After diagonal-split thumbnail: bare yard transitioning into completed catfish pond with curved yellow arrow and Bricolage Grotesque headline"></canvas>
+          </div>
+          <figcaption><span class="study-name" lang="id">Thumbnail (T1)</span><span class="study-role">Before/After split PNG &amp; 0.5 s end card</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="crop" role="img" aria-label="T1 Before/After thumbnail with 3:4 and 1:1 crop guides"></canvas>
+            <span class="crop-label" style="top: 12.9%">3:4 grid crop</span>
+            <span class="crop-label" style="top: 22.3%">1:1 crop</span>
+          </div>
+          <figcaption><span class="study-name">Crop check</span><span class="study-role">Headline, arrow &amp; split stay inside 1:1</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="rev" aria-label="Visual v6 Kinetic Backyard Diorama">
+      <div class="rev-head">
+        <h2>Visual v6: Kinetic Backyard Diorama</h2>
+        <p>Cut-paper 5-plane depth parallax, OKLCH weather &amp; dappled light, 3-layer split cutaway, caption-safe Camera2D, and 16-asset hybrid organic SFX.</p>
+      </div>
+      <div class="studies-two">
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="depth-layers" role="img" aria-label="Five-plane 2.5D cut-paper diorama parallax diagram over the backyard pond"></canvas>
+            <p class="caption" lang="id">Latar hidup,<br>teks tetap <strong>tajam.</strong></p>
+          </div>
+          <figcaption><span class="study-name">5-plane 2.5D diorama &amp; 3-layer cutaway</span><span class="study-role">Sky (0.18×), horizon (0.45×), yard (0.80×), split hero (1.00×), edge grass (1.14×)</span></figcaption>
+        </figure>
+        <figure>
+          <div class="portrait">
+            <canvas width="1080" height="1920" id="weather-time" role="img" aria-label="Three OKLCH reactive weather and lighting states across the backyard diorama"></canvas>
+          </div>
+          <figcaption><span class="study-name">OKLCH lighting &amp; dappled shade</span><span class="study-role">Morning specular breeze, midday paranet sunbeams, dusk rain with wet terracotta &amp; fireflies</span></figcaption>
+        </figure>
+      </div>
+      <div class="rev-details">
+        <div>
+          <h2>Caption-safe Camera2D &amp; spring physics</h2>
+          <p>Logarithmic push-ins (+15–75%) clamp automatically above y=1380 captions, paired with closed-form springs (ζ 0.72–0.80), squash-stretch drops, and anti-3-push-streak pacing.</p>
+          <canvas class="poses" id="event-camera" width="1296" height="240" role="img" aria-label="Three Camera2D poses showing living drift, spring punch-in with caption clamp, and lateral route tracking"></canvas>
+          <div class="pose-labels"><span>Living drift</span><span>Push-in + caption clamp</span><span>Track &amp; pull</span></div>
+        </div>
+        <div>
+          <h2>Hybrid organic SFX kit (16 assets)</h2>
+          <p>CC0/Pixabay first (trimmed &amp; loudnormed); ElevenLabs Sound Effects reserved for authorized gaps. Target 25–45 frame-locked cues per 1x episode, BGM strictly none.</p>
+          <div class="sfx-chips">
+            <span>dig-soil</span><span>wood-stake</span><span>tarp-rustle</span><span>fabric-net</span>
+            <span>pvc-snap</span><span>water-pour</span><span>water-splash</span><span>water-drain</span>
+            <span>water-bubbles</span><span>rain-shower</span><span>pellet-scatter</span><span>scale-chain</span>
+            <span>yard-ambience</span><span>cam-whoosh</span><span>tag-click</span><span>tag-pop</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="assets/mark-making.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/world-v6.js"></script>
+  <script src="assets/studies-v6.js"></script>
+</body>
+</html>

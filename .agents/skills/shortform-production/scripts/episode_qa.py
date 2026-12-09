@@ -29,7 +29,7 @@ DEFAULTS = {
               'loudness_lufs': {'min': -15.0, 'max': -13.0}, 'true_peak_max_dbtp': -0.5},
     'craft': {'dom_lint': False, 'rubric_min_score': None, 'require_wow_fix': False},
     'voice': {'lang': None, 'address_mode': None, 'banned_phrases': [], 'wont_claim': [], 'signature_phrases': []},
-    'packaging': {'shared': None, 'platforms': [], 'require_chapters': False, 'max_title_chars': None, 'max_cover_words': 4},
+    'packaging': {'shared': None, 'platforms': [], 'require_chapters': False, 'max_title_chars': None, 'max_cover_words': 4, 'title_case': None},
     'judged': [],
 }
 
@@ -202,6 +202,8 @@ def load_contract(folder):
         raise ValueError('packaging.platforms must be a list of platform names')
     if pkg['max_cover_words'] is not None and (isinstance(pkg['max_cover_words'], bool) or not isinstance(pkg['max_cover_words'], int) or pkg['max_cover_words'] < 1):
         raise ValueError('packaging.max_cover_words must be a positive integer')
+    if pkg['title_case'] not in (None, 'default', 'upper'):
+        raise ValueError('packaging.title_case must be "default", "upper", or null')
     return contract, judged, overrides, digest(path)
 
 

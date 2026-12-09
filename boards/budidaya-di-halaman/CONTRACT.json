@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "budidaya-di-halaman",
-  "revision": "editorial v11 / visual v6",
+  "revision": "editorial v12 / visual v7",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -66,7 +66,13 @@
       "jangan lupa follow",
       "jangan lupa like",
       "auto cuan",
-      "anti gagal"
+      "anti gagal",
+      "7 perbaikan",
+      "tujuh perbaikan",
+      "7 solusi",
+      "tujuh solusi",
+      "7 tahap",
+      "tujuh tahap"
     ],
     "wont_claim": [
       "pasti untung",
@@ -95,7 +101,8 @@
     ],
     "require_chapters": false,
     "max_title_chars": null,
-    "max_cover_words": 4
+    "max_cover_words": 5,
+    "title_case": "upper"
   },
   "judged": [
     {
@@ -135,8 +142,8 @@
     },
     {
       "id": "closing-signature",
-      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; deliver exports/thumbnail.png separately for manual cover upload (T1 Before/After diagonal-split thumbnail: bare starting site vs completed diorama with curved yellow arrow, AWAL/HASIL cues, and 2-line Bricolage Grotesque 800 headline + tilted yellow promise badge inside 1:1 crop) without appending an in-video thumbnail end card.",
-      "source": "frame.md#thumbnail"
+      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; deliver exports/thumbnail.png separately for manual cover upload using Thumbnail D (X-Ray Secret Spotlight: full-width bright sunlit 2.5D diorama cutaway without dark top scrim or diagonal split, dashed yellow spotlight ring + curved yellow arrow + <= 2-word mechanism callout pill, and 2-line ALL-CAPS Bricolage Grotesque 800 headline explicitly naming the build on Line 1 #FFF9E8 and concrete objective on Line 2 #FFD44D inside the 1:1 crop) without appending an in-video thumbnail end card.",
+      "source": "frame.md#thumbnail and EDITORIAL.md#content-package"
     },
     {
       "id": "diorama-cutaway",
@@ -177,7 +184,7 @@
     "captions.region": "frame.md components.caption (top 1392, 46 px, two lines, 88 px side inset) plus the closing handle beneath it; widen it in a production snapshot that repositions a caption",
     "audio": "frame.md#audio",
     "craft": "quality-gate.md#production-defaults",
-    "voice": "EDITORIAL.md#hook-pattern, EDITORIAL.md#round-density, EDITORIAL.md#income-figures",
-    "packaging": "ACCOUNTS.json and EDITORIAL.md#duration-and-event-density"
+    "voice": "EDITORIAL.md#hook-pattern, EDITORIAL.md#round-density, EDITORIAL.md#income-figures, and EDITORIAL.md#content-package",
+    "packaging": "ACCOUNTS.json, EDITORIAL.md#content-package, and EDITORIAL.md#duration-and-event-density"
   }
 }

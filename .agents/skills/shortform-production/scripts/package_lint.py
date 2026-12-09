@@ -109,6 +109,7 @@ def check_title(
     lang: str = 'auto',
     max_title_chars: int | None = None,
     max_cover_words: int = 4,
+    title_case: str | None = None,
     banned_phrases: list[str] | None = None,
     wont_claim: list[str] | None = None,
 ) -> dict[str, Any]:
@@ -157,14 +158,27 @@ def check_title(
     elif front_content:
         good.append(f'front-loaded subject ({", ".join(front_content[:2])})')
 
-    # ALL-CAPS spam ceiling
-    caps = [w for w in t.split() if _is_shouting_word(w)]
-    if len(caps) > 4:
-        issues.append({'rule': 'shouting', 'severity': 'FAIL', 'detail': f'{len(caps)} all-caps words ({", ".join(caps[:5])}) — reads as spam.'})
-    elif len(caps) > 2:
-        issues.append({'rule': 'shouting', 'severity': 'WARN', 'detail': f'{len(caps)} all-caps words — two is the ceiling before it reads as spam.'})
-    elif caps:
-        good.append(f'{len(caps)} all-caps emphasis word(s)')
+    # Title casing / ALL-CAPS policy
+    if title_case == 'upper':
+        alpha_chars = [c for c in t if c.isalpha()]
+        if alpha_chars:
+            upper_ratio = sum(1 for c in alpha_chars if c.isupper()) / len(alpha_chars)
+            if upper_ratio < 0.85:
+                issues.append({
+                    'rule': 'title-case',
+                    'severity': 'FAIL',
+                    'detail': f'Board contract requires ALL-CAPS (CAPSLOCK) titles (only {int(upper_ratio * 100)}% uppercase).',
+                })
+            else:
+                good.append('ALL-CAPS title matches board style')
+    else:
+        caps = [w for w in t.split() if _is_shouting_word(w)]
+        if len(caps) > 4:
+            issues.append({'rule': 'shouting', 'severity': 'FAIL', 'detail': f'{len(caps)} all-caps words ({", ".join(caps[:5])}) — reads as spam.'})
+        elif len(caps) > 2:
+            issues.append({'rule': 'shouting', 'severity': 'WARN', 'detail': f'{len(caps)} all-caps words — two is the ceiling before it reads as spam.'})
+        elif caps:
+            good.append(f'{len(caps)} all-caps emphasis word(s)')
 
     # Concrete anchor vs vague hype
     vague = _find_vague_hits(t, resolved_lang)
@@ -586,6 +600,7 @@ def lint_production_package(
         lang=lang,
         max_title_chars=pkg_cfg.get('max_title_chars'),
         max_cover_words=int(pkg_cfg.get('max_cover_words') or 4),
+        title_case=pkg_cfg.get('title_case'),
         banned_phrases=banned,
         wont_claim=wont_claim,
     )
@@ -594,7 +609,7 @@ def lint_production_package(
     warnings: list[dict[str, Any]] = []
 
     # 1. Title length & formatting
-    title_fails = [i for i in title_res['issues'] if i['severity'] == 'FAIL' and i['rule'] in ('empty-title', 'length', 'shouting')]
+    title_fails = [i for i in title_res['issues'] if i['severity'] == 'FAIL' and i['rule'] in ('empty-title', 'length', 'shouting', 'title-case')]
     checks.append({
         'id': 'title-format',
         'status': 'failed' if title_fails else 'passed',
@@ -745,7 +760,13 @@ def audit_board_titles(project_root: Path, board_slug: str, *, limit: int = 10) 
             parsed = parse_content_package_md(pkg_path.read_text(encoding='utf-8-sig'))
             if not parsed['title']:
                 continue
-            t_res = check_title(parsed['title'], cover=parsed['cover'])
+            ep_title_case = None
+            if cpath.is_file():
+                try:
+                    ep_title_case = (json.loads(cpath.read_text(encoding='utf-8-sig')).get('packaging') or {}).get('title_case')
+                except (ValueError, OSError):
+                    pass
+            t_res = check_title(parsed['title'], cover=parsed['cover'], title_case=ep_title_case)
             opener = ' '.join(tokenize(parsed['title'])[:2])
             rows.append({
                 'slug': pdir.name,
@@ -812,6 +833,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--platforms', help='Comma-separated platforms (instagram,facebook,tiktok,youtube_shorts,youtube_long)')
     parser.add_argument('--queries', help='Semicolon-separated target search queries for the 3-Query Search Test')
     parser.add_argument('--lang', choices=('auto', 'id', 'en'), default='auto')
+    parser.add_argument('--title-case', choices=('default', 'upper'), default=None, help='Override title casing policy (upper allows/enforces ALL-CAPS)')
     parser.add_argument('--production', type=Path, help='Lint productions/<slug>/CONTENT_PACKAGE.md')
     parser.add_argument('--chapters-from', type=Path, help='Generate and validate YouTube chapters from timing.json')
     parser.add_argument('--audit-board', help='Audit recent episode titles for a board slug')
@@ -863,7 +885,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         parser.error('Provide --title, --titles-file, --production, --chapters-from, or --audit-board')
 
-    rows = [check_title(t, cover=args.cover, platforms=plats, lang=args.lang) for t in titles]
+    rows = [check_title(t, cover=args.cover, platforms=plats, lang=args.lang, title_case=args.title_case) for t in titles]
     rows.sort(key=lambda r: -r['score'])
     search_res = None
     if args.queries and rows:

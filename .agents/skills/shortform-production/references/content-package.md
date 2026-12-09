@@ -23,7 +23,7 @@ python .agents/skills/shortform-production/scripts/package_lint.py --titles-file
 Apply platform-aware rules (for shared packages across multiple destinations, enforce the strictest active limit automatically):
 
 - **Visual ↔ copy pairing (all platforms):** Cover/thumbnail text stays at `<= 3–4 words` so it survives feed size, and does not echo `>= 50–70%` of the title's content words.
-- **Front-loading & anti-slop (all platforms):** Put the concrete subject in the first 3 words (no all-filler starts), favor a verifiable number/object/date over vague hype adjectives, keep ALL-CAPS to `<= 2` emphasis words, and honor board `voice.banned_phrases` / `voice.wont_claim`.
+- **Front-loading & anti-slop (all platforms):** Put the concrete subject in the first 3 words (no all-filler starts), favor a verifiable number/object/date over vague hype adjectives, keep ALL-CAPS to `<= 2` emphasis words (unless the board contract explicitly sets `packaging.title_case: "upper"` for full-CAPSLOCK titles), and honor board `voice.banned_phrases` / `voice.wont_claim`.
 - **Truncation & feed folds:**
   - *YouTube Shorts & Long-Form:* report mobile feed preview (`~40 chars`—check the subject survives), target `<= 60 chars` for desktop search, never exceed `100 chars`; put the core payoff in the first 2 description lines above `...more`; keep tags to `<= 15` focused disambiguation terms.
   - *Instagram Reels, Facebook Reels & TikTok:* keep the opening caption hook line inside the feed fold (`<= 125 chars` IG/FB, `<= 100 chars` TikTok) so the hook reads before `...more`; keep hashtags concise (`3–8`).
