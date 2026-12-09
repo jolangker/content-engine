@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "board": "budidaya-di-halaman",
+  "revision": "editorial v12 / visual v7",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "delivery": {
+    "speed": 1.25
+  },
+  "duration_seconds": {
+    "min": 90,
+    "max": 112.5
+  },
+  "hook": {
+    "first_sentence_max_seconds": 10.0,
+    "first_motion_max_seconds": 1.0,
+    "turn": {
+      "markers": [
+        "tapi"
+      ],
+      "max_seconds": 12.0
+    }
+  },
+  "motion": {
+    "max_static_seconds": 3.0,
+    "min_active_area": 0.01
+  },
+  "storyboard": {
+    "max_same_shot_run": 2
+  },
+  "captions": {
+    "region": [
+      88,
+      1380,
+      904,
+      190
+    ]
+  },
+  "audio": {
+    "narration": "use",
+    "bgm": "none",
+    "sfx": "use",
+    "loudness_lufs": {
+      "min": -15.0,
+      "max": -13.0
+    },
+    "true_peak_max_dbtp": -0.5
+  },
+  "craft": {
+    "dom_lint": true,
+    "rubric_min_score": 7.5,
+    "require_wow_fix": true
+  },
+  "voice": {
+    "lang": "id",
+    "address_mode": "direct",
+    "banned_phrases": [
+      "halo guys",
+      "halo teman-teman",
+      "di video kali ini",
+      "sebelum kita mulai",
+      "jangan lupa subscribe",
+      "jangan lupa follow",
+      "jangan lupa like",
+      "auto cuan",
+      "anti gagal",
+      "7 perbaikan",
+      "tujuh perbaikan",
+      "7 solusi",
+      "tujuh solusi",
+      "7 tahap",
+      "tujuh tahap"
+    ],
+    "wont_claim": [
+      "pasti untung",
+      "cuan terus",
+      "pasti cuan",
+      "pasti laku",
+      "dijamin untung",
+      "balik modal cepat",
+      "penghasilan tetap"
+    ],
+    "signature_phrases": [
+      "Kalo kamu",
+      "kamu sudah punya",
+      "Besok paginya",
+      "Seminggu jalan",
+      "Pas tengah hari",
+      "bikin di halaman"
+    ]
+  },
+  "packaging": {
+    "shared": true,
+    "platforms": [
+      "instagram",
+      "youtube_shorts",
+      "facebook"
+    ],
+    "require_chapters": false,
+    "max_title_chars": null,
+    "max_cover_words": 5,
+    "title_case": "upper"
+  },
+  "judged": [
+    {
+      "id": "build-first",
+      "rule": "The hook is one spoken run that completes both action slots with specific words the visuals can show: “Kalo kamu {first action}, {konjungsi temporal} kamu {second action}, kamu sudah punya {system}. Tapi {problem}.” The first action starts on visibly bare or empty materials or at an unused site, the named first version is in use, and the problem describes what the keeper sees. Write the finished lines with ordinary punctuation.",
+      "source": "EDITORIAL.md#hook-pattern"
+    },
+    {
+      "id": "shortfall-before-fix",
+      "rule": "After the premature first system the script runs at least six problem–improvement rounds: each round has one problem and one improvement, runs about 10 s or less at 1x, and its improvement answers the problem shown just before it and is tested on screen; each later problem differs in kind from the earlier ones, at least 2–3 rounds tackle high-stakes practitioner bottlenecks (including a feed-cost/alternative-feed round on livestock, poultry, or aquaculture builds where commercial feed squeezes margins), materials and key dimensions/harvest access are named specifically rather than vaguely, and transitions between rounds vary naturally rather than repeating “Tapi” on every round.",
+      "source": "EDITORIAL.md#story-shape and EDITORIAL.md#round-density"
+    },
+    {
+      "id": "same-system",
+      "rule": "Earlier changes stay legible in the same site and landmarks through to the finished system.",
+      "source": "EDITORIAL.md#story-shape"
+    },
+    {
+      "id": "final-job",
+      "rule": "Before the income scene the system is shown stable: it copes with a condition that broke an earlier version, or one last action runs through the completed setup, and the result depends on improvements the viewer saw added.",
+      "source": "EDITORIAL.md#story-shape"
+    },
+    {
+      "id": "income-scene",
+      "rule": "After the system is shown stable and before the closing wide view, one scene shows the first output weighed or counted beside the finished system, with a small price tag hung in world space on the scene reading quantity × conservative lower-end dated local collector price (in the unit locals actually sell by) ≈ gross value, labelled “estimasi”; the narration includes a brief gross-estimate caveat (before feed/operating costs and varies by region) and makes no profit, payback, or guaranteed-sale promise.",
+      "source": "EDITORIAL.md#story-shape, EDITORIAL.md#income-figures, and frame.md#price-tag"
+    },
+    {
+      "id": "event-map",
+      "rule": "The runtime is carried by visible construction changes, operating checks and consequences (fifteen to nineteen events as a starting map, counting each problem and each improvement as one event); every finished component is shown being brought into the build.",
+      "source": "EDITORIAL.md#duration-and-event-density"
+    },
+    {
+      "id": "closing-lines",
+      "rule": "The narration ends with a congratulation naming the built result, then a next-build question containing the consecutive phrase “bikin di halaman”; the opening has no channel intro and nothing asks for a follow.",
+      "source": "EDITORIAL.md#story-shape"
+    },
+    {
+      "id": "closing-signature",
+      "rule": "On the closing question the words “bikin di halaman” stay yellow to the end of the line and a small account handle fades in beneath the caption; deliver exports/thumbnail.png separately for manual cover upload using Thumbnail D (X-Ray Secret Spotlight: full-width bright sunlit 2.5D diorama cutaway without dark top scrim or diagonal split, dashed yellow spotlight ring + curved yellow arrow + <= 2-word mechanism callout pill, and 2-line ALL-CAPS Bricolage Grotesque 800 headline explicitly naming the build on Line 1 #FFF9E8 and concrete objective on Line 2 #FFD44D inside the 1:1 crop) without appending an in-video thumbnail end card.",
+      "source": "frame.md#thumbnail and EDITORIAL.md#content-package"
+    },
+    {
+      "id": "diorama-cutaway",
+      "rule": "World art follows the lineless 2.5D cut-paper diorama medium with 4-value directional planes, layered cast/contact shadows, dappled light or specular glints, and 3-layer split cutaway housings (housing-back -> active-mechanism -> housing-front-cutaway) with articulated 2-bone IK keeper interactions.",
+      "source": "frame.md#physical-hand-and-diorama-craft"
+    },
+    {
+      "id": "reframing",
+      "rule": "Camera choreography uses caption-safe Camera2D logarithmic push-ins, lateral route tracking, tactile spring/impact settles, and varied shot scales (never 3 consecutive push-ins, >= 60 px clearance above y=1380 captions, and no dead-freeze holds past 3 s).",
+      "source": "frame.md#motion-and-caption-safe-event-camera"
+    },
+    {
+      "id": "living-world",
+      "rule": "The backyard world stays alive with 5-plane 2.5D diorama parallax during camera moves, continuous ambient motion (drifting clouds, swaying foliage/grass, water specular glints, subtle yard micro-life), and OKLCH reactive lighting/weather, while keeping the lower deep clay behind the caption band calm and legible.",
+      "source": "frame.md#living-world-and-parallax"
+    },
+    {
+      "id": "event-sfx",
+      "rule": "Every major construction step, failure onset, water/weather beat, camera move and price-tag reveal carries frame-aligned organic SFX from the board library (or documented hybrid additions), with optional low-gain diegetic condition beds and zero BGM, staying clearly audible yet subordinate to narration.",
+      "source": "frame.md#audio"
+    },
+    {
+      "id": "vessel-scale",
+      "rule": "In each view the decisive vessel or interaction fills at least 40% of the frame width (65-85% in macro cutaways) and keeps a landmark when reframed.",
+      "source": "frame.md#framing-typography-and-captions"
+    }
+  ],
+  "sources": {
+    "format": "frame.md#framing-typography-and-captions",
+    "duration_seconds.min": "EDITORIAL.md#duration-and-event-density",
+    "duration_seconds.max": "EDITORIAL.md#duration-and-event-density (112.5 s at 1x is 90 s delivered at 1.25x)",
+    "delivery.speed": "EDITORIAL.md#duration-and-event-density",
+    "hook.first_sentence_max_seconds": "EDITORIAL.md#hook-pattern",
+    "hook.first_motion_max_seconds": "frame.md#motion-and-caption-safe-event-camera",
+    "hook.turn": "EDITORIAL.md#hook-pattern",
+    "motion.max_static_seconds": "frame.md#motion-and-caption-safe-event-camera",
+    "storyboard.max_same_shot_run": "frame.md#motion-and-caption-safe-event-camera",
+    "captions.region": "frame.md components.caption (top 1392, 46 px, two lines, 88 px side inset) plus the closing handle beneath it; widen it in a production snapshot that repositions a caption",
+    "audio": "frame.md#audio",
+    "craft": "quality-gate.md#production-defaults",
+    "voice": "EDITORIAL.md#hook-pattern, EDITORIAL.md#round-density, EDITORIAL.md#income-figures, and EDITORIAL.md#content-package",
+    "packaging": "ACCOUNTS.json, EDITORIAL.md#content-package, and EDITORIAL.md#duration-and-event-density"
+  }
+}
