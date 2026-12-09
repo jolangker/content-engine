@@ -917,6 +917,91 @@ class InsightsTests(unittest.TestCase):
         self.assertNotIn('SUPER_SECRET_KEY', redacted)
         self.assertIn('videoId=abc', redacted)
 
+    def test_brief_includes_cached_audience_comment_signals_and_filters_spam(self) -> None:
+        with self._open_db() as db:
+            ch_ig = insights.upsert_channel(db, board='budidaya-di-halaman', platform='instagram', handle='bikindihalaman.id', external_id='ig_1')
+            ch_fb = insights.upsert_channel(db, board='budidaya-di-halaman', platform='facebook', handle='Bangun Di Halaman', external_id='fb_1')
+
+            insights.store_post_and_snapshot(
+                db,
+                adapter_base.PostRecord(
+                    platform='instagram',
+                    external_post_id='ig_p1',
+                    handle='bikindihalaman.id',
+                    title='Bikin Kolam Lele di Halaman',
+                    caption='Bikin Kolam Lele di Halaman',
+                    permalink='https://instagram.com/reel/ig_p1',
+                    published_at='2026-12-01T10:00:00Z',
+                    duration_sec=80.0,
+                    metrics=adapter_base.MetricSnapshot(views=20000, likes=800, comments=10),
+                ),
+                channel_id=ch_ig['id'],
+                board='budidaya-di-halaman',
+                production_slug='kolam-lele-di-halaman',
+                match_method='manual',
+                match_score=1.0,
+            )
+            insights.store_post_and_snapshot(
+                db,
+                adapter_base.PostRecord(
+                    platform='facebook',
+                    external_post_id='fb_p1',
+                    handle='Bangun Di Halaman',
+                    title='Bikin Kandang Puyuh Petelur',
+                    caption='Bikin Kandang Puyuh Petelur',
+                    permalink='https://facebook.com/reel/fb_p1',
+                    published_at='2026-12-02T10:00:00Z',
+                    duration_sec=80.0,
+                    metrics=adapter_base.MetricSnapshot(views=50000, likes=1200, comments=25),
+                ),
+                channel_id=ch_fb['id'],
+                board='budidaya-di-halaman',
+                production_slug='kandang-puyuh-petelur-halaman',
+                match_method='manual',
+                match_score=1.0,
+            )
+
+            # Empty post_comments -> comment_signals is None and caveat mentions comments sync
+            brief_empty = insights.build_board_brief(db, self.root, 'budidaya-di-halaman', days=365)
+            self.assertIsNone(brief_empty['comment_signals'])
+            self.assertTrue(any('comments sync' in c for c in brief_empty['caveats']))
+
+            # Seed realistic mix of organic comments + repeat-author spam + URL spam + tag-a-friend
+            ig_comments = [
+                adapter_base.CommentRecord(platform='instagram', external_post_id='ig_p1', external_comment_id='c_q1', author='admilshay', text='Perangkap kuning apaan?', like_count=2, published_at='2026-12-02T10:00:00Z'),
+                adapter_base.CommentRecord(platform='instagram', external_post_id='ig_p1', external_comment_id='c_req1', author='ceinezya', text='Coba versi galon bekas dong', like_count=3, published_at='2026-12-02T11:00:00Z'),
+            ] + [
+                adapter_base.CommentRecord(platform='instagram', external_post_id='ig_p1', external_comment_id=f'c_sp{i}', author='zaa_putra2s', text='qqqqQ', like_count=0, published_at='2026-12-02T12:00:00Z')
+                for i in range(6)
+            ]
+            fb_comments = [
+                adapter_base.CommentRecord(platform='facebook', external_post_id='fb_p1', external_comment_id='fb_obj1', author=None, text='Tidak semudah itu ferguso, harga pakan mahal', like_count=27, reply_count=8, published_at='2026-12-03T10:00:00Z'),
+                adapter_base.CommentRecord(platform='facebook', external_post_id='fb_p1', external_comment_id='fb_req1', author=None, text='Bikin aviari mini untuk burung', like_count=1, published_at='2026-12-03T11:00:00Z'),
+                adapter_base.CommentRecord(platform='facebook', external_post_id='fb_p1', external_comment_id='fb_url', author='SpamShop', text='https://s.shopee.co.id/abc123', like_count=0, published_at='2026-12-03T12:00:00Z'),
+                adapter_base.CommentRecord(platform='facebook', external_post_id='fb_p1', external_comment_id='fb_tag', author=None, text='Royan Barokah', like_count=0, published_at='2026-12-03T12:05:00Z'),
+            ]
+            insights.store_comments(db, 'instagram:ig_p1', ig_comments)
+            insights.store_comments(db, 'facebook:fb_p1', fb_comments)
+
+            brief = insights.build_board_brief(db, self.root, 'budidaya-di-halaman', days=365)
+            cs = brief['comment_signals']
+            self.assertIsNotNone(cs)
+            self.assertEqual(cs['total_comments'], 12)
+            self.assertEqual(cs['filtered_noise'], 8)
+            self.assertEqual(cs['organic_comments'], 4)
+            self.assertEqual(len(cs['topic_requests']), 2)
+            self.assertEqual(len(cs['questions']), 1)
+            self.assertEqual(len(cs['objections_and_economics']), 1)
+
+            md = insights.format_brief_markdown(brief)
+            self.assertIn('### Audience Comment Signals (cached)', md)
+            self.assertIn('Coba versi galon bekas dong', md)
+            self.assertIn('Perangkap kuning apaan?', md)
+            self.assertIn('Tidak semudah itu ferguso, harga pakan mahal', md)
+            self.assertNotIn('qqqqQ', md)
+            self.assertNotIn('s.shopee.co.id', md)
+            self.assertNotIn('Royan Barokah', md)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1654,6 +1654,217 @@ def _diagnose_episode(ep: dict[str, Any], platform_summary: dict[str, dict[str, 
     return 'on_track_or_mixed'
 
 
+# -- Audience Comment Signals for Brief --
+
+_COMMENT_NOISE_REPEAT_RE = re.compile(r'(.)\1{4,}')
+_COMMENT_URL_RE = re.compile(r'https?://|s\.shopee\.co\.id|shp\.ee', re.IGNORECASE)
+_COMMENT_TOPIC_REQ_RE = re.compile(
+    r'\b(request|bikinin|bikin(?:kan)?\b|coba\s+versi|coba\s+bikin|tolong\s+buat|pingin\b|pengen\b|mau\s+dibikinin|buatkan\b|(?:kandang|kolam|kebun|budidaya|ternak)\s+\w+(?:\s+\w+){0,3}\s+dong\b|please\b|can\s+you\s+make|do\s+one\s+on|next\s+video|part\s*2)\b',
+    re.IGNORECASE,
+)
+_COMMENT_TOPIC_REQ_EXCLUDE_RE = re.compile(
+    r'\b(bikin\s+(?:animasi|video|cerita|konten|pusing|ribet|kurang|lubang|sarang\s+di|masalah)|di\s*bikin\s+(?:dari\s+apa|kan\s+suami)|apa\s+lagi\s+yang)\b',
+    re.IGNORECASE,
+)
+_COMMENT_QUESTION_RE = re.compile(
+    r'\?|\b(gimana|gmn|bagaimana|berapa|apaan|apa\s+itu|cara\s+\w+|bisa\s+diganti|bisa\s+ga|bisa\s+nggak|lewat\s+m(?:ana|n)|ukuran|mohon\s+penjelasan|how\s+do|what\s+is|where\s+do|why\s+not)\b',
+    re.IGNORECASE,
+)
+_COMMENT_OBJECTION_RE = re.compile(
+    r'\b(tidak\s+semudah|tak\s+semudah|tdk\s+semudah|ga\s+semudah|gk\s+semudah|dak\s+semudah|teori|praktek|realita|fakta\s+lapangan|dongeng|menghayal|boong|bohong|penipuan|bodohi|sok\s+tau|ngawur|harga|anjlok|murah|modal|rugi|pakan|pengepul|bakul|balik\s+modal|biaya|listrik|unrealistic|in\s+reality|too\s+expensive)\b',
+    re.IGNORECASE,
+)
+
+
+def _is_noise_comment(text: str) -> bool:
+    cleaned = re.sub(r'\s+', ' ', (text or '').strip())
+    if len(cleaned) < 4:
+        return True
+    if re.fullmatch(r'[\W\d_]+', cleaned):
+        return True
+    if _COMMENT_URL_RE.search(cleaned):
+        return True
+    letters = [ch.lower() for ch in cleaned if ch.isalpha()]
+    if len(letters) < 3:
+        return True
+    # Catch single-character / keysmash spam (e.g., "qqqqqQqq", "jknbnkkoppppp")
+    if len(set(letters)) <= 2 and len(letters) >= 4:
+        return True
+    if _COMMENT_NOISE_REPEAT_RE.search(cleaned.lower()) and len(cleaned.split()) <= 2:
+        return True
+    # Catch bare tag-a-friend name-only comments (2-4 Title-Case words, no punctuation/question/keywords)
+    words = cleaned.split()
+    if (
+        1 <= len(words) <= 4
+        and '?' not in cleaned
+        and not _COMMENT_TOPIC_REQ_RE.search(cleaned)
+        and not _COMMENT_OBJECTION_RE.search(cleaned)
+        and all(w[0].isupper() and w[1:].islower() for w in words if len(w) >= 2 and w.isalpha())
+        and all(w.isalpha() for w in words)
+        and len(words) >= 2
+    ):
+        return True
+    return False
+
+
+def _summarize_board_comments(
+    db: TrackerDB,
+    board: str,
+    *,
+    days: int = 90,
+    max_items_per_bucket: int = 5,
+) -> dict[str, Any] | None:
+    """Build a compact, noise-filtered summary of cached ``post_comments`` for one board."""
+    cutoff_iso = format_iso_utc(now_utc() - timedelta(days=days)) if days and days > 0 else None
+    clauses = ['p.board = ?']
+    params: list[Any] = [board]
+    if cutoff_iso:
+        clauses.append('(c.published_at IS NULL OR c.published_at >= ?)')
+        params.append(cutoff_iso)
+
+    rows = db.query(
+        f"""
+        SELECT
+            c.comment_key, c.post_key, c.platform, c.parent_comment_id,
+            c.author, c.text, c.like_count, c.reply_count, c.published_at, c.fetched_at,
+            p.production_slug, p.title
+        FROM post_comments c
+        JOIN published_posts p ON p.post_key = c.post_key
+        WHERE {' AND '.join(clauses)}
+        ORDER BY COALESCE(c.like_count, 0) DESC, c.published_at DESC
+        """,
+        params,
+    ).rows
+    if not rows:
+        return None
+
+    by_platform: dict[str, int] = {}
+    post_counts: dict[str, dict[str, Any]] = {}
+    latest_fetched_at: str | None = None
+
+    # Detect repeat-spam non-anonymous authors on a single post (>=5 short low-entropy comments)
+    author_post_short: dict[tuple[str, str], int] = {}
+    for r in rows:
+        author = (r.get('author') or '').strip().lower()
+        txt = (r.get('text') or '').strip()
+        if author and len(txt) <= 25:
+            key = (r['post_key'], author)
+            author_post_short[key] = author_post_short.get(key, 0) + 1
+    spam_author_posts = {k for k, cnt in author_post_short.items() if cnt >= 5}
+
+    organic_rows: list[dict[str, Any]] = []
+    filtered_noise = 0
+    for r in rows:
+        plat = r['platform']
+        by_platform[plat] = by_platform.get(plat, 0) + 1
+        fetched = r.get('fetched_at')
+        if fetched and (latest_fetched_at is None or str(fetched) > latest_fetched_at):
+            latest_fetched_at = str(fetched)
+
+        pk = r['post_key']
+        if pk not in post_counts:
+            post_counts[pk] = {
+                'post_key': pk,
+                'platform': plat,
+                'production_slug': r.get('production_slug'),
+                'title': r.get('title') or '',
+                'comments': 0,
+            }
+        post_counts[pk]['comments'] += 1
+
+        author = (r.get('author') or '').strip().lower()
+        txt = re.sub(r'\s+', ' ', (r.get('text') or '').strip())
+        if (pk, author) in spam_author_posts or _is_noise_comment(txt):
+            filtered_noise += 1
+            continue
+        organic_rows.append({**r, '_clean_text': txt})
+
+    def _entry(r: dict[str, Any]) -> dict[str, Any]:
+        txt = r['_clean_text']
+        if len(txt) > 180:
+            txt = txt[:177].rstrip() + '...'
+        return {
+            'platform': r['platform'],
+            'production_slug': r.get('production_slug'),
+            'post_key': r['post_key'],
+            'likes': int(r.get('like_count') or 0),
+            'replies': int(r.get('reply_count') or 0),
+            'is_reply': bool(r.get('parent_comment_id')),
+            'text': txt,
+        }
+
+    # Prefer top-level comments for topic_requests & questions, include high-signal replies for objections
+    sorted_organic = sorted(
+        organic_rows,
+        key=lambda r: (
+            0 if not r.get('parent_comment_id') else 1,
+            -int(r.get('like_count') or 0),
+            -int(r.get('reply_count') or 0),
+            str(r.get('published_at') or ''),
+        ),
+    )
+
+    topic_requests: list[dict[str, Any]] = []
+    questions: list[dict[str, Any]] = []
+    objections: list[dict[str, Any]] = []
+    seen_req: set[str] = set()
+    seen_q: set[str] = set()
+    seen_obj: set[str] = set()
+
+    for r in sorted_organic:
+        txt = r['_clean_text']
+        norm = re.sub(r'[^a-z0-9]+', ' ', txt.lower()).strip()
+        if not norm:
+            continue
+        is_topic_req = (
+            not r.get('parent_comment_id')
+            and len(txt) <= 140
+            and _COMMENT_TOPIC_REQ_RE.search(txt)
+            and not _COMMENT_TOPIC_REQ_EXCLUDE_RE.search(txt)
+            and not _COMMENT_OBJECTION_RE.search(txt)
+            and '?' not in txt
+        )
+        if is_topic_req and norm not in seen_req:
+            seen_req.add(norm)
+            topic_requests.append(_entry(r))
+
+        if (
+            not is_topic_req
+            and _COMMENT_QUESTION_RE.search(txt)
+            and not _COMMENT_OBJECTION_RE.search(txt)
+            and norm not in seen_q
+        ):
+            seen_q.add(norm)
+            questions.append(_entry(r))
+
+        if _COMMENT_OBJECTION_RE.search(txt) and norm not in seen_obj:
+            seen_obj.add(norm)
+            objections.append(_entry(r))
+
+    # Re-sort objections by likes + reply engagement so the most-resonating field pushback rises to top
+    objections.sort(key=lambda x: (x['likes'], x['replies'], not x['is_reply']), reverse=True)
+    questions.sort(key=lambda x: (x['likes'], x['replies'], not x['is_reply']), reverse=True)
+    topic_requests.sort(key=lambda x: (x['likes'], x['replies']), reverse=True)
+
+    top_discussed = sorted(post_counts.values(), key=lambda x: x['comments'], reverse=True)[:3]
+
+    return {
+        'total_comments': len(rows),
+        'organic_comments': len(organic_rows),
+        'filtered_noise': filtered_noise,
+        'posts_with_comments': len(post_counts),
+        'by_platform': dict(sorted(by_platform.items())),
+        'latest_fetched_at': latest_fetched_at,
+        'top_discussed_posts': top_discussed,
+        'topic_requests_count': len(topic_requests),
+        'questions_count': len(questions),
+        'objections_count': len(objections),
+        'topic_requests': topic_requests[:max_items_per_bucket],
+        'questions': questions[:max_items_per_bucket],
+        'objections_and_economics': objections[:max_items_per_bucket],
+    }
+
+
 def build_board_brief(
     db: TrackerDB,
     root: Path,
@@ -1870,6 +2081,8 @@ def build_board_brief(
             })
     outliers.sort(key=lambda o: -o['multiple'])
 
+    comment_signals = _summarize_board_comments(db, board, days=days)
+
     caveats: list[str] = []
     if len(episodes) < 5:
         caveats.append(
@@ -1882,6 +2095,10 @@ def build_board_brief(
         )
     caveats.append('Formula classifications describe text/hook structure, not causal proof of why a post outperformed.')
     caveats.append('Meta & YouTube Analytics retention metrics can lag up to 48 hours on newly published posts.')
+    if comment_signals is None:
+        caveats.append(
+            f'No cached audience comments found in `post_comments` for `{board}` (run `insights.py comments sync --board {board}` to include audience questions, requests, and objections).'
+        )
 
     return {
         'status': 'ok',
@@ -1895,6 +2112,7 @@ def build_board_brief(
         'outliers': outliers,
         'top_episodes': top_episodes,
         'bottom_episodes': bottom_episodes,
+        'comment_signals': comment_signals,
         'caveats': caveats,
     }
 
@@ -1988,6 +2206,45 @@ def format_brief_markdown(brief: dict[str, Any]) -> str:
 
     _render_episode_section('Top Performers (replicate angle / hook mechanics)', brief['top_episodes'])
     _render_episode_section('Underperformers (diagnose hook / topic friction)', brief['bottom_episodes'], show_diagnosis=True)
+
+    cs = brief.get('comment_signals')
+    if isinstance(cs, dict) and cs.get('total_comments'):
+        plat_bits = ' | '.join(f"{p}: {n}" for p, n in sorted((cs.get('by_platform') or {}).items()))
+        sync_date = str(cs.get('latest_fetched_at') or '')[:10]
+        sync_note = f"; last synced {sync_date}" if sync_date else ''
+        lines.extend([
+            '',
+            '### Audience Comment Signals (cached)',
+            '',
+            (
+                f"- **Stored:** {cs['total_comments']} comments across {cs['posts_with_comments']} post(s) "
+                f"({plat_bits}; {cs['organic_comments']} organic after noise filter{sync_note})"
+            ),
+        ])
+        if cs.get('top_discussed_posts'):
+            disc_bits = ' · '.join(
+                f"`{d.get('production_slug') or d['post_key']}` ({d['platform']}: {d['comments']})"
+                for d in cs['top_discussed_posts']
+            )
+            lines.append(f"- **Most discussed:** {disc_bits}")
+
+        def _render_comment_bucket(label: str, items: list[dict[str, Any]], total_cnt: int) -> None:
+            if not items:
+                return
+            suffix = f' (showing {len(items)} of {total_cnt})' if total_cnt > len(items) else ''
+            lines.append(f"- **{label}{suffix}:**")
+            for item in items:
+                src = item.get('production_slug') or item['post_key']
+                likes_tag = f" · ♥{item['likes']}" if item.get('likes') else ''
+                lines.append(f"  - [{item['platform']} · `{src}`{likes_tag}] “{item['text']}”")
+
+        _render_comment_bucket('Topic requests', cs.get('topic_requests') or [], cs.get('topic_requests_count') or 0)
+        _render_comment_bucket('Technical questions', cs.get('questions') or [], cs.get('questions_count') or 0)
+        _render_comment_bucket(
+            'Field objections & pricing pushback',
+            cs.get('objections_and_economics') or [],
+            cs.get('objections_count') or 0,
+        )
 
     if brief.get('caveats'):
         lines.extend(['', '### Data Caveats', ''])
