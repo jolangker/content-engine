@@ -151,3 +151,14 @@ Drafted 5 hook candidates inside Editorial v10's 4-slot pattern (`premature-buil
 
 - Complete! Ready for manual upload to Instagram (`@bikindihalaman.id`), YouTube Shorts (`@bikindihalaman_id`), and Facebook (`Bangun Di Halaman`) from the synced Google Drive folder (`https://drive.google.com/drive/folders/1K9WUQyfcKAPPqsmj9iGHr9dWwohSJ1l_`) using [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md) and [exports/thumbnail.png](exports/thumbnail.png).
 
+
+## Revision 14 Packaging & Thumbnail Refresh (`2026-12-09`)
+
+- **Scope:** Updated standalone thumbnail (`exports/thumbnail.png`), `CONTENT_PACKAGE.md`, and packaging/thumbnail rules in `CONTRACT.json` to board `budidaya-di-halaman` Revision 14 (`editorial v12 / visual v7`); existing delivered `v1` video `.mp4` and `.srt` remain untouched.
+- **Thumbnail D (Visual v7 — X-Ray Secret Spotlight):** Full-width bright sunlit 2.5D elevated mini goat pen cutaway inside `1:1` safe crop, headline **`KANDANG KAMBING` / `ANTI BAU!`** (`#FFF9E8` / `#FFD44D`), dashed yellow spotlight ring + curved arrow + `PISAH URIN!` pill locking onto the sloped under-floor manure-urine separator chute, PVC elbow, and sealed blue jerrycan (`1080 × 1920`, `658,203` B, MD5 `05a238fe6bac339eb0a8d7dfdb4b38e8`, SHA-256 `7e1094f46ba09bd339cce1e2d3e24abb2673d2a815ac392606b22f556fe72bf8`).
+- **Content package (T-1 CAPSLOCK + D-3 Relatable Pain):** Recommended title `TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!` (`58` chars, `100/100`, `25%` cover overlap, `3/3` Search Test queries passed), D-3 caption (`affiliate: off`), and quick-spec `Pinned Comment`.
+- **Verification:** `episode_qa.py --stage package` **`passed`** (`disclose: []`, `warnings: []`).
+- **Google Drive in-place re-sync (`2026-12-09T02:32:50Z`, `status: ok`, `updated: 2`):**
+  - Folder: https://drive.google.com/drive/folders/1K9WUQyfcKAPPqsmj9iGHr9dWwohSJ1l_ (`remote_path: budidaya-di-halaman/kandang-kambing-mini-halaman`)
+  - `thumbnail.png` (`658,203` B, MD5 `05a238fe6bac339eb0a8d7dfdb4b38e8`, `file_id: 1dIR4m08-aXMpDo36lZeb0JgiAY_cfPrp`, `updated`)
+  - `CONTENT_PACKAGE.md` (`6,965` B, MD5 `55ece51fc2b3a5fac755837e1f21f155`, `file_id: 12Mh0C0U0sUZ_j92e2jIKGmHYW8sCubf9`, `updated`)

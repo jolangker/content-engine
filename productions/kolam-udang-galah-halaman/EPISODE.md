@@ -148,3 +148,14 @@ Drafted 5 hook candidates internally inside Editorial v10's 4-slot pattern (`pre
 ## Next action
 
 - Complete — ready for manual publishing to Instagram (`@bikindihalaman.id`), YouTube (`@bikindihalaman_id`), and Facebook (`Bangun Di Halaman`) from the verified Google Drive deliverables folder (<https://drive.google.com/drive/folders/1BAAopd_G3vO-JFV8dX7bE20aqe9vh6jV>), and review/merge the narrow Git archive PR (`feat/kolam-udang-galah-halaman` → `main`).
+
+## Revision 14 Packaging & Thumbnail Refresh (`2026-12-09`)
+
+- **Scope:** Updated standalone thumbnail (`exports/thumbnail.png`), `CONTENT_PACKAGE.md`, and packaging/thumbnail rules in `CONTRACT.json` to board `budidaya-di-halaman` Revision 14 (`editorial v12 / visual v7`); existing delivered `v1` video `.mp4` and `.srt` remain untouched.
+- **Thumbnail D (Visual v7 — X-Ray Secret Spotlight):** Full-width bright sunlit 2.5D circular wiremesh *udang galah* pond cutaway inside `1:1` safe crop, headline **`KOLAM UDANG` / `PANEN 3 KG!`** (`#FFF9E8` / `#FFD44D`), dashed yellow spotlight ring + curved arrow + `JARING INI!` pill locking onto the right-center 3-tier vertical dark-green netting shelter with royal-blue-clawed prawns (`1080 × 1920`, `787,220` B, MD5 `1b2e6e481614e58edd17a825ac5787b0`, SHA-256 `063a03ca9849f737b4452f646e33668aa84bfad0dff3ff267688c76661e80276`).
+- **Content package (T-1 CAPSLOCK + D-3 Relatable Pain):** Recommended title `100 BENIH UDANG GALAH TINGGAL CAPIT? PASANG SHELTER 3 LAPIS!` (`60` chars, `100/100`, `25%` cover overlap, `3/3` Search Test queries passed), D-3 caption (`affiliate: off`), and quick-spec `Pinned Comment`.
+- **Verification:** `episode_qa.py --stage package` **`passed`** (`disclose: []`, `warnings: []`).
+- **Google Drive in-place re-sync (`2026-12-09T02:32:58Z`, `status: ok`, `updated: 2`):**
+  - Folder: https://drive.google.com/drive/folders/1BAAopd_G3vO-JFV8dX7bE20aqe9vh6jV (`remote_path: budidaya-di-halaman/kolam-udang-galah-halaman`)
+  - `thumbnail.png` (`787,220` B, MD5 `1b2e6e481614e58edd17a825ac5787b0`, `file_id: 19x-TMd_77ZuGGXvrc7IHD9rPdKc5ofXl`, `updated`)
+  - `CONTENT_PACKAGE.md` (`9,366` B, MD5 `88104afab1be3397e93a32fdbcc75e3d`, `file_id: 1u3TcMwUuigJZj55_J0Sqogz8_-tVOARp`, `updated`)

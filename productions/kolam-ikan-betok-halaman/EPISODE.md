@@ -171,3 +171,14 @@ Drafted 5 Editorial v10 4-slot candidates internally (`premature-build-turn`) ro
 ## Post-completion handoff & storage cleanup
 
 - **Next action:** Complete Turso final status (`drive_upload: complete`), commit the 9 Git-archive records on branch `jolangker/auto-budidaya-di-halaman-run-20-20261208T1800`, push and open a PR to `main`, then remove heavy local gitignored/transient build artifacts (`exports/*.mp4`, `exports/*.srt`, `video/.media/`, `video/verification/`, `video/boards/stills/`, `video/boards/poses/`, `video/assets/`, `video/compositions/`, temporary scripts & `/tmp` thumbnails) while preserving all 9 Git-tracked archive files intact.
+
+## Revision 14 Packaging & Thumbnail Refresh (`2026-12-09`)
+
+- **Scope:** Updated standalone thumbnail (`exports/thumbnail.png`), `CONTENT_PACKAGE.md`, and packaging/thumbnail rules in `CONTRACT.json` to board `budidaya-di-halaman` Revision 14 (`editorial v12 / visual v7`); existing delivered `v1` video `.mp4` and `.srt` remain untouched.
+- **Thumbnail D (Visual v7 — X-Ray Secret Spotlight):** Full-width bright sunlit 2.5D anti-climb betok pond cutaway inside `1:1` safe crop, headline **`KOLAM BETOK` / `TANPA LISTRIK!`** (`#FFF9E8` / `#FFD44D`), dashed yellow spotlight ring + curved arrow + `KATUP INI!` pill locking onto the compact white-and-royal-blue 1/2-inch automatic mini float valve at the safe waterline (`1080 × 1920`, `755,279` B, MD5 `a62403a07c605309b6bb16d9f523ee93`, SHA-256 `e2a7490e4e7a7be2254c10c5b499f96bf1734abbce9f5c6e1fb40a97a2da801a`).
+- **Content package (T-1 CAPSLOCK + D-3 Relatable Pain):** Recommended title `IKAN PAPUYU MERAYAP KABUR? CEGAH PAKAI BIBIR & PELAMPUNG!` (`57` chars, `100/100`, `0%` cover overlap, `3/3` Search Test queries passed), D-3 caption with verified Shopee affiliate link (`https://s.shopee.co.id/60Tn1RqkFf`), and quick-spec + affiliate `Pinned Comment`.
+- **Verification:** `episode_qa.py --stage package` **`passed`** (`disclose: []`, `warnings: []`) and `affiliate.py check-package` **`ok`** (`0` errors, `0` warnings).
+- **Google Drive in-place re-sync (`2026-12-09T02:32:43Z`, `status: ok`, `updated: 2`):**
+  - Folder: https://drive.google.com/drive/folders/1UVu6w3tYGirhhRELx8erEbjBQd0MOuMs (`remote_path: budidaya-di-halaman/kolam-ikan-betok-halaman`)
+  - `thumbnail.png` (`755,279` B, MD5 `a62403a07c605309b6bb16d9f523ee93`, `file_id: 1k8HSp19TnIvW22wF5lCyZZZwTv-0u6yx`, `updated`)
+  - `CONTENT_PACKAGE.md` (`7,455` B, MD5 `ea647a7ab85f1ee40678de6375e31b33`, `file_id: 1MLIk0MaGUOnkyJ12BH0yWZQeR92gG15C`, `updated`)

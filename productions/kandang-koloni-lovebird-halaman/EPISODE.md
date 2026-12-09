@@ -149,3 +149,14 @@ Drafted 5 hook candidates following Editorial v10's 4-slot pattern (`Kalo kamu {
 ## Next action
 
 Complete — deliverables synced to Google Drive for manual publishing across `@bikindihalaman.id`, `@bikindihalaman_id`, and `Bangun Di Halaman`, archived via Git commit & PR to `main`, and heavy local build/media artifacts cleaned up to preserve storage.
+
+## Revision 14 Packaging & Thumbnail Refresh (`2026-12-09`)
+
+- **Scope:** Updated standalone thumbnail (`exports/thumbnail.png`), `CONTENT_PACKAGE.md`, and packaging/thumbnail rules in `CONTRACT.json` to board `budidaya-di-halaman` Revision 14 (`editorial v12 / visual v7`); existing delivered `v1` video `.mp4` and `.srt` remain untouched.
+- **Thumbnail D (Visual v7 — X-Ray Secret Spotlight):** Full-width bright sunlit 2.5D Lovebird colony aviary cutaway inside `1:1` safe crop, headline **`KANDANG LOVEBIRD` / `ANTI KOTOR!`** (`#FFF9E8` / `#FFD44D`), dashed yellow spotlight ring + curved arrow + `WADAH INI!` pill locking onto the clear acrylic husk-separating seed dispenser with a perched green Lovebird (`1080 × 1920`, `848,274` B, MD5 `2f0375dfc11874e97f77252e4907e9b4`, SHA-256 `56dc967988514625e3ae51d20732760ae4cad87f308016f42b2decd014516b6f`).
+- **Content package (T-1 CAPSLOCK + D-3 Relatable Pain):** Recommended title `KULIT MILET NUMPUK DI CEPUK? GANTI DISPENSER AKRILIK INI!` (`57` chars, `100/100`, `0%` cover overlap, `3/3` Search Test queries passed), D-3 caption with verified Shopee affiliate link (`https://s.shopee.co.id/4LLZ2W2aZ6`), and quick-spec + affiliate `Pinned Comment`.
+- **Verification:** `episode_qa.py --stage package` **`passed`** (`disclose: []`, `warnings: []`) and `affiliate.py check-package` **`ok`** (`0` errors, `0` warnings).
+- **Google Drive in-place re-sync (`2026-12-09T02:32:36Z`, `status: ok`, `updated: 2`):**
+  - Folder: https://drive.google.com/drive/folders/1tfrzFjFph-PvsiJZjrHzxxxBHJgxctf3 (`remote_path: budidaya-di-halaman/kandang-koloni-lovebird-halaman`)
+  - `thumbnail.png` (`848,274` B, MD5 `2f0375dfc11874e97f77252e4907e9b4`, `file_id: 1ItcDDHPIfjI7_Pt-c6b7FcPCv5-kfm5L`, `updated`)
+  - `CONTENT_PACKAGE.md` (`9,346` B, MD5 `adfa3783ac04fc18951ad1dc3933fb27`, `file_id: 1YYARTMv8M__wmIrrTuXu_He6DlNWzGWD`, `updated`)

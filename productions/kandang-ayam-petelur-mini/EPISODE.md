@@ -171,3 +171,14 @@ Drafted 5 hook candidates internally inside Editorial v10's 4-slot pattern (`pre
 ## Next action
 
 - Manual publishing from the uploaded Google Drive deliverables (`https://drive.google.com/drive/folders/12mEH-RuR9QLQfRJ6JUG6-QzDvhVupkbh`) to Instagram (`@bikindihalaman.id`), YouTube Shorts (`@bikindihalaman_id`), and Facebook (`Bangun Di Halaman`) using the shared copy, `### Pinned Comment`, and standalone `thumbnail.png` in [CONTENT_PACKAGE.md](CONTENT_PACKAGE.md).
+
+## Revision 14 Packaging & Thumbnail Refresh (`2026-12-09`)
+
+- **Scope:** Updated standalone thumbnail (`exports/thumbnail.png`), `CONTENT_PACKAGE.md`, and packaging/thumbnail rules in `CONTRACT.json` to board `budidaya-di-halaman` Revision 14 (`editorial v12 / visual v7`); existing delivered `v1` video `.mp4` and `.srt` remain untouched.
+- **Thumbnail D (Visual v7 — X-Ray Secret Spotlight):** Full-width bright sunlit 2.5D battery coop cutaway inside `1:1` safe crop, headline **`KANDANG PETELUR` / `PANEN TELUR!`** (`#FFF9E8` / `#FFD44D`), dashed yellow spotlight ring + curved arrow + `ALAT INI!` pill locking onto the bright red automatic spring-valve drinking cup mounted on the PVC gravity header (`1080 × 1920`, `855,228` B, MD5 `37d7b86b0ceb1c8e3f68ed188b7b8949`, SHA-256 `4e493983f28c59b5b0ea79fbe1040fd52e60813291ab4e80a1b392dd60facc0c`).
+- **Content package (T-1 CAPSLOCK + D-3 Relatable Pain):** Recommended title `MANGKUK MERAH INI BIKIN 6 AYAM HALAMAN ANTI BECEK & BAU!` (`56` chars, `100/100`, `0%` cover overlap, `3/3` Search Test queries passed), D-3 caption with verified Shopee affiliate link (`https://s.shopee.co.id/60Tn1RqkFf`), and quick-spec + affiliate `Pinned Comment`.
+- **Verification:** `episode_qa.py --stage package` **`passed`** (`disclose: []`, `warnings: []`) and `affiliate.py check-package` **`ok`** (`0` errors, `0` warnings).
+- **Google Drive in-place re-sync (`2026-12-09T02:32:29Z`, `status: ok`, `updated: 2`):**
+  - Folder: https://drive.google.com/drive/folders/12mEH-RuR9QLQfRJ6JUG6-QzDvhVupkbh (`remote_path: budidaya-di-halaman/kandang-ayam-petelur-mini`)
+  - `thumbnail.png` (`855,228` B, MD5 `37d7b86b0ceb1c8e3f68ed188b7b8949`, `file_id: 19scWVVcw3r744Hm27hFlhW7KMzNAMS8j`, `updated`)
+  - `CONTENT_PACKAGE.md` (`9,294` B, MD5 `03252bca105c63f804b4ed100563641a`, `file_id: 1cY-WzRWVW1jPzdjAcyTashKLioGXEfS2`, `updated`)
