@@ -12,6 +12,7 @@ import urllib.parse
 
 from .base import (
     ChannelInfo,
+    CommentRecord,
     DEFAULT_HTTP_TIMEOUT,
     InsightsAdapterError,
     MetricSnapshot,
@@ -138,6 +139,7 @@ class MetaInsightsAdapter:
         if not version.startswith('v'):
             version = f'v{version}'
         self.api_version = version
+        self._page_token_cache: dict[tuple[str, str], str] = {}
 
     def resolve_token(
         self,
@@ -256,14 +258,59 @@ class MetaInsightsAdapter:
 
     def _resolve_page_token(self, user_token: str, page_id: str) -> str:
         """Derive a Page Access Token from the System User / User token when available."""
+        cache_key = (user_token, str(page_id))
+        if cache_key in self._page_token_cache:
+            return self._page_token_cache[cache_key]
         try:
             pages = self._list_pages_raw(user_token)
             for page in pages:
-                if str(page.get('id')) == str(page_id) and page.get('access_token'):
-                    return str(page['access_token'])
+                pid = str(page.get('id') or '')
+                if pid and page.get('access_token'):
+                    self._page_token_cache[(user_token, pid)] = str(page['access_token'])
+            if cache_key in self._page_token_cache:
+                return self._page_token_cache[cache_key]
         except InsightsAdapterError:
             pass
         return user_token
+
+    def _paginate_graph(
+        self,
+        path: str,
+        access_token: str,
+        params: dict[str, Any],
+        *,
+        platform: str,
+        limit: int = 200,
+        max_pages: int = 50,
+    ) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        next_after: str | None = None
+        for _ in range(max_pages):
+            remaining = limit - len(rows) if limit > 0 else 50
+            if limit > 0 and remaining <= 0:
+                break
+            req_params = dict(params)
+            if limit > 0:
+                req_params['limit'] = min(int(params.get('limit') or 50), remaining)
+            if next_after:
+                req_params['after'] = next_after
+            payload = self._graph_get(path, access_token, req_params, platform=platform)
+            data = payload.get('data')
+            if isinstance(data, list):
+                for row in data:
+                    if isinstance(row, dict):
+                        rows.append(row)
+                        if limit > 0 and len(rows) >= limit:
+                            break
+            if limit > 0 and len(rows) >= limit:
+                break
+            paging = payload.get('paging')
+            cursors = paging.get('cursors') if isinstance(paging, dict) else None
+            if isinstance(paging, dict) and paging.get('next') and isinstance(cursors, dict) and cursors.get('after'):
+                next_after = str(cursors['after'])
+            else:
+                break
+        return rows
 
     def _fetch_ig_media_insights(self, media_id: str, access_token: str) -> tuple[dict[str, Any], list[str]]:
         unavailable: list[str] = []
@@ -568,3 +615,180 @@ class MetaInsightsAdapter:
                 )
             )
         return posts
+
+    def fetch_instagram_comments(
+        self,
+        media_id: str,
+        *,
+        token_env_key: str | None = None,
+        aliases: tuple[str | None, ...] = (),
+        limit: int = 200,
+        include_replies: bool = True,
+    ) -> list[CommentRecord]:
+        """Fetch top-level comments (and optional replies) for one Instagram media item."""
+        token, _ = self.resolve_token(token_env_key=token_env_key, aliases=aliases)
+        fields = 'id,text,username,timestamp,like_count,hidden'
+        if include_replies:
+            fields += ',replies.limit(50){id,text,username,timestamp,like_count}'
+        raw_comments = self._paginate_graph(
+            f'{media_id}/comments',
+            token,
+            {'fields': fields, 'limit': 50},
+            platform='instagram',
+            limit=limit,
+        )
+        records: list[CommentRecord] = []
+        seen_ids: set[str] = set()
+        for row in raw_comments:
+            cid = str(row.get('id') or '').strip()
+            if not cid or cid in seen_ids:
+                continue
+            seen_ids.add(cid)
+            replies_obj = row.get('replies') if isinstance(row.get('replies'), dict) else {}
+            inline_replies = replies_obj.get('data') if isinstance(replies_obj.get('data'), list) else []
+            replies_paging = replies_obj.get('paging') if isinstance(replies_obj.get('paging'), dict) else {}
+            if include_replies and replies_paging.get('next'):
+                try:
+                    full_replies = self._paginate_graph(
+                        f'{cid}/replies',
+                        token,
+                        {'fields': 'id,text,username,timestamp,like_count', 'limit': 50},
+                        platform='instagram',
+                        limit=200,
+                    )
+                    if full_replies:
+                        inline_replies = full_replies
+                except InsightsAdapterError:
+                    pass
+
+            records.append(
+                CommentRecord(
+                    platform='instagram',
+                    external_post_id=str(media_id),
+                    external_comment_id=cid,
+                    parent_comment_id=None,
+                    author=str(row['username']).strip() if row.get('username') else None,
+                    text=str(row.get('text') or ''),
+                    like_count=safe_int(row.get('like_count')),
+                    reply_count=len(inline_replies) if include_replies else None,
+                    published_at=row.get('timestamp'),
+                    raw={'hidden': row.get('hidden')} if row.get('hidden') is not None else {},
+                )
+            )
+            if include_replies:
+                for rep in inline_replies:
+                    if not isinstance(rep, dict):
+                        continue
+                    rid = str(rep.get('id') or '').strip()
+                    if not rid or rid in seen_ids:
+                        continue
+                    seen_ids.add(rid)
+                    records.append(
+                        CommentRecord(
+                            platform='instagram',
+                            external_post_id=str(media_id),
+                            external_comment_id=rid,
+                            parent_comment_id=cid,
+                            author=str(rep['username']).strip() if rep.get('username') else None,
+                            text=str(rep.get('text') or ''),
+                            like_count=safe_int(rep.get('like_count')),
+                            reply_count=0,
+                            published_at=rep.get('timestamp'),
+                            raw={},
+                        )
+                    )
+        return records
+
+    def fetch_facebook_comments(
+        self,
+        video_or_post_id: str,
+        *,
+        page_id: str | None = None,
+        token_env_key: str | None = None,
+        aliases: tuple[str | None, ...] = (),
+        limit: int = 200,
+        include_replies: bool = True,
+    ) -> list[CommentRecord]:
+        """Fetch top-level comments (and optional replies) for one Facebook Page video/reel/post."""
+        user_token, _ = self.resolve_token(token_env_key=token_env_key, aliases=aliases)
+        token = self._resolve_page_token(user_token, page_id) if page_id else user_token
+        fields = 'id,message,from,created_time,like_count,comment_count'
+        if include_replies:
+            fields += ',comments.limit(50){id,message,from,created_time,like_count}'
+        raw_comments = self._paginate_graph(
+            f'{video_or_post_id}/comments',
+            token,
+            {'fields': fields, 'filter': 'toplevel', 'limit': 50},
+            platform='facebook',
+            limit=limit,
+        )
+        records: list[CommentRecord] = []
+        seen_ids: set[str] = set()
+        for row in raw_comments:
+            cid = str(row.get('id') or '').strip()
+            if not cid or cid in seen_ids:
+                continue
+            seen_ids.add(cid)
+            author_obj = row.get('from') if isinstance(row.get('from'), dict) else {}
+            author = str(author_obj['name']).strip() if author_obj.get('name') else None
+
+            sub_obj = row.get('comments') if isinstance(row.get('comments'), dict) else {}
+            inline_replies = sub_obj.get('data') if isinstance(sub_obj.get('data'), list) else []
+            sub_paging = sub_obj.get('paging') if isinstance(sub_obj.get('paging'), dict) else {}
+            if include_replies and sub_paging.get('next'):
+                try:
+                    full_replies = self._paginate_graph(
+                        f'{cid}/comments',
+                        token,
+                        {'fields': 'id,message,from,created_time,like_count', 'limit': 50},
+                        platform='facebook',
+                        limit=200,
+                    )
+                    if full_replies:
+                        inline_replies = full_replies
+                except InsightsAdapterError:
+                    pass
+
+            reply_count = safe_int(row.get('comment_count'))
+            if reply_count is None and include_replies:
+                reply_count = len(inline_replies)
+
+            records.append(
+                CommentRecord(
+                    platform='facebook',
+                    external_post_id=str(video_or_post_id),
+                    external_comment_id=cid,
+                    parent_comment_id=None,
+                    author=author,
+                    text=str(row.get('message') or ''),
+                    like_count=safe_int(row.get('like_count')),
+                    reply_count=reply_count,
+                    published_at=row.get('created_time'),
+                    raw={'from_id': author_obj.get('id')} if author_obj.get('id') else {},
+                )
+            )
+            if include_replies:
+                for rep in inline_replies:
+                    if not isinstance(rep, dict):
+                        continue
+                    rid = str(rep.get('id') or '').strip()
+                    if not rid or rid in seen_ids:
+                        continue
+                    seen_ids.add(rid)
+                    rauthor_obj = rep.get('from') if isinstance(rep.get('from'), dict) else {}
+                    rauthor = str(rauthor_obj['name']).strip() if rauthor_obj.get('name') else None
+                    records.append(
+                        CommentRecord(
+                            platform='facebook',
+                            external_post_id=str(video_or_post_id),
+                            external_comment_id=rid,
+                            parent_comment_id=cid,
+                            author=rauthor,
+                            text=str(rep.get('message') or ''),
+                            like_count=safe_int(rep.get('like_count')),
+                            reply_count=0,
+                            published_at=rep.get('created_time'),
+                            raw={'from_id': rauthor_obj.get('id')} if rauthor_obj.get('id') else {},
+                        )
+                    )
+        return records

@@ -79,6 +79,28 @@ class PostRecord:
         return f'{self.platform}:{self.external_post_id}'
 
 
+@dataclass(frozen=True)
+class CommentRecord:
+    platform: str
+    external_post_id: str
+    external_comment_id: str
+    parent_comment_id: str | None = None
+    author: str | None = None
+    text: str = ''
+    like_count: int | None = None
+    reply_count: int | None = None
+    published_at: str | None = None
+    raw: dict[str, Any] = field(default_factory=dict)
+
+    @property
+    def post_key(self) -> str:
+        return f'{self.platform}:{self.external_post_id}'
+
+    @property
+    def comment_key(self) -> str:
+        return f'{self.platform}:{self.external_comment_id}'
+
+
 def normalize_handle(value: str | None) -> str:
     """Normalize a channel handle or page name for case-insensitive matching."""
     cleaned = (value or '').strip().lstrip('@')

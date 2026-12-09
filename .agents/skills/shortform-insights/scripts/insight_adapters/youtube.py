@@ -18,6 +18,7 @@ import webbrowser
 
 from .base import (
     ChannelInfo,
+    CommentRecord,
     DEFAULT_HTTP_TIMEOUT,
     InsightsAdapterError,
     MetricSnapshot,
@@ -37,6 +38,7 @@ YOUTUBE_DATA_BASE = 'https://www.googleapis.com/youtube/v3'
 YOUTUBE_ANALYTICS_BASE = 'https://youtubeanalytics.googleapis.com/v2'
 YOUTUBE_SCOPES = (
     'https://www.googleapis.com/auth/youtube.readonly',
+    'https://www.googleapis.com/auth/youtube.force-ssl',
     'https://www.googleapis.com/auth/yt-analytics.readonly',
 )
 ISO_DURATION_RE = re.compile(
@@ -193,18 +195,39 @@ class YouTubeInsightsAdapter:
         self._access_token_cache[resolved_key] = access_token
         return access_token, resolved_key
 
+    def resolve_api_key(
+        self,
+        *,
+        aliases: tuple[str | None, ...] = (),
+    ) -> tuple[str | None, str | None]:
+        """Resolve an optional YouTube Data API key (``YOUTUBE_API_KEY`` or ``GOOGLE_API_KEY``)."""
+        key, env_key = resolve_aliased_secret(self.env, 'YOUTUBE_API_KEY', aliases=aliases)
+        if key and env_key:
+            return key, env_key
+        fallback = self.env.get('GOOGLE_API_KEY', '').strip()
+        if not is_placeholder_value(fallback):
+            return fallback, 'GOOGLE_API_KEY'
+        return None, None
+
     def _yt_get(
         self,
         base_url: str,
         path: str,
-        access_token: str,
+        access_token: str | None,
         params: dict[str, Any],
+        *,
+        api_key: str | None = None,
     ) -> dict[str, Any]:
         clean_params = {k: str(v) for k, v in params.items() if v is not None}
+        headers: dict[str, str] | None = None
+        if api_key:
+            clean_params['key'] = api_key
+        elif access_token:
+            headers = {'Authorization': f'Bearer {access_token}'}
         url = f'{base_url}/{path.lstrip("/")}?{urllib.parse.urlencode(clean_params)}'
         parsed = http_json(
             url,
-            headers={'Authorization': f'Bearer {access_token}'},
+            headers=headers,
             timeout=self.timeout,
             opener=self.opener,
             platform='youtube',
@@ -509,6 +532,212 @@ class YouTubeInsightsAdapter:
                 )
             )
         return posts
+
+    def _yt_comment_error_reason(self, exc: InsightsAdapterError) -> str:
+        body = exc.body
+        if isinstance(body, dict):
+            err = body.get('error')
+            if isinstance(err, dict):
+                errors = err.get('errors')
+                if isinstance(errors, list):
+                    for item in errors:
+                        if isinstance(item, dict) and item.get('reason'):
+                            return str(item['reason'])
+                status_text = err.get('status')
+                if status_text:
+                    return str(status_text)
+        return ''
+
+    def _fetch_youtube_comment_replies(
+        self,
+        video_id: str,
+        parent_id: str,
+        *,
+        access_token: str | None,
+        api_key: str | None,
+        limit: int = 200,
+    ) -> list[dict[str, Any]]:
+        replies: list[dict[str, Any]] = []
+        next_page: str | None = None
+        while len(replies) < limit:
+            params: dict[str, Any] = {
+                'part': 'snippet',
+                'parentId': parent_id,
+                'maxResults': min(100, limit - len(replies)),
+                'textFormat': 'plainText',
+            }
+            if next_page:
+                params['pageToken'] = next_page
+            payload = self._yt_get(
+                YOUTUBE_DATA_BASE,
+                'comments',
+                access_token,
+                params,
+                api_key=api_key,
+            )
+            items = payload.get('items')
+            if not isinstance(items, list) or not items:
+                break
+            replies.extend(r for r in items if isinstance(r, dict))
+            next_page = payload.get('nextPageToken')
+            if not next_page:
+                break
+        return replies
+
+    def fetch_youtube_comments(
+        self,
+        video_id: str,
+        *,
+        token_env_key: str | None = None,
+        aliases: tuple[str | None, ...] = (),
+        limit: int = 200,
+        include_replies: bool = True,
+        prefer_api_key: bool = True,
+    ) -> list[CommentRecord]:
+        """Fetch top-level comment threads (and optional replies) for one YouTube video.
+
+        Uses ``YOUTUBE_API_KEY`` / ``GOOGLE_API_KEY`` first when configured (reads all public
+        comments without requiring OAuth re-authorization), falling back to OAuth
+        (which requires the ``youtube.force-ssl`` scope).
+        """
+        api_key: str | None = None
+        access_token: str | None = None
+        if prefer_api_key:
+            api_key, _ = self.resolve_api_key(aliases=aliases)
+        if not api_key:
+            access_token, _ = self.get_access_token(token_env_key=token_env_key, aliases=aliases)
+
+        records: list[CommentRecord] = []
+        seen_ids: set[str] = set()
+        next_page: str | None = None
+        top_fetched = 0
+
+        while top_fetched < limit:
+            params: dict[str, Any] = {
+                'part': 'snippet,replies' if include_replies else 'snippet',
+                'videoId': video_id,
+                'maxResults': min(100, limit - top_fetched),
+                'textFormat': 'plainText',
+                'order': 'relevance',
+            }
+            if next_page:
+                params['pageToken'] = next_page
+            try:
+                payload = self._yt_get(
+                    YOUTUBE_DATA_BASE,
+                    'commentThreads',
+                    access_token,
+                    params,
+                    api_key=api_key,
+                )
+            except InsightsAdapterError as exc:
+                reason = self._yt_comment_error_reason(exc).lower()
+                msg_lower = str(exc).lower()
+                if exc.status == 403 and ('commentsdisabled' in reason or 'disabled comments' in msg_lower):
+                    return []
+                if exc.status == 403 and (
+                    'insufficient' in msg_lower
+                    or 'insufficientpermissions' in reason
+                    or 'permission_denied' in reason
+                ):
+                    raise InsightsAdapterError(
+                        'YouTube commentThreads.list returned HTTP 403 (insufficient OAuth scope). '
+                        'Either set YOUTUBE_API_KEY in Doppler or root .env (fastest; reads public comments '
+                        'without OAuth re-auth) or re-run `insights.py youtube auth --alias <name>` to grant '
+                        'the youtube.force-ssl scope.',
+                        platform='youtube',
+                        status=403,
+                        body=exc.body,
+                    ) from None
+                raise
+
+            items = payload.get('items')
+            if not isinstance(items, list) or not items:
+                break
+
+            for thread in items:
+                if not isinstance(thread, dict):
+                    continue
+                t_snip = thread.get('snippet') if isinstance(thread.get('snippet'), dict) else {}
+                top_obj = t_snip.get('topLevelComment') if isinstance(t_snip.get('topLevelComment'), dict) else {}
+                top_id = str(top_obj.get('id') or thread.get('id') or '').strip()
+                if not top_id or top_id in seen_ids:
+                    continue
+                seen_ids.add(top_id)
+                top_fetched += 1
+                c_snip = top_obj.get('snippet') if isinstance(top_obj.get('snippet'), dict) else {}
+                total_replies = safe_int(t_snip.get('totalReplyCount')) or 0
+
+                records.append(
+                    CommentRecord(
+                        platform='youtube',
+                        external_post_id=str(video_id),
+                        external_comment_id=top_id,
+                        parent_comment_id=None,
+                        author=str(c_snip['authorDisplayName']).strip() if c_snip.get('authorDisplayName') else None,
+                        text=str(c_snip.get('textOriginal') or c_snip.get('textDisplay') or ''),
+                        like_count=safe_int(c_snip.get('likeCount')),
+                        reply_count=total_replies,
+                        published_at=c_snip.get('publishedAt'),
+                        raw={
+                            'updated_at': c_snip.get('updatedAt'),
+                            'author_channel_id': (c_snip.get('authorChannelId') or {}).get('value')
+                            if isinstance(c_snip.get('authorChannelId'), dict)
+                            else None,
+                        },
+                    )
+                )
+
+                if include_replies and total_replies > 0:
+                    rep_obj = thread.get('replies') if isinstance(thread.get('replies'), dict) else {}
+                    rep_items = rep_obj.get('comments') if isinstance(rep_obj.get('comments'), list) else []
+                    if total_replies > len(rep_items):
+                        try:
+                            full_reps = self._fetch_youtube_comment_replies(
+                                video_id,
+                                top_id,
+                                access_token=access_token,
+                                api_key=api_key,
+                            )
+                            if full_reps:
+                                rep_items = full_reps
+                        except InsightsAdapterError:
+                            pass
+                    for rep in rep_items:
+                        if not isinstance(rep, dict):
+                            continue
+                        rid = str(rep.get('id') or '').strip()
+                        if not rid or rid in seen_ids:
+                            continue
+                        seen_ids.add(rid)
+                        rsnip = rep.get('snippet') if isinstance(rep.get('snippet'), dict) else {}
+                        records.append(
+                            CommentRecord(
+                                platform='youtube',
+                                external_post_id=str(video_id),
+                                external_comment_id=rid,
+                                parent_comment_id=top_id,
+                                author=str(rsnip['authorDisplayName']).strip() if rsnip.get('authorDisplayName') else None,
+                                text=str(rsnip.get('textOriginal') or rsnip.get('textDisplay') or ''),
+                                like_count=safe_int(rsnip.get('likeCount')),
+                                reply_count=0,
+                                published_at=rsnip.get('publishedAt'),
+                                raw={
+                                    'updated_at': rsnip.get('updatedAt'),
+                                    'author_channel_id': (rsnip.get('authorChannelId') or {}).get('value')
+                                    if isinstance(rsnip.get('authorChannelId'), dict)
+                                    else None,
+                                },
+                            )
+                        )
+                if top_fetched >= limit:
+                    break
+
+            next_page = payload.get('nextPageToken')
+            if not next_page:
+                break
+
+        return records
 
     def run_interactive_auth(
         self,

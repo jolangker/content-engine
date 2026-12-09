@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from .base import (
     ChannelInfo,
+    CommentRecord,
     InsightsAdapterError,
     MetricSnapshot,
     PostRecord,
@@ -15,6 +16,7 @@ from .youtube import YouTubeInsightsAdapter
 
 __all__ = [
     'ChannelInfo',
+    'CommentRecord',
     'InsightsAdapterError',
     'MetricSnapshot',
     'PostRecord',
