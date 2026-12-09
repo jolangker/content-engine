@@ -16,6 +16,7 @@ These are skill-prompt arguments, not shell flags. Parse them before running scr
 | `--board=<slug\|all>` | Target board registered in the tracker DB (`tracker_db.py boards list`), or `all` for every board with configured `ACCOUNTS.json` entries. Accepts exact slug or unique display name. |
 | `--sync` | Pull fresh posts and metric snapshots from platform APIs before building the brief. Default when the user asks to fetch, refresh, or update insights. |
 | `--cached` | Skip live API calls and read the latest stored snapshots from Turso. |
+| `--comments` | Pull or read audience comments & replies (`insights.py comments sync` / `comments list`) for a target board, platform, episode, or post. |
 | `--discover` | Discover Meta (IG + FB) and YouTube channels via API, match them to `boards/<slug>/ACCOUNTS.json`, and register them in `social_channels`. |
 | `--platform=<all\|instagram\|youtube\|facebook>` | Scope `discover` or `sync` to one platform (default `all`). |
 | `--days=<N>` | Lookback window in days for `sync` and `brief` (default `90`). |
@@ -41,6 +42,7 @@ All commands run `python .agents/skills/shortform-insights/scripts/insights.py` 
 | **Retention cliff diagnostic** (when an audience-retention CSV export is supplied) | Run `insights.py retention <retention.csv> --production productions/<slug>` (maps steepest drops directly to `video/timing.json` scene IDs and spoken lines, separating `HOOK LEAK`, `CLIFFS`, `SLIDE`, and healthy-retention packaging issues). |
 | **Competitor / niche outlier swipe** (multi-platform public listings JSON) | Run `insights.py outliers <collected.json> --min 1.5` (ranks posts by multiple over each channel's own median across IG/FB/YT/TikTok, skipping channels with `< 4` posts, and tags visible title/opener formulas). |
 | **Live fetch & analysis** (default for `--board=<slug\|all>` or `--sync`) | Follow the live sync sequence below. Done when every targeted channel returns `status: "ok"` (or its exact error/remediation is surfaced) and the performance readout with editorial takeaways is delivered. |
+| **Audience comments sync & analysis** (`--comments`, or when asked to pull/analyze audience comments) | Run `insights.py comments sync --board <slug> --platform <platform>` (skipping sync when `--cached`), then `insights.py comments list --board <slug> --format markdown` (or `--format json`) to inspect threaded comments & replies across Instagram, Facebook, and YouTube. Done when comments are stored in `post_comments` (or exact YouTube `YOUTUBE_API_KEY` / scope remediation is surfaced) and recurring questions, objections, pricing pushback, and topic requests are summarized. |
 
 ### Live sync sequence
 

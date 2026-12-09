@@ -34,6 +34,7 @@ for _dir in (_SCRIPTS_DIR, _PROD_SCRIPTS_DIR):
 import env_loader
 from insight_adapters import (
     ChannelInfo,
+    CommentRecord,
     InsightsAdapterError,
     MetaInsightsAdapter,
     PostRecord,
@@ -105,10 +106,29 @@ INSIGHTS_SCHEMA_STATEMENTS: tuple[str, ...] = (
         raw_json TEXT
     )
     """.strip(),
+    """
+    CREATE TABLE IF NOT EXISTS post_comments (
+        comment_key TEXT PRIMARY KEY,
+        post_key TEXT NOT NULL REFERENCES published_posts(post_key) ON DELETE CASCADE,
+        platform TEXT NOT NULL CHECK (platform IN ('instagram', 'youtube', 'facebook')),
+        external_comment_id TEXT NOT NULL,
+        parent_comment_id TEXT,
+        author TEXT,
+        text TEXT NOT NULL,
+        like_count INTEGER,
+        reply_count INTEGER,
+        published_at TEXT,
+        fetched_at TEXT NOT NULL,
+        raw_json TEXT,
+        UNIQUE(platform, external_comment_id)
+    )
+    """.strip(),
     'CREATE INDEX IF NOT EXISTS idx_social_channels_board ON social_channels(board, platform)',
     'CREATE INDEX IF NOT EXISTS idx_published_posts_board ON published_posts(board, published_at)',
     'CREATE INDEX IF NOT EXISTS idx_published_posts_slug ON published_posts(production_slug)',
     'CREATE INDEX IF NOT EXISTS idx_post_metrics_post_captured ON post_metrics(post_key, captured_at)',
+    'CREATE INDEX IF NOT EXISTS idx_post_comments_post_published ON post_comments(post_key, published_at)',
+    'CREATE INDEX IF NOT EXISTS idx_post_comments_parent ON post_comments(platform, parent_comment_id)',
 )
 
 STOPWORDS = {
@@ -127,7 +147,7 @@ def ensure_insights_schema(db: TrackerDB) -> dict[str, Any]:
         'status': 'ok',
         'backend': db.backend_kind,
         'config_source': db.config_source,
-        'tables': ['social_channels', 'published_posts', 'post_metrics'],
+        'tables': ['social_channels', 'published_posts', 'post_metrics', 'post_comments'],
     }
 
 
@@ -983,6 +1003,19 @@ def _extract_post_identifier(raw_ref: str) -> tuple[str | None, str]:
     return None, ref
 
 
+def _resolve_post_row(db: TrackerDB, post_ref: str) -> dict[str, Any] | None:
+    plat, ident = _extract_post_identifier(post_ref)
+    if plat and ident:
+        res = db.query('SELECT * FROM published_posts WHERE post_key = ?', (f'{plat}:{ident}',))
+        if res.rows:
+            return res.rows[0]
+    res = db.query(
+        'SELECT * FROM published_posts WHERE permalink = ? OR external_post_id = ? OR post_key = ? LIMIT 1',
+        (post_ref.strip(), ident, post_ref.strip()),
+    )
+    return res.rows[0] if res.rows else None
+
+
 def link_post_to_production(
     db: TrackerDB,
     production_slug: str,
@@ -993,17 +1026,7 @@ def link_post_to_production(
     if prod is None:
         raise ValueError(f'Production slug {production_slug!r} does not exist in tracker DB.')
 
-    plat, ident = _extract_post_identifier(post_ref)
-    row = None
-    if plat and ident:
-        res = db.query('SELECT * FROM published_posts WHERE post_key = ?', (f'{plat}:{ident}',))
-        row = res.rows[0] if res.rows else None
-    if row is None:
-        res = db.query(
-            'SELECT * FROM published_posts WHERE permalink = ? OR external_post_id = ? OR post_key = ? LIMIT 1',
-            (post_ref.strip(), ident, post_ref.strip()),
-        )
-        row = res.rows[0] if res.rows else None
+    row = _resolve_post_row(db, post_ref)
 
     if row is None:
         raise ValueError(
@@ -1086,6 +1109,488 @@ def rematch_unlinked_posts(
         'matches': matches,
         'unmatched': unmatched,
     }
+
+
+# -- Audience Comments Sync & Query --
+
+_UPSERT_COMMENT_SQL = """
+INSERT INTO post_comments (
+    comment_key, post_key, platform, external_comment_id, parent_comment_id,
+    author, text, like_count, reply_count, published_at, fetched_at, raw_json
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+ON CONFLICT(platform, external_comment_id) DO UPDATE SET
+    parent_comment_id = COALESCE(excluded.parent_comment_id, post_comments.parent_comment_id),
+    author = COALESCE(excluded.author, post_comments.author),
+    text = excluded.text,
+    like_count = COALESCE(excluded.like_count, post_comments.like_count),
+    reply_count = COALESCE(excluded.reply_count, post_comments.reply_count),
+    published_at = COALESCE(excluded.published_at, post_comments.published_at),
+    fetched_at = excluded.fetched_at,
+    raw_json = excluded.raw_json
+""".strip()
+
+
+def store_comments(
+    db: TrackerDB,
+    post_key: str,
+    comments: list[CommentRecord],
+    *,
+    now: datetime | None = None,
+) -> int:
+    """Upsert fetched CommentRecord rows for a synced post into ``post_comments``."""
+    if not comments:
+        return 0
+    ts = format_iso_utc(now or now_utc())
+    stmts: list[tuple[str, tuple[Any, ...]]] = []
+    for item in comments:
+        stmts.append(
+            (
+                _UPSERT_COMMENT_SQL,
+                (
+                    item.comment_key,
+                    post_key,
+                    item.platform,
+                    item.external_comment_id,
+                    item.parent_comment_id,
+                    item.author,
+                    item.text,
+                    item.like_count,
+                    item.reply_count,
+                    item.published_at,
+                    ts,
+                    json.dumps(item.raw or {}, ensure_ascii=False, sort_keys=True),
+                ),
+            )
+        )
+    chunk_size = 50
+    for idx in range(0, len(stmts), chunk_size):
+        db.batch(stmts[idx : idx + chunk_size], transactional=False)
+    return len(stmts)
+
+
+def sync_comments(
+    db: TrackerDB,
+    root: Path,
+    env: dict[str, str],
+    *,
+    board: str | None = None,
+    platform: str = 'all',
+    post_ref: str | None = None,
+    production_slug: str | None = None,
+    since_days: int = 90,
+    limit_posts: int = 50,
+    limit_comments: int = 200,
+    include_replies: bool = True,
+    include_zero_comment_posts: bool = False,
+    timeout: int = 30,
+    opener=None,
+) -> dict[str, Any]:
+    """Fetch comments & replies from official APIs for synced posts and persist them to ``post_comments``."""
+    del root
+    ensure_insights_schema(db)
+
+    clauses: list[str] = []
+    params: list[Any] = []
+    if post_ref:
+        resolved = _resolve_post_row(db, post_ref)
+        if resolved is None:
+            raise ValueError(
+                f'No synced post found matching {post_ref!r}. Run `insights.py sync` first or pass an exact post_key/permalink.'
+            )
+        clauses.append('p.post_key = ?')
+        params.append(resolved['post_key'])
+    else:
+        if board:
+            clauses.append('p.board = ?')
+            params.append(board)
+        if platform and platform != 'all':
+            clauses.append('p.platform = ?')
+            params.append(platform)
+        if production_slug:
+            clauses.append('p.production_slug = ?')
+            params.append(production_slug)
+        if since_days and since_days > 0:
+            cutoff_iso = format_iso_utc(now_utc() - timedelta(days=since_days))
+            clauses.append('(p.published_at IS NULL OR p.published_at >= ?)')
+            params.append(cutoff_iso)
+
+    where = f'WHERE {" AND ".join(clauses)}' if clauses else ''
+    sql = f"""
+        SELECT
+            p.post_key, p.channel_id, p.board, p.production_slug, p.platform,
+            p.external_post_id, p.handle, p.title, p.permalink, p.published_at,
+            c.external_id AS channel_external_id,
+            c.token_env_key AS token_env_key,
+            (
+                SELECT m.comments
+                FROM post_metrics m
+                WHERE m.post_key = p.post_key
+                ORDER BY m.captured_at DESC, m.id DESC
+                LIMIT 1
+            ) AS latest_comments_count
+        FROM published_posts p
+        LEFT JOIN social_channels c ON c.id = p.channel_id
+        {where}
+        ORDER BY COALESCE(latest_comments_count, 0) DESC, p.published_at DESC
+        LIMIT ?
+    """
+    params.append(max(1, int(limit_posts)))
+    rows = db.query(sql, params).rows
+
+    if not rows:
+        return {
+            'status': 'no_posts',
+            'board_filter': board,
+            'platform_filter': platform,
+            'message': 'No matching synced posts found. Run `insights.py sync` first.',
+            'posts_checked': 0,
+            'posts_skipped_zero': 0,
+            'comments_synced': 0,
+            'top_level_synced': 0,
+            'replies_synced': 0,
+            'error_count': 0,
+            'post_results': [],
+        }
+
+    meta_adapter = MetaInsightsAdapter(env, timeout=timeout, opener=opener)
+    yt_adapter = YouTubeInsightsAdapter(env, timeout=timeout, opener=opener)
+
+    explicit_target = bool(post_ref or production_slug)
+    post_results: list[dict[str, Any]] = []
+    posts_checked = 0
+    posts_skipped_zero = 0
+    comments_synced = 0
+    top_level_synced = 0
+    replies_synced = 0
+    error_count = 0
+
+    for row in rows:
+        latest_cnt = row.get('latest_comments_count')
+        if not explicit_target and not include_zero_comment_posts and latest_cnt is not None and int(latest_cnt) == 0:
+            posts_skipped_zero += 1
+            continue
+
+        posts_checked += 1
+        plat = row['platform']
+        ext_post_id = str(row['external_post_id'])
+        token_key = row.get('token_env_key')
+        handle = row.get('handle') or ''
+        row_board = row.get('board')
+        aliases = tuple(
+            x
+            for x in (
+                handle,
+                re.sub(r'_id$', '', handle, flags=re.IGNORECASE),
+                row_board,
+            )
+            if x
+        )
+
+        try:
+            if plat == 'instagram':
+                fetched = meta_adapter.fetch_instagram_comments(
+                    ext_post_id,
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    limit=limit_comments,
+                    include_replies=include_replies,
+                )
+            elif plat == 'facebook':
+                fetched = meta_adapter.fetch_facebook_comments(
+                    ext_post_id,
+                    page_id=row.get('channel_external_id'),
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    limit=limit_comments,
+                    include_replies=include_replies,
+                )
+            elif plat == 'youtube':
+                fetched = yt_adapter.fetch_youtube_comments(
+                    ext_post_id,
+                    token_env_key=token_key,
+                    aliases=aliases,
+                    limit=limit_comments,
+                    include_replies=include_replies,
+                )
+            else:
+                continue
+
+            stored = store_comments(db, row['post_key'], fetched)
+            top_cnt = sum(1 for c in fetched if not c.parent_comment_id)
+            rep_cnt = len(fetched) - top_cnt
+            comments_synced += stored
+            top_level_synced += top_cnt
+            replies_synced += rep_cnt
+            post_results.append(
+                {
+                    'status': 'ok',
+                    'post_key': row['post_key'],
+                    'platform': plat,
+                    'production_slug': row.get('production_slug'),
+                    'title': row.get('title'),
+                    'top_level': top_cnt,
+                    'replies': rep_cnt,
+                    'stored': stored,
+                }
+            )
+        except InsightsAdapterError as exc:
+            error_count += 1
+            post_results.append(
+                {
+                    'status': 'error',
+                    'post_key': row['post_key'],
+                    'platform': plat,
+                    'production_slug': row.get('production_slug'),
+                    'title': row.get('title'),
+                    'message': str(exc),
+                }
+            )
+
+    if error_count == 0:
+        status = 'ok'
+    elif posts_checked > error_count:
+        status = 'partial'
+    else:
+        status = 'error'
+
+    return {
+        'status': status,
+        'board_filter': board,
+        'platform_filter': platform,
+        'posts_checked': posts_checked,
+        'posts_skipped_zero': posts_skipped_zero,
+        'comments_synced': comments_synced,
+        'top_level_synced': top_level_synced,
+        'replies_synced': replies_synced,
+        'error_count': error_count,
+        'post_results': post_results,
+    }
+
+
+def list_comments(
+    db: TrackerDB,
+    *,
+    board: str | None = None,
+    platform: str = 'all',
+    post_ref: str | None = None,
+    production_slug: str | None = None,
+    since_days: int | None = None,
+    include_replies: bool = True,
+    limit: int = 500,
+) -> dict[str, Any]:
+    """Read stored comments from ``post_comments`` grouped by post with threaded replies."""
+    ensure_insights_schema(db)
+
+    clauses: list[str] = []
+    params: list[Any] = []
+    if post_ref:
+        resolved = _resolve_post_row(db, post_ref)
+        if resolved is None:
+            return {
+                'status': 'no_data',
+                'board_filter': board,
+                'platform_filter': platform,
+                'total_posts': 0,
+                'total_top_level': 0,
+                'total_replies': 0,
+                'total_comments': 0,
+                'by_platform': {},
+                'posts': [],
+            }
+        clauses.append('c.post_key = ?')
+        params.append(resolved['post_key'])
+    else:
+        if board:
+            clauses.append('p.board = ?')
+            params.append(board)
+        if platform and platform != 'all':
+            clauses.append('c.platform = ?')
+            params.append(platform)
+        if production_slug:
+            clauses.append('p.production_slug = ?')
+            params.append(production_slug)
+        if since_days and since_days > 0:
+            cutoff_iso = format_iso_utc(now_utc() - timedelta(days=since_days))
+            clauses.append('(c.published_at IS NULL OR c.published_at >= ?)')
+            params.append(cutoff_iso)
+    if not include_replies:
+        clauses.append('c.parent_comment_id IS NULL')
+
+    where = f'WHERE {" AND ".join(clauses)}' if clauses else ''
+    sql = f"""
+        SELECT
+            c.comment_key, c.post_key, c.platform, c.external_comment_id, c.parent_comment_id,
+            c.author, c.text, c.like_count, c.reply_count, c.published_at, c.fetched_at,
+            p.board, p.production_slug, p.handle, p.title, p.permalink,
+            (
+                SELECT m.views
+                FROM post_metrics m
+                WHERE m.post_key = p.post_key
+                ORDER BY m.captured_at DESC, m.id DESC
+                LIMIT 1
+            ) AS views
+        FROM post_comments c
+        JOIN published_posts p ON p.post_key = c.post_key
+        {where}
+        ORDER BY c.published_at DESC, c.comment_key ASC
+        LIMIT ?
+    """
+    params.append(max(1, int(limit)))
+    rows = db.query(sql, params).rows
+
+    if not rows:
+        return {
+            'status': 'no_data',
+            'board_filter': board,
+            'platform_filter': platform,
+            'total_posts': 0,
+            'total_top_level': 0,
+            'total_replies': 0,
+            'total_comments': 0,
+            'by_platform': {},
+            'posts': [],
+        }
+
+    posts_map: dict[str, dict[str, Any]] = {}
+    by_platform: dict[str, dict[str, int]] = {}
+    top_by_post_and_id: dict[tuple[str, str], dict[str, Any]] = {}
+    orphan_replies: list[tuple[str, dict[str, Any]]] = []
+
+    for r in rows:
+        pk = r['post_key']
+        plat = r['platform']
+        if pk not in posts_map:
+            posts_map[pk] = {
+                'post_key': pk,
+                'platform': plat,
+                'board': r.get('board'),
+                'production_slug': r.get('production_slug'),
+                'handle': r.get('handle'),
+                'title': r.get('title') or '',
+                'permalink': r.get('permalink') or '',
+                'views': r.get('views'),
+                'top_level_count': 0,
+                'reply_count': 0,
+                'total_comments': 0,
+                'comments': [],
+            }
+        if plat not in by_platform:
+            by_platform[plat] = {'posts': 0, 'top_level': 0, 'replies': 0, 'total': 0}
+
+        if not r.get('parent_comment_id'):
+            entry = {
+                'comment_key': r['comment_key'],
+                'external_comment_id': r['external_comment_id'],
+                'author': r.get('author'),
+                'text': r.get('text') or '',
+                'like_count': r.get('like_count') or 0,
+                'published_at': r.get('published_at'),
+                'replies': [],
+            }
+            posts_map[pk]['comments'].append(entry)
+            posts_map[pk]['top_level_count'] += 1
+            posts_map[pk]['total_comments'] += 1
+            by_platform[plat]['top_level'] += 1
+            by_platform[plat]['total'] += 1
+            top_by_post_and_id[(pk, str(r['external_comment_id']))] = entry
+
+    for r in rows:
+        parent_id = r.get('parent_comment_id')
+        if not parent_id:
+            continue
+        pk = r['post_key']
+        plat = r['platform']
+        rep_entry = {
+            'comment_key': r['comment_key'],
+            'external_comment_id': r['external_comment_id'],
+            'parent_comment_id': parent_id,
+            'author': r.get('author'),
+            'text': r.get('text') or '',
+            'like_count': r.get('like_count') or 0,
+            'published_at': r.get('published_at'),
+        }
+        parent = top_by_post_and_id.get((pk, str(parent_id)))
+        if parent is not None:
+            parent['replies'].append(rep_entry)
+        else:
+            orphan_replies.append((pk, rep_entry))
+        posts_map[pk]['reply_count'] += 1
+        posts_map[pk]['total_comments'] += 1
+        by_platform[plat]['replies'] += 1
+        by_platform[plat]['total'] += 1
+
+    for pk, rep_entry in orphan_replies:
+        posts_map[pk]['comments'].append({**rep_entry, 'replies': []})
+
+    posts_list = sorted(posts_map.values(), key=lambda p: (p['total_comments'], p.get('views') or 0), reverse=True)
+    for p in posts_list:
+        by_platform[p['platform']]['posts'] += 1
+        p['comments'].sort(key=lambda c: (c.get('like_count') or 0, str(c.get('published_at') or '')), reverse=True)
+        for c in p['comments']:
+            c['replies'].sort(key=lambda rp: str(rp.get('published_at') or ''))
+
+    total_top = sum(p['top_level_count'] for p in posts_list)
+    total_rep = sum(p['reply_count'] for p in posts_list)
+    return {
+        'status': 'ok',
+        'board_filter': board,
+        'platform_filter': platform,
+        'total_posts': len(posts_list),
+        'total_top_level': total_top,
+        'total_replies': total_rep,
+        'total_comments': total_top + total_rep,
+        'by_platform': by_platform,
+        'posts': posts_list,
+    }
+
+
+def format_comments_markdown(report: dict[str, Any]) -> str:
+    """Format a ``list_comments`` payload as compact, analysis-ready Markdown."""
+    if report.get('status') != 'ok' or not report.get('posts'):
+        return '_No stored comments matched the filter. Run `insights.py comments sync` first._\n'
+
+    header_parts = ['## Synced Audience Comments']
+    if report.get('board_filter'):
+        header_parts.append(f"(`{report['board_filter']}`)")
+    lines = [
+        ' '.join(header_parts),
+        '',
+        (
+            f"- **Total:** {report['total_comments']} comments "
+            f"({report['total_top_level']} top-level + {report['total_replies']} replies) "
+            f"across {report['total_posts']} post(s)"
+        ),
+    ]
+    plat_parts = [
+        f"{plat}: {stats['total']} ({stats['top_level']} top + {stats['replies']} rep, {stats['posts']} posts)"
+        for plat, stats in sorted((report.get('by_platform') or {}).items())
+    ]
+    if plat_parts:
+        lines.append(f"- **By platform:** {' | '.join(plat_parts)}")
+
+    for p in report['posts']:
+        slug = p.get('production_slug') or '(unlinked)'
+        views_txt = f"{p['views']:,} views" if p.get('views') is not None else 'views n/a'
+        lines.extend(
+            [
+                '',
+                f"### [{p['platform'].upper()}] `{slug}` — {p.get('title') or p['post_key']}",
+                f"- `{p['post_key']}` | {views_txt} | {p['top_level_count']} top + {p['reply_count']} replies",
+            ]
+        )
+        for idx, c in enumerate(p['comments'], 1):
+            who = c.get('author') or 'anon'
+            likes = c.get('like_count') or 0
+            date_s = str(c.get('published_at') or '')[:10]
+            txt = (c.get('text') or '').replace('\r', ' ').replace('\n', ' / ').strip()
+            lines.append(f"  {idx}. **[{who} | ♥{likes} | {date_s}]** {txt}")
+            for ridx, r in enumerate(c.get('replies') or [], 1):
+                rwho = r.get('author') or 'anon'
+                rlikes = r.get('like_count') or 0
+                rdate = str(r.get('published_at') or '')[:10]
+                rtxt = (r.get('text') or '').replace('\r', ' ').replace('\n', ' / ').strip()
+                lines.append(f"     - ↳ {idx}.{ridx} [{rwho} | ♥{rlikes} | {rdate}] {rtxt}")
+    return '\n'.join(lines) + '\n'
 
 
 # -- Performance Brief / Feedback Loop --
@@ -1814,6 +2319,30 @@ def _build_parser() -> argparse.ArgumentParser:
     p_sync.add_argument('--since-days', type=int, default=90, help='Lookback window in days (0 = no cutoff)')
     p_sync.add_argument('--no-auto-match', action='store_true', help='Skip automatic CONTENT_PACKAGE.md matching')
 
+    p_cmts = sub.add_parser('comments', help='Sync or list audience comments & replies from Instagram, Facebook, and YouTube')
+    cmts_sub = p_cmts.add_subparsers(dest='cmts_command', required=True)
+
+    p_cmts_sync = cmts_sub.add_parser('sync', help='Pull comments & replies from platform APIs and store in post_comments')
+    p_cmts_sync.add_argument('--board', default=None, help='Filter to one board slug')
+    p_cmts_sync.add_argument('--platform', default='all', choices=('all', *VALID_PLATFORMS))
+    p_cmts_sync.add_argument('--post', dest='post_ref', default=None, help='Target one post permalink, post_key, or external_post_id')
+    p_cmts_sync.add_argument('--production', dest='production_slug', default=None, help='Target posts linked to one production slug')
+    p_cmts_sync.add_argument('--since-days', type=int, default=90, help='Lookback window on post published_at in days (0 = no cutoff)')
+    p_cmts_sync.add_argument('--limit-posts', type=int, default=50, help='Maximum synced posts to scan (default 50)')
+    p_cmts_sync.add_argument('--limit-comments', type=int, default=200, help='Maximum top-level comments per post (default 200)')
+    p_cmts_sync.add_argument('--all-posts', action='store_true', help='Also query posts whose latest metric snapshot reported 0 comments')
+    p_cmts_sync.add_argument('--no-replies', action='store_true', help='Fetch only top-level comments without nested replies')
+
+    p_cmts_list = cmts_sub.add_parser('list', help='List stored comments & replies grouped by post')
+    p_cmts_list.add_argument('--board', default=None, help='Filter to one board slug')
+    p_cmts_list.add_argument('--platform', default='all', choices=('all', *VALID_PLATFORMS))
+    p_cmts_list.add_argument('--post', dest='post_ref', default=None, help='Target one post permalink, post_key, or external_post_id')
+    p_cmts_list.add_argument('--production', dest='production_slug', default=None, help='Target posts linked to one production slug')
+    p_cmts_list.add_argument('--since-days', type=int, default=0, help='Only comments published within the last N days (0 = all)')
+    p_cmts_list.add_argument('--limit', type=int, default=500, help='Maximum comment rows returned (default 500)')
+    p_cmts_list.add_argument('--no-replies', action='store_true', help='Exclude nested replies')
+    p_cmts_list.add_argument('--format', default='markdown', choices=('markdown', 'json'))
+
     p_match = sub.add_parser('match', help='Auto-match unlinked platform posts to local productions')
     p_match.add_argument('--board', default=None)
     p_match.add_argument('--apply', action='store_true', help='Persist matched production_slug links to DB')
@@ -1929,6 +2458,40 @@ def main(argv: list[str] | None = None) -> int:
                     auto_match=not args.no_auto_match,
                     timeout=args.timeout,
                 )
+            elif args.command == 'comments':
+                if args.cmts_command == 'sync':
+                    result = sync_comments(
+                        db,
+                        root,
+                        env,
+                        board=args.board,
+                        platform=args.platform,
+                        post_ref=args.post_ref,
+                        production_slug=args.production_slug,
+                        since_days=args.since_days,
+                        limit_posts=args.limit_posts,
+                        limit_comments=args.limit_comments,
+                        include_replies=not args.no_replies,
+                        include_zero_comment_posts=args.all_posts,
+                        timeout=args.timeout,
+                    )
+                elif args.cmts_command == 'list':
+                    report = list_comments(
+                        db,
+                        board=args.board,
+                        platform=args.platform,
+                        post_ref=args.post_ref,
+                        production_slug=args.production_slug,
+                        since_days=args.since_days or None,
+                        include_replies=not args.no_replies,
+                        limit=args.limit,
+                    )
+                    if args.format == 'markdown':
+                        print(format_comments_markdown(report), end='')
+                        return 0
+                    result = report
+                else:
+                    raise ValueError(f'Unknown comments subcommand: {args.cmts_command}')
             elif args.command == 'match':
                 result = rematch_unlinked_posts(db, root, board=args.board, apply=args.apply)
             elif args.command == 'link':

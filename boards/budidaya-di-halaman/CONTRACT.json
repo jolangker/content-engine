@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "board": "budidaya-di-halaman",
-  "revision": "editorial v10 / visual v6",
+  "revision": "editorial v11 / visual v6",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -72,6 +72,7 @@
       "pasti untung",
       "cuan terus",
       "pasti cuan",
+      "pasti laku",
       "dijamin untung",
       "balik modal cepat",
       "penghasilan tetap"
@@ -104,7 +105,7 @@
     },
     {
       "id": "shortfall-before-fix",
-      "rule": "After the premature first system the script runs at least six problem–improvement rounds: each round has one problem and one improvement, runs about 10 s or less at 1x, and its improvement answers the problem shown just before it and is tested on screen; each later problem differs in kind from the earlier ones, and transitions between rounds vary naturally rather than repeating “Tapi” on every round.",
+      "rule": "After the premature first system the script runs at least six problem–improvement rounds: each round has one problem and one improvement, runs about 10 s or less at 1x, and its improvement answers the problem shown just before it and is tested on screen; each later problem differs in kind from the earlier ones, at least 2–3 rounds tackle high-stakes practitioner bottlenecks (including a feed-cost/alternative-feed round on livestock, poultry, or aquaculture builds where commercial feed squeezes margins), materials and key dimensions/harvest access are named specifically rather than vaguely, and transitions between rounds vary naturally rather than repeating “Tapi” on every round.",
       "source": "EDITORIAL.md#story-shape and EDITORIAL.md#round-density"
     },
     {
@@ -119,8 +120,8 @@
     },
     {
       "id": "income-scene",
-      "rule": "After the system is shown stable and before the closing wide view, one scene shows the first output weighed or counted beside the finished system, with a small price tag hung in world space on the scene reading quantity × dated local price ≈ gross value, labelled “estimasi”; no profit, payback or income promise is made.",
-      "source": "EDITORIAL.md#story-shape and frame.md#price-tag"
+      "rule": "After the system is shown stable and before the closing wide view, one scene shows the first output weighed or counted beside the finished system, with a small price tag hung in world space on the scene reading quantity × conservative lower-end dated local collector price (in the unit locals actually sell by) ≈ gross value, labelled “estimasi”; the narration includes a brief gross-estimate caveat (before feed/operating costs and varies by region) and makes no profit, payback, or guaranteed-sale promise.",
+      "source": "EDITORIAL.md#story-shape, EDITORIAL.md#income-figures, and frame.md#price-tag"
     },
     {
       "id": "event-map",

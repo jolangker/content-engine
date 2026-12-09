@@ -664,6 +664,259 @@ class InsightsTests(unittest.TestCase):
         self.assertEqual(len(rep['skipped_thin_channels']), 1)
         self.assertEqual(rep['skipped_thin_channels'][0]['channel'], 'tiny_tiktok')
 
+    def test_comments_sync_and_list_across_ig_fb_and_youtube_api_key(self) -> None:
+        env = {
+            'META_ACCESS_TOKEN': 'meta-sys-token',
+            'META_API_VERSION': 'v22.0',
+            'YOUTUBE_API_KEY': 'yt-api-key-secret',
+        }
+        calls: list[str] = []
+
+        def fake_opener(req, timeout=30):
+            url = req.full_url
+            parsed = urllib.parse.urlparse(url)
+            qs = urllib.parse.parse_qs(parsed.query)
+            calls.append(f'{parsed.netloc}{parsed.path}')
+
+            if parsed.netloc == 'graph.facebook.com' and parsed.path.endswith('/me/accounts'):
+                return _FakeHttpResponse(
+                    {
+                        'data': [
+                            {'id': 'fb_page_101', 'name': 'Bangun Di Halaman', 'access_token': 'fb-page-token-101'}
+                        ]
+                    }
+                )
+
+            if parsed.netloc == 'graph.facebook.com' and parsed.path.endswith('/ig_media_lele/comments'):
+                if 'after' not in qs:
+                    return _FakeHttpResponse(
+                        {
+                            'data': [
+                                {
+                                    'id': 'ig_c1',
+                                    'username': 'admilshay',
+                                    'text': 'Perangkap kuning apaan?',
+                                    'timestamp': '2026-12-01T12:00:00+0000',
+                                    'like_count': 2,
+                                    'hidden': False,
+                                    'replies': {
+                                        'data': [
+                                            {
+                                                'id': 'ig_r1',
+                                                'username': 'andirsya25',
+                                                'text': '@admilshay yellow sticky trap kak',
+                                                'timestamp': '2026-12-01T12:30:00+0000',
+                                                'like_count': 3,
+                                            }
+                                        ]
+                                    },
+                                }
+                            ],
+                            'paging': {'cursors': {'after': 'cur2'}, 'next': 'https://graph.facebook.com/next'},
+                        }
+                    )
+                return _FakeHttpResponse(
+                    {
+                        'data': [
+                            {
+                                'id': 'ig_c2',
+                                'username': 'ceinezya',
+                                'text': 'Coba versi galon bekas',
+                                'timestamp': '2026-12-02T08:00:00+0000',
+                                'like_count': 1,
+                            }
+                        ]
+                    }
+                )
+
+            if parsed.netloc == 'graph.facebook.com' and parsed.path.endswith('/fb_reel_lele/comments'):
+                self.assertEqual(req.headers.get('Authorization'), 'Bearer fb-page-token-101')
+                return _FakeHttpResponse(
+                    {
+                        'data': [
+                            {
+                                'id': 'fb_c1',
+                                'message': 'Tidak semudah itu ferguso',
+                                'created_time': '2026-12-01T14:00:00+0000',
+                                'like_count': 15,
+                                'comment_count': 1,
+                                'comments': {
+                                    'data': [
+                                        {
+                                            'id': 'fb_r1',
+                                            'from': {'id': 'pg1', 'name': 'Kebun Buah'},
+                                            'message': 'Betul, harga pengepul beda tiap daerah',
+                                            'created_time': '2026-12-01T15:00:00+0000',
+                                            'like_count': 4,
+                                        }
+                                    ]
+                                },
+                            }
+                        ]
+                    }
+                )
+
+            if parsed.netloc == 'www.googleapis.com' and parsed.path.endswith('/youtube/v3/commentThreads'):
+                self.assertEqual(qs.get('key'), ['yt-api-key-secret'])
+                self.assertIsNone(req.headers.get('Authorization'))
+                return _FakeHttpResponse(
+                    {
+                        'items': [
+                            {
+                                'id': 'yt_t1',
+                                'snippet': {
+                                    'totalReplyCount': 1,
+                                    'topLevelComment': {
+                                        'id': 'yt_c1',
+                                        'snippet': {
+                                            'authorDisplayName': 'Petani Halaman',
+                                            'textOriginal': 'Request kandang kambing pisah urin bang!',
+                                            'likeCount': 9,
+                                            'publishedAt': '2026-12-02T09:00:00Z',
+                                        },
+                                    },
+                                },
+                                'replies': {
+                                    'comments': [
+                                        {
+                                            'id': 'yt_r1',
+                                            'snippet': {
+                                                'authorDisplayName': 'Warga Kebun',
+                                                'textOriginal': 'Setuju banget ini!',
+                                                'likeCount': 2,
+                                                'publishedAt': '2026-12-02T09:30:00Z',
+                                            },
+                                        }
+                                    ]
+                                },
+                            }
+                        ]
+                    }
+                )
+
+            raise AssertionError(f'Unexpected URL in comment test fake_opener: {url}')
+
+        with self._open_db() as db:
+            ch_ig = insights.upsert_channel(db, board='budidaya-di-halaman', platform='instagram', handle='bikindihalaman.id', external_id='ig_user_202', token_env_key='META_ACCESS_TOKEN')
+            ch_fb = insights.upsert_channel(db, board='budidaya-di-halaman', platform='facebook', handle='Bangun Di Halaman', external_id='fb_page_101', token_env_key='META_ACCESS_TOKEN')
+            ch_yt = insights.upsert_channel(db, board='budidaya-di-halaman', platform='youtube', handle='bikindihalaman_id', external_id='UCbikin123', token_env_key='YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN')
+
+            seed_posts = [
+                (ch_ig['id'], 'instagram', 'ig_media_lele', 'bikindihalaman.id', 'kolam-lele-di-halaman', 18500, 3),
+                (ch_ig['id'], 'instagram', 'ig_media_zero', 'bikindihalaman.id', 'kandang-puyuh-petelur-halaman', 900, 0),
+                (ch_fb['id'], 'facebook', 'fb_reel_lele', 'Bangun Di Halaman', 'kolam-lele-di-halaman', 9400, 2),
+                (ch_yt['id'], 'youtube', 'yt_vid_lele', 'bikindihalaman_id', 'kolam-lele-di-halaman', 24000, 2),
+            ]
+            for cid, plat, ext_id, handle, slug, views, cmt_cnt in seed_posts:
+                insights.store_post_and_snapshot(
+                    db,
+                    adapter_base.PostRecord(
+                        platform=plat,
+                        external_post_id=ext_id,
+                        handle=handle,
+                        title=f'Post {ext_id}',
+                        caption=f'Caption {ext_id}',
+                        permalink=f'https://example.com/{plat}/{ext_id}',
+                        published_at='2026-12-01T10:00:00Z',
+                        duration_sec=80.0,
+                        metrics=adapter_base.MetricSnapshot(views=views, comments=cmt_cnt),
+                    ),
+                    channel_id=cid,
+                    board='budidaya-di-halaman',
+                    production_slug=slug,
+                    match_method='manual',
+                    match_score=1.0,
+                )
+
+            res = insights.sync_comments(
+                db,
+                self.root,
+                env,
+                board='budidaya-di-halaman',
+                since_days=365,
+                opener=fake_opener,
+            )
+            self.assertEqual(res['status'], 'ok')
+            self.assertEqual(res['posts_checked'], 3)
+            self.assertEqual(res['posts_skipped_zero'], 1)
+            self.assertEqual(res['top_level_synced'], 4)
+            self.assertEqual(res['replies_synced'], 3)
+            self.assertEqual(res['comments_synced'], 7)
+
+            # Re-sync is idempotent (no duplicates in post_comments)
+            insights.sync_comments(db, self.root, env, board='budidaya-di-halaman', since_days=365, opener=fake_opener)
+            total_rows = db.query('SELECT COUNT(*) AS n FROM post_comments').rows[0]['n']
+            self.assertEqual(total_rows, 7)
+
+            listed = insights.list_comments(db, board='budidaya-di-halaman')
+            self.assertEqual(listed['status'], 'ok')
+            self.assertEqual(listed['total_posts'], 3)
+            self.assertEqual(listed['total_top_level'], 4)
+            self.assertEqual(listed['total_replies'], 3)
+            self.assertEqual(listed['total_comments'], 7)
+            self.assertEqual(set(listed['by_platform'].keys()), {'instagram', 'facebook', 'youtube'})
+
+            # Single-post filter & --no-replies
+            yt_only = insights.list_comments(db, post_ref='youtube:yt_vid_lele', include_replies=False)
+            self.assertEqual(yt_only['total_comments'], 1)
+            self.assertEqual(yt_only['posts'][0]['comments'][0]['author'], 'Petani Halaman')
+
+            md = insights.format_comments_markdown(listed)
+            self.assertIn('Perangkap kuning apaan?', md)
+            self.assertIn('yellow sticky trap kak', md)
+            self.assertIn('Tidak semudah itu ferguso', md)
+            self.assertIn('Request kandang kambing pisah urin bang!', md)
+
+    def test_youtube_comments_handles_disabled_and_insufficient_scope_gracefully(self) -> None:
+        env = {
+            'GOOGLE_CLIENT_ID': 'gcp-id',
+            'GOOGLE_CLIENT_SECRET': 'gcp-secret',
+            'YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN': 'rt-legacy-readonly',
+        }
+        mode = {'error': 'scope'}
+
+        def fake_opener(req, timeout=30):
+            url = req.full_url
+            if url == yt_mod.OAUTH_TOKEN_URL:
+                return _FakeHttpResponse({'access_token': 'at-readonly'})
+            if 'commentThreads' in url:
+                if mode['error'] == 'scope':
+                    raise _http_error(
+                        url,
+                        403,
+                        {'error': {'code': 403, 'message': 'Request had insufficient authentication scopes.'}},
+                    )
+                raise _http_error(
+                    url,
+                    403,
+                    {
+                        'error': {
+                            'code': 403,
+                            'message': 'The video identified by the videoId parameter has disabled comments.',
+                            'errors': [{'reason': 'commentsDisabled'}],
+                        }
+                    },
+                )
+            raise AssertionError(f'Unexpected URL: {url}')
+
+        yt = YouTubeInsightsAdapter(env, opener=fake_opener)
+        with self.assertRaises(adapter_base.InsightsAdapterError) as ctx:
+            yt.fetch_youtube_comments('yt_vid_1', token_env_key='YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN')
+        self.assertIn('YOUTUBE_API_KEY', str(ctx.exception))
+        self.assertIn('youtube.force-ssl', str(ctx.exception))
+
+        # commentsDisabled returns an empty list rather than crashing sync
+        mode['error'] = 'disabled'
+        self.assertEqual(
+            yt.fetch_youtube_comments('yt_vid_1', token_env_key='YOUTUBE_REFRESH_TOKEN_BIKINDIHALAMAN'),
+            [],
+        )
+
+        # Verify API key redaction in URL error formatting
+        redacted = adapter_base.redact_url('https://www.googleapis.com/youtube/v3/commentThreads?videoId=abc&key=SUPER_SECRET_KEY')
+        self.assertNotIn('SUPER_SECRET_KEY', redacted)
+        self.assertIn('videoId=abc', redacted)
+
 
 if __name__ == '__main__':
     unittest.main()
