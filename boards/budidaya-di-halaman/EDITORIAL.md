@@ -1,6 +1,6 @@
 # Editorial framework
 
-Editorial revision 11.
+Editorial revision 12.
 
 ## Audience and scope
 
@@ -93,7 +93,6 @@ Read the voiceover by itself before script review. Check that the hook fills all
 
 The income scene states a conservative gross estimate, not a profit or a promise. Base the quantity and first-harvest timeline on realistic verified ranges for the scale shown in the episode (do not compress multi-year setups into overly rosy first-year yields). Take the unit price from a dated source for the same product, **actual local selling unit** (per ekor, per ikat, or per kg as locals trade it), and sale route in Indonesia, such as a government price panel, a regional fisheries or agriculture office, or a current collector/market survey. Record the source, month and location in `SOURCES.md`. **When sources disagree or prices fluctuate sharply, anchor to the conservative / lower end of local collector (`pengepul`/`bakul`) pricing** rather than peak retail or historical boom prices, and state which end you used. On the tag, label the figure as `estimasi` with the sale route and month, and include a brief natural spoken gross-estimate caveat in the narration (noting that the amount is gross before feed/operating costs and varies by region). Show costs or net income only when they are sourced too. Leave out time to break even, monthly income and phrases like "pasti untung", "cuan terus", or "pasti laku". When no price source for the product can be found, show the sale route and quantity without a rupiah figure, and record that gap in the episode.
 
-
 For production, identify the species and life stage, cultivation setup, and conditions behind any practical claim. Check recommended actions, quantities, timing, expected outcomes, and animal-welfare implications against relevant aquaculture or cultivation guidance. Favor source material that matches the system and locality. Explain which conditions change the result. When an episode can support a mechanism more clearly than a recommendation, show the mechanism and narrow the claim.
 
 Show the scale and sequence necessary to understand causality. Mark conceptual, exaggerated, magnified, or time-compressed views in the production notes. Distinguish an illustrative process from a tested result. Verify any promised yield or harvest interval before drafting the cover.
@@ -147,14 +146,56 @@ For the nila waste subject, a marked particle can reveal the cause or prove the 
 
 ## Content package
 
-Write one package and use it unchanged for every account in [ACCOUNTS.json](ACCOUNTS.json). Do not write separate versions per platform or account.
+Write one shared package and use it unchanged for every account in [ACCOUNTS.json](ACCOUNTS.json). Do not write separate versions per platform or account. Treat the **Full-CAPSLOCK Title** and **Thumbnail D Headline + Spotlight Callout** as one two-punch CTR pair: different words, same promise.
 
-- **Title.** One recommended title and two alternatives, at most 100 characters, with no `<` or `>`. The recommended title is YouTube's title and the first line of the shared caption.
-- **Caption.** The title line, then a short description of what was built and its main changes, any disclosures the episode needs, and the closing question. Keep it under 2,200 characters.
-- **Hashtags.** Five at most, at the end of the caption, always including `#bikindihalaman`.
-- **Keywords.** One comma-separated list for search and for any platform with a tag field.
-- **Thumbnail.** One PNG (`exports/thumbnail.png`) built to the [thumbnail spec](frame.md#thumbnail). Its headline is 3 to 7 words, makes the same promise as the title and uses yellow for the promise. Deliver it as a separate PNG for manual cover upload without appending an in-video end card.
-- **Pinned comment (recommended even without affiliate links).** Include a short, ready-to-copy **Pinned Comment** block in `CONTENT_PACKAGE.md` clarifying 1–2 specialized materials/devices shown in the episode (e.g., exact material name, rough dimension/substitute, or regional price note)—and listing verified Shopee links when `--affiliate` is active—so viewers get immediate practical answers and third-party accounts do not hijack the comment thread.
+- **Title (T-1 Full CAPSLOCK, High-CTR).** Draft 10 candidates and keep 1 recommended title + 2 distinct alternatives, written in **ALL-CAPS (`packaging.title_case: "upper"`)**, targeting `<= 60` characters for desktop search (`<= 100` hard cap, no `<` or `>`, concrete subject in the first 3 words so it survives the `~40`-char mobile feed preview). The recommended title is YouTube's title and the first line of the shared caption.
+  - **Vary CTR entry angles across episodes:** rotate mechanism/secret curiosity (`RAHASIA ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!`), problem/crisis tension (`BOHLAM BIASA BIKIN ANAK AYAM STRES? GANTI PEMANAS KERAMIK INI!`), scale/constraint shock (`MODAL SUDUT 2 METER! RAK BERTINGKAT INI PANEN 5 KG PAKAN HIJAU`), and unexpected payoff (`TERPAL KOLAM LELE SOBEK BAMBU! BEGINI CARA BENERINNYA`).
+  - **Ban monotonous openings & textbook tails:** do not start consecutive episodes with `"BIKIN ..."`, and never append `"7 PERBAIKAN"`, `"TUJUH PERBAIKAN"`, `"7 SOLUSI"`, or `"7 TAHAP"` to titles.
+  - **Non-duplicative pairing with thumbnail:** keep content-word overlap with the thumbnail headline under `50%` so the thumbnail states *what is built + main objective* while the title adds the *mechanism, crisis, scale, or curiosity hook*.
+- **Caption (D-3 Relatable Pain + Teaser 2–3 Masalah Utama).** Keep the shared caption tight, conversational, and spoiler-free (under `2,200` characters; target `450–850` chars before any optional affiliate links):
+  1. **Line 1:** Recommended Full-CAPSLOCK title.
+  2. **Relatable pain + teaser paragraph (2–3 crisp sentences):** Open with 2–3 real worries Indonesian backyard viewers hesitate over (e.g., bau pesing, kuku busuk, air keruh/meluap, susah cari pakan saat hujan), then tease 2–3 standout fixes/mechanisms shown in the episode while naturally weaving in the episode's target search queries (for the 3-Query Search Test).
+  3. **No `"7 perbaikan"` & no numbered step list:** Never use `"7 perbaikan"` / `"tujuh perbaikan"` / `"7 solusi"` / `"7 tahap"` phrasing and **never dump a 1–7 numbered list or full round-by-round recap** in the caption. Let viewers watch the film for the full progression; move exact material specs or dimensions into the **Pinned Comment**.
+  4. **Optional `Perlengkapan yang dipakai:` block** (only when `--affiliate` is active, 1–3 verified Shopee links without rupiah prices).
+  5. **Compact `Catatan:` (1–2 sentences):** State the conservative gross-estimate harvest figure (quantity × lower-end collector price ≈ gross value, month, *belum potong pakan/biaya & bervariasi tiap daerah*), plus the plain Shopee affiliate disclosure sentence when active.
+  6. **Closing question:** `"Habis ini, apa lagi yang mau kamu bikin di halaman?"` (or a natural topic-linked engagement question ending with `"bikin di halaman?"`).
+  7. **Hashtags:** Five at most at the end of the caption, always including `#bikindihalaman`.
+- **Keywords.** One copyable comma-separated list (`<= 15` focused disambiguation terms) for search and tag fields.
+- **Thumbnail (D — X-Ray Secret Spotlight with Clear Build + Objective).** Deliver one standalone `1080 × 1920` PNG (`exports/thumbnail.png`) built to [frame.md#thumbnail](frame.md#thumbnail) (Visual v7), with **no in-video thumbnail end card**:
+  - **Headline (`<= 5 words` total across 2 ALL-CAPS lines in `Bricolage Grotesque 800`, centered inside the `1:1` safe crop):**
+    - **Line 1 (`#FFF9E8`):** Unmistakably names **what is being built** (e.g., `KOLAM LELE`, `KANDANG KAMBING`, `BOKS ANAK AYAM`, `RAK AZOLLA`, `RUMAH WALET MINI`).
+    - **Line 2 (`#FFD44D`):** States the **concrete objective or payoff** (e.g., `ANTI BAU!`, `TANPA SILAU!`, `PANEN 5 KG!`, `TANPA LISTRIK!`).
+  - **Spotlight Callout (`<= 2 words`):** One tilted `#FFD44D` pill + curved yellow pointer arrow + dashed yellow spotlight ring locking onto the single cleverest hidden mechanism or affiliate hero gadget inside the full-width 2.5D cutaway (`PIPA INI!`, `PISAH URIN!`, `ALAT INI!`, `KATUP INI!`).
+- **Pinned comment (recommended even without affiliate links).** Include a short, ready-to-copy **Pinned Comment** block in `CONTENT_PACKAGE.md` clarifying 1–2 specialized materials/devices, rough dimensions, or local substitutes shown in the episode—and listing verified Shopee links when `--affiliate` is active—so viewers get immediate practical answers and third-party accounts do not hijack the comment thread.
+
+### Worked D-3 content package example
+
+Illustrative package demonstrating T-1 Full CAPSLOCK title + D-3 Relatable Pain caption + Thumbnail D Build-and-Objective pairing (zero `"7 perbaikan"`, zero numbered recap):
+
+- **Thumbnail D Headline:** `KANDANG KAMBING` (`#FFF9E8`) / `ANTI BAU!` (`#FFD44D`) + Spotlight Callout `PISAH URIN!` on the sloped under-floor chute & blue urine jerrycan.
+- **Recommended Title (58 chars):** `TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!`
+- **Shared Caption:**
+
+```text
+TRIK ALAS MIRING INI BIKIN 2 KAMBING HALAMAN TETAP KERING!
+
+Banyak yang pengen ternak kambing di halaman rumah tapi ragu duluan soal bau pesing, kuku busuk, sama susahnya cari rumput pas hujan. Tiga-tiganya diberesin satu per satu di kandang panggung 2 meter ini—dari alas miring pemisah urin sampai drum silase cadangan.
+
+Catatan: Estimasi kotor 50 kg (2 ekor) × Rp70.000/kg ≈ Rp3,5 juta (harga pasar hewan Des 2026), belum potong biaya pakan dan bervariasi tiap daerah.
+
+Habis ini, apa lagi yang mau kamu bikin di halaman?
+
+#bikindihalaman #kandangkambing #ternakkambing #kandangpanggung #silasepakan
+```
+
+- **Pinned Comment:**
+
+```text
+Detail cepat buat yang tanya spek kandangnya:
+- Celah lantai bilah kayu rata: 1,5–2 cm (kotoran jatuh, kuku kambing nggak kejepit)
+- Pemisah urin kolong: alas miring menuju jeriken tertutup + bak kotoran kering terpisah
+- Drum silase: drum plastik biru tutup klem kedap udara buat stok hijauan pas hujan berhari-hari
+```
 
 ## Optional Shopee affiliate references
 
@@ -163,12 +204,13 @@ Affiliate mode is **opt-in per production** (default `off`). Episodes without an
 - **Targets stay unchanged.** Publishing still targets only the configured accounts in [ACCOUNTS.json](ACCOUNTS.json) (Instagram, YouTube, Facebook). Shopee Video is not a publishing destination.
 - **Default 1 "unexpectedly useful" hero product per episode (up to 3 only when explicitly requested):**
   - *Selection filter:* Default to **1 single hero product per episode** that general viewers do not immediately realize exists or solves a real cultivation bottleneck mechanically/automatically (e.g., an automatic digital thermostat switching a bulb on/off, a V-slot fry-separating breeding box, a zero-electricity terracotta capillary watering spike, a mini float valve, or a pheromone fruit-fly trap). Avoid generic commodities viewers already take for granted (plain buckets, basic tarps, ordinary shelves, or standard pots) unless the user explicitly supplies one.
+  - *Thumbnail D synergy:* On affiliate episodes, aim Thumbnail D's dashed yellow spotlight ring and `<= 2-word` callout (`ALAT INI!`, `KATUP INI!`) directly at the depicted hero gadget inside the completed cutaway while keeping Line 1 clearly naming the build and Line 2 stating the objective (e.g., `BOKS ANAK AYAM` / `TANPA SILAU!`).
   - *Automatic discovery keywords on bare `--affiliate`:* Whenever bare `--affiliate` is active during topic discovery or topic listing (without a pinned product ID or supplied product details), **always** include 1 proposed unexpectedly useful hero product, its visual "aha!" payoff, and concrete Shopee Indonesia search keywords for every listed topic candidate—without needing the user to ask for keywords separately.
   - *Topic-first (`--affiliate` / `--affiliate=auto`):* design the build naturally first, then match 1 key unexpectedly useful item (or up to 3 if explicitly requested) that genuinely appears in the build against active entries in [AFFILIATE.json](AFFILIATE.json).
   - *Product-first (`--affiliate=<id>` or user-supplied product details + valid Shopee link):* anchor the episode around 1 hero product used in a real backyard build (add complementary catalog items up to 3 total only when explicitly requested).
 - **Strict valid links, zero scraping.** Only include products with a verified HTTPS Shopee URL (`s.shopee.co.id`, `shopee.co.id`, `shp.ee`) from [AFFILIATE.json](AFFILIATE.json) or supplied directly by the user. Never scrape `shopee.co.id` or invent specifications from a bare URL: collect product details from user-pasted specs or screenshots. Never emit placeholder URLs; if affiliate mode is requested and zero valid-link products match, stop and report a concrete blocker.
 - **Editorial purity inside the video.** Refer to the item naturally by its functional type and working characteristics (no store names, promotional brand hype, or spoken affiliate/link CTAs). Reflect the product's physical shape and key features in storyboard and animation visuals (`visual_notes`), and keep the [income scene](#income-figures) strictly a gross harvest estimate without mixing in product purchase prices.
-- **Package format & disclosure.** Keep the single shared caption unchanged across Instagram, YouTube, and Facebook (still under 2,200 characters and within the 5-hashtag limit without adding `#ad` or `#affiliate` tags):
+- **Package format & disclosure.** Keep the single shared D-3 caption unchanged across Instagram, YouTube, and Facebook (still under 2,200 characters and within the 5-hashtag limit without adding `#ad` or `#affiliate` tags):
   - Add a compact `Perlengkapan yang dipakai:` block listing the 1–3 item names and their valid `s.shopee.co.id` URLs **without rupiah prices**.
   - Append a plain affiliate disclosure sentence to the `Catatan:` paragraph (e.g. `Tautan perlengkapan di atas merupakan tautan afiliasi Shopee.`).
   - Include a ready-to-copy **Pinned Comment** block in `CONTENT_PACKAGE.md` repeating the 1–3 product names, valid Shopee links, and brief affiliate note.
@@ -176,4 +218,4 @@ Affiliate mode is **opt-in per production** (default `off`). Episodes without an
 
 ## Visual studies
 
-The style board contains independent examples of a whole site, a close view of a mechanism, a material separation, an income scene and the thumbnail with its crop check. Use them for framing, visual emphasis, and phrasing within a story. The worked example above is the reference for how to connect beats in a script.
+The style board contains independent examples of a whole site, a close view of a mechanism, a material separation, an income scene and the Thumbnail D spotlight study with its crop check. Use them for framing, visual emphasis, and phrasing within a story. The worked example above is the reference for how to connect beats in a script.
